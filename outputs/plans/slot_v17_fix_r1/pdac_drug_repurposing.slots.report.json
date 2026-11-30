@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "有哪些現有藥物可能對胰臟癌有效？依據是它們的標的與 PDAC 的關聯。",
+  "acceptance_case_id": "pdac_drug_repurposing",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 9.545120999217033,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [\"PDAC\"], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\", \"target\", \"disease\"], \"end\": \"PDAC\"}], \"combine\": [{\"kind\": \"join_path\", \"paths\": [0]}], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"classify\": [], \"count\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [
+              "PDAC"
+            ],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": "PDAC"
+          }
+        ],
+        "combine": [
+          {
+            "kind": "join_path",
+            "paths": [
+              0
+            ]
+          }
+        ],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "classify": [],
+        "count": [],
+        "analyses": []
+      },
+      "errors": [
+        "paths: a path ending at 'PDAC' is one hop ending at 'disease'"
+      ],
+      "normalizations": [],
+      "input_tokens": 3218,
+      "output_tokens": 1147,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 10.444395083002746,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [\"PDAC\"], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"classify\": [], \"count\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [
+              "PDAC"
+            ],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "classify": [],
+        "count": [],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 3413,
+      "output_tokens": 1120,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "pancreatic cancer",
+            "PDAC"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "synonym"
+        }
+      ],
+      "lookup_seconds": 1.9435042077675462,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [
+          "PDAC"
+        ],
+        "english_name": "pancreatic cancer",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "drug"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "classify": [],
+    "count": [],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "pancreatic cancer",
+        "PDAC"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "synonym"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "f86edd9d-4fa8-40c5-920a-11a24ef3bb4c",
+    "original_question": "有哪些現有藥物可能對胰臟癌有效？依據是它們的標的與 PDAC 的關聯。",
+    "research_objective": "沿 「胰臟癌」disease → drug 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005184",
+        "canonical_name": "pancreatic ductal adenocarcinoma",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_1",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_disease_drugs_2",
+        "operation": "retrieve_disease_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得用於該疾病的藥物。取得與疾病用途相關的藥物紀錄，並區分核准、試驗與關聯。",
+        "depends_on": [
+          "resolve_disease_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "disease_drug_evidence_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "approval_requires_explicit_source",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_drug_evidence"
+        ],
+        "inputs": {
+          "resolve_disease_1": {
+            "step_id": "resolve_disease_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_disease_drugs: 取得與疾病用途相關的藥物紀錄，並區分核准、試驗與關聯。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "approval_requires_explicit_source",
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": []
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-30T16:37:18.799895Z"
+  },
+  "plan_step_count": 2,
+  "slot_acceptance": {
+    "passed": false,
+    "missing": [
+      "combine join_path disease->target->drug",
+      "path '胰臟癌' disease->target->drug"
+    ],
+    "unexpected": [
+      "path '胰臟癌' disease->drug"
+    ]
+  },
+  "plan_acceptance": {
+    "case_id": "pdac_drug_repurposing",
+    "passed": false,
+    "missing_entities": [],
+    "missing_capabilities": [
+      "discover_targets",
+      "retrieve_target_drugs",
+      "join_disease_target_drug"
+    ],
+    "missing_operations": [
+      "discover_targets",
+      "retrieve_target_drugs",
+      "join_disease_target_drug"
+    ],
+    "missing_dependencies": [
+      "resolve_disease->discover_targets",
+      "discover_targets->retrieve_target_drugs",
+      "retrieve_target_drugs->join_disease_target_drug"
+    ],
+    "missing_sources": [],
+    "missing_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability"
+    ],
+    "missing_filters": [
+      "existing_drug"
+    ],
+    "missing_ranking": [],
+    "missing_aggregation": [
+      "disease_target_drug_join"
+    ],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "resolve_disease"
+    ],
+    "actual_operations": [
+      "resolve_disease",
+      "retrieve_disease_drugs"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [
+    "slot table does not match the question set labels",
+    "assembled plan failed the plan rubric"
+  ],
+  "total_duration_seconds": 21.936768958345056,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-30T16:37:18.800643Z"
+}

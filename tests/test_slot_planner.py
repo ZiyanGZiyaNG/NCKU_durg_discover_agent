@@ -1084,6 +1084,102 @@ def test_a_compare_question_needs_a_side_by_side_analysis():
     assert any("asks to compare" in p for p in problems)
 
 
+def test_other_cancers_need_cancer_only():
+    # Live reading (slot_v17_labels_r1): 「其他癌別」 without cancer_only ran and
+    # returned every disease, with nothing to notice.
+    problems = _grounding("pdac_drugs_other_cancers", filters=[
+        {"name": "approved_for_index_disease", "on_type": "drug", "value": True},
+        {"name": "exclude_index_disease", "on_type": "disease", "value": True},
+    ])
+    assert any("asks for cancers" in p for p in problems)
+
+
+def test_a_cancer_word_inside_a_named_disease_does_not_ask_for_cancer_only():
+    from slot_planner import question_grounding_problems
+
+    slots = QuerySlots.model_validate({
+        "entities": [
+            {"mention": "KRAS", "type": "target"},
+            {"mention": "pancreatic cancer", "type": "disease"},
+        ],
+        "paths": [{"start": "KRAS", "types": ["target", "disease"]}],
+        "ranking": [{"on_type": "disease", "metric": "overall_association_score"}],
+        "checks": [{"kind": "strongest_association", "entity": "pancreatic cancer"}],
+    })
+    question = "Which diseases is KRAS associated with? Is pancreatic cancer the strongest?"
+    assert not any("cancer_only" in p for p in question_grounding_problems(question, slots))
+    question = "Which cancers is KRAS associated with? Is pancreatic cancer the strongest?"
+    assert any("asks for cancers" in p for p in question_grounding_problems(question, slots))
+
+
+def test_a_missing_cancer_only_goes_back_to_the_model():
+    case = _cases()["pdac_drugs_other_cancers"]
+    misread = json.loads(json.dumps(case.expected_slots))
+    misread["filters"] = [f for f in misread["filters"] if f["name"] != "cancer_only"]
+    agent = _FakeAgent([json.dumps(misread, ensure_ascii=False),
+                        json.dumps(case.expected_slots, ensure_ascii=False)])
+    report = SlotPlanner(agent=agent, model_label="fake").run_with_report(
+        case.question, acceptance_case=case
+    )
+
+    assert any("asks for cancers" in e for e in report.attempts[0].errors)
+    assert report.status == "passed", report.errors
+    assert len(report.attempts) == 2
+
+
+def _reversed_compare_table(case, evidence_of_type=None):
+    # Live reading (slot_v17_labels_r3, attempt 1): both links written from
+    # the disease to the named targets.
+    table = json.loads(json.dumps(case.expected_slots))
+    table["paths"] = [
+        {"start": "胰臟癌", "types": ["disease", "target"], "end": "KRAS"},
+        {"start": "胰臟癌", "types": ["disease", "target"], "end": "CLDN18.2"},
+    ]
+    if evidence_of_type:
+        table["evidence"] = [{"attribute": "evidence_by_type", "of_type": evidence_of_type}]
+    return table
+
+
+def test_a_link_between_named_entities_is_read_in_the_tables_direction():
+    from slot_planner import orient_named_pairs
+
+    case = _cases()["compare_kras_cldn182_pdac"]
+    slots = QuerySlots.model_validate(_reversed_compare_table(case))
+    notes = orient_named_pairs(slots)
+
+    assert len(notes) == 2 and all("read as" in note for note in notes)
+    assert slots.paths == expected_slots(case).paths
+    assert orient_named_pairs(slots) == []  # already in the table's direction
+    # A path without a named end is a walk, not a link: left as written.
+    walk = QuerySlots.model_validate({
+        "entities": [{"mention": "胰臟癌", "type": "disease"}],
+        "paths": [{"start": "胰臟癌", "types": ["disease", "target"]}],
+    })
+    assert orient_named_pairs(walk) == [] and walk.paths[0].types == ["disease", "target"]
+
+
+def test_a_reversed_link_assembles_without_a_fix_up():
+    case = _cases()["compare_kras_cldn182_pdac"]
+    agent = _FakeAgent([json.dumps(_reversed_compare_table(case), ensure_ascii=False)])
+    report = SlotPlanner(agent=agent, model_label="fake").run_with_report(
+        case.question, acceptance_case=case
+    )
+
+    assert report.status == "passed", report.errors
+    assert len(report.attempts) == 1
+    assert any("read as" in note for note in report.attempts[0].normalizations)
+
+
+def test_an_attribute_on_the_wrong_row_type_names_where_it_is_available():
+    case = _cases()["compare_kras_cldn182_pdac"]
+    slots = QuerySlots.model_validate(_reversed_compare_table(case, evidence_of_type="target"))
+    problems = validate_slots(case.question, slots)
+    assert any(
+        "'evidence_by_type' is not available for target; it is available for association" in p
+        for p in problems
+    )
+
+
 def test_a_multi_hop_answer_keeps_its_links():
     # Live reading (slot_v16_grounded_r1): the erlotinib/olaparib path without
     # join_path loses which target each other cancer came through.

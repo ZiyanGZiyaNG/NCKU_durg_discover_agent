@@ -555,8 +555,12 @@ def validate_slots(question: str, slots: QuerySlots) -> list[str]:
 
     for item in slots.evidence:
         if (item.of_type, item.attribute) not in ATTRIBUTE_INDEX:
+            available = sorted(
+                row_type for row_type, name in ATTRIBUTE_INDEX if name == item.attribute
+            )
+            hint = f"; it is available for {', '.join(available)}" if available else ""
             problems.append(
-                f"evidence: {item.attribute!r} is not available for {item.of_type}"
+                f"evidence: {item.attribute!r} is not available for {item.of_type}{hint}"
             )
         elif item.of_type in reached | starts or (item.of_type == "association" and edges):
             pass
@@ -653,6 +657,19 @@ def _says(question: str, words: tuple[str, ...]) -> bool:
     return any(_norm(word) in question for word in words)
 
 
+def _without_mentions(text: str, slots: QuerySlots) -> str:
+    """The normalized question with the named entities' own names taken out."""
+    names = {
+        _norm(name)
+        for entity in slots.entities
+        for name in [entity.mention, *entity.aliases, entity.english_name]
+        if name.strip()
+    }
+    for name in sorted(names, key=len, reverse=True):
+        text = text.replace(name, " ")
+    return text
+
+
 def _threshold_items(value: Any) -> list[tuple[str, float]]:
     if not _is_threshold(value):
         return []
@@ -733,6 +750,20 @@ def question_grounding_problems(question: str, slots: QuerySlots) -> list[str]:
         problems.append(
             "filters: the question says 已核准用於; add approved_for_index_disease "
             "on drug rows"
+        )
+
+    # A question that asks for cancers (「其他癌別」) among disease results keeps
+    # only cancers. A word inside a named entity ("pancreatic cancer") names
+    # that entity, not the result rows, so it does not count.
+    disease_rows = any(path.types[-1] == "disease" and not path.end for path in slots.paths)
+    if (
+        disease_rows
+        and _says(_without_mentions(text, slots), _TOPIC_WORDS[("filter", "cancer_only")])
+        and not any(item.name == "cancer_only" for item in slots.filters)
+    ):
+        problems.append(
+            "filters: the question asks for cancers (癌別); add cancer_only on "
+            "disease rows"
         )
 
     # Evidence types the question names, when the table compares or filters
@@ -1955,6 +1986,37 @@ def _normalize_slot_payload(payload: dict[str, Any]) -> list[str]:
     return notes
 
 
+def orient_named_pairs(slots: QuerySlots) -> list[str]:
+    """Turn a link between two named entities to the direction the table reads.
+
+    A one-hop path that ends at a named entity is the link between the two
+    (their association), which has no direction of its own. The table reads
+    it one way only (target -> disease), so "胰臟癌 -> KRAS" is the same link
+    as "KRAS -> 胰臟癌". Written the other way, it would be refused with a
+    message the model has misread (it removed the paths). Each turn is
+    recorded; nothing else in the path changes.
+    """
+    notes = []
+    for path in slots.paths:
+        if not path.end or path.via or len(path.types) != 2:
+            continue
+        start, end = _find_entity(slots, path.start), _find_entity(slots, path.end)
+        if start is None or end is None:
+            continue
+        before, after = path.types
+        if (slots.entities[start].type, slots.entities[end].type) != (before, after):
+            continue
+        if (before, after, "exact") in HOP_INDEX or (after, before, "exact") not in HOP_INDEX:
+            continue
+        notes.append(
+            f"paths: {path.start} -> {path.end} read as {path.end} -> {path.start} "
+            f"(the {before}-{after} link is read {after} -> {before})"
+        )
+        path.start, path.end = path.end, path.start
+        path.types = [after, before]
+    return notes
+
+
 def _extract_slot_payload(text: str) -> dict[str, Any]:
     decoder = json.JSONDecoder()
     found: list[dict[str, Any]] = []
@@ -2249,6 +2311,7 @@ class SlotPlanner:
                 payload = _extract_slot_payload(attempt.raw_response or "")
                 attempt.normalizations = _normalize_slot_payload(payload)
                 candidate = QuerySlots.model_validate(payload)
+                attempt.normalizations.extend(orient_named_pairs(candidate))
                 attempt.slots = candidate
                 problems = validate_slots(question, candidate)
             except (ValueError, ValidationError) as exc:
