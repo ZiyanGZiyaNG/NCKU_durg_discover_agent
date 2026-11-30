@@ -327,7 +327,7 @@ def run_slot_plan_with_report(
     question: str,
     acceptance_case_id: str | None = None,
     checkpoint_path: str | Path | None = None,
-    max_attempts: int = 2,
+    max_attempts: int = 3,
 ) -> SlotPlannerReport:
     """Model fills the small table; Python assembles the Plan from the table."""
     return SlotPlanner().run_with_report(
@@ -470,8 +470,8 @@ def parse_args() -> argparse.Namespace:
         "--max-attempts",
         type=int,
         choices=range(1, 4),
-        default=2,
-        help="Model attempts at the table: one fill plus fix-ups (default: 2)",
+        default=3,
+        help="Model attempts at the table: one fill plus fix-ups (default: 3)",
     )
     discovery.add_argument(
         "--output",

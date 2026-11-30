@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "有哪些藥物作用在 KRAS G12C／G12D 上？各自的作用機制是什麼？",
+  "acceptance_case_id": "kras_variant_drugs",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 9.274706792086363,
+      "raw_response": "{\"entities\": [{\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [\"G12C\", \"G12D\"], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"KRAS\", \"types\": [\"target\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_of_action\", \"of_type\": \"drug\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [
+              "G12C",
+              "G12D"
+            ],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "KRAS",
+            "types": [
+              "target",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_of_action",
+            "of_type": "drug"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2466,
+      "output_tokens": 1126,
+      "entity_lookups": [
+        {
+          "mention": "KRAS",
+          "entity_type": "target",
+          "status": "verified",
+          "tried": [
+            "KRAS"
+          ],
+          "entity_id": "ENSG00000133703",
+          "canonical_name": "KRAS",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "scope_note": null
+        }
+      ],
+      "lookup_seconds": 0.38008495792746544,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "KRAS",
+        "type": "target",
+        "variants": [
+          "G12C",
+          "G12D"
+        ],
+        "aliases": [],
+        "english_name": "KRAS",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "KRAS",
+        "types": [
+          "target",
+          "drug"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [
+      {
+        "attribute": "mechanism_of_action",
+        "of_type": "drug"
+      }
+    ],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "KRAS",
+      "entity_type": "target",
+      "status": "verified",
+      "tried": [
+        "KRAS"
+      ],
+      "entity_id": "ENSG00000133703",
+      "canonical_name": "KRAS",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "scope_note": null
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "4fcec651-ab6b-4e90-a3ce-2301a122538f",
+    "original_question": "有哪些藥物作用在 KRAS G12C／G12D 上？各自的作用機制是什麼？",
+    "research_objective": "沿 「KRAS」target → drug 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "target_1",
+        "entity_type": "target",
+        "mention": "KRAS G12C",
+        "entity_id": "ENSG00000133703",
+        "canonical_name": "KRAS",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "target_2",
+        "entity_type": "target",
+        "mention": "KRAS G12D",
+        "entity_id": "ENSG00000133703",
+        "canonical_name": "KRAS",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_target_variants_1",
+        "operation": "resolve_target_variants",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「KRAS」。解析 target 與特定變異型，變異證據不得回退為未分型 target 證據。",
+        "depends_on": [],
+        "entity_refs": [
+          "target_1",
+          "target_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_target_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "variant_specificity_required"
+        ],
+        "provides": [
+          "resolved_target",
+          "resolved_target_variants"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_target_drugs_2",
+        "operation": "retrieve_target_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得作用在標的上的已知藥物。輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+        "depends_on": [
+          "resolve_target_variants_1"
+        ],
+        "entity_refs": [
+          "target_1",
+          "target_2"
+        ],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "target_drug_evidence_2"
+        ],
+        "filters": {
+          "target_variant": [
+            "G12C",
+            "G12D"
+          ]
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "target_drug_evidence"
+        ],
+        "inputs": {
+          "resolve_target_variants_1": {
+            "step_id": "resolve_target_variants_1",
+            "output": "resolved_target_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_mechanisms_3",
+        "operation": "retrieve_mechanisms",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得藥物的作用機制。取得藥物-target 作用機制；不推論疾病療效或核准。",
+        "depends_on": [
+          "retrieve_target_drugs_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "retrieve_mechanisms_result_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "group_by_variant": {
+            "variants": [
+              "G12C",
+              "G12D"
+            ],
+            "entity_refs": [
+              "target_1",
+              "target_2"
+            ]
+          }
+        },
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [],
+        "inputs": {
+          "retrieve_target_drugs_2": {
+            "step_id": "retrieve_target_drugs_2",
+            "output": "target_drug_evidence_2"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_target_drugs: 輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+      "retrieve_mechanisms: 取得藥物-target 作用機制；不推論疾病療效或核准。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "missing_not_negative",
+      "provenance_pagination_truncation",
+      "variant_specificity_required"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": [
+        "evidence_directed"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-25T13:57:45.076493Z"
+  },
+  "plan_step_count": 3,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "kras_variant_drugs",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "resolve_target_variants",
+      "retrieve_mechanisms",
+      "retrieve_target_drugs"
+    ],
+    "actual_operations": [
+      "resolve_target_variants",
+      "retrieve_mechanisms",
+      "retrieve_target_drugs"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 9.656715417280793,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-25T13:57:45.077452Z"
+}

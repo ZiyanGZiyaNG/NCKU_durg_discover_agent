@@ -66,7 +66,7 @@ def _ancestor_operation(plan: QueryManifestV2, step) -> set[str]:
     return {by_id[step_id].operation for step_id in seen}
 
 DRUG_FIELDS = {"known_drug_count", "exact_disease_drug_count"}
-TRACTABILITY_FIELDS = {"tractable_bucket_count", "tractable_modalities"}
+TRACTABILITY_FIELDS = {"tractable_bucket_count", "tractable_modalities", "small_molecule_pocket"}
 
 def _filterable_fields(upstream: set[str]) -> set[str] | None:
     if "stratify_target_evidence_layers" in upstream:

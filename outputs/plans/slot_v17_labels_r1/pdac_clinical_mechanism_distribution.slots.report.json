@@ -1,0 +1,611 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "胰臟癌臨床開發中的藥物，哪一種機制類別佔多數？標靶小分子、抗體類（單株抗體、ADC、雙特異性抗體）、細胞療法（CAR-T）、免疫檢查點抑制劑，還是化療組合？",
+  "acceptance_case_id": "pdac_clinical_mechanism_distribution",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 11.750026458874345,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"clinical_trial\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"classify\": [{\"on_type\": \"drug\", \"rule\": \"mechanism_category\"}], \"count\": [{\"on_type\": \"drug\", \"by\": \"mechanism_categories\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "clinical_trial",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "classify": [
+          {
+            "on_type": "drug",
+            "rule": "mechanism_category"
+          }
+        ],
+        "count": [
+          {
+            "on_type": "drug",
+            "by": "mechanism_categories"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [
+        "plan: retrieve_mechanisms_and_modalities 沒有連到可提供所需輸入的上游步驟。 先加入產生所需資料的 operation，並用 depends_on 連接。",
+        "plan: retrieve_mechanisms_and_modalities_4: retrieve_mechanisms_and_modalities needs ['one of resolved_drug/target_drug_evidence'], which no earlier step provides"
+      ],
+      "normalizations": [],
+      "input_tokens": 3272,
+      "output_tokens": 1158,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "pancreatic carcinoma"
+          ],
+          "entity_id": "MONDO_0005192",
+          "canonical_name": "exocrine pancreatic carcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "synonym"
+        }
+      ],
+      "lookup_seconds": 0.7991247083991766,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 8.7384993750602,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"clinical_trial\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_and_modality\", \"of_type\": \"drug\"}], \"classify\": [{\"on_type\": \"drug\", \"rule\": \"mechanism_category\"}], \"count\": [{\"on_type\": \"drug\", \"by\": \"mechanism_categories\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "clinical_trial",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_and_modality",
+            "of_type": "drug"
+          }
+        ],
+        "classify": [
+          {
+            "on_type": "drug",
+            "rule": "mechanism_category"
+          }
+        ],
+        "count": [
+          {
+            "on_type": "drug",
+            "by": "mechanism_categories"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [
+        "plan: retrieve_mechanisms_and_modalities 沒有連到可提供所需輸入的上游步驟。 先加入產生所需資料的 operation，並用 depends_on 連接。",
+        "plan: retrieve_mechanisms_and_modalities_4: retrieve_mechanisms_and_modalities needs ['one of resolved_drug/target_drug_evidence'], which no earlier step provides"
+      ],
+      "normalizations": [],
+      "input_tokens": 3549,
+      "output_tokens": 1178,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "pancreatic carcinoma"
+          ],
+          "entity_id": "MONDO_0005192",
+          "canonical_name": "exocrine pancreatic carcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "synonym"
+        }
+      ],
+      "lookup_seconds": 0.8184642493724823,
+      "lookup_error": null
+    },
+    {
+      "attempt": 3,
+      "duration_seconds": 11.059340458363295,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"clinical_trial\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_and_modality\", \"of_type\": \"drug\"}], \"classify\": [{\"on_type\": \"drug\", \"rule\": \"mechanism_category\"}], \"count\": [{\"on_type\": \"drug\", \"by\": \"mechanism_categories\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "clinical_trial",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_and_modality",
+            "of_type": "drug"
+          }
+        ],
+        "classify": [
+          {
+            "on_type": "drug",
+            "rule": "mechanism_category"
+          }
+        ],
+        "count": [
+          {
+            "on_type": "drug",
+            "by": "mechanism_categories"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 3569,
+      "output_tokens": 1178,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "pancreatic carcinoma"
+          ],
+          "entity_id": "MONDO_0005192",
+          "canonical_name": "exocrine pancreatic carcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "synonym"
+        }
+      ],
+      "lookup_seconds": 0.7667115414515138,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic carcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "clinical_trial",
+          "drug"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [
+      {
+        "attribute": "mechanism_and_modality",
+        "of_type": "drug"
+      }
+    ],
+    "classify": [
+      {
+        "on_type": "drug",
+        "rule": "mechanism_category"
+      }
+    ],
+    "count": [
+      {
+        "on_type": "drug",
+        "by": "mechanism_categories"
+      }
+    ],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "pancreatic carcinoma"
+      ],
+      "entity_id": "MONDO_0005192",
+      "canonical_name": "exocrine pancreatic carcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "synonym"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "5fb4845d-8f63-4c32-afed-a9f6d5aff8df",
+    "original_question": "胰臟癌臨床開發中的藥物，哪一種機制類別佔多數？標靶小分子、抗體類（單株抗體、ADC、雙特異性抗體）、細胞療法（CAR-T）、免疫檢查點抑制劑，還是化療組合？",
+    "research_objective": "沿 「胰臟癌」disease → clinical_trial → drug 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005192",
+        "canonical_name": "exocrine pancreatic carcinoma",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_1",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_clinical_trials_2",
+        "operation": "retrieve_clinical_trials",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得疾病登錄的臨床試驗紀錄（ClinicalTrials.gov）。依疾病、藥物或標的條件取得臨床試驗與狀態、日期及來源。",
+        "depends_on": [
+          "resolve_disease_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [],
+        "outputs": [
+          "clinical_trial_evidence_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "clinical_trial_evidence"
+        ],
+        "inputs": {
+          "resolve_disease_1": {
+            "step_id": "resolve_disease_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_interventions_3",
+        "operation": "retrieve_interventions",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得臨床試驗使用的藥物（介入措施與組合）。從已取得臨床試驗抽取介入措施、組合與角色。",
+        "depends_on": [
+          "retrieve_clinical_trials_2"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "retrieve_interventions_result_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [],
+        "inputs": {
+          "retrieve_clinical_trials_2": {
+            "step_id": "retrieve_clinical_trials_2",
+            "output": "clinical_trial_evidence_2"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_mechanisms_and_modalities_4",
+        "operation": "retrieve_mechanisms_and_modalities",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得藥物的作用機制與劑型（小分子、抗體、細胞）。取得介入措施的 mechanism 與 modality，供一致分類使用。",
+        "depends_on": [
+          "retrieve_interventions_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "mechanism_evidence_4"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "mechanism_evidence"
+        ],
+        "inputs": {
+          "retrieve_interventions_3": {
+            "step_id": "retrieve_interventions_3",
+            "output": "retrieve_interventions_result_3"
+          }
+        }
+      },
+      {
+        "step_id": "classify_mechanism_categories_5",
+        "operation": "classify_mechanism_categories",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "依機轉規則把藥物分類。依預先定義規則將藥物機制或 modality 分類，組合療法須遵守多標籤政策。",
+        "depends_on": [
+          "retrieve_interventions_3",
+          "retrieve_mechanisms_and_modalities_4"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "mechanism_classification_5"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "mechanism_classification"
+        ],
+        "inputs": {
+          "retrieve_interventions_3": {
+            "step_id": "retrieve_interventions_3",
+            "output": "retrieve_interventions_result_3"
+          },
+          "retrieve_mechanisms_and_modalities_4": {
+            "step_id": "retrieve_mechanisms_and_modalities_4",
+            "output": "mechanism_evidence_4"
+          }
+        }
+      },
+      {
+        "step_id": "aggregate_category_distribution_6",
+        "operation": "aggregate_category_distribution",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "依 mechanism_categories 依分類計算藥物的數量與比例。輸入已分類紀錄，計算各類別數量或比例；不用來建立證據層級。",
+        "depends_on": [
+          "classify_mechanism_categories_5"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "category_distribution_6"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "category_distribution": {
+            "metrics": [
+              "mechanism_categories"
+            ],
+            "within_steps": [
+              "classify_mechanism_categories_5"
+            ]
+          }
+        },
+        "safeguards": [],
+        "provides": [
+          "category_distribution"
+        ],
+        "inputs": {
+          "classify_mechanism_categories_5": {
+            "step_id": "classify_mechanism_categories_5",
+            "output": "mechanism_classification_5"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_clinical_trials: 依疾病、藥物或標的條件取得臨床試驗與狀態、日期及來源。",
+      "retrieve_interventions: 從已取得臨床試驗抽取介入措施、組合與角色。",
+      "retrieve_mechanisms_and_modalities: 取得介入措施的 mechanism 與 modality，供一致分類使用。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "multi_hop",
+      "secondary": [
+        "evidence_directed"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-26T17:14:36.921276Z"
+  },
+  "plan_step_count": 6,
+  "slot_acceptance": null,
+  "plan_acceptance": {
+    "case_id": "pdac_clinical_mechanism_distribution",
+    "passed": false,
+    "missing_entities": [],
+    "missing_capabilities": [
+      "rank_mechanism_categories"
+    ],
+    "missing_operations": [
+      "rank_mechanism_categories"
+    ],
+    "missing_dependencies": [
+      "aggregate_category_distribution->rank_mechanism_categories"
+    ],
+    "missing_sources": [
+      "chembl",
+      "clinicaltrials_gov"
+    ],
+    "missing_safeguards": [
+      "combination_therapy_multi_label_policy",
+      "define_mechanism_denominator"
+    ],
+    "missing_filters": [],
+    "missing_ranking": [
+      "category_count"
+    ],
+    "missing_aggregation": [
+      "mechanism_category_distribution"
+    ],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "aggregate_category_distribution",
+      "classify_mechanism_categories",
+      "resolve_disease",
+      "retrieve_clinical_trials",
+      "retrieve_interventions",
+      "retrieve_mechanisms_and_modalities"
+    ],
+    "actual_operations": [
+      "aggregate_category_distribution",
+      "classify_mechanism_categories",
+      "resolve_disease",
+      "retrieve_clinical_trials",
+      "retrieve_interventions",
+      "retrieve_mechanisms_and_modalities"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": false,
+    "findings": [
+      {
+        "rule_id": "required_inputs_must_exist",
+        "severity": "hard_error",
+        "step_id": "retrieve_mechanisms_and_modalities_4",
+        "operation": "retrieve_mechanisms_and_modalities",
+        "problem": "retrieve_mechanisms_and_modalities 沒有連到可提供所需輸入的上游步驟。",
+        "required_correction": "先加入產生所需資料的 operation，並用 depends_on 連接。",
+        "missing": [
+          "resolved_drug",
+          "target_drug_evidence"
+        ]
+      }
+    ]
+  },
+  "execution_compile_problems": [
+    "retrieve_mechanisms_and_modalities_4: retrieve_mechanisms_and_modalities needs ['one of resolved_drug/target_drug_evidence'], which no earlier step provides"
+  ],
+  "errors": [
+    "assembled plan failed operation rules",
+    "assembled plan does not compile for execution",
+    "assembled plan failed the plan rubric"
+  ],
+  "total_duration_seconds": 33.939634749665856,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-26T17:14:36.922151Z"
+}

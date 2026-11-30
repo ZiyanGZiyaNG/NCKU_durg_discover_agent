@@ -1,0 +1,40 @@
+{
+ "reviewer": "A",
+ "round": 2,
+ "positions": {
+  "P1": {
+   "position": "Keep the change for olaparib_targets_indications. Add resolve_disease to required_operations and [\"resolve_disease\",\"check_indication\"] to required_dependencies. Lower it from defect to nit: table-built plans already contain both, so the change only affects plans that skip resolving the disease. For kras_associated_diseases (holdout), flag only.",
+   "changed_mind": false,
+   "why": "check_indication's contract requires only approval_evidence. So unlike the data-flow inputs in P4, nothing in operation_rules or the compiler makes a plan resolve 胰臟癌. Yet the decisions 胰臟癌 = PDAC (REVIEWED_NAMES) and the APPROVAL_SCOPES match by disease ID only apply at resolution. B's point that the entity check still passes is about the entity list, not the resolve step. The impact is small, hence the lower severity."
+  },
+  "P2": {
+   "position": "Keep the change for pdac_nsclc_shared_targets:\n- required_operations: [resolve_diseases, discover_targets_per_disease, intersect_targets]\n- required_dependencies: [[resolve_diseases, discover_targets_per_disease], [discover_targets_per_disease, intersect_targets]]\n- required_aggregation: [target_set_intersection]\n- required_safeguards: [missing_not_negative, provenance_pagination_truncation]\nIf the owner keeps the comparison anyway, at least add missing_not_negative.",
+   "changed_mind": false,
+   "why": "「共享哪些標的」 asks for set members only. The comparison is attached automatically by the path role's 'then', not asked by the question, and the owner already removed unasked rankings under the question-decides rule. B's 'consistency with the label chain' costs nothing to drop: extra steps never fail a plan, so label-built plans still pass (verified). The changelog's direct-score decision concerned which scores to use, not whether to compare. I verified that a correct intersect-only plan fails the current sheet."
+  },
+  "P3": {
+   "rule": "List the safeguards the question's claims depend on. Require missing_not_negative wherever an absence is part of the answer: an empty filter result, a rank position, an intersection, an approval or no-drug claim. Do not copy every contract safeguard (D), because operation_rules already does that: rule capability_requires_safeguards fails any plan that uses an operation without its contract safeguards. Copying them makes each sheet a duplicate of the contract rather than of the question. All P3 changes are nits; none changes pass/fail for table-built plans.",
+   "sheets_that_change": [
+    "pdac_score_tractability_filter: add missing_not_negative (the expected answer is empty)",
+    "pdac_nsclc_shared_targets: add missing_not_negative (intersection; together with P2)",
+    "pdac_drugs_other_cancers: add missing_not_negative (approval filter: a drug the database does not list as approved, such as daraxonrasib, is not thereby unapproved)",
+    "pdac_genetic_supported_without_clinical_drug: remove association_score_not_probability (the question uses no score; agrees with B)"
+   ],
+   "flag_only_holdouts": [
+    "kras_associated_diseases: missing_not_negative for the rank position of 胰臟癌"
+   ],
+   "changed_mind": true,
+   "why": "I now treat removing unneeded safeguards (B's direction) as part of the same rule, and add pdac_drugs_other_cancers to the list. In round 1 I called that one optional, but an approval check is an absence case under my own rule. D's 'omissions are defects' is wrong by the severity rule: omitting a safeguard the required operation already carries cannot change any score."
+  },
+  "P4": {
+   "position": "Rule: main chain only. Each branch the question names must reach the step that combines it by a direct edge. A contract input that already lies upstream on the same chain needs no extra edge. Under this rule no sheet changes, and I withdraw my round-1 discover_targets -> filter_targets change to pdac_score_tractability_filter. Holdouts: no change and no flag.",
+   "changed_mind": true,
+   "why": "operation_rules (analysis_requires_upstream_data) already requires every requires_all and requires_any input to be upstream, transitively through ancestors. The executor reads the shared board, so a plan that reaches an input transitively is correct and runs. Requiring a direct edge for every contract input (C, D) would score such correct plans wrong, a defect by the task's own definition. My symmetry argument for the score filter has the same flaw, so I drop it. Every current sheet already connects each named branch: phase2, genetic and first-in-class have one edge per branch, and the join and coverage steps sit at the end of a single chain."
+  },
+  "P5": {
+   "position": "Do not rename now and do not drop. Keep required_ranking as is and the question unscored until a tissue-level ranking role exists. When that role is added, give its metric the reviewed name normal_tissue_expression (or tissue_expression) rather than coining expression_by_tissue. At that point B's and C's name becomes right.",
+   "changed_mind": false,
+   "why": "D's removal breaks the rule that a ranking is required when the question asks for an order. 「在哪些正常組織高表現」 asks for the high tissues, and definitions.expression_metric orders them by GTEx median TPM. Renaming now gives an accepted name, but the only rank steps rank targets, diseases or drugs, so a rank_targets step ordering SHP2 against FAK would pass. That lets a wrong plan pass, and on a holdout without a fact or definition reason. Since the question is unscored, renaming now gains nothing."
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "reviewer": "H",
+ "round": 2,
+ "positions": {
+  "R1": {
+   "agree": true,
+   "why": "The question text uses 「如」 (for example) which implies all approved PDAC drugs, but the label, answer sheet, and operations only cover erlotinib and olaparib. The fix makes the scope explicit and matches the executable plan."
+  },
+  "R2": {
+   "agree": true,
+   "why": "Open Targets' association score is a harmonic sum of weighted datasource scores (europepmc/expression_atlas weight 0.2, others 1). Raw datasource scores do not equal contribution; cancer_gene_census (0.811) contributes more than europepmc (0.996×0.2=0.199). The definition fix is necessary and sufficient; answer sheets correctly rank by raw score as an executor gap."
+  },
+  "R3": {
+   "agree": true,
+   "why": "Rule 7 requires main-chain edges only. The tractability step is correctly depended on by the filter step (candidates-only plan); the discover_targets→retrieve_tractability edge is a side-branch starter and not required. Dropping it lets the correct plan pass."
+  },
+  "R4": {
+   "agree": true,
+   "why": "26.09 datatype IDs are genetic_association, genetic_literature, somatic_mutation, clinical, affected_pathway, rna_expression, literature, animal_model — known_drug does not exist. The planner vocabulary must be updated so clinical evidence (clinical_precedence) is not dropped. Germline = genetic_association + genetic_literature matches the 26.09 split; PDAC answers are unchanged."
+  },
+  "R5": {
+   "agree": true,
+   "why": "All clarifications resolve ambiguities without changing question text (permitted for holdouts per Rule 2): phase2 unit = at-least-one drug-target pair; nsclc sets = all associated targets with partial flag; score_tractability = indirect (default) with >0.7 yielding empty; olaparib approvals = US FDA labels per product; data_snapshot notes multi-source clinical records since 26.03 and ChEMBL 37."
+  },
+  "R6": {
+   "agree": false,
+   "why": "Disagree with not adopting three H items: (1) expression_by_tissue in shp2_fak_safety_expression.required_ranking is not a producible metric (accepted: normal_tissue_expression); the case must use the current vocabulary. (2) missing_not_negative belongs in required_safeguards for pdac_drug_repurposing and kras_pdac_datasource_contribution per Rule 6 (absence is part of the answer). (3) Unproducible safeguard names in unscored cases violate Rule 3 (every required name must be producible). Agree with not adopting C's CLDN18.2 reword (current question lists three options) and mechanism categories (owner decided on five options with reporting map)."
+  }
+ },
+ "anything_else": "The R6 disagreements are Rule 3/6 violations that should be fixed even in unscored/holdout cases. The expression_by_tissue defect is scored-vocabulary and blocks a correct plan."
+}

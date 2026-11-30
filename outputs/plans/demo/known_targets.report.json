@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）目前有哪些已知的治療標的？",
+  "acceptance_case_id": "pdac_known_targets",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 6.436986084096134,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌（pancreatic ductal adenocarcinoma, PDAC）\", \"type\": \"disease\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌（pancreatic ductal adenocarcinoma, PDAC）\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2171,
+      "output_tokens": 808
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "analyses": []
+  },
+  "assembly_notes": [],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "267b1bba-2764-487e-b772-22ba3c4db90f",
+    "original_question": "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）目前有哪些已知的治療標的？",
+    "research_objective": "沿 「胰臟癌（pancreatic ductal adenocarcinoma, PDAC）」disease → target 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）",
+        "entity_id": null,
+        "canonical_name": null,
+        "resolution_status": "unresolved"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_1",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌（pancreatic ductal adenocarcinoma, PDAC）」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "discover_targets_2",
+        "operation": "discover_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得與疾病相關聯的標的。輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+        "depends_on": [
+          "resolve_disease_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association",
+          "target_candidates"
+        ],
+        "inputs": {
+          "resolve_disease_1": {
+            "step_id": "resolve_disease_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "discover_targets: 輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": []
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-19T17:30:00.527454Z"
+  },
+  "plan_step_count": 2,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "pdac_known_targets",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "discover_targets",
+      "resolve_disease"
+    ],
+    "actual_operations": [
+      "discover_targets",
+      "resolve_disease"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 6.484184625558555,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-19T17:30:00.573461Z"
+}

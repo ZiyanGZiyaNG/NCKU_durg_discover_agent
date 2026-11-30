@@ -1,0 +1,5902 @@
+[
+ {
+  "step_id": "resolve_targets_1",
+  "operation": "resolve_targets",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "target_1": {
+    "id": "ENSG00000179295",
+    "name": "protein tyrosine phosphatase non-receptor type 11",
+    "symbol": "PTPN11"
+   },
+   "target_2": {
+    "id": "ENSG00000169398",
+    "name": "protein tyrosine kinase 2",
+    "symbol": "PTK2"
+   }
+  },
+  "provides": [
+   "resolved_target"
+  ],
+  "total_count": 2,
+  "fetched_count": 2,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.9263064591214061
+ },
+ {
+  "step_id": "retrieve_safety_evidence_2",
+  "operation": "retrieve_safety_evidence",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "by_target": {
+    "ENSG00000179295": {
+     "target_id": "ENSG00000179295",
+     "target_symbol": "PTPN11",
+     "event_count": 1,
+     "events": [
+      {
+       "event": "regulation of catalytic activity",
+       "event_id": null,
+       "datasource": "ToxCast",
+       "literature": null,
+       "url": "https://www.epa.gov/chemical-research/exploring-toxcast-data-downloadable-data",
+       "effects": [],
+       "biosamples": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "cell_format": "cell-free"
+        }
+       ]
+      }
+     ]
+    },
+    "ENSG00000169398": {
+     "target_id": "ENSG00000169398",
+     "target_symbol": "PTK2",
+     "event_count": 13,
+     "events": [
+      {
+       "event": "Hypertension",
+       "event_id": "MONDO_0005044",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": "UBERON_0004535",
+         "tissue_label": "CV",
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "QT prolongation",
+       "event_id": "HP_0001657",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": "UBERON_0004535",
+         "tissue_label": "CV",
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "Tumour promotion: increased metabolism and increased cell migration/invasion",
+       "event_id": "EFO_0011046",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Activation/Increase/Upregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "abnormal platelet production and function",
+       "event_id": "MONDO_0002245",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Activation/Increase/Upregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "cardiac arrhythmia",
+       "event_id": "EFO_0004269",
+       "datasource": "Lamore et al. (2017)",
+       "literature": "28453775",
+       "url": null,
+       "effects": [],
+       "biosamples": [
+        {
+         "tissue_id": "UBERON_0004535",
+         "tissue_label": "cardiovascular system",
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "cardiac hypertrophy",
+       "event_id": "EFO_0002503",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": "UBERON_0004535",
+         "tissue_label": "CV",
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "heart disease",
+       "event_id": "MONDO_0005267",
+       "datasource": "Force et al. (2011)",
+       "literature": "21283106",
+       "url": null,
+       "effects": [],
+       "biosamples": [
+        {
+         "tissue_id": "UBERON_0004535",
+         "tissue_label": "cardiovascular system",
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "liver fibrosis",
+       "event_id": "EFO_0006890",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Activation/Increase/Upregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": "UBERON_0002107",
+         "tissue_label": "liver",
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "metabolism disorder",
+       "event_id": "MONDO_0005066",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": null,
+         "tissue_label": "metabolic",
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "platelet overproduction",
+       "event_id": "HP_0001894",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "reduced platelet adhesion",
+       "event_id": "EFO_0010598",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "reduced platelet aggregation",
+       "event_id": "GO_0070527",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      },
+      {
+       "event": "skin fibrosis",
+       "event_id": "EFO_0006890",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Activation/Increase/Upregulation",
+         "dosing": null
+        }
+       ],
+       "biosamples": [
+        {
+         "tissue_id": "UBERON_0002097",
+         "tissue_label": "skin",
+         "cell_label": null,
+         "cell_format": null
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "failed_targets": {},
+   "limitations": [
+    "Safety liabilities are curated target-level records; a target with no record has no evidence here, which is not evidence of safety.",
+    "An event is a reported effect; it does not measure risk or frequency.",
+    "Each event keeps its datasource, literature and URL; text is quoted, not re-interpreted."
+   ]
+  },
+  "provides": [
+   "safety_evidence"
+  ],
+  "total_count": 14,
+  "fetched_count": 14,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 1.009624750353396
+ },
+ {
+  "step_id": "retrieve_trial_terminations_3",
+  "operation": "retrieve_trial_terminations",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "by_target": {
+    "ENSG00000179295": {
+     "target_id": "ENSG00000179295",
+     "target_symbol": "PTPN11",
+     "total_drug_row_count": 1,
+     "fetched_drug_row_count": 1,
+     "report_count_scanned": 9,
+     "terminated_count": 3,
+     "without_reason_count": 0,
+     "terminations": [
+      {
+       "report_id": "nct03114319",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT03114319",
+       "title": "An Open-label, Multi-center, Phase I, Dose Finding Study of Oral TNO155 in Adult Patients With Advanced Solid Tumors",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Business reasons and not due to any safety concerns",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "solid tumor"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL4650521",
+         "drug_name": "BATOPROTAFIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct04000529",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT04000529",
+       "title": "A Phase Ib, Open-label, Multi-center Study to Characterize the Safety, Tolerability, and Preliminary Efficacy of TNO155 in Combination With Spartalizumab or Ribociclib in Selected Malignancies",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Business reasons",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "advanced solid tumors"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL4650521",
+         "drug_name": "BATOPROTAFIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct04294160",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT04294160",
+       "title": "A Phase Ib, Multicenter, Open-label Dose Escalation and Expansion Platform Study of Select Drug Combinations in Adult Patients With Advanced or Metastatic BRAF V600 Colorectal Cancer",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "The decision of early termination was made due to business reasons, and was not based on any safety concerns for any of the treatment combinations.",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "colorectal cancer"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL4650521",
+         "drug_name": "BATOPROTAFIB"
+        }
+       ],
+       "reason_recorded": true
+      }
+     ]
+    },
+    "ENSG00000169398": {
+     "target_id": "ENSG00000169398",
+     "target_symbol": "PTK2",
+     "total_drug_row_count": 7,
+     "fetched_drug_row_count": 7,
+     "report_count_scanned": 76,
+     "terminated_count": 7,
+     "without_reason_count": 1,
+     "terminations": [
+      {
+       "report_id": "nct01870609",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT01870609",
+       "title": "A Phase 2 Randomized, Double-Blind, Placebo-Controlled, Multicenter Study of VS-6063 in Subjects With Malignant Pleural Mesothelioma",
+       "year": null,
+       "phase": "PHASE2",
+       "clinical_stage": "PHASE_2",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Interim analysis-DSMB stated good safety profile but lack of efficacy",
+       "stop_reason_categories": [
+        "Negative"
+       ],
+       "diseases": [
+        "malignant pleural mesothelioma"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3137331",
+         "drug_name": "DEFACTINIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct02004028",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT02004028",
+       "title": "An Open Label Window of Opportunity Phase II Study of the FAK Inhibitor Defactinib VS-6063 in Participants With Surgical Resectable Malignant Pleural Mesothelioma.",
+       "year": null,
+       "phase": "PHASE2",
+       "clinical_stage": "PHASE_2",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Company decided to discontinue trial to focus on development program next steps",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "malignant pleural mesothelioma"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3137331",
+         "drug_name": "DEFACTINIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct03287271",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT03287271",
+       "title": "ROCKIF Trial: Re-sensitization of Carboplatin-resistant Ovarian Cancer With Kinase Inhibition of FAK",
+       "year": null,
+       "phase": "PHASE1/PHASE2",
+       "clinical_stage": "PHASE_1_2",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Due to loss of funding",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "ovarian cancer"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3137331",
+         "drug_name": "DEFACTINIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct02372227",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT02372227",
+       "title": "A Phase 1 Dose Escalation Study of VS-5584, a Dual PI3K/mTOR Inhibitor, Administered With a Fixed Dose of VS-6063, a Focal Adhesion Kinase Inhibitor, in Subjects With Relapsed Malignant Mesothelioma",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": null,
+       "stop_reason_categories": [],
+       "diseases": [
+        "malignant mesothelioma"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3137331",
+         "drug_name": "DEFACTINIB"
+        }
+       ],
+       "reason_recorded": false
+      },
+      {
+       "report_id": "nct02943317",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT02943317",
+       "title": "A Phase 1/1b Study to Investigate the Safety, Pharmacokinetics, Pharmacodynamics and Preliminary Clinical Activity of Defactinib in Combination With Avelumab in Epithelial Ovarian Cancer",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "The study was terminated upon completion of escalation phase, prior to opening expansion cohorts",
+       "stop_reason_categories": [
+        "Invalid_Reason",
+        "Study_Design"
+       ],
+       "diseases": [
+        "ovarian cancer"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3137331",
+         "drug_name": "DEFACTINIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct01849744",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT01849744",
+       "title": "A Phase I Study of VS-4718, a Focal Adhesion Kinase Inhibitor, in Subjects With Metastatic Non-Hematologic Malignancies",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Sponsor's decision to deprioritize the program.",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "non-hematologic malignancies"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3040440",
+         "drug_name": "VS-4718"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct02651727",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT02651727",
+       "title": "A Phase 1 Study of VS-4718, a Focal Adhesion Kinase Inhibitor, in Combination With Nab-paclitaxel and Gemcitabine in Subjects With Advanced Cancer",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "the company's decision to de-prioritize 4718 development",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "exocrine pancreatic carcinoma"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3040440",
+         "drug_name": "VS-4718"
+        }
+       ],
+       "reason_recorded": true
+      }
+     ]
+    }
+   },
+   "failed_targets": {},
+   "status_filter": [
+    "TERMINATED"
+   ],
+   "truncated": false,
+   "limitations": [
+    "Reports come from Open Targets clinical-report records; each report names its own source, provider and URL. ClinicalTrials.gov is not queried directly.",
+    "A termination reason is quoted exactly as recorded (why_stopped); reason_recorded is false when none exists and no reason is inferred. stop_reason_categories are Open Targets' own grouping of that text.",
+    "Only reports linked to a drug or clinical candidate of the target are covered; finding none is not proof that no trial was terminated."
+   ]
+  },
+  "provides": [
+   "trial_termination_evidence"
+  ],
+  "total_count": 10,
+  "fetched_count": 10,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 1.0267315842211246
+ },
+ {
+  "step_id": "retrieve_normal_tissue_expression_4",
+  "operation": "retrieve_normal_tissue_expression",
+  "status": "partial_truncated",
+  "source": "open_targets",
+  "payload": {
+   "by_target": {
+    "ENSG00000179295": {
+     "target_id": "ENSG00000179295",
+     "target_symbol": "PTPN11",
+     "total_row_count": 1460,
+     "fetched_row_count": 1000,
+     "groups": {
+      "gtex|bulk rna-seq|TPM|tissue": {
+       "datasource_id": "gtex",
+       "datatype_id": "bulk rna-seq",
+       "unit": "TPM",
+       "level": "tissue",
+       "row_count": 30,
+       "top": [
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002038",
+         "tissue_name": "substantia nigra",
+         "celltype_name": null,
+         "median": 71.3217,
+         "min": 22.9813,
+         "max": 240.497,
+         "q1": 54.6563,
+         "q3": 90.8812,
+         "specificity_score": 0.18801223241590215,
+         "distribution_score": 1,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001496",
+         "tissue_name": "ascending aorta",
+         "celltype_name": null,
+         "median": 63.3853,
+         "min": 23.2306,
+         "max": 114.776,
+         "q1": 51.198,
+         "q3": 74.7736,
+         "specificity_score": 0.19637458157866322,
+         "distribution_score": 1,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001898",
+         "tissue_name": "hypothalamus",
+         "celltype_name": null,
+         "median": 54.5798,
+         "min": 16.3686,
+         "max": 215.285,
+         "q1": 41.4186,
+         "q3": 66.8219,
+         "specificity_score": 0.15893825362142916,
+         "distribution_score": 1,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002190",
+         "tissue_name": "subcutaneous adipose tissue",
+         "celltype_name": null,
+         "median": 53.4915,
+         "min": 19.8627,
+         "max": 158.45,
+         "q1": 42.3934,
+         "q3": 70.0306,
+         "specificity_score": 0.19956694819516918,
+         "distribution_score": 1,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001621",
+         "tissue_name": "coronary artery",
+         "celltype_name": null,
+         "median": 51.4749,
+         "min": 22.3712,
+         "max": 114.147,
+         "q1": 41.1817,
+         "q3": 64.0635,
+         "specificity_score": 0.18432665608885362,
+         "distribution_score": 1,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001876",
+         "tissue_name": "amygdala",
+         "celltype_name": null,
+         "median": 50.0677,
+         "min": 15.445,
+         "max": 147.926,
+         "q1": 38.7318,
+         "q3": 63.0069,
+         "specificity_score": 0.14198309920983318,
+         "distribution_score": 1,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001954",
+         "tissue_name": "Ammon's horn",
+         "celltype_name": null,
+         "median": 49.185,
+         "min": 11.2664,
+         "max": 148.787,
+         "q1": 35.7917,
+         "q3": 64.8041,
+         "specificity_score": 0.13188643034545044,
+         "distribution_score": 1,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001873",
+         "tissue_name": "caudate nucleus",
+         "celltype_name": null,
+         "median": 48.5957,
+         "min": 10.5095,
+         "max": 152.785,
+         "q1": 35.7001,
+         "q3": 60.5627,
+         "specificity_score": 0.12975308641975308,
+         "distribution_score": 1,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001882",
+         "tissue_name": "nucleus accumbens",
+         "celltype_name": null,
+         "median": 48.3964,
+         "min": 7.04449,
+         "max": 114.138,
+         "q1": 33.3067,
+         "q3": 65.0108,
+         "specificity_score": 0.1108758991168169,
+         "distribution_score": 1,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001874",
+         "tissue_name": "putamen",
+         "celltype_name": null,
+         "median": 48.1977,
+         "min": 15.0379,
+         "max": 137.639,
+         "q1": 35.4352,
+         "q3": 59.8015,
+         "specificity_score": 0.13060287543796062,
+         "distribution_score": 1,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "tabula_sapiens|scrna-seq|CPM(pseudobulk sum[counts])|cell_type": {
+       "datasource_id": "tabula_sapiens",
+       "datatype_id": "scrna-seq",
+       "unit": "CPM(pseudobulk sum[counts])",
+       "level": "cell_type",
+       "row_count": 877,
+       "top": [
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002116",
+         "tissue_name": "ileum",
+         "celltype_name": "myofibroblast cell",
+         "median": 454.28985595703125,
+         "min": 454.28985595703125,
+         "max": 454.28985595703125,
+         "q1": 454.28985595703125,
+         "q3": 454.28985595703125,
+         "specificity_score": 0.15654698615466994,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001199",
+         "tissue_name": "mucosa of stomach",
+         "celltype_name": "interstitial cell of Cajal",
+         "median": 384.68310546875,
+         "min": 384.68310546875,
+         "max": 384.68310546875,
+         "q1": 384.68310546875,
+         "q3": 384.68310546875,
+         "specificity_score": 0.12785782901056678,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001711",
+         "tissue_name": "eyelid",
+         "celltype_name": "T cell",
+         "median": 290.52227783203125,
+         "min": 290.52227783203125,
+         "max": 290.52227783203125,
+         "q1": 290.52227783203125,
+         "q3": 290.52227783203125,
+         "specificity_score": 0.14135763670647392,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001416",
+         "tissue_name": "skin of abdomen",
+         "celltype_name": "melanocyte",
+         "median": 274.6945495605469,
+         "min": 274.6945495605469,
+         "max": 274.6945495605469,
+         "q1": 274.6945495605469,
+         "q3": 274.6945495605469,
+         "specificity_score": 0.07327863577863578,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002190",
+         "tissue_name": "subcutaneous adipose tissue",
+         "celltype_name": "mesenchymal stem cell of adipose tissue",
+         "median": 270.7463684082031,
+         "min": 233.50167846679688,
+         "max": 298.24005126953125,
+         "q1": 233.50167846679688,
+         "q3": 298.24005126953125,
+         "specificity_score": 0.20646667342861927,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001801",
+         "tissue_name": "anterior segment of eyeball",
+         "celltype_name": "Schwann cell",
+         "median": 232.80726623535156,
+         "min": 232.80726623535156,
+         "max": 232.80726623535156,
+         "q1": 232.80726623535156,
+         "q3": 232.80726623535156,
+         "specificity_score": 0.050934065934065936,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001773",
+         "tissue_name": "sclera",
+         "celltype_name": "muscle cell",
+         "median": 224.9357452392578,
+         "min": 224.9357452392578,
+         "max": 224.9357452392578,
+         "q1": 224.9357452392578,
+         "q3": 224.9357452392578,
+         "specificity_score": 0.07860203535083021,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001296",
+         "tissue_name": "myometrium",
+         "celltype_name": "skeletal muscle satellite stem cell",
+         "median": 222.42782592773438,
+         "min": 222.42782592773438,
+         "max": 222.42782592773438,
+         "q1": 222.42782592773438,
+         "q3": 222.42782592773438,
+         "specificity_score": 0.011464199517296863,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001832",
+         "tissue_name": "sublingual gland",
+         "celltype_name": "myoepithelial cell",
+         "median": 220.4519805908203,
+         "min": 220.4519805908203,
+         "max": 220.4519805908203,
+         "q1": 220.4519805908203,
+         "q3": 220.4519805908203,
+         "specificity_score": 0,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002113",
+         "tissue_name": "kidney",
+         "celltype_name": "T cell",
+         "median": 216.3662567138672,
+         "min": 216.3662567138672,
+         "max": 216.3662567138672,
+         "q1": 216.3662567138672,
+         "q3": 216.3662567138672,
+         "specificity_score": 0,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "tabula_sapiens|scrna-seq|CPM(pseudobulk sum[counts])|tissue": {
+       "datasource_id": "tabula_sapiens",
+       "datatype_id": "scrna-seq",
+       "unit": "CPM(pseudobulk sum[counts])",
+       "level": "tissue",
+       "row_count": 51,
+       "top": [
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001868",
+         "tissue_name": "skin of chest",
+         "celltype_name": null,
+         "median": 156.1023712158203,
+         "min": 156.1023712158203,
+         "max": 156.1023712158203,
+         "q1": 156.1023712158203,
+         "q3": 156.1023712158203,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002190",
+         "tissue_name": "subcutaneous adipose tissue",
+         "celltype_name": null,
+         "median": 143.08535766601562,
+         "min": 119.09455871582031,
+         "max": 185.70565795898438,
+         "q1": 133.7812042236328,
+         "q3": 174.1646728515625,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002049",
+         "tissue_name": "vasculature",
+         "celltype_name": null,
+         "median": 142.41700744628906,
+         "min": 142.41700744628906,
+         "max": 142.41700744628906,
+         "q1": 142.41700744628906,
+         "q3": 142.41700744628906,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001296",
+         "tissue_name": "myometrium",
+         "celltype_name": null,
+         "median": 139.33511352539062,
+         "min": 139.33511352539062,
+         "max": 147.02610778808594,
+         "q1": 139.33511352539062,
+         "q3": 147.02610778808594,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001416",
+         "tissue_name": "skin of abdomen",
+         "celltype_name": null,
+         "median": 133.9410400390625,
+         "min": 133.9410400390625,
+         "max": 215.45184326171875,
+         "q1": 133.9410400390625,
+         "q3": 215.45184326171875,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001773",
+         "tissue_name": "sclera",
+         "celltype_name": null,
+         "median": 128.42257690429688,
+         "min": 128.42257690429688,
+         "max": 128.42257690429688,
+         "q1": 128.42257690429688,
+         "q3": 128.42257690429688,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002113",
+         "tissue_name": "kidney",
+         "celltype_name": null,
+         "median": 121.30985260009766,
+         "min": 121.30985260009766,
+         "max": 121.30985260009766,
+         "q1": 121.30985260009766,
+         "q3": 121.30985260009766,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000017",
+         "tissue_name": "exocrine pancreas",
+         "celltype_name": null,
+         "median": 118.03083038330078,
+         "min": 90.24729919433594,
+         "max": 131.92706298828125,
+         "q1": 90.24729919433594,
+         "q3": 131.92706298828125,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002081",
+         "tissue_name": "cardiac atrium",
+         "celltype_name": null,
+         "median": 116.73360443115234,
+         "min": 116.73360443115234,
+         "max": 116.73360443115234,
+         "q1": 116.73360443115234,
+         "q3": 116.73360443115234,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000016",
+         "tissue_name": "endocrine pancreas",
+         "celltype_name": null,
+         "median": 115.1589126586914,
+         "min": 115.1589126586914,
+         "max": 115.1589126586914,
+         "q1": 115.1589126586914,
+         "q3": 115.1589126586914,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "PRIDE|mass-spectrometry proteomics|PPB (iBAQ)|tissue": {
+       "datasource_id": "PRIDE",
+       "datatype_id": "mass-spectrometry proteomics",
+       "unit": "PPB (iBAQ)",
+       "level": "tissue",
+       "row_count": 42,
+       "top": [
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001896",
+         "tissue_name": "medulla oblongata",
+         "celltype_name": null,
+         "median": 69900.1905585428,
+         "min": 69900.1905585428,
+         "max": 71692.32581657417,
+         "q1": 69900.1905585428,
+         "q3": 71692.32581657417,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000966",
+         "tissue_name": "retina",
+         "celltype_name": null,
+         "median": 63345.789921496646,
+         "min": 63345.789921496646,
+         "max": 93792.6915598638,
+         "q1": 63345.789921496646,
+         "q3": 93792.6915598638,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000955",
+         "tissue_name": "brain",
+         "celltype_name": null,
+         "median": 57752.27248837188,
+         "min": 51973.64483076012,
+         "max": 152066.0899784496,
+         "q1": 51973.64483076012,
+         "q3": 75670.1050456889,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0002240",
+         "tissue_name": "spinal cord",
+         "celltype_name": null,
+         "median": 48452.874205869266,
+         "min": 16932.6816400424,
+         "max": 84738.00158376356,
+         "q1": 16932.6816400424,
+         "q3": 67623.61671204437,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000998",
+         "tissue_name": "seminal vesicle",
+         "celltype_name": null,
+         "median": 34358.9710182409,
+         "min": 34358.9710182409,
+         "max": 34358.9710182409,
+         "q1": 34358.9710182409,
+         "q3": 34358.9710182409,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0002367",
+         "tissue_name": "prostate gland",
+         "celltype_name": null,
+         "median": 33822.66789890888,
+         "min": 17692.682206170775,
+         "max": 93300.96666994375,
+         "q1": 28117.934474118145,
+         "q3": 37121.195416420494,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001987",
+         "tissue_name": "placenta",
+         "celltype_name": null,
+         "median": 27702.954068382496,
+         "min": 27702.954068382496,
+         "max": 27702.954068382496,
+         "q1": 27702.954068382496,
+         "q3": 27702.954068382496,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001728",
+         "tissue_name": "nasopharynx",
+         "celltype_name": null,
+         "median": 24581.000574242993,
+         "min": 24581.000574242993,
+         "max": 24581.000574242993,
+         "q1": 24581.000574242993,
+         "q3": 24581.000574242993,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000029",
+         "tissue_name": "lymph node",
+         "celltype_name": null,
+         "median": 23893.901256525176,
+         "min": 23893.901256525176,
+         "max": 23893.901256525176,
+         "q1": 23893.901256525176,
+         "q3": 23893.901256525176,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000059",
+         "tissue_name": "large intestine",
+         "celltype_name": null,
+         "median": 20557.86722002964,
+         "min": 10516.170614215274,
+         "max": 44200.94953599901,
+         "q1": 10516.170614215274,
+         "q3": 44200.94953599901,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 10
+        }
+       ]
+      }
+     },
+     "tissue_index": {
+      "UBERON_0000007": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 23.4447
+       }
+      ],
+      "UBERON_0000016": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 115.1589126586914
+       }
+      ],
+      "UBERON_0000017": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 118.03083038330078
+       }
+      ],
+      "UBERON_0000029": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 23893.901256525176
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 81.69694519042969
+       }
+      ],
+      "UBERON_0000056": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       }
+      ],
+      "UBERON_0000059": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 20557.86722002964
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 97.77798461914062
+       }
+      ],
+      "UBERON_0000178": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 92.1100082397461
+       }
+      ],
+      "UBERON_0000310": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       }
+      ],
+      "UBERON_0000458": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 2164.079942652661
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 43.3519
+       }
+      ],
+      "UBERON_0000473": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 1330.43076686482
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 64.83404541015625
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 16.3915
+       }
+      ],
+      "UBERON_0000945": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 6277.5827514382045
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 102.0917739868164
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 21.8088
+       }
+      ],
+      "UBERON_0000947": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 106.71959686279297
+       }
+      ],
+      "UBERON_0000948": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 13762.99114036632
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 104.3899917602539
+       }
+      ],
+      "UBERON_0000955": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 57752.27248837188
+       }
+      ],
+      "UBERON_0000956": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 11255.67735938394
+       }
+      ],
+      "UBERON_0000964": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 103.75784301757812
+       }
+      ],
+      "UBERON_0000966": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 63345.789921496646
+       }
+      ],
+      "UBERON_0000970": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 99.15805053710938
+       }
+      ],
+      "UBERON_0000992": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 1701.3567776280174
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 26.9863
+       }
+      ],
+      "UBERON_0000995": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 47.5621
+       }
+      ],
+      "UBERON_0000996": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 36.1835
+       }
+      ],
+      "UBERON_0000998": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 34358.9710182409
+       }
+      ],
+      "UBERON_0001013": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 95.14834594726562
+       }
+      ],
+      "UBERON_0001043": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 7791.064395988242
+       }
+      ],
+      "UBERON_0001044": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 3776.53966306463
+       }
+      ],
+      "UBERON_0001052": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 18479.534044700475
+       }
+      ],
+      "UBERON_0001114": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 13.7191
+       }
+      ],
+      "UBERON_0001150": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 8.96348
+       }
+      ],
+      "UBERON_0001154": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       }
+      ],
+      "UBERON_0001156": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 86.3891830444336
+       }
+      ],
+      "UBERON_0001157": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 26.3898
+       }
+      ],
+      "UBERON_0001159": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 76.96286010742188
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 44.1136
+       }
+      ],
+      "UBERON_0001199": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 49.63509750366211
+       }
+      ],
+      "UBERON_0001211": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 24.5662
+       }
+      ],
+      "UBERON_0001225": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 13.6639
+       }
+      ],
+      "UBERON_0001245": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       }
+      ],
+      "UBERON_0001255": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 45.4024
+       }
+      ],
+      "UBERON_0001264": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 15659.458056811776
+       }
+      ],
+      "UBERON_0001293": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 16.2074
+       }
+      ],
+      "UBERON_0001295": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 4926.66026888203
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 112.441162109375
+       }
+      ],
+      "UBERON_0001296": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 139.33511352539062
+       }
+      ],
+      "UBERON_0001301": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       }
+      ],
+      "UBERON_0001348": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 84.09405517578125
+       }
+      ],
+      "UBERON_0001416": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 16163.061045730828
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 133.9410400390625
+       }
+      ],
+      "UBERON_0001496": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 63.3853
+       }
+      ],
+      "UBERON_0001515": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 98.7503433227539
+       }
+      ],
+      "UBERON_0001542": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 74.48735809326172
+       }
+      ],
+      "UBERON_0001621": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 103.41419982910156
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 51.4749
+       }
+      ],
+      "UBERON_0001711": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 106.09352111816406
+       }
+      ],
+      "UBERON_0001728": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 24581.000574242993
+       }
+      ],
+      "UBERON_0001736": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 96.27455139160156
+       }
+      ],
+      "UBERON_0001773": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 128.42257690429688
+       }
+      ],
+      "UBERON_0001801": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 101.23248291015625
+       }
+      ],
+      "UBERON_0001802": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 66.543212890625
+       }
+      ],
+      "UBERON_0001811": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 96.75083923339844
+       }
+      ],
+      "UBERON_0001817": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 78.9363784790039
+       }
+      ],
+      "UBERON_0001831": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 89.92203521728516
+       }
+      ],
+      "UBERON_0001832": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 114.18478393554688
+       }
+      ],
+      "UBERON_0001853": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 100.1220932006836
+       }
+      ],
+      "UBERON_0001868": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 156.1023712158203
+       }
+      ],
+      "UBERON_0001870": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 8232.93931451237
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 40.5023
+       }
+      ],
+      "UBERON_0001871": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 3149.0441630479727
+       }
+      ],
+      "UBERON_0001872": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 5571.628983515311
+       }
+      ],
+      "UBERON_0001873": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 48.5957
+       }
+      ],
+      "UBERON_0001874": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 48.1977
+       }
+      ],
+      "UBERON_0001876": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 50.0677
+       }
+      ],
+      "UBERON_0001882": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 48.3964
+       }
+      ],
+      "UBERON_0001896": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 69900.1905585428
+       }
+      ],
+      "UBERON_0001898": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 54.5798
+       }
+      ],
+      "UBERON_0001911": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 88.43621063232422
+       }
+      ],
+      "UBERON_0001954": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 49.185
+       }
+      ],
+      "UBERON_0001987": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 27702.954068382496
+       }
+      ],
+      "UBERON_0002037": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 19808.580298246783
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 45.8188
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 37.0849
+       }
+      ],
+      "UBERON_0002038": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 71.3217
+       }
+      ],
+      "UBERON_0002046": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 4618.584533235047
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 35.2888
+       }
+      ],
+      "UBERON_0002048": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 4759.08578675197
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 110.82974243164062
+       }
+      ],
+      "UBERON_0002049": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 142.41700744628906
+       }
+      ],
+      "UBERON_0002078": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 102.2961654663086
+       }
+      ],
+      "UBERON_0002080": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 100.41510009765625
+       }
+      ],
+      "UBERON_0002081": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 116.73360443115234
+       }
+      ],
+      "UBERON_0002082": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 113.54642486572266
+       }
+      ],
+      "UBERON_0002097": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 105.34403991699219
+       }
+      ],
+      "UBERON_0002106": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 6145.96498492757
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 91.38429260253906
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 15.7239
+       }
+      ],
+      "UBERON_0002107": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 6792.763870913183
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 96.21459197998047
+       }
+      ],
+      "UBERON_0002108": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 97.75834655761719
+       }
+      ],
+      "UBERON_0002110": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 3538.050345572167
+       }
+      ],
+      "UBERON_0002113": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 6668.836527992685
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 121.30985260009766
+       }
+      ],
+      "UBERON_0002114": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 81.15272521972656
+       }
+      ],
+      "UBERON_0002115": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 111.77790832519531
+       }
+      ],
+      "UBERON_0002116": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 85.80493927001953
+       }
+      ],
+      "UBERON_0002118": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 103.92986297607422
+       }
+      ],
+      "UBERON_0002119": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 90.94335174560547
+       }
+      ],
+      "UBERON_0002190": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 143.08535766601562
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 53.4915
+       }
+      ],
+      "UBERON_0002240": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 48452.874205869266
+       }
+      ],
+      "UBERON_0002367": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 33822.66789890888
+       }
+      ]
+     }
+    },
+    "ENSG00000169398": {
+     "target_id": "ENSG00000169398",
+     "target_symbol": "PTK2",
+     "total_row_count": 1474,
+     "fetched_row_count": 1000,
+     "groups": {
+      "gtex|bulk rna-seq|TPM|tissue": {
+       "datasource_id": "gtex",
+       "datatype_id": "bulk rna-seq",
+       "unit": "TPM",
+       "level": "tissue",
+       "row_count": 30,
+       "top": [
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001621",
+         "tissue_name": "coronary artery",
+         "celltype_name": null,
+         "median": 33.3405,
+         "min": 12.5554,
+         "max": 69.5095,
+         "q1": 25.9927,
+         "q3": 41.6399,
+         "specificity_score": 0.2378520428401428,
+         "distribution_score": 1,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001496",
+         "tissue_name": "ascending aorta",
+         "celltype_name": null,
+         "median": 28.8161,
+         "min": 15.8361,
+         "max": 58.5303,
+         "q1": 24.5305,
+         "q3": 33.6492,
+         "specificity_score": 0.21805150631681244,
+         "distribution_score": 1,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002190",
+         "tissue_name": "subcutaneous adipose tissue",
+         "celltype_name": null,
+         "median": 26.8888,
+         "min": 9.62104,
+         "max": 48.7157,
+         "q1": 22.6214,
+         "q3": 31.6531,
+         "specificity_score": 0.2244741513798483,
+         "distribution_score": 1,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0000995",
+         "tissue_name": "uterus",
+         "celltype_name": null,
+         "median": 26.5511,
+         "min": 17.6045,
+         "max": 38.4004,
+         "q1": 24.153,
+         "q3": 29.593,
+         "specificity_score": 0.18622529024160653,
+         "distribution_score": 1,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0000473",
+         "tissue_name": "testis",
+         "celltype_name": null,
+         "median": 26.0581,
+         "min": 15.277,
+         "max": 48.5292,
+         "q1": 23.0452,
+         "q3": 29.4654,
+         "specificity_score": 0.11995341614906832,
+         "distribution_score": 1,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002037",
+         "tissue_name": "cerebellum",
+         "celltype_name": null,
+         "median": 24.8423,
+         "min": 10.3297,
+         "max": 46.7773,
+         "q1": 21.4582,
+         "q3": 27.8137,
+         "specificity_score": 0.13841267748032882,
+         "distribution_score": 1,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0000458",
+         "tissue_name": "endocervix",
+         "celltype_name": null,
+         "median": 24.3028,
+         "min": 15.6123,
+         "max": 36.8347,
+         "q1": 22.7775,
+         "q3": 27.1471,
+         "specificity_score": 0.15715732613099256,
+         "distribution_score": 1,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002037",
+         "tissue_name": "cerebellum",
+         "celltype_name": null,
+         "median": 24.1948,
+         "min": 5.39823,
+         "max": 50.0034,
+         "q1": 19.1439,
+         "q3": 28.1214,
+         "specificity_score": 0.13841267748032882,
+         "distribution_score": 1,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002046",
+         "tissue_name": "thyroid gland",
+         "celltype_name": null,
+         "median": 24.1469,
+         "min": 7.46278,
+         "max": 47.9546,
+         "q1": 21.966,
+         "q3": 26.8968,
+         "specificity_score": 0.16634988363072148,
+         "distribution_score": 1,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001870",
+         "tissue_name": "frontal cortex",
+         "celltype_name": null,
+         "median": 21.157,
+         "min": 3.92278,
+         "max": 85.1904,
+         "q1": 17.5803,
+         "q3": 26.666,
+         "specificity_score": 0.14780317648805105,
+         "distribution_score": 1,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "PRIDE|mass-spectrometry proteomics|PPB (iBAQ)|tissue": {
+       "datasource_id": "PRIDE",
+       "datatype_id": "mass-spectrometry proteomics",
+       "unit": "PPB (iBAQ)",
+       "level": "tissue",
+       "row_count": 47,
+       "top": [
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000956",
+         "tissue_name": "cerebral cortex",
+         "celltype_name": null,
+         "median": 138034.0144476886,
+         "min": 138034.0144476886,
+         "max": 228245.52678927922,
+         "q1": 138034.0144476886,
+         "q3": 228245.52678927922,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001621",
+         "tissue_name": "coronary artery",
+         "celltype_name": null,
+         "median": 123533.73738289671,
+         "min": 123533.73738289671,
+         "max": 716975.253000552,
+         "q1": 123533.73738289671,
+         "q3": 716975.253000552,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001159",
+         "tissue_name": "sigmoid colon",
+         "celltype_name": null,
+         "median": 120398.74836562425,
+         "min": 67662.97668521632,
+         "max": 234492.75954105877,
+         "q1": 104133.39946227102,
+         "q3": 129545.66995680428,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000947",
+         "tissue_name": "aorta",
+         "celltype_name": null,
+         "median": 114913.73247525629,
+         "min": 64566.83657255833,
+         "max": 287472.7368005586,
+         "q1": 96138.87073653337,
+         "q3": 135386.184868981,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000996",
+         "tissue_name": "vagina",
+         "celltype_name": null,
+         "median": 108817.56918139695,
+         "min": 63269.02115385555,
+         "max": 151313.82481148827,
+         "q1": 81703.4326135045,
+         "q3": 150375.7001013538,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000995",
+         "tissue_name": "uterus",
+         "celltype_name": null,
+         "median": 106202.58778007995,
+         "min": 76433.15814318744,
+         "max": 214278.2377266169,
+         "q1": 89331.6958765045,
+         "q3": 168185.7346593983,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0002106",
+         "tissue_name": "spleen",
+         "celltype_name": null,
+         "median": 101734.06834696293,
+         "min": 3450.8699106996064,
+         "max": 196423.2755452603,
+         "q1": 85483.44225401935,
+         "q3": 132982.09956263876,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0002046",
+         "tissue_name": "thyroid gland",
+         "celltype_name": null,
+         "median": 99093.85175973008,
+         "min": 46078.27607512129,
+         "max": 177125.1865390041,
+         "q1": 70679.1919417945,
+         "q3": 114110.40039263069,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0002048",
+         "tissue_name": "lung",
+         "celltype_name": null,
+         "median": 95752.71832000092,
+         "min": 587.7196941274569,
+         "max": 262654.1561938886,
+         "q1": 14322.51095373448,
+         "q3": 142527.82867244398,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001264",
+         "tissue_name": "pancreas",
+         "celltype_name": null,
+         "median": 86747.72101324954,
+         "min": 850.384630693582,
+         "max": 177839.86309543153,
+         "q1": 76370.2019101411,
+         "q3": 119044.4173385455,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "tabula_sapiens|scrna-seq|CPM(pseudobulk sum[counts])|cell_type": {
+       "datasource_id": "tabula_sapiens",
+       "datatype_id": "scrna-seq",
+       "unit": "CPM(pseudobulk sum[counts])",
+       "level": "cell_type",
+       "row_count": 872,
+       "top": [
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001296",
+         "tissue_name": "myometrium",
+         "celltype_name": "myofibroblast cell",
+         "median": 611.3350830078125,
+         "min": 611.3350830078125,
+         "max": 611.3350830078125,
+         "q1": 611.3350830078125,
+         "q3": 611.3350830078125,
+         "specificity_score": 0.22115959549311098,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001156",
+         "tissue_name": "ascending colon",
+         "celltype_name": "enteroglial cell",
+         "median": 594.2703857421875,
+         "min": 594.2703857421875,
+         "max": 594.2703857421875,
+         "q1": 594.2703857421875,
+         "q3": 594.2703857421875,
+         "specificity_score": 0.08384074941451991,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002114",
+         "tissue_name": "duodenum",
+         "celltype_name": "pericyte",
+         "median": 592.8259887695312,
+         "min": 592.8259887695312,
+         "max": 592.8259887695312,
+         "q1": 592.8259887695312,
+         "q3": 592.8259887695312,
+         "specificity_score": 0.1007403906742281,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002049",
+         "tissue_name": "vasculature",
+         "celltype_name": "erythrocyte",
+         "median": 567.52978515625,
+         "min": 567.52978515625,
+         "max": 567.52978515625,
+         "q1": 567.52978515625,
+         "q3": 567.52978515625,
+         "specificity_score": 0.302552352512092,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000059",
+         "tissue_name": "large intestine",
+         "celltype_name": "enteroglial cell",
+         "median": 565.3714599609375,
+         "min": 565.3714599609375,
+         "max": 565.3714599609375,
+         "q1": 565.3714599609375,
+         "q3": 565.3714599609375,
+         "specificity_score": 0.08349888254283586,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002116",
+         "tissue_name": "ileum",
+         "celltype_name": "intestinal tuft cell",
+         "median": 546.2225341796875,
+         "min": 280.76629638671875,
+         "max": 583.0546875,
+         "q1": 280.76629638671875,
+         "q3": 583.0546875,
+         "specificity_score": 0.27977373261656274,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002108",
+         "tissue_name": "small intestine",
+         "celltype_name": "enteroglial cell",
+         "median": 523.1277465820312,
+         "min": 523.1277465820312,
+         "max": 523.1277465820312,
+         "q1": 523.1277465820312,
+         "q3": 523.1277465820312,
+         "specificity_score": 0.09500109385254868,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002114",
+         "tissue_name": "duodenum",
+         "celltype_name": "intestinal tuft cell",
+         "median": 519.86181640625,
+         "min": 426.6900939941406,
+         "max": 664.9681396484375,
+         "q1": 426.6900939941406,
+         "q3": 559.9291381835938,
+         "specificity_score": 0.17273149581913905,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001832",
+         "tissue_name": "sublingual gland",
+         "celltype_name": "endothelial cell of artery",
+         "median": 513.827392578125,
+         "min": 513.827392578125,
+         "max": 513.827392578125,
+         "q1": 513.827392578125,
+         "q3": 513.827392578125,
+         "specificity_score": 0.030485789821546597,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001296",
+         "tissue_name": "myometrium",
+         "celltype_name": "skeletal muscle satellite stem cell",
+         "median": 509.4598083496094,
+         "min": 509.4598083496094,
+         "max": 509.4598083496094,
+         "q1": 509.4598083496094,
+         "q3": 509.4598083496094,
+         "specificity_score": 0.10458567980691874,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "tabula_sapiens|scrna-seq|CPM(pseudobulk sum[counts])|tissue": {
+       "datasource_id": "tabula_sapiens",
+       "datatype_id": "scrna-seq",
+       "unit": "CPM(pseudobulk sum[counts])",
+       "level": "tissue",
+       "row_count": 51,
+       "top": [
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001811",
+         "tissue_name": "conjunctiva",
+         "celltype_name": null,
+         "median": 457.4908447265625,
+         "min": 457.4908447265625,
+         "max": 457.4908447265625,
+         "q1": 457.4908447265625,
+         "q3": 457.4908447265625,
+         "specificity_score": 0.051760428626100266,
+         "distribution_score": 1,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000016",
+         "tissue_name": "endocrine pancreas",
+         "celltype_name": null,
+         "median": 410.33160400390625,
+         "min": 410.33160400390625,
+         "max": 410.33160400390625,
+         "q1": 410.33160400390625,
+         "q3": 410.33160400390625,
+         "specificity_score": 0.06380753138075314,
+         "distribution_score": 1,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000948",
+         "tissue_name": "heart",
+         "celltype_name": null,
+         "median": 387.60089111328125,
+         "min": 387.60089111328125,
+         "max": 435.9334411621094,
+         "q1": 387.60089111328125,
+         "q3": 435.9334411621094,
+         "specificity_score": 0.12121511973085296,
+         "distribution_score": 1,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002078",
+         "tissue_name": "right cardiac atrium",
+         "celltype_name": null,
+         "median": 387.02215576171875,
+         "min": 387.02215576171875,
+         "max": 387.02215576171875,
+         "q1": 387.02215576171875,
+         "q3": 387.02215576171875,
+         "specificity_score": 0.06668621700879765,
+         "distribution_score": 1,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002080",
+         "tissue_name": "heart right ventricle",
+         "celltype_name": null,
+         "median": 334.11212158203125,
+         "min": 334.11212158203125,
+         "max": 334.11212158203125,
+         "q1": 334.11212158203125,
+         "q3": 334.11212158203125,
+         "specificity_score": 0.042208473154362415,
+         "distribution_score": 1,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001296",
+         "tissue_name": "myometrium",
+         "celltype_name": null,
+         "median": 313.139892578125,
+         "min": 313.139892578125,
+         "max": 520.1450805664062,
+         "q1": 313.139892578125,
+         "q3": 520.1450805664062,
+         "specificity_score": 0.12157613741875581,
+         "distribution_score": 1,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002115",
+         "tissue_name": "jejunum",
+         "celltype_name": null,
+         "median": 302.4296875,
+         "min": 302.4296875,
+         "max": 302.4296875,
+         "q1": 302.4296875,
+         "q3": 302.4296875,
+         "specificity_score": 0,
+         "distribution_score": 1,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000017",
+         "tissue_name": "exocrine pancreas",
+         "celltype_name": null,
+         "median": 296.38031005859375,
+         "min": 229.19607543945312,
+         "max": 309.5217590332031,
+         "q1": 229.19607543945312,
+         "q3": 309.5217590332031,
+         "specificity_score": 0.021415392725355826,
+         "distribution_score": 1,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001868",
+         "tissue_name": "skin of chest",
+         "celltype_name": null,
+         "median": 287.8438415527344,
+         "min": 287.8438415527344,
+         "max": 287.8438415527344,
+         "q1": 287.8438415527344,
+         "q3": 287.8438415527344,
+         "specificity_score": 0,
+         "distribution_score": 1,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000970",
+         "tissue_name": "eye",
+         "celltype_name": null,
+         "median": 274.43536376953125,
+         "min": 216.90017700195312,
+         "max": 382.9180603027344,
+         "q1": 216.90017700195312,
+         "q3": 382.9180603027344,
+         "specificity_score": 0.06860581745235707,
+         "distribution_score": 1,
+         "ranked_position": 10
+        }
+       ]
+      }
+     },
+     "tissue_index": {
+      "UBERON_0000007": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 13.105
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 64150.96745145592
+       }
+      ],
+      "UBERON_0000016": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 410.33160400390625
+       }
+      ],
+      "UBERON_0000017": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 296.38031005859375
+       }
+      ],
+      "UBERON_0000029": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 1030.9601868990292
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 62.29611587524414
+       }
+      ],
+      "UBERON_0000056": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       }
+      ],
+      "UBERON_0000059": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 116.07024383544922
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 4808.863656545138
+       }
+      ],
+      "UBERON_0000178": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 33.24188995361328
+       }
+      ],
+      "UBERON_0000310": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 75885.10749596407
+       }
+      ],
+      "UBERON_0000458": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 24.3028
+       }
+      ],
+      "UBERON_0000473": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 17947.125100510184
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 26.0581
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 80.11946868896484
+       }
+      ],
+      "UBERON_0000945": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 13.981
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 138.14866638183594
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 81694.21939931967
+       }
+      ],
+      "UBERON_0000947": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 114913.73247525629
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 194.30831909179688
+       }
+      ],
+      "UBERON_0000948": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 743.1084038440475
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 387.60089111328125
+       }
+      ],
+      "UBERON_0000955": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 5659.561189073978
+       }
+      ],
+      "UBERON_0000956": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 138034.0144476886
+       }
+      ],
+      "UBERON_0000964": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 271.762939453125
+       }
+      ],
+      "UBERON_0000966": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 382.87182635668233
+       }
+      ],
+      "UBERON_0000970": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 274.43536376953125
+       }
+      ],
+      "UBERON_0000992": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 21.1214
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 15842.795738366012
+       }
+      ],
+      "UBERON_0000995": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 106202.58778007995
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 26.5511
+       }
+      ],
+      "UBERON_0000996": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 18.4222
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 108817.56918139695
+       }
+      ],
+      "UBERON_0000998": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 374.23369386206787
+       }
+      ],
+      "UBERON_0001013": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 165.20425415039062
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 2483.9395433228074
+       }
+      ],
+      "UBERON_0001043": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 503.3457599674485
+       }
+      ],
+      "UBERON_0001044": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 3977.4893226484746
+       }
+      ],
+      "UBERON_0001052": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 2669.5118885989655
+       }
+      ],
+      "UBERON_0001114": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 4.47355
+       }
+      ],
+      "UBERON_0001150": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 6.29456
+       }
+      ],
+      "UBERON_0001154": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       }
+      ],
+      "UBERON_0001156": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 162.92042541503906
+       }
+      ],
+      "UBERON_0001157": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 14.9725
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 69751.88686503819
+       }
+      ],
+      "UBERON_0001159": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 20.4939
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 114.02120971679688
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 120398.74836562425
+       }
+      ],
+      "UBERON_0001199": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 74.68994140625
+       }
+      ],
+      "UBERON_0001211": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 14.4637
+       }
+      ],
+      "UBERON_0001225": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 9.56516
+       }
+      ],
+      "UBERON_0001245": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 9286.948669171614
+       }
+      ],
+      "UBERON_0001255": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 20.8296
+       }
+      ],
+      "UBERON_0001264": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 86747.72101324954
+       }
+      ],
+      "UBERON_0001293": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 20.3964
+       }
+      ],
+      "UBERON_0001295": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 9562.587253630494
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 259.98114013671875
+       }
+      ],
+      "UBERON_0001296": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 313.139892578125
+       }
+      ],
+      "UBERON_0001301": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 8007.252634998831
+       }
+      ],
+      "UBERON_0001348": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 149.1783905029297
+       }
+      ],
+      "UBERON_0001416": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 383.6772098619358
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 225.49972534179688
+       }
+      ],
+      "UBERON_0001496": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 28.8161
+       }
+      ],
+      "UBERON_0001515": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 132.7176971435547
+       }
+      ],
+      "UBERON_0001542": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 84.87486267089844
+       }
+      ],
+      "UBERON_0001621": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 123533.73738289671
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 33.3405
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 236.38473510742188
+       }
+      ],
+      "UBERON_0001711": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 271.5858459472656
+       }
+      ],
+      "UBERON_0001728": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       }
+      ],
+      "UBERON_0001736": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 186.37606811523438
+       }
+      ],
+      "UBERON_0001773": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 252.5628662109375
+       }
+      ],
+      "UBERON_0001801": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 264.65484619140625
+       }
+      ],
+      "UBERON_0001802": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 256.23541259765625
+       }
+      ],
+      "UBERON_0001811": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 457.4908447265625
+       }
+      ],
+      "UBERON_0001817": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 188.9290313720703
+       }
+      ],
+      "UBERON_0001831": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 185.29222106933594
+       }
+      ],
+      "UBERON_0001832": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 232.19699096679688
+       }
+      ],
+      "UBERON_0001853": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 199.87637329101562
+       }
+      ],
+      "UBERON_0001868": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 287.8438415527344
+       }
+      ],
+      "UBERON_0001870": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 21.157
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 5036.701643905768
+       }
+      ],
+      "UBERON_0001871": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 15903.40138975865
+       }
+      ],
+      "UBERON_0001872": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 9433.293451709866
+       }
+      ],
+      "UBERON_0001873": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 18.5755
+       }
+      ],
+      "UBERON_0001874": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 18.3255
+       }
+      ],
+      "UBERON_0001876": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 17.4335
+       }
+      ],
+      "UBERON_0001882": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 16.1411
+       }
+      ],
+      "UBERON_0001896": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 4737.536765559196
+       }
+      ],
+      "UBERON_0001898": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 15.9054
+       }
+      ],
+      "UBERON_0001911": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 247.2273712158203
+       }
+      ],
+      "UBERON_0001954": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 21.0349
+       }
+      ],
+      "UBERON_0001987": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 4594.500945141855
+       }
+      ],
+      "UBERON_0002037": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 77609.59575270324
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 24.1948
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 24.8423
+       }
+      ],
+      "UBERON_0002038": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 19.4669
+       }
+      ],
+      "UBERON_0002046": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 99093.85175973008
+       },
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 24.1469
+       }
+      ],
+      "UBERON_0002048": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 225.12973022460938
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 95752.71832000092
+       }
+      ],
+      "UBERON_0002049": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 227.268798828125
+       }
+      ],
+      "UBERON_0002078": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 387.02215576171875
+       }
+      ],
+      "UBERON_0002080": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 334.11212158203125
+       }
+      ],
+      "UBERON_0002081": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 209.8209228515625
+       }
+      ],
+      "UBERON_0002082": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 238.0250701904297
+       }
+      ],
+      "UBERON_0002097": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 125.99903869628906
+       }
+      ],
+      "UBERON_0002106": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 10.2294
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 77.2050552368164
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 101734.06834696293
+       }
+      ],
+      "UBERON_0002107": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 150.8958282470703
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 30835.60748179583
+       }
+      ],
+      "UBERON_0002108": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 67.7064208984375
+       },
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 13064.767150920017
+       }
+      ],
+      "UBERON_0002110": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 2564.2600669008107
+       }
+      ],
+      "UBERON_0002113": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 11001.34023319434
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 110.89033508300781
+       }
+      ],
+      "UBERON_0002114": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": null
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 266.67266845703125
+       }
+      ],
+      "UBERON_0002115": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 302.4296875
+       }
+      ],
+      "UBERON_0002116": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 252.7738037109375
+       }
+      ],
+      "UBERON_0002118": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 229.67697143554688
+       }
+      ],
+      "UBERON_0002119": [
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 226.76182556152344
+       }
+      ],
+      "UBERON_0002190": [
+       {
+        "datasource_id": "gtex",
+        "datatype_id": "bulk rna-seq",
+        "unit": "TPM",
+        "median": 26.8888
+       },
+       {
+        "datasource_id": "tabula_sapiens",
+        "datatype_id": "scrna-seq",
+        "unit": "CPM(pseudobulk sum[counts])",
+        "median": 178.8656768798828
+       }
+      ],
+      "UBERON_0002240": [
+       {
+        "datasource_id": "PRIDE",
+        "datatype_id": "mass-spectrometry proteomics",
+        "unit": "PPB (iBAQ)",
+        "median": 3444.131299265661
+       }
+      ]
+     }
+    }
+   },
+   "failed_targets": {},
+   "ranking_spec": null,
+   "truncated": true,
+   "limitations": [
+    "Expression is not toxicity: high expression in a tissue does not show a safety risk.",
+    "Each datasource, datatype and unit is its own group; values from different groups are never compared or merged.",
+    "Tissues are ranked by median expression inside a group; a missing median stays missing and is listed last, never zero.",
+    "Key findings should be confirmed in a specialized expression source (for example GTEx or the Human Protein Atlas) before they are relied on."
+   ]
+  },
+  "provides": [
+   "normal_tissue_expression"
+  ],
+  "total_count": 2934,
+  "fetched_count": 2000,
+  "truncated": true,
+  "error": null,
+  "elapsed_seconds": 1.3349726246669888
+ },
+ {
+  "step_id": "integrate_safety_and_expression_5",
+  "operation": "integrate_safety_and_expression",
+  "status": "partial_truncated",
+  "source": "local_analysis",
+  "payload": {
+   "targets": [
+    {
+     "target_id": "ENSG00000179295",
+     "target_symbol": "PTPN11",
+     "risks": [
+      {
+       "event": "regulation of catalytic activity",
+       "event_id": null,
+       "datasource": "ToxCast",
+       "literature": null,
+       "url": "https://www.epa.gov/chemical-research/exploring-toxcast-data-downloadable-data",
+       "effects": [],
+       "tissues": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "expression": null
+        }
+       ]
+      }
+     ],
+     "terminations": [
+      {
+       "report_id": "nct03114319",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT03114319",
+       "title": "An Open-label, Multi-center, Phase I, Dose Finding Study of Oral TNO155 in Adult Patients With Advanced Solid Tumors",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Business reasons and not due to any safety concerns",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "solid tumor"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL4650521",
+         "drug_name": "BATOPROTAFIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct04000529",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT04000529",
+       "title": "A Phase Ib, Open-label, Multi-center Study to Characterize the Safety, Tolerability, and Preliminary Efficacy of TNO155 in Combination With Spartalizumab or Ribociclib in Selected Malignancies",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Business reasons",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "advanced solid tumors"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL4650521",
+         "drug_name": "BATOPROTAFIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct04294160",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT04294160",
+       "title": "A Phase Ib, Multicenter, Open-label Dose Escalation and Expansion Platform Study of Select Drug Combinations in Adult Patients With Advanced or Metastatic BRAF V600 Colorectal Cancer",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "The decision of early termination was made due to business reasons, and was not based on any safety concerns for any of the treatment combinations.",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "colorectal cancer"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL4650521",
+         "drug_name": "BATOPROTAFIB"
+        }
+       ],
+       "reason_recorded": true
+      }
+     ],
+     "expression_groups": {
+      "gtex|bulk rna-seq|TPM|tissue": {
+       "datasource_id": "gtex",
+       "datatype_id": "bulk rna-seq",
+       "unit": "TPM",
+       "level": "tissue",
+       "row_count": 30,
+       "top": [
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002038",
+         "tissue_name": "substantia nigra",
+         "celltype_name": null,
+         "median": 71.3217,
+         "min": 22.9813,
+         "max": 240.497,
+         "q1": 54.6563,
+         "q3": 90.8812,
+         "specificity_score": 0.18801223241590215,
+         "distribution_score": 1,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001496",
+         "tissue_name": "ascending aorta",
+         "celltype_name": null,
+         "median": 63.3853,
+         "min": 23.2306,
+         "max": 114.776,
+         "q1": 51.198,
+         "q3": 74.7736,
+         "specificity_score": 0.19637458157866322,
+         "distribution_score": 1,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001898",
+         "tissue_name": "hypothalamus",
+         "celltype_name": null,
+         "median": 54.5798,
+         "min": 16.3686,
+         "max": 215.285,
+         "q1": 41.4186,
+         "q3": 66.8219,
+         "specificity_score": 0.15893825362142916,
+         "distribution_score": 1,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002190",
+         "tissue_name": "subcutaneous adipose tissue",
+         "celltype_name": null,
+         "median": 53.4915,
+         "min": 19.8627,
+         "max": 158.45,
+         "q1": 42.3934,
+         "q3": 70.0306,
+         "specificity_score": 0.19956694819516918,
+         "distribution_score": 1,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001621",
+         "tissue_name": "coronary artery",
+         "celltype_name": null,
+         "median": 51.4749,
+         "min": 22.3712,
+         "max": 114.147,
+         "q1": 41.1817,
+         "q3": 64.0635,
+         "specificity_score": 0.18432665608885362,
+         "distribution_score": 1,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001876",
+         "tissue_name": "amygdala",
+         "celltype_name": null,
+         "median": 50.0677,
+         "min": 15.445,
+         "max": 147.926,
+         "q1": 38.7318,
+         "q3": 63.0069,
+         "specificity_score": 0.14198309920983318,
+         "distribution_score": 1,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001954",
+         "tissue_name": "Ammon's horn",
+         "celltype_name": null,
+         "median": 49.185,
+         "min": 11.2664,
+         "max": 148.787,
+         "q1": 35.7917,
+         "q3": 64.8041,
+         "specificity_score": 0.13188643034545044,
+         "distribution_score": 1,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001873",
+         "tissue_name": "caudate nucleus",
+         "celltype_name": null,
+         "median": 48.5957,
+         "min": 10.5095,
+         "max": 152.785,
+         "q1": 35.7001,
+         "q3": 60.5627,
+         "specificity_score": 0.12975308641975308,
+         "distribution_score": 1,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001882",
+         "tissue_name": "nucleus accumbens",
+         "celltype_name": null,
+         "median": 48.3964,
+         "min": 7.04449,
+         "max": 114.138,
+         "q1": 33.3067,
+         "q3": 65.0108,
+         "specificity_score": 0.1108758991168169,
+         "distribution_score": 1,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001874",
+         "tissue_name": "putamen",
+         "celltype_name": null,
+         "median": 48.1977,
+         "min": 15.0379,
+         "max": 137.639,
+         "q1": 35.4352,
+         "q3": 59.8015,
+         "specificity_score": 0.13060287543796062,
+         "distribution_score": 1,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "tabula_sapiens|scrna-seq|CPM(pseudobulk sum[counts])|cell_type": {
+       "datasource_id": "tabula_sapiens",
+       "datatype_id": "scrna-seq",
+       "unit": "CPM(pseudobulk sum[counts])",
+       "level": "cell_type",
+       "row_count": 877,
+       "top": [
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002116",
+         "tissue_name": "ileum",
+         "celltype_name": "myofibroblast cell",
+         "median": 454.28985595703125,
+         "min": 454.28985595703125,
+         "max": 454.28985595703125,
+         "q1": 454.28985595703125,
+         "q3": 454.28985595703125,
+         "specificity_score": 0.15654698615466994,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001199",
+         "tissue_name": "mucosa of stomach",
+         "celltype_name": "interstitial cell of Cajal",
+         "median": 384.68310546875,
+         "min": 384.68310546875,
+         "max": 384.68310546875,
+         "q1": 384.68310546875,
+         "q3": 384.68310546875,
+         "specificity_score": 0.12785782901056678,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001711",
+         "tissue_name": "eyelid",
+         "celltype_name": "T cell",
+         "median": 290.52227783203125,
+         "min": 290.52227783203125,
+         "max": 290.52227783203125,
+         "q1": 290.52227783203125,
+         "q3": 290.52227783203125,
+         "specificity_score": 0.14135763670647392,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001416",
+         "tissue_name": "skin of abdomen",
+         "celltype_name": "melanocyte",
+         "median": 274.6945495605469,
+         "min": 274.6945495605469,
+         "max": 274.6945495605469,
+         "q1": 274.6945495605469,
+         "q3": 274.6945495605469,
+         "specificity_score": 0.07327863577863578,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002190",
+         "tissue_name": "subcutaneous adipose tissue",
+         "celltype_name": "mesenchymal stem cell of adipose tissue",
+         "median": 270.7463684082031,
+         "min": 233.50167846679688,
+         "max": 298.24005126953125,
+         "q1": 233.50167846679688,
+         "q3": 298.24005126953125,
+         "specificity_score": 0.20646667342861927,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001801",
+         "tissue_name": "anterior segment of eyeball",
+         "celltype_name": "Schwann cell",
+         "median": 232.80726623535156,
+         "min": 232.80726623535156,
+         "max": 232.80726623535156,
+         "q1": 232.80726623535156,
+         "q3": 232.80726623535156,
+         "specificity_score": 0.050934065934065936,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001773",
+         "tissue_name": "sclera",
+         "celltype_name": "muscle cell",
+         "median": 224.9357452392578,
+         "min": 224.9357452392578,
+         "max": 224.9357452392578,
+         "q1": 224.9357452392578,
+         "q3": 224.9357452392578,
+         "specificity_score": 0.07860203535083021,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001296",
+         "tissue_name": "myometrium",
+         "celltype_name": "skeletal muscle satellite stem cell",
+         "median": 222.42782592773438,
+         "min": 222.42782592773438,
+         "max": 222.42782592773438,
+         "q1": 222.42782592773438,
+         "q3": 222.42782592773438,
+         "specificity_score": 0.011464199517296863,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001832",
+         "tissue_name": "sublingual gland",
+         "celltype_name": "myoepithelial cell",
+         "median": 220.4519805908203,
+         "min": 220.4519805908203,
+         "max": 220.4519805908203,
+         "q1": 220.4519805908203,
+         "q3": 220.4519805908203,
+         "specificity_score": 0,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002113",
+         "tissue_name": "kidney",
+         "celltype_name": "T cell",
+         "median": 216.3662567138672,
+         "min": 216.3662567138672,
+         "max": 216.3662567138672,
+         "q1": 216.3662567138672,
+         "q3": 216.3662567138672,
+         "specificity_score": 0,
+         "distribution_score": 0.9566787003610109,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "tabula_sapiens|scrna-seq|CPM(pseudobulk sum[counts])|tissue": {
+       "datasource_id": "tabula_sapiens",
+       "datatype_id": "scrna-seq",
+       "unit": "CPM(pseudobulk sum[counts])",
+       "level": "tissue",
+       "row_count": 51,
+       "top": [
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001868",
+         "tissue_name": "skin of chest",
+         "celltype_name": null,
+         "median": 156.1023712158203,
+         "min": 156.1023712158203,
+         "max": 156.1023712158203,
+         "q1": 156.1023712158203,
+         "q3": 156.1023712158203,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002190",
+         "tissue_name": "subcutaneous adipose tissue",
+         "celltype_name": null,
+         "median": 143.08535766601562,
+         "min": 119.09455871582031,
+         "max": 185.70565795898438,
+         "q1": 133.7812042236328,
+         "q3": 174.1646728515625,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002049",
+         "tissue_name": "vasculature",
+         "celltype_name": null,
+         "median": 142.41700744628906,
+         "min": 142.41700744628906,
+         "max": 142.41700744628906,
+         "q1": 142.41700744628906,
+         "q3": 142.41700744628906,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001296",
+         "tissue_name": "myometrium",
+         "celltype_name": null,
+         "median": 139.33511352539062,
+         "min": 139.33511352539062,
+         "max": 147.02610778808594,
+         "q1": 139.33511352539062,
+         "q3": 147.02610778808594,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001416",
+         "tissue_name": "skin of abdomen",
+         "celltype_name": null,
+         "median": 133.9410400390625,
+         "min": 133.9410400390625,
+         "max": 215.45184326171875,
+         "q1": 133.9410400390625,
+         "q3": 215.45184326171875,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001773",
+         "tissue_name": "sclera",
+         "celltype_name": null,
+         "median": 128.42257690429688,
+         "min": 128.42257690429688,
+         "max": 128.42257690429688,
+         "q1": 128.42257690429688,
+         "q3": 128.42257690429688,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002113",
+         "tissue_name": "kidney",
+         "celltype_name": null,
+         "median": 121.30985260009766,
+         "min": 121.30985260009766,
+         "max": 121.30985260009766,
+         "q1": 121.30985260009766,
+         "q3": 121.30985260009766,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000017",
+         "tissue_name": "exocrine pancreas",
+         "celltype_name": null,
+         "median": 118.03083038330078,
+         "min": 90.24729919433594,
+         "max": 131.92706298828125,
+         "q1": 90.24729919433594,
+         "q3": 131.92706298828125,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002081",
+         "tissue_name": "cardiac atrium",
+         "celltype_name": null,
+         "median": 116.73360443115234,
+         "min": 116.73360443115234,
+         "max": 116.73360443115234,
+         "q1": 116.73360443115234,
+         "q3": 116.73360443115234,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000016",
+         "tissue_name": "endocrine pancreas",
+         "celltype_name": null,
+         "median": 115.1589126586914,
+         "min": 115.1589126586914,
+         "max": 115.1589126586914,
+         "q1": 115.1589126586914,
+         "q3": 115.1589126586914,
+         "specificity_score": null,
+         "distribution_score": 1,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "PRIDE|mass-spectrometry proteomics|PPB (iBAQ)|tissue": {
+       "datasource_id": "PRIDE",
+       "datatype_id": "mass-spectrometry proteomics",
+       "unit": "PPB (iBAQ)",
+       "level": "tissue",
+       "row_count": 42,
+       "top": [
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001896",
+         "tissue_name": "medulla oblongata",
+         "celltype_name": null,
+         "median": 69900.1905585428,
+         "min": 69900.1905585428,
+         "max": 71692.32581657417,
+         "q1": 69900.1905585428,
+         "q3": 71692.32581657417,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000966",
+         "tissue_name": "retina",
+         "celltype_name": null,
+         "median": 63345.789921496646,
+         "min": 63345.789921496646,
+         "max": 93792.6915598638,
+         "q1": 63345.789921496646,
+         "q3": 93792.6915598638,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000955",
+         "tissue_name": "brain",
+         "celltype_name": null,
+         "median": 57752.27248837188,
+         "min": 51973.64483076012,
+         "max": 152066.0899784496,
+         "q1": 51973.64483076012,
+         "q3": 75670.1050456889,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0002240",
+         "tissue_name": "spinal cord",
+         "celltype_name": null,
+         "median": 48452.874205869266,
+         "min": 16932.6816400424,
+         "max": 84738.00158376356,
+         "q1": 16932.6816400424,
+         "q3": 67623.61671204437,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000998",
+         "tissue_name": "seminal vesicle",
+         "celltype_name": null,
+         "median": 34358.9710182409,
+         "min": 34358.9710182409,
+         "max": 34358.9710182409,
+         "q1": 34358.9710182409,
+         "q3": 34358.9710182409,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0002367",
+         "tissue_name": "prostate gland",
+         "celltype_name": null,
+         "median": 33822.66789890888,
+         "min": 17692.682206170775,
+         "max": 93300.96666994375,
+         "q1": 28117.934474118145,
+         "q3": 37121.195416420494,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001987",
+         "tissue_name": "placenta",
+         "celltype_name": null,
+         "median": 27702.954068382496,
+         "min": 27702.954068382496,
+         "max": 27702.954068382496,
+         "q1": 27702.954068382496,
+         "q3": 27702.954068382496,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001728",
+         "tissue_name": "nasopharynx",
+         "celltype_name": null,
+         "median": 24581.000574242993,
+         "min": 24581.000574242993,
+         "max": 24581.000574242993,
+         "q1": 24581.000574242993,
+         "q3": 24581.000574242993,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000029",
+         "tissue_name": "lymph node",
+         "celltype_name": null,
+         "median": 23893.901256525176,
+         "min": 23893.901256525176,
+         "max": 23893.901256525176,
+         "q1": 23893.901256525176,
+         "q3": 23893.901256525176,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000059",
+         "tissue_name": "large intestine",
+         "celltype_name": null,
+         "median": 20557.86722002964,
+         "min": 10516.170614215274,
+         "max": 44200.94953599901,
+         "q1": 10516.170614215274,
+         "q3": 44200.94953599901,
+         "specificity_score": null,
+         "distribution_score": 0.6607142857142857,
+         "ranked_position": 10
+        }
+       ]
+      }
+     }
+    },
+    {
+     "target_id": "ENSG00000169398",
+     "target_symbol": "PTK2",
+     "risks": [
+      {
+       "event": "Hypertension",
+       "event_id": "MONDO_0005044",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": "UBERON_0004535",
+         "tissue_label": "CV",
+         "cell_label": null,
+         "expression": []
+        }
+       ]
+      },
+      {
+       "event": "QT prolongation",
+       "event_id": "HP_0001657",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": "UBERON_0004535",
+         "tissue_label": "CV",
+         "cell_label": null,
+         "expression": []
+        }
+       ]
+      },
+      {
+       "event": "Tumour promotion: increased metabolism and increased cell migration/invasion",
+       "event_id": "EFO_0011046",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Activation/Increase/Upregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "expression": null
+        }
+       ]
+      },
+      {
+       "event": "abnormal platelet production and function",
+       "event_id": "MONDO_0002245",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Activation/Increase/Upregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "expression": null
+        }
+       ]
+      },
+      {
+       "event": "cardiac arrhythmia",
+       "event_id": "EFO_0004269",
+       "datasource": "Lamore et al. (2017)",
+       "literature": "28453775",
+       "url": null,
+       "effects": [],
+       "tissues": [
+        {
+         "tissue_id": "UBERON_0004535",
+         "tissue_label": "cardiovascular system",
+         "cell_label": null,
+         "expression": []
+        }
+       ]
+      },
+      {
+       "event": "cardiac hypertrophy",
+       "event_id": "EFO_0002503",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": "UBERON_0004535",
+         "tissue_label": "CV",
+         "cell_label": null,
+         "expression": []
+        }
+       ]
+      },
+      {
+       "event": "heart disease",
+       "event_id": "MONDO_0005267",
+       "datasource": "Force et al. (2011)",
+       "literature": "21283106",
+       "url": null,
+       "effects": [],
+       "tissues": [
+        {
+         "tissue_id": "UBERON_0004535",
+         "tissue_label": "cardiovascular system",
+         "cell_label": null,
+         "expression": []
+        }
+       ]
+      },
+      {
+       "event": "liver fibrosis",
+       "event_id": "EFO_0006890",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Activation/Increase/Upregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": "UBERON_0002107",
+         "tissue_label": "liver",
+         "cell_label": null,
+         "expression": [
+          {
+           "datasource_id": "tabula_sapiens",
+           "datatype_id": "scrna-seq",
+           "unit": "CPM(pseudobulk sum[counts])",
+           "median": 150.8958282470703
+          },
+          {
+           "datasource_id": "PRIDE",
+           "datatype_id": "mass-spectrometry proteomics",
+           "unit": "PPB (iBAQ)",
+           "median": 30835.60748179583
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "event": "metabolism disorder",
+       "event_id": "MONDO_0005066",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": null,
+         "tissue_label": "metabolic",
+         "cell_label": null,
+         "expression": null
+        }
+       ]
+      },
+      {
+       "event": "platelet overproduction",
+       "event_id": "HP_0001894",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "expression": null
+        }
+       ]
+      },
+      {
+       "event": "reduced platelet adhesion",
+       "event_id": "EFO_0010598",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "expression": null
+        }
+       ]
+      },
+      {
+       "event": "reduced platelet aggregation",
+       "event_id": "GO_0070527",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Inhibition/Decrease/Downregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": null,
+         "tissue_label": null,
+         "cell_label": null,
+         "expression": null
+        }
+       ]
+      },
+      {
+       "event": "skin fibrosis",
+       "event_id": "EFO_0006890",
+       "datasource": "Brennan et al. (2024)",
+       "literature": "38773351",
+       "url": null,
+       "effects": [
+        {
+         "direction": "Activation/Increase/Upregulation",
+         "dosing": null
+        }
+       ],
+       "tissues": [
+        {
+         "tissue_id": "UBERON_0002097",
+         "tissue_label": "skin",
+         "cell_label": null,
+         "expression": [
+          {
+           "datasource_id": "tabula_sapiens",
+           "datatype_id": "scrna-seq",
+           "unit": "CPM(pseudobulk sum[counts])",
+           "median": 125.99903869628906
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "terminations": [
+      {
+       "report_id": "nct01870609",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT01870609",
+       "title": "A Phase 2 Randomized, Double-Blind, Placebo-Controlled, Multicenter Study of VS-6063 in Subjects With Malignant Pleural Mesothelioma",
+       "year": null,
+       "phase": "PHASE2",
+       "clinical_stage": "PHASE_2",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Interim analysis-DSMB stated good safety profile but lack of efficacy",
+       "stop_reason_categories": [
+        "Negative"
+       ],
+       "diseases": [
+        "malignant pleural mesothelioma"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3137331",
+         "drug_name": "DEFACTINIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct02004028",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT02004028",
+       "title": "An Open Label Window of Opportunity Phase II Study of the FAK Inhibitor Defactinib VS-6063 in Participants With Surgical Resectable Malignant Pleural Mesothelioma.",
+       "year": null,
+       "phase": "PHASE2",
+       "clinical_stage": "PHASE_2",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Company decided to discontinue trial to focus on development program next steps",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "malignant pleural mesothelioma"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3137331",
+         "drug_name": "DEFACTINIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct03287271",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT03287271",
+       "title": "ROCKIF Trial: Re-sensitization of Carboplatin-resistant Ovarian Cancer With Kinase Inhibition of FAK",
+       "year": null,
+       "phase": "PHASE1/PHASE2",
+       "clinical_stage": "PHASE_1_2",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Due to loss of funding",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "ovarian cancer"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3137331",
+         "drug_name": "DEFACTINIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct02372227",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT02372227",
+       "title": "A Phase 1 Dose Escalation Study of VS-5584, a Dual PI3K/mTOR Inhibitor, Administered With a Fixed Dose of VS-6063, a Focal Adhesion Kinase Inhibitor, in Subjects With Relapsed Malignant Mesothelioma",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": null,
+       "stop_reason_categories": [],
+       "diseases": [
+        "malignant mesothelioma"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3137331",
+         "drug_name": "DEFACTINIB"
+        }
+       ],
+       "reason_recorded": false
+      },
+      {
+       "report_id": "nct02943317",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT02943317",
+       "title": "A Phase 1/1b Study to Investigate the Safety, Pharmacokinetics, Pharmacodynamics and Preliminary Clinical Activity of Defactinib in Combination With Avelumab in Epithelial Ovarian Cancer",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "The study was terminated upon completion of escalation phase, prior to opening expansion cohorts",
+       "stop_reason_categories": [
+        "Invalid_Reason",
+        "Study_Design"
+       ],
+       "diseases": [
+        "ovarian cancer"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3137331",
+         "drug_name": "DEFACTINIB"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct01849744",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT01849744",
+       "title": "A Phase I Study of VS-4718, a Focal Adhesion Kinase Inhibitor, in Subjects With Metastatic Non-Hematologic Malignancies",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "Sponsor's decision to deprioritize the program.",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "non-hematologic malignancies"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3040440",
+         "drug_name": "VS-4718"
+        }
+       ],
+       "reason_recorded": true
+      },
+      {
+       "report_id": "nct02651727",
+       "report_type": "INDICATION",
+       "source": "ClinicalTrials.gov",
+       "provider": "AACT",
+       "url": "https://clinicaltrials.gov/study/NCT02651727",
+       "title": "A Phase 1 Study of VS-4718, a Focal Adhesion Kinase Inhibitor, in Combination With Nab-paclitaxel and Gemcitabine in Subjects With Advanced Cancer",
+       "year": null,
+       "phase": "PHASE1",
+       "clinical_stage": "PHASE_1",
+       "overall_status": "TERMINATED",
+       "why_stopped": "the company's decision to de-prioritize 4718 development",
+       "stop_reason_categories": [
+        "Business_Administrative"
+       ],
+       "diseases": [
+        "exocrine pancreatic carcinoma"
+       ],
+       "drugs": [
+        {
+         "drug_id": "CHEMBL3040440",
+         "drug_name": "VS-4718"
+        }
+       ],
+       "reason_recorded": true
+      }
+     ],
+     "expression_groups": {
+      "gtex|bulk rna-seq|TPM|tissue": {
+       "datasource_id": "gtex",
+       "datatype_id": "bulk rna-seq",
+       "unit": "TPM",
+       "level": "tissue",
+       "row_count": 30,
+       "top": [
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001621",
+         "tissue_name": "coronary artery",
+         "celltype_name": null,
+         "median": 33.3405,
+         "min": 12.5554,
+         "max": 69.5095,
+         "q1": 25.9927,
+         "q3": 41.6399,
+         "specificity_score": 0.2378520428401428,
+         "distribution_score": 1,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001496",
+         "tissue_name": "ascending aorta",
+         "celltype_name": null,
+         "median": 28.8161,
+         "min": 15.8361,
+         "max": 58.5303,
+         "q1": 24.5305,
+         "q3": 33.6492,
+         "specificity_score": 0.21805150631681244,
+         "distribution_score": 1,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002190",
+         "tissue_name": "subcutaneous adipose tissue",
+         "celltype_name": null,
+         "median": 26.8888,
+         "min": 9.62104,
+         "max": 48.7157,
+         "q1": 22.6214,
+         "q3": 31.6531,
+         "specificity_score": 0.2244741513798483,
+         "distribution_score": 1,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0000995",
+         "tissue_name": "uterus",
+         "celltype_name": null,
+         "median": 26.5511,
+         "min": 17.6045,
+         "max": 38.4004,
+         "q1": 24.153,
+         "q3": 29.593,
+         "specificity_score": 0.18622529024160653,
+         "distribution_score": 1,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0000473",
+         "tissue_name": "testis",
+         "celltype_name": null,
+         "median": 26.0581,
+         "min": 15.277,
+         "max": 48.5292,
+         "q1": 23.0452,
+         "q3": 29.4654,
+         "specificity_score": 0.11995341614906832,
+         "distribution_score": 1,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002037",
+         "tissue_name": "cerebellum",
+         "celltype_name": null,
+         "median": 24.8423,
+         "min": 10.3297,
+         "max": 46.7773,
+         "q1": 21.4582,
+         "q3": 27.8137,
+         "specificity_score": 0.13841267748032882,
+         "distribution_score": 1,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0000458",
+         "tissue_name": "endocervix",
+         "celltype_name": null,
+         "median": 24.3028,
+         "min": 15.6123,
+         "max": 36.8347,
+         "q1": 22.7775,
+         "q3": 27.1471,
+         "specificity_score": 0.15715732613099256,
+         "distribution_score": 1,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002037",
+         "tissue_name": "cerebellum",
+         "celltype_name": null,
+         "median": 24.1948,
+         "min": 5.39823,
+         "max": 50.0034,
+         "q1": 19.1439,
+         "q3": 28.1214,
+         "specificity_score": 0.13841267748032882,
+         "distribution_score": 1,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0002046",
+         "tissue_name": "thyroid gland",
+         "celltype_name": null,
+         "median": 24.1469,
+         "min": 7.46278,
+         "max": 47.9546,
+         "q1": 21.966,
+         "q3": 26.8968,
+         "specificity_score": 0.16634988363072148,
+         "distribution_score": 1,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "gtex",
+         "datatype_id": "bulk rna-seq",
+         "unit": "TPM",
+         "tissue_id": "UBERON_0001870",
+         "tissue_name": "frontal cortex",
+         "celltype_name": null,
+         "median": 21.157,
+         "min": 3.92278,
+         "max": 85.1904,
+         "q1": 17.5803,
+         "q3": 26.666,
+         "specificity_score": 0.14780317648805105,
+         "distribution_score": 1,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "PRIDE|mass-spectrometry proteomics|PPB (iBAQ)|tissue": {
+       "datasource_id": "PRIDE",
+       "datatype_id": "mass-spectrometry proteomics",
+       "unit": "PPB (iBAQ)",
+       "level": "tissue",
+       "row_count": 47,
+       "top": [
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000956",
+         "tissue_name": "cerebral cortex",
+         "celltype_name": null,
+         "median": 138034.0144476886,
+         "min": 138034.0144476886,
+         "max": 228245.52678927922,
+         "q1": 138034.0144476886,
+         "q3": 228245.52678927922,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001621",
+         "tissue_name": "coronary artery",
+         "celltype_name": null,
+         "median": 123533.73738289671,
+         "min": 123533.73738289671,
+         "max": 716975.253000552,
+         "q1": 123533.73738289671,
+         "q3": 716975.253000552,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001159",
+         "tissue_name": "sigmoid colon",
+         "celltype_name": null,
+         "median": 120398.74836562425,
+         "min": 67662.97668521632,
+         "max": 234492.75954105877,
+         "q1": 104133.39946227102,
+         "q3": 129545.66995680428,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000947",
+         "tissue_name": "aorta",
+         "celltype_name": null,
+         "median": 114913.73247525629,
+         "min": 64566.83657255833,
+         "max": 287472.7368005586,
+         "q1": 96138.87073653337,
+         "q3": 135386.184868981,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000996",
+         "tissue_name": "vagina",
+         "celltype_name": null,
+         "median": 108817.56918139695,
+         "min": 63269.02115385555,
+         "max": 151313.82481148827,
+         "q1": 81703.4326135045,
+         "q3": 150375.7001013538,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0000995",
+         "tissue_name": "uterus",
+         "celltype_name": null,
+         "median": 106202.58778007995,
+         "min": 76433.15814318744,
+         "max": 214278.2377266169,
+         "q1": 89331.6958765045,
+         "q3": 168185.7346593983,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0002106",
+         "tissue_name": "spleen",
+         "celltype_name": null,
+         "median": 101734.06834696293,
+         "min": 3450.8699106996064,
+         "max": 196423.2755452603,
+         "q1": 85483.44225401935,
+         "q3": 132982.09956263876,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0002046",
+         "tissue_name": "thyroid gland",
+         "celltype_name": null,
+         "median": 99093.85175973008,
+         "min": 46078.27607512129,
+         "max": 177125.1865390041,
+         "q1": 70679.1919417945,
+         "q3": 114110.40039263069,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0002048",
+         "tissue_name": "lung",
+         "celltype_name": null,
+         "median": 95752.71832000092,
+         "min": 587.7196941274569,
+         "max": 262654.1561938886,
+         "q1": 14322.51095373448,
+         "q3": 142527.82867244398,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "PRIDE",
+         "datatype_id": "mass-spectrometry proteomics",
+         "unit": "PPB (iBAQ)",
+         "tissue_id": "UBERON_0001264",
+         "tissue_name": "pancreas",
+         "celltype_name": null,
+         "median": 86747.72101324954,
+         "min": 850.384630693582,
+         "max": 177839.86309543153,
+         "q1": 76370.2019101411,
+         "q3": 119044.4173385455,
+         "specificity_score": null,
+         "distribution_score": 0.7887323943661971,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "tabula_sapiens|scrna-seq|CPM(pseudobulk sum[counts])|cell_type": {
+       "datasource_id": "tabula_sapiens",
+       "datatype_id": "scrna-seq",
+       "unit": "CPM(pseudobulk sum[counts])",
+       "level": "cell_type",
+       "row_count": 872,
+       "top": [
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001296",
+         "tissue_name": "myometrium",
+         "celltype_name": "myofibroblast cell",
+         "median": 611.3350830078125,
+         "min": 611.3350830078125,
+         "max": 611.3350830078125,
+         "q1": 611.3350830078125,
+         "q3": 611.3350830078125,
+         "specificity_score": 0.22115959549311098,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001156",
+         "tissue_name": "ascending colon",
+         "celltype_name": "enteroglial cell",
+         "median": 594.2703857421875,
+         "min": 594.2703857421875,
+         "max": 594.2703857421875,
+         "q1": 594.2703857421875,
+         "q3": 594.2703857421875,
+         "specificity_score": 0.08384074941451991,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002114",
+         "tissue_name": "duodenum",
+         "celltype_name": "pericyte",
+         "median": 592.8259887695312,
+         "min": 592.8259887695312,
+         "max": 592.8259887695312,
+         "q1": 592.8259887695312,
+         "q3": 592.8259887695312,
+         "specificity_score": 0.1007403906742281,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002049",
+         "tissue_name": "vasculature",
+         "celltype_name": "erythrocyte",
+         "median": 567.52978515625,
+         "min": 567.52978515625,
+         "max": 567.52978515625,
+         "q1": 567.52978515625,
+         "q3": 567.52978515625,
+         "specificity_score": 0.302552352512092,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000059",
+         "tissue_name": "large intestine",
+         "celltype_name": "enteroglial cell",
+         "median": 565.3714599609375,
+         "min": 565.3714599609375,
+         "max": 565.3714599609375,
+         "q1": 565.3714599609375,
+         "q3": 565.3714599609375,
+         "specificity_score": 0.08349888254283586,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002116",
+         "tissue_name": "ileum",
+         "celltype_name": "intestinal tuft cell",
+         "median": 546.2225341796875,
+         "min": 280.76629638671875,
+         "max": 583.0546875,
+         "q1": 280.76629638671875,
+         "q3": 583.0546875,
+         "specificity_score": 0.27977373261656274,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002108",
+         "tissue_name": "small intestine",
+         "celltype_name": "enteroglial cell",
+         "median": 523.1277465820312,
+         "min": 523.1277465820312,
+         "max": 523.1277465820312,
+         "q1": 523.1277465820312,
+         "q3": 523.1277465820312,
+         "specificity_score": 0.09500109385254868,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002114",
+         "tissue_name": "duodenum",
+         "celltype_name": "intestinal tuft cell",
+         "median": 519.86181640625,
+         "min": 426.6900939941406,
+         "max": 664.9681396484375,
+         "q1": 426.6900939941406,
+         "q3": 559.9291381835938,
+         "specificity_score": 0.17273149581913905,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001832",
+         "tissue_name": "sublingual gland",
+         "celltype_name": "endothelial cell of artery",
+         "median": 513.827392578125,
+         "min": 513.827392578125,
+         "max": 513.827392578125,
+         "q1": 513.827392578125,
+         "q3": 513.827392578125,
+         "specificity_score": 0.030485789821546597,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001296",
+         "tissue_name": "myometrium",
+         "celltype_name": "skeletal muscle satellite stem cell",
+         "median": 509.4598083496094,
+         "min": 509.4598083496094,
+         "max": 509.4598083496094,
+         "q1": 509.4598083496094,
+         "q3": 509.4598083496094,
+         "specificity_score": 0.10458567980691874,
+         "distribution_score": 0.8131768953068592,
+         "ranked_position": 10
+        }
+       ]
+      },
+      "tabula_sapiens|scrna-seq|CPM(pseudobulk sum[counts])|tissue": {
+       "datasource_id": "tabula_sapiens",
+       "datatype_id": "scrna-seq",
+       "unit": "CPM(pseudobulk sum[counts])",
+       "level": "tissue",
+       "row_count": 51,
+       "top": [
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001811",
+         "tissue_name": "conjunctiva",
+         "celltype_name": null,
+         "median": 457.4908447265625,
+         "min": 457.4908447265625,
+         "max": 457.4908447265625,
+         "q1": 457.4908447265625,
+         "q3": 457.4908447265625,
+         "specificity_score": 0.051760428626100266,
+         "distribution_score": 1,
+         "ranked_position": 1
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000016",
+         "tissue_name": "endocrine pancreas",
+         "celltype_name": null,
+         "median": 410.33160400390625,
+         "min": 410.33160400390625,
+         "max": 410.33160400390625,
+         "q1": 410.33160400390625,
+         "q3": 410.33160400390625,
+         "specificity_score": 0.06380753138075314,
+         "distribution_score": 1,
+         "ranked_position": 2
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000948",
+         "tissue_name": "heart",
+         "celltype_name": null,
+         "median": 387.60089111328125,
+         "min": 387.60089111328125,
+         "max": 435.9334411621094,
+         "q1": 387.60089111328125,
+         "q3": 435.9334411621094,
+         "specificity_score": 0.12121511973085296,
+         "distribution_score": 1,
+         "ranked_position": 3
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002078",
+         "tissue_name": "right cardiac atrium",
+         "celltype_name": null,
+         "median": 387.02215576171875,
+         "min": 387.02215576171875,
+         "max": 387.02215576171875,
+         "q1": 387.02215576171875,
+         "q3": 387.02215576171875,
+         "specificity_score": 0.06668621700879765,
+         "distribution_score": 1,
+         "ranked_position": 4
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002080",
+         "tissue_name": "heart right ventricle",
+         "celltype_name": null,
+         "median": 334.11212158203125,
+         "min": 334.11212158203125,
+         "max": 334.11212158203125,
+         "q1": 334.11212158203125,
+         "q3": 334.11212158203125,
+         "specificity_score": 0.042208473154362415,
+         "distribution_score": 1,
+         "ranked_position": 5
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001296",
+         "tissue_name": "myometrium",
+         "celltype_name": null,
+         "median": 313.139892578125,
+         "min": 313.139892578125,
+         "max": 520.1450805664062,
+         "q1": 313.139892578125,
+         "q3": 520.1450805664062,
+         "specificity_score": 0.12157613741875581,
+         "distribution_score": 1,
+         "ranked_position": 6
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0002115",
+         "tissue_name": "jejunum",
+         "celltype_name": null,
+         "median": 302.4296875,
+         "min": 302.4296875,
+         "max": 302.4296875,
+         "q1": 302.4296875,
+         "q3": 302.4296875,
+         "specificity_score": 0,
+         "distribution_score": 1,
+         "ranked_position": 7
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000017",
+         "tissue_name": "exocrine pancreas",
+         "celltype_name": null,
+         "median": 296.38031005859375,
+         "min": 229.19607543945312,
+         "max": 309.5217590332031,
+         "q1": 229.19607543945312,
+         "q3": 309.5217590332031,
+         "specificity_score": 0.021415392725355826,
+         "distribution_score": 1,
+         "ranked_position": 8
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0001868",
+         "tissue_name": "skin of chest",
+         "celltype_name": null,
+         "median": 287.8438415527344,
+         "min": 287.8438415527344,
+         "max": 287.8438415527344,
+         "q1": 287.8438415527344,
+         "q3": 287.8438415527344,
+         "specificity_score": 0,
+         "distribution_score": 1,
+         "ranked_position": 9
+        },
+        {
+         "datasource_id": "tabula_sapiens",
+         "datatype_id": "scrna-seq",
+         "unit": "CPM(pseudobulk sum[counts])",
+         "tissue_id": "UBERON_0000970",
+         "tissue_name": "eye",
+         "celltype_name": null,
+         "median": 274.43536376953125,
+         "min": 216.90017700195312,
+         "max": 382.9180603027344,
+         "q1": 216.90017700195312,
+         "q3": 382.9180603027344,
+         "specificity_score": 0.06860581745235707,
+         "distribution_score": 1,
+         "ranked_position": 10
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "sources_present": [
+    "safety_evidence",
+    "trial_termination_evidence",
+    "normal_tissue_expression"
+   ],
+   "sources_missing": [],
+   "failed_targets": {
+    "safety_evidence": {},
+    "trial_termination_evidence": {},
+    "normal_tissue_expression": {}
+   },
+   "truncated": true,
+   "limitations": [
+    "This step lists facts side by side and draws no risk conclusion; expression is not toxicity and a termination reason is only what the report states.",
+    "In risks[].tissues[].expression, null means expression for that tissue is unavailable (not retrieved, or the event names no tissue id) and an empty list means no expression row carries the same tissue id; neither means zero expression.",
+    "A safety event with no tissue id cannot be matched to expression data."
+   ]
+  },
+  "provides": [
+   "safety_expression_integration"
+  ],
+  "total_count": 2,
+  "fetched_count": 2,
+  "truncated": true,
+  "error": null,
+  "elapsed_seconds": 7.120799273252487e-05
+ }
+]

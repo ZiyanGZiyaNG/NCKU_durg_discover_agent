@@ -12,9 +12,13 @@ from schemas import QueryManifestV2
 
 
 SourceName = Literal["open_targets", "europe_pmc", "clinicaltrials_gov", "chembl"]
-EntityType = Literal["disease", "target", "drug", "tissue", "mechanism"]
+# clinical_trial: trial records (「臨床」 in the small table), reached by a path
+# only when the question asks about clinical trials (2026-11-27).
+EntityType = Literal["disease", "target", "drug", "tissue", "mechanism", "clinical_trial"]
 # Path roles may also work on the association edge itself.
-RowType = Literal["disease", "target", "drug", "tissue", "mechanism", "association"]
+RowType = Literal[
+    "disease", "target", "drug", "tissue", "mechanism", "clinical_trial", "association"
+]
 
 
 class ExpectedEntity(BaseModel):
@@ -41,9 +45,19 @@ class PlannerAcceptanceCase(BaseModel):
     # The question set's own labels (entities, path, stated conditions) in the
     # slot planner's table shape; validated by slot_planner.QuerySlots.
     expected_slots: dict[str, Any] | None = None
+    # Rules the question depends on (category order, wording), kept with the
+    # question so the answer sheet and the executor read one definition. Not
+    # part of the model's table.
+    definitions: dict[str, Any] = Field(default_factory=dict)
+    # A question whose standard answer is known to be incomplete stays in the
+    # set but is left out of scores until the answer is completed.
+    scored: bool = True
+    not_scored_reason: str | None = None
 
     @model_validator(mode="after")
     def requirements_must_be_consistent(self) -> "PlannerAcceptanceCase":
+        if not self.scored and not self.not_scored_reason:
+            raise ValueError(f"{self.case_id}: a question left out of scores needs a reason")
         operations = set(self.required_operations)
         for before, after in self.required_dependencies:
             if before not in operations or after not in operations:
@@ -281,6 +295,10 @@ class PathRole(BaseModel):
                       adds its prerequisites from requires_all/requires_any.
     kind="filter":    the step that applies stated conditions to rows of
                       subject_type (see FILTER_RULES).
+    kind="classify":  sorts rows of subject_type into categories by the rule
+                      in name.
+    kind="count":     counts rows of subject_type per value of one of
+                      count_fields; the groups are rows of object_type.
     per_entity:       a hop or resolve that keeps several named entities apart
                       in one step; same-shape paths are merged into it.
     """
@@ -289,7 +307,7 @@ class PathRole(BaseModel):
 
     kind: Literal[
         "resolve", "hop", "attribute", "rank", "check", "combine", "follow_up",
-        "analysis", "filter",
+        "analysis", "filter", "classify", "count",
     ]
     subject_type: RowType
     object_type: EntityType | None = None
@@ -311,12 +329,18 @@ class PathRole(BaseModel):
     aggregation_key: str | None = None
     # A filter the question must state before this operation can run.
     needs_stated_filter: str | None = None
+    # count: the fields whose values it can count rows by.
+    count_fields: list[str] = Field(default_factory=list)
     meaning: str = ""
 
     @model_validator(mode="after")
     def hop_needs_object_type(self) -> "PathRole":
-        if (self.kind == "hop") != (self.object_type is not None):
-            raise ValueError("object_type is required for hops and only for hops")
+        if self.kind in {"hop", "count"} and self.object_type is None:
+            raise ValueError("object_type is required for hops and counts")
+        if self.kind not in {"hop", "count"} and self.object_type is not None:
+            raise ValueError("object_type is only for hops and counts")
+        if self.kind == "count" and not self.count_fields:
+            raise ValueError("a count needs count_fields")
         if self.kind == "combine":
             if not self.path_types or self.path_types[-1] != self.subject_type:
                 raise ValueError("combine needs path_types ending at subject_type")
@@ -356,25 +380,35 @@ _OPERATION_CONTRACTS: dict[str, dict] = {
     "resolve_disease_target": {"allowed_entity_types": ["disease", "target"], "provides": ["resolved_disease", "resolved_target"]},
     "resolve_disease_targets": {"allowed_entity_types": ["disease", "target"], "provides": ["resolved_disease", "resolved_target"]},
     "resolve_disease_and_drugs": {"allowed_entity_types": ["disease", "drug"], "provides": ["resolved_disease", "resolved_drug"]},
-    "discover_targets": {"requires_all": ["resolved_disease"], "provides": ["disease_target_association", "target_candidates"], "required_safeguards": ["association_score_not_probability", "association_does_not_imply_efficacy"]},
-    "discover_targets_per_disease": {"requires_all": ["resolved_disease"], "provides": ["disease_target_association", "target_candidates"], "required_safeguards": ["association_score_not_probability", "association_does_not_imply_efficacy"]},
+    "discover_targets": {"requires_all": ["resolved_disease"], "provides": ["disease_target_association", "target_candidates"], "supported_filters": ["association_scope"], "required_safeguards": ["association_score_not_probability", "association_does_not_imply_efficacy"]},
+    "discover_targets_per_disease": {"requires_all": ["resolved_disease"], "provides": ["disease_target_association", "target_candidates"], "supported_filters": ["association_scope"], "required_safeguards": ["association_score_not_probability", "association_does_not_imply_efficacy"]},
     "retrieve_exact_pair": {"requires_all": ["resolved_disease", "resolved_target"], "provides": ["disease_target_association"], "required_safeguards": ["association_score_not_probability", "association_does_not_imply_efficacy"]},
     "retrieve_exact_pairs": {"requires_all": ["resolved_disease", "resolved_target"], "provides": ["disease_target_association"], "required_safeguards": ["association_score_not_probability", "association_does_not_imply_efficacy"]},
     "retrieve_target_drugs": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["target_drug_evidence"], "supported_filters": ["target_variant"]},
     "retrieve_drug_targets": {"requires_all": ["resolved_drug"], "provides": ["target_drug_evidence"]},
-    "check_indication": {"requires_all": ["approval_evidence"], "provides": ["indication_check"], "required_safeguards": ["approval_requires_explicit_source", "database_approval_requires_official_confirmation", "missing_not_negative"]},
+    "check_indication": {"requires_all": ["approval_evidence"], "provides": ["indication_check"], "required_safeguards": ["approval_requires_explicit_source", "database_approval_requires_official_confirmation", "missing_not_negative", "formulation_specific_approval"]},
     "retrieve_tractability": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["tractability_evidence"], "required_safeguards": ["tractability_not_efficacy"]},
     "retrieve_approved_indications": {"requires_any": ["resolved_drug", "target_drug_evidence"], "provides": ["approval_evidence"], "supported_filters": ["approval_status"]},
-    "retrieve_clinical_trials": {"provides": ["clinical_trial_evidence"]},
+    "retrieve_clinical_trials": {"requires_any": ["resolved_disease", "resolved_target", "resolved_drug"], "provides": ["clinical_trial_evidence"]},
+    "retrieve_interventions": {"requires_all": ["clinical_trial_evidence"]},
+    # Mechanisms need drug IDs: a resolved drug or the target-drug records.
+    # Trial interventions carry drug names only, so a trial's drugs cannot
+    # reach this step yet (executor gap, 2026-11-27).
+    "retrieve_mechanisms_and_modalities": {"requires_any": ["resolved_drug", "target_drug_evidence"], "provides": ["mechanism_evidence"]},
+    "retrieve_trial_status_and_stop_reasons": {"requires_any": ["resolved_disease", "resolved_target", "resolved_drug"], "provides": ["trial_status_evidence"], "required_safeguards": ["termination_reason_required"]},
+    "classify_mechanism_categories": {"requires_all": ["mechanism_evidence"], "provides": ["mechanism_classification"]},
+    "classify_termination_reasons": {"requires_any": ["trial_termination_evidence", "trial_status_evidence", "clinical_trial_evidence"], "provides": ["termination_classification"], "required_safeguards": ["termination_reason_required"]},
+    "aggregate_failed_programs": {"requires_all": ["termination_classification"], "provides": ["failed_program_summary"]},
+    "rank_mechanism_categories": {"requires_all": ["category_distribution"]},
     "retrieve_clinical_stage": {"requires_all": ["target_drug_evidence"], "provides": ["clinical_stage_evidence"]},
     "retrieve_safety_evidence": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["safety_evidence"]},
     "retrieve_normal_tissue_expression": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["normal_tissue_expression"], "required_safeguards": ["expression_not_toxicity", "specialized_expression_source_confirmation_required"]},
     "retrieve_trial_terminations": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["trial_termination_evidence"], "required_safeguards": ["termination_reason_required"]},
     "integrate_safety_and_expression": {"requires_any": ["safety_evidence", "trial_termination_evidence", "normal_tissue_expression"], "provides": ["safety_expression_integration"], "required_safeguards": ["separate_fact_interpretation"]},
     "stratify_target_evidence_layers": {"requires_all": ["disease_target_association", "target_drug_evidence", "tractability_evidence"], "provides": ["stratified_target_evidence"], "requires_aggregation": True, "reserved_outputs": ["target_translation_layer"]},
-    "aggregate_category_distribution": {"requires_aggregation": True, "reserved_outputs": ["category_distribution"]},
+    "aggregate_category_distribution": {"requires_any": ["mechanism_classification", "termination_classification"], "requires_aggregation": True, "provides": ["category_distribution"]},
     "rank_targets": {"requires_any": ["target_candidates", "stratified_target_evidence"]},
-    "retrieve_associated_diseases": {"requires_all": ["resolved_target"], "provides": ["disease_target_association"], "required_safeguards": ["association_score_not_probability", "association_does_not_imply_efficacy"]},
+    "retrieve_associated_diseases": {"requires_all": ["resolved_target"], "provides": ["disease_target_association"], "supported_filters": ["association_scope"], "required_safeguards": ["association_score_not_probability", "association_does_not_imply_efficacy"]},
     "rank_diseases": {"requires_all": ["disease_target_association"], "provides": ["disease_ranking"]},
     "compare_disease_rank": {"requires_all": ["disease_ranking"], "provides": ["disease_rank_comparison"]},
     "retrieve_genetic_evidence": {"requires_any": ["target_candidates", "disease_target_association"], "provides": ["genetic_evidence"]},
@@ -382,8 +416,8 @@ _OPERATION_CONTRACTS: dict[str, dict] = {
     "retrieve_genetic_and_somatic_evidence": {"requires_any": ["target_candidates", "disease_target_association"], "provides": ["genetic_somatic_evidence"]},
     "filter_first_in_class_candidates": {"requires_all": ["genetic_somatic_evidence", "target_drug_evidence"], "provides": ["first_in_class_candidates"], "supported_filters": ["max_genetic_somatic_score"], "required_safeguards": ["no_drug_claim_source_bounded_and_dated", "missing_not_negative"]},
     "rank_opportunities": {"requires_all": ["first_in_class_candidates", "tractability_evidence"], "provides": ["opportunity_ranking"]},
-    "filter_phase2_not_approved_for_disease": {"requires_all": ["clinical_stage_evidence", "approval_evidence"], "required_safeguards": ["trial_phase_not_approval", "approval_requires_explicit_source"]},
-    "filter_targets": {"requires_any": ["target_candidates", "stratified_target_evidence"], "supported_filters": ["overall_association_score", "rank", "known_drug_count", "exact_disease_drug_count", "tractable_bucket_count", "tractable_modalities"]},
+    "filter_phase2_not_approved_for_disease": {"requires_all": ["clinical_stage_evidence", "approval_evidence"], "required_safeguards": ["trial_phase_not_approval", "approval_requires_explicit_source", "database_approval_requires_official_confirmation", "formulation_specific_approval"]},
+    "filter_targets": {"requires_any": ["target_candidates", "stratified_target_evidence"], "supported_filters": ["overall_association_score", "rank", "known_drug_count", "exact_disease_drug_count", "tractable_bucket_count", "tractable_modalities", "small_molecule_pocket"]},
     "retrieve_datasource_evidence": {"requires_all": ["disease_target_association"], "provides": ["datasource_evidence"], "supported_filters": ["evidence_type"], "required_safeguards": ["datasource_score_not_record_count"]},
     "retrieve_evidence_by_type": {"requires_all": ["disease_target_association"], "provides": ["evidence_by_type"], "supported_filters": ["evidence_type"], "required_safeguards": ["datasource_score_not_record_count"]},
     "retrieve_datasource_scores": {"requires_all": ["disease_target_association"], "provides": ["datasource_scores"], "required_safeguards": ["datasource_score_not_record_count"]},
@@ -391,7 +425,7 @@ _OPERATION_CONTRACTS: dict[str, dict] = {
     "compare_evidence_types": {"requires_any": ["datasource_evidence", "evidence_by_type"], "provides": ["evidence_type_comparison"], "required_safeguards": ["datasource_score_not_record_count"]},
     "normalize_comparison_dimensions": {"requires_any": ["evidence_by_type", "datasource_evidence"], "provides": ["normalized_comparison"], "required_safeguards": ["same_comparison_denominator"]},
     "compare_targets": {"requires_all": ["normalized_comparison"], "provides": ["target_comparison"]},
-    "retrieve_disease_drugs": {"requires_all": ["resolved_disease"], "provides": ["disease_drug_evidence"], "required_safeguards": ["approval_requires_explicit_source"]},
+    "retrieve_disease_drugs": {"requires_all": ["resolved_disease"], "provides": ["disease_drug_evidence"], "supported_filters": ["approved_for_index_disease"], "required_safeguards": ["approval_requires_explicit_source"]},
     "join_disease_target_drug": {"requires_all": ["disease_target_association", "target_drug_evidence"], "provides": ["disease_target_drug_edges"], "supported_filters": ["existing_drug"], "required_safeguards": ["association_does_not_imply_efficacy"]},
     "rank_candidates": {"requires_any": ["disease_target_drug_edges", "stratified_target_evidence", "target_candidates"]},
     "intersect_targets": {"requires_all": ["disease_target_association"], "provides": ["target_intersection"]},
@@ -450,7 +484,7 @@ _PATH_ROLES: dict[str, dict] = {
         "kind": "attribute", "subject_type": "association", "name": "evidence_by_type",
         # Without a stated type, compare every Open Targets evidence type.
         "fixed_filters": {"evidence_type": {"in": [
-            "genetic_association", "somatic_mutation", "known_drug",
+            "genetic_association", "genetic_literature", "somatic_mutation", "clinical",
             "affected_pathway", "rna_expression", "literature", "animal_model",
         ]}},
         "meaning": "關聯依證據類型分開的分數",
@@ -596,6 +630,97 @@ _PATH_ROLES: dict[str, dict] = {
         "kind": "check", "subject_type": "disease", "name": "approved_indication",
         "meaning": "指名的疾病是否在藥物的核准適應症中",
     },
+    # Labels added 2026-11-27, so every operation has a place in the table.
+    # Clinical trials: 「臨床」 in the table, clinical_trial in code.
+    "retrieve_clinical_trials": {
+        "kind": "hop", "subject_type": "disease", "object_type": "clinical_trial",
+        "name": "registered_trials", "default": True,
+        "meaning": "疾病登錄的臨床試驗紀錄（ClinicalTrials.gov）",
+    },
+    "retrieve_interventions": {
+        "kind": "hop", "subject_type": "clinical_trial", "object_type": "drug",
+        "name": "intervention", "default": True,
+        "meaning": "臨床試驗使用的藥物（介入措施與組合）",
+    },
+    "retrieve_trial_status_and_stop_reasons": {
+        "kind": "attribute", "subject_type": "clinical_trial", "name": "status_and_stop_reason",
+        "meaning": "臨床試驗的狀態與記錄的終止原因",
+    },
+    # Attributes of rows the table already has.
+    "retrieve_mechanisms_and_modalities": {
+        "kind": "attribute", "subject_type": "drug", "name": "mechanism_and_modality",
+        "meaning": "藥物的作用機制與劑型（小分子、抗體、細胞）",
+    },
+    "retrieve_clinical_stage": {
+        "kind": "attribute", "subject_type": "drug", "name": "clinical_stage",
+        "meaning": "藥物的最高臨床階段（phase 不等於核准）",
+    },
+    "retrieve_genetic_evidence": {
+        "kind": "attribute", "subject_type": "target", "name": "genetic_evidence",
+        "meaning": "標的與疾病的遺傳（germline）證據",
+    },
+    "retrieve_genetic_and_somatic_evidence": {
+        "kind": "attribute", "subject_type": "target", "name": "genetic_somatic_evidence",
+        "meaning": "標的與疾病的遺傳與體細胞突變證據，兩類分開",
+    },
+    "retrieve_trial_terminations": {
+        "kind": "attribute", "subject_type": "target", "name": "trial_terminations",
+        "meaning": "標的相關藥物已終止的試驗與記錄的終止原因",
+    },
+    "retrieve_negative_publications": {
+        "kind": "attribute", "subject_type": "target", "name": "negative_publications",
+        "meaning": "報告負面、安全性或療效失敗的文獻",
+    },
+    "retrieve_datasource_scores": {
+        "kind": "attribute", "subject_type": "association", "name": "datasource_scores",
+        "meaning": "關聯在各資料來源的分數",
+    },
+    "retrieve_datasource_evidence": {
+        "kind": "attribute", "subject_type": "association", "name": "datasource_evidence",
+        "meaning": "關聯在各資料來源的原始證據與證據類型",
+    },
+    # Tools: they work on rows, so they have no start or end, only the rows
+    # they act on.
+    "classify_mechanism_categories": {
+        "kind": "classify", "subject_type": "drug", "name": "mechanism_category",
+        "meaning": "依機轉規則把藥物分類",
+    },
+    "classify_termination_reasons": {
+        "kind": "classify", "subject_type": "clinical_trial", "name": "termination_reason",
+        "meaning": "把記錄的終止原因分為安全性、療效或其他",
+    },
+    "classify_kinase_targets": {
+        "kind": "classify", "subject_type": "target", "name": "kinase_family",
+        "meaning": "依家族註記判定標的是否為 kinase",
+    },
+    "stratify_target_evidence_layers": {
+        "kind": "classify", "subject_type": "target", "name": "evidence_layer",
+        "aggregation_key": "target_translation_layer",
+        "meaning": "依關聯、藥物與可成藥性證據把標的分層",
+    },
+    "aggregate_category_distribution": {
+        "kind": "count", "subject_type": "drug", "object_type": "mechanism",
+        "name": "category", "count_fields": ["mechanism_categories", "modality"],
+        "aggregation_key": "category_distribution",
+        "meaning": "依分類計算藥物的數量與比例",
+    },
+    "aggregate_failed_programs": {
+        "kind": "count", "subject_type": "clinical_trial", "object_type": "drug",
+        "name": "drug_program", "count_fields": ["drug_program"],
+        "meaning": "依藥物計畫彙整終止紀錄",
+    },
+    "calculate_coverage_rates": {
+        "kind": "count", "subject_type": "target", "object_type": "disease",
+        "name": "coverage_rate", "count_fields": ["drug_coverage"],
+        "meaning": "每個疾病的相關標的中有藥物紀錄的比例",
+    },
+    "rank_mechanism_categories": {
+        "kind": "rank", "subject_type": "mechanism", "default_metric": "category_count",
+    },
+    "normalize_comparison_dimensions": {
+        "kind": "follow_up", "subject_type": "association",
+        "meaning": "比較前統一證據類別、缺失值與分母",
+    },
 }
 _DEFAULT_SOURCES: dict[str, list[str]] = {
     "resolve_disease": _OT,
@@ -707,8 +832,18 @@ RESOLVE_INDEX = _path_index("resolve")
 HOP_INDEX = _path_index("hop")
 ATTRIBUTE_INDEX = _path_index("attribute")
 RANK_INDEX = _path_index("rank")
+CLASSIFY_INDEX = _path_index("classify")
 CHECK_INDEX = _path_index("check")
 COMBINE_INDEX = _path_index("combine")
+# Counts by (row type, field the rows are counted by).
+COUNT_FIELDS: dict[tuple[str, str], str] = {}
+for _operation, _entry in OPERATION_TABLE.items():
+    if _entry.path_role is None or _entry.path_role.kind != "count":
+        continue
+    for _field in _entry.path_role.count_fields:
+        if (_entry.path_role.subject_type, _field) in COUNT_FIELDS:
+            raise ValueError(f"count key {(_entry.path_role.subject_type, _field)} is claimed twice")
+        COUNT_FIELDS[(_entry.path_role.subject_type, _field)] = _operation
 FILTER_STEPS: dict[str, str] = {
     entry.path_role.subject_type: operation
     for operation, entry in OPERATION_TABLE.items()
@@ -726,8 +861,9 @@ FILTER_MEANINGS: dict[str, str] = {
     "exclude_index_disease": "排除起點疾病本身（「其他」疾病）",
     "evidence_type": "只看題目點名的證據類型；value 是清單",
     "overall_association_score": '與疾病的關聯分數門檻；value 例如 {"gt": 0.7}，數字要寫在題目裡',
-    "small_molecule_tractable": "具已知小分子結合口袋（tractability 含 SM）",
+    "small_molecule_pocket": "具已知小分子結合口袋（Open Targets tractability 的 High／Med-Quality Pocket；不含已核准藥、臨床藥、配體等其他小分子類別）",
     "max_genetic_somatic_score": '遺傳或體細胞突變證據分數的門檻；value 例如 {"gte": 0.5}，數字要寫在題目裡',
+    "approved_for_index_disease": "只保留在已查來源核准用於起點疾病的藥物（題目寫「已核准用於」時才用，藥物已點名時也要用；資料庫核准仍需官方確認）",
 }
 # Filters that become a filter step: executor field, fixed condition (if the
 # name alone says it), and the evidence the field needs.
@@ -735,15 +871,29 @@ FILTER_RULES: dict[str, dict[str, Any]] = {
     "overall_association_score": {
         "field": "overall_association_score", "requires": "disease_target_association",
     },
-    "small_molecule_tractable": {
-        "field": "tractable_modalities", "condition": {"contains": "SM"},
+    # Only the pocket buckets: "a known small-molecule binding pocket" is not
+    # every SM tractability bucket (approved or clinical drugs, ligands and
+    # druggable families are other buckets). Review of 2026-11-22.
+    "small_molecule_pocket": {
+        "field": "small_molecule_pocket", "condition": {"eq": True},
         "requires": "tractability_evidence",
     },
 }
+# Safeguards a step carries when it applies the filter. An approval filter
+# reads database approvals, which can lag the official record and are kept per
+# molecule, not per product (review of 2026-11-23).
+FILTER_SAFEGUARDS: dict[str, list[str]] = {
+    "approved_for_index_disease": [
+        "database_approval_requires_official_confirmation",
+        "formulation_specific_approval",
+    ],
+}
 # Allowed values for filters whose value is a list of names.
+# Open Targets 26.09 datatype ids (checked 2026-11-24): known_drug became clinical,
+# and germline literature sources moved to genetic_literature.
 FILTER_VALUES: dict[str, list[str]] = {
     "evidence_type": [
-        "genetic_association", "somatic_mutation", "known_drug",
+        "genetic_association", "genetic_literature", "somatic_mutation", "clinical",
         "affected_pathway", "rna_expression", "literature", "animal_model",
     ],
 }
@@ -884,9 +1034,22 @@ class RepairFeedback(BaseModel):
     preserve: list[dict[str, str]] = Field(default_factory=list)
 
 
-def load_acceptance_cases(path: str | Path) -> list[PlannerAcceptanceCase]:
+def _acceptance_payload(path: str | Path) -> tuple[dict[str, Any], list[Any]]:
+    """(set information, case items). A bare list is an unversioned set."""
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    cases = [PlannerAcceptanceCase.model_validate(item) for item in payload]
+    if isinstance(payload, list):
+        return {}, payload
+    return {key: value for key, value in payload.items() if key != "cases"}, payload["cases"]
+
+
+def load_acceptance_set_info(path: str | Path) -> dict[str, Any]:
+    """Version, change log and data snapshot of an acceptance set."""
+    return _acceptance_payload(path)[0]
+
+
+def load_acceptance_cases(path: str | Path) -> list[PlannerAcceptanceCase]:
+    _, items = _acceptance_payload(path)
+    cases = [PlannerAcceptanceCase.model_validate(item) for item in items]
     case_ids = [case.case_id for case in cases]
     if len(case_ids) != len(set(case_ids)):
         raise ValueError("acceptance case_id values must be unique")
@@ -897,17 +1060,20 @@ def load_acceptance_rubrics(path: str | Path) -> list[PlanAcceptanceRubric]:
     return [build_acceptance_rubric(case) for case in load_acceptance_cases(path)]
 
 
-def _step_by_capability(
+def _steps_by_capability(
     rubric: PlanAcceptanceRubric, plan: QueryManifestV2
-) -> dict[str, object]:
+) -> dict[str, list]:
+    """Every plan step that provides each required capability, in plan order.
+
+    A plan may use one operation twice (a score filter, then a pocket filter),
+    so a required edge is met by any of those steps, not only the first.
+    """
     result = {}
     for capability in rubric.required_capabilities:
         equivalent = set(capability.equivalent_operations)
-        step = next(
-            (step for step in plan.plan_steps if step.operation in equivalent), None
-        )
-        if step is not None:
-            result[capability.capability_id] = step
+        steps = [step for step in plan.plan_steps if step.operation in equivalent]
+        if steps:
+            result[capability.capability_id] = steps
     return result
 
 
@@ -937,7 +1103,7 @@ def evaluate_plan(
             for actual_type, actual_mention in actual_entities
         )
     ]
-    capability_steps = _step_by_capability(rubric, plan)
+    capability_steps = _steps_by_capability(rubric, plan)
     missing_capabilities = [
         item.capability_id
         for item in rubric.required_capabilities
@@ -945,12 +1111,10 @@ def evaluate_plan(
     ]
     missing_dependencies = []
     for before, after in rubric.required_dependencies:
-        before_step = capability_steps.get(before)
-        after_step = capability_steps.get(after)
-        if (
-            before_step is None
-            or after_step is None
-            or before_step.step_id not in after_step.depends_on
+        before_ids = {step.step_id for step in capability_steps.get(before, [])}
+        if not any(
+            before_ids & set(after_step.depends_on)
+            for after_step in capability_steps.get(after, [])
         ):
             missing_dependencies.append(f"{before}->{after}")
 

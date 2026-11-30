@@ -1,0 +1,429 @@
+{
+ "reviewer": "A",
+ "cases": [
+  {
+   "case_id": "cldn182_pdac_evidence_types",
+   "diagnosis": "The answer sheet over-asks a separate Europe PMC source. The question asks which evidence type the Open Targets association comes from; 'literature' is Open Targets' own literature datatype (datasource europepmc), read by retrieve_datasource_evidence from Open Targets. No step needs to query Europe PMC. The label is right.",
+   "wrong_side": [
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets"
+     ],
+     "why": "Rule 6: Europe PMC literature is aggregated in Open Targets (literature datatype); the plan reads it there."
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a (development)",
+   "verified": "ran check: passed (rubric, operation rules, compile)",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_genetic_supported_without_clinical_drug",
+   "diagnosis": "Two answer-sheet defects. (1) clinicaltrials_gov is required, but no required operation reads ClinicalTrials.gov: 'entered the clinic' is read from ChEMBL clinical records via Open Targets (retrieve_clinical_stage), and the claim is source- and date-bounded by no_drug_claim_source_bounded_and_dated. (2) 'genetic_evidence' and 'clinical_stage' are not filters any operation supports. They name the operations retrieve_genetic_evidence and filter_supported_without_clinical_drug, which the sheet already requires. The label is right.",
+   "wrong_side": [
+    "answer_sheet",
+    "definitions"
+   ],
+   "edits": [
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets",
+      "chembl"
+     ],
+     "why": "Rule 6: clinical stage comes from ChEMBL via Open Targets; no required operation reads ClinicalTrials.gov."
+    },
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "Rule 8: no operation contract or FILTER_RULES entry carries these names; the conditions are the required operations themselves."
+    },
+    {
+     "field": "definitions",
+     "new_value": {
+      "genetic_and_clinical_rule": {
+       "decided": "2026-11-22（genetic = germline）",
+       "genetic": "genetic evidence 指 germline（Open Targets genetic_association datatype）；體細胞突變不算，另計",
+       "entered_clinic": "「藥物進入臨床」= 標的在 Open Targets known-drug（ChEMBL 臨床紀錄，retrieve_clinical_stage）有任何臨床階段的藥物紀錄；沒有紀錄只代表查詢日在已查來源未找到（no_drug_claim_source_bounded_and_dated）"
+      }
+     },
+     "why": "Records with the question the conditions the dropped filter names stood for: genetic = germline (decided 2026-11-22), and the executor's current meaning of 'entered the clinic'."
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a (development)",
+   "verified": "ran check: passed (rubric, operation rules, compile)",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_phase2_not_approved",
+   "diagnosis": "The answer sheet contradicts the decided Phase 2 definition. 'Phase 2 or above' is the drug's highest ChEMBL stage in any indication (2026-11-22), which retrieve_clinical_stage provides. filter_phase2_not_approved_for_disease requires clinical_stage_evidence, not ClinicalTrials.gov trial records. So retrieve_clinical_trials, its two dependencies and the clinicaltrials_gov source are wrong. 'minimum_phase' and 'exclude_pdac_approval' are not filters any operation supports; the filter operation itself applies both conditions. The label is right.",
+   "wrong_side": [
+    "answer_sheet",
+    "definitions"
+   ],
+   "edits": [
+    {
+     "field": "required_operations",
+     "new_value": [
+      "resolve_disease",
+      "discover_targets",
+      "retrieve_target_drugs",
+      "retrieve_clinical_stage",
+      "retrieve_approved_indications",
+      "filter_phase2_not_approved_for_disease"
+     ],
+     "why": "retrieve_clinical_trials → retrieve_clinical_stage: the decided Phase 2 definition reads ChEMBL maximum clinical stage, and the filter operation's contract requires clinical_stage_evidence."
+    },
+    {
+     "field": "required_dependencies",
+     "new_value": [
+      [
+       "resolve_disease",
+       "discover_targets"
+      ],
+      [
+       "discover_targets",
+       "retrieve_target_drugs"
+      ],
+      [
+       "retrieve_target_drugs",
+       "retrieve_clinical_stage"
+      ],
+      [
+       "retrieve_target_drugs",
+       "retrieve_approved_indications"
+      ],
+      [
+       "retrieve_clinical_stage",
+       "filter_phase2_not_approved_for_disease"
+      ],
+      [
+       "retrieve_approved_indications",
+       "filter_phase2_not_approved_for_disease"
+      ]
+     ],
+     "why": "The same substitution in both dependencies (target drugs → clinical stage → filter)."
+    },
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets",
+      "chembl"
+     ],
+     "why": "With the definition above, no step reads ClinicalTrials.gov (rule 6)."
+    },
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "Rule 8: no operation contract or FILTER_RULES entry carries minimum_phase or exclude_pdac_approval; a step carrying them fails the hard operation rule analysis_metric_requires_available_evidence."
+    },
+    {
+     "field": "definitions",
+     "new_value": {
+      "phase2_rule": {
+       "decided": "2026-11-22",
+       "phase": "「Phase 2 以上」= 藥物在任何適應症的最高臨床階段（ChEMBL maximumClinicalStage，經 Open Targets；retrieve_clinical_stage）≥ Phase 2；最高只到 Phase 1/2 的藥物另列、不計入",
+       "not_approved": "在已查來源未確認核准用於胰臟癌：跨本體判定（APPROVAL_SCOPES；只在 mixed 詞上的核准保留並標記待官方確認），並以產品層級比對官方標籤（formulation_specific_approval）"
+      }
+     },
+     "why": "The CHANGELOG planned to store the Phase 2 rule as 'a value for minimum_phase'. That name is not carriable, so the rule goes in definitions with the question."
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "Definition fix only. The Phase 2 rule decided on 2026-11-22 (rule 7) specifies ChEMBL's highest stage, so a ClinicalTrials.gov trial step is not part of the definition. The dropped filter names are names no plan can carry (rule 8). Nothing was taken from system output. The CHANGELOG must log this as a holdout change that raises the label's and the model's score on this question.",
+   "verified": "ran check: passed (rubric, operation rules, compile)",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_first_in_class_opportunity",
+   "diagnosis": "The question says 'strong' with no number, and 'strong' is undefined (rule 5), so the label cannot assemble: filter_first_in_class_candidates needs a stated max_genetic_somatic_score. The answer sheet's filter names 'strong_genetic_or_somatic_evidence' and 'no_known_drug' cannot be carried (rule 8). The operation applies 'no known drug' itself, and the strength threshold is the max_genetic_somatic_score filter. Fix: write the threshold into the question, which is allowed for a development question.",
+   "wrong_side": [
+    "question_text",
+    "answer_sheet",
+    "expected_slots"
+   ],
+   "edits": [
+    {
+     "field": "question",
+     "new_value": "幫我找 first-in-class 的機會：與 PDAC 的遺傳／體細胞突變證據分數 ≥ 0.5、但目前沒有任何藥物作用在上面的標的。",
+     "why": "Rule 5: the threshold must be written in the question. 0.5 is a placeholder taken from the FILTER_MEANINGS example; the owner picks the number, and an empty answer at that threshold is acceptable."
+    },
+    {
+     "field": "research_intent",
+     "new_value": "尋找遺傳或體細胞突變證據分數達題目門檻、缺乏已知藥物並同步回報 tractability 的標靶。",
+     "why": "Keep the intent consistent with the new wording (no undefined 'strong')."
+    },
+    {
+     "field": "required_filters",
+     "new_value": [
+      "max_genetic_somatic_score"
+     ],
+     "why": "Rule 8: max_genetic_somatic_score is supported by filter_first_in_class_candidates; 'no known drug' is built into that operation."
+    },
+    {
+     "field": "expected_slots",
+     "new_value": {
+      "entities": [
+       {
+        "mention": "PDAC",
+        "type": "disease"
+       }
+      ],
+      "paths": [
+       {
+        "start": "PDAC",
+        "types": [
+         "disease",
+         "target"
+        ]
+       }
+      ],
+      "filters": [
+       {
+        "name": "max_genetic_somatic_score",
+        "on_type": "target",
+        "value": {
+         "gte": 0.5
+        }
+       }
+      ],
+      "analyses": [
+       {
+        "name": "first_in_class_opportunities"
+       }
+      ]
+     },
+     "why": "The label states the threshold that the question now writes, so the label assembles."
+    },
+    {
+     "field": "definitions",
+     "new_value": {
+      "evidence_rule": {
+       "decided": "2026-11-22（genetic = germline；抑癌型標的不算機會）",
+       "max_genetic_somatic_score": "PDAC 關聯中 germline（genetic_association）與 somatic_mutation 兩個 datatype 分數取較大者；門檻寫在題目（≥ 0.5）",
+       "no_drug": "標的在 Open Targets known-drug（ChEMBL）沒有任何藥物紀錄；只代表查詢日在已查來源未找到",
+       "direction": "依 directionOnTarget／directionOnTrait，抑癌型（與抑制方向不一致）的標的即使沒有藥物也不算 first-in-class 抑制劑機會"
+      }
+     },
+     "why": "Records the decided meanings: max score over germline and somatic, no drug is source- and date-bounded, and a tumour-suppressor-like target is not an opportunity (2026-11-22)."
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a (development)",
+   "verified": "ran check: passed (label assembles; rubric, operation rules, compile pass)",
+   "confidence": "medium"
+  },
+  {
+   "case_id": "compare_kras_cldn182_pdac",
+   "diagnosis": "Same defect as cldn182_pdac_evidence_types: europe_pmc is required, but the evidence-type comparison reads Open Targets, whose literature datatype already aggregates Europe PMC. The label is right; the evidence_type filter stays (decision of 2026-11-22).",
+   "wrong_side": [
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets"
+     ],
+     "why": "Rule 6: literature evidence comes from Open Targets' europepmc datasource; no step queries Europe PMC."
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a (development)",
+   "verified": "ran check: passed (rubric, operation rules, compile)",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_clinical_mechanism_distribution",
+   "diagnosis": "No label is possible. Every operation after resolve_disease has no path role, and the contracts do not chain them (no requires/provides), so the small table cannot express the clinical-trial chain. The answer sheet also requires filter names nothing can carry ('pdac_trials', 'clinical_development'); the trial retrieval and the disease entity carry those conditions. The ClinicalTrials.gov chain itself is justified, because the question asks about the current clinical pipeline and its combination regimens.",
+   "wrong_side": [
+    "vocabulary",
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "Rule 8: no operation contract or FILTER_RULES entry carries these names; a step carrying them fails the hard operation rule."
+    },
+    {
+     "field": "scored",
+     "new_value": false,
+     "why": "Interim mark, like shp2_fak_safety_expression: the standard answer (label) cannot be written until the vocabulary is extended, and no plan can pass the rules and the current sheet together."
+    },
+    {
+     "field": "not_scored_reason",
+     "new_value": "標準答案未補齊：題目需要的臨床試驗→介入措施→機制與劑型→分類→分布→排序鏈（retrieve_clinical_trials、retrieve_interventions、retrieve_mechanisms_and_modalities、classify_mechanism_categories、aggregate_category_distribution、rank_mechanism_categories）在 operation table 沒有路徑角色，小表無法表達，所以沒有 expected_slots。補上詞彙、寫好小表並經人工審核後恢復計分。",
+     "why": "States why and what restores scoring."
+    },
+    {
+     "field": "expected_slots",
+     "new_value": {
+      "entities": [
+       {
+        "mention": "胰臟癌",
+        "type": "disease"
+       }
+      ],
+      "analyses": [
+       {
+        "name": "mechanism_category_distribution"
+       }
+      ]
+     },
+     "why": "Apply only together with the vocabulary change below; then set scored back to true after human review."
+    }
+   ],
+   "vocabulary_change": "Smallest addition. (1) rank_mechanism_categories gets an analysis role: subject drug, name mechanism_category_distribution, default_metric category_count. (2) aggregate_category_distribution gets a follow_up role with aggregation_key mechanism_category_distribution. (3) Register category_count -> category_distribution in _METRIC_REQUIREMENTS. (4) Contracts so the planner chains the prerequisites: retrieve_clinical_trials requires_all [resolved_disease], default_sources [clinicaltrials_gov]; retrieve_interventions requires_all [clinical_trial_evidence], provides [trial_interventions], default_sources [clinicaltrials_gov]; retrieve_mechanisms_and_modalities requires_all [trial_interventions], provides [mechanism_modality_evidence], default_sources [open_targets, chembl]; classify_mechanism_categories requires_all [mechanism_modality_evidence], provides [mechanism_categories], required_safeguards [combination_therapy_multi_label_policy]; aggregate_category_distribution requires_all [mechanism_categories], provides [category_distribution], required_safeguards [define_mechanism_denominator]; rank_mechanism_categories requires_all [category_distribution]. (5) validate_slots accepts a named entity used only by an analysis's chain (no path).",
+   "holdout_ok": "n/a (development)",
+   "verified": "Ran check on the set as it is: no label, so not run. Simulated the vocabulary change in memory: the proposed label then passes the fixed answer sheet, the operation rules and compile.",
+   "confidence": "medium"
+  },
+  {
+   "case_id": "kinase_drug_coverage_pdac_vs_lung",
+   "diagnosis": "The answer sheet requires the filter 'target_family_kinase', which no operation supports and no FILTER_RULES entry produces (rule 8). The kinase restriction is carried by the required operations classify_kinase_targets and define_coverage_denominators. The label is right.",
+   "wrong_side": [
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "Rule 8: the name cannot be carried by any plan; a step carrying it would fail the hard operation rule on unsupported filters."
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "Definition fix: the requirement names a filter that no plan can carry (rule 8). The kinase scope stays required through the two operations. Nothing was taken from system output. Log it as a holdout change that raises the score.",
+   "verified": "ran check: passed (rubric, operation rules, compile)",
+   "confidence": "high"
+  },
+  {
+   "case_id": "shp2_fak_safety_expression",
+   "diagnosis": "Three answer-sheet defects and one vocabulary gap. (a) europe_pmc: the only Europe PMC operation, retrieve_negative_publications, is declared optional for this case (OPTIONAL_CAPABILITIES_BY_CASE), and the question does not ask for literature. (b) clinicaltrials_gov: retrieve_trial_terminations reads Open Targets clinical reports with why_stopped and does not query ClinicalTrials.gov. (c) 'safety_evidence' and 'normal_tissue' are not in any operation contract; they are always-true executor flags, and a plan carrying them fails the hard operation rule. (d) The expression_by_tissue ranking is right (the question asks which tissues are high; GTEx median TPM is decided), but the small table cannot express it, and the metric is unregistered, so even a free plan carrying it fails the rules.",
+   "wrong_side": [
+    "answer_sheet",
+    "vocabulary"
+   ],
+   "edits": [
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets"
+     ],
+     "why": "Facts: terminations come from Open Targets clinical reports, not a direct ClinicalTrials.gov query; literature is optional by the case's own rubric. Rule 6."
+    },
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "Rule 8: not carriable; tautological flags that fail operation rules if carried."
+    },
+    {
+     "field": "scored",
+     "new_value": true,
+     "why": "Only after the vocabulary change below is made and the label plan is human-reviewed; until then keep false with the current reason."
+    },
+    {
+     "field": "not_scored_reason",
+     "new_value": null,
+     "why": "Same condition as scored."
+    }
+   ],
+   "vocabulary_change": "retrieve_normal_tissue_expression's attribute role (normal_tissue_expression) gets default_metric expression_by_tissue, and assemble_plan step 3 copies an attribute role's default_metric into that step's ranking (descending). Register expression_by_tissue -> normal_tissue_expression in _METRIC_REQUIREMENTS. The executor adapter already accepts that metric and ranks tissues by median. The label is unchanged.",
+   "holdout_ok": "Fact and definition fixes. Sources: the terminations operation reads Open Targets clinical reports, and the set's own rubric makes literature optional. Filters: names no plan can carry (rule 8). The ranking requirement is kept, as the CHANGELOG decided. Nothing was taken from system output.",
+   "verified": "Ran check with the edits: still missing ranking expression_by_tissue, as expected without the vocabulary change. Simulated the vocabulary change in memory: rubric, operation rules and compile pass. Without the metric registration, the operation rules fail.",
+   "confidence": "medium"
+  },
+  {
+   "case_id": "pdac_withdrawn_terminated_drugs",
+   "diagnosis": "No label is possible. retrieve_trial_status_and_stop_reasons, retrieve_negative_publications, classify_termination_reasons and aggregate_failed_programs have no path role and no chaining contracts. The answer sheet also requires a ranking the question does not ask for ('clinical_stage_and_termination_evidence'; same rule as the v1.1 ranking removals) and two filter names nothing can carry. Neither half defines '撤回': a drug withdrawal (market) is not ClinicalTrials.gov's WITHDRAWN status, which is a trial stopped before enrolment, and no operation reads drug withdrawals.",
+   "wrong_side": [
+    "vocabulary",
+    "answer_sheet",
+    "definitions"
+   ],
+   "edits": [
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "Rule 8: not carriable by any plan; the status and reason conditions belong to the retrieval and classify_termination_reasons."
+    },
+    {
+     "field": "required_ranking",
+     "new_value": [],
+     "why": "Rule 1: the question asks whether records exist, not for an order."
+    },
+    {
+     "field": "scored",
+     "new_value": false,
+     "why": "Interim mark: no label can be written in the current vocabulary, and '撤回' is undefined."
+    },
+    {
+     "field": "not_scored_reason",
+     "new_value": "標準答案未補齊：題目需要的試驗狀態與負面文獻→終止原因分類→依藥物計畫彙整鏈（retrieve_trial_status_and_stop_reasons、retrieve_negative_publications、classify_termination_reasons、aggregate_failed_programs）在 operation table 沒有路徑角色，小表無法表達，所以沒有 expected_slots；「撤回」的定義也未定。補上詞彙與定義、寫好小表並經人工審核後恢復計分。",
+     "why": "States why and what restores scoring."
+    },
+    {
+     "field": "definitions",
+     "new_value": {
+      "withdrawal_termination_rule": {
+       "decided": "待專案負責人確認",
+       "withdrawn": "「撤回」指藥物撤市（ChEMBL withdrawn 標記／drug warning 的撤市紀錄與毒性類別）；ClinicalTrials.gov 的 WITHDRAWN 是收案前撤回的試驗，不等於藥物撤回，只能另列",
+       "terminated": "試驗狀態 TERMINATED 或 SUSPENDED 且有記錄的 why_stopped；計畫層級的終止須有來源明確寫出終止（錯過終點不等於終止）",
+       "reason": "安全性／療效依 why_stopped 原文分類（termination_reason_rules_v1）；沒有記錄原因就標為未記錄，不推定",
+       "scope": "藥物在任何適應症的撤回或終止都算，不限胰臟癌試驗"
+      }
+     },
+     "why": "Proposed definition; the owner must confirm it ('decided' is pending). It separates drug withdrawal from a trial with WITHDRAWN status, and requires an explicit source for program termination (the zolbetuximab GLEAM open item)."
+    },
+    {
+     "field": "expected_slots",
+     "new_value": {
+      "entities": [
+       {
+        "mention": "胰臟癌",
+        "type": "disease"
+       }
+      ],
+      "paths": [
+       {
+        "start": "胰臟癌",
+        "types": [
+         "disease",
+         "target",
+         "drug"
+        ]
+       }
+      ],
+      "analyses": [
+       {
+        "name": "failed_programs"
+       }
+      ]
+     },
+     "why": "Apply only together with the vocabulary change below; then set scored back to true after human review."
+    }
+   ],
+   "vocabulary_change": "(1) aggregate_failed_programs gets an analysis role: subject drug, name failed_programs, aggregation_key group_by_drug_program_and_reason. (2) Contracts: retrieve_trial_status_and_stop_reasons requires_all [target_drug_evidence], provides [trial_status_evidence], default_sources [clinicaltrials_gov]; retrieve_negative_publications requires_all [target_drug_evidence], provides [negative_publication_evidence], default_sources [europe_pmc]; classify_termination_reasons requires_all [trial_status_evidence, negative_publication_evidence], provides [termination_classification], required_safeguards [termination_reason_required, absence_of_results_not_failure]; aggregate_failed_programs requires_all [termination_classification], required_safeguards [separate_fact_interpretation, absence_of_results_not_failure]. (3) If '撤回' is confirmed as market withdrawal, also a drug-withdrawal retrieval (ChEMBL withdrawn flag / drug warnings), which no operation has today.",
+   "holdout_ok": "n/a (development)",
+   "verified": "Ran check on the set as it is: no label, so not run. Simulated vocabulary items 1 and 2 in memory: the proposed label then passes the fixed answer sheet, the operation rules and compile.",
+   "confidence": "medium"
+  }
+ ],
+ "other_problems": [
+  "Operation table: retrieve_clinical_trials, retrieve_interventions, retrieve_trial_status_and_stop_reasons, retrieve_negative_publications and retrieve_mechanisms_and_modalities have empty default_sources, though their adapters read ClinicalTrials.gov, Europe PMC or Open Targets. An assembled plan with them never declares clinicaltrials_gov or europe_pmc (affects pdac_clinical_mechanism_distribution, pdac_withdrawn_terminated_drugs).",
+  "Executor and operation table disagree on filters: the adapters accept safety_evidence, normal_tissue, top_n, tissue and trial_status, but no operation contract lists them, so the operation rules reject any plan that carries them. Answer sheets should not require such names (shp2_fak_safety_expression).",
+  "kinase_drug_coverage_pdac_vs_lung (holdout): the population '胰臟癌相關標的' is undefined. The executor uses the top 10 associated targets per disease (discover_targets_per_disease top_n=10), so the denominator depends on fetch size. PDAC (a narrow node) is also compared with 肺癌 (a broad node) on indirect scores. Needs a definitions entry from the owner; do not change the text.",
+  "pdac_clinical_mechanism_distribution: define_mechanism_denominator is required, but definitions.mechanism_category_rule does not define the population '臨床開發中'. It should state which trial statuses and date, whether approved backbone chemotherapy in combination arms counts, and how placebo or standard-of-care arms are handled.",
+  "cldn182_pdac_evidence_types, compare_kras_cldn182_pdac: the evidence_type values (somatic_mutation, rna_expression, literature, known_drug) in FILTER_VALUES cannot be confirmed against Open Targets 26.09; clinical_precedence is now a datasource. Check the names per release.",
+  "pdac_first_in_class_opportunity: the question does not ask for tractability, but rank_opportunities and retrieve_tractability stay required by the v1.1 decision. Strictly under rule 1 this is over-asking; leave it to the owner.",
+  "pdac_genetic_supported_without_clinical_drug, pdac_first_in_class_opportunity: 'no drug' rests on Open Targets/ChEMBL, which lags; daraxonrasib is absent in 26.09. The answer must carry the source and date bound (no_drug_claim_source_bounded_and_dated).",
+  "allowed_characteristics still list filter_and_rank where no ranking remains (pdac_genetic_supported_without_clinical_drug, pdac_phase2_not_approved, pdac_drug_repurposing). This is not scored, but it is stale.",
+  "kras_variant_drugs: the required entities 'KRAS G12C'/'KRAS G12D' are not written that way in the question; they match only through containment (known, minor).",
+  "The holdout edits proposed here (pdac_phase2_not_approved, kinase_drug_coverage_pdac_vs_lung, shp2_fak_safety_expression) raise label and model scores on holdout questions. Record them in the CHANGELOG with their fact or definition reasons, and state the set version in any results table."
+ ]
+}

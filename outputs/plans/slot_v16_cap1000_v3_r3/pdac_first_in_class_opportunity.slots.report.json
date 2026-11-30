@@ -1,0 +1,561 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "幫我找 first-in-class 的機會：與 PDAC 的遺傳／體細胞突變證據分數 ≥ 0.5、但目前沒有任何藥物作用在上面的標的，並回報可成藥性（tractability）。",
+  "acceptance_case_id": "pdac_first_in_class_opportunity",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 24.982757832854986,
+      "raw_response": "{\"entities\": [{\"mention\": \"PDAC\", \"type\": \"disease\", \"english_name\": \"pancreatic ductal adenocarcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"PDAC\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [{\"name\": \"max_genetic_somatic_score\", \"on_type\": \"target\", \"value\": {\"gte\": 0.5}}], \"ranking\": [{\"on_type\": \"target\", \"metric\": \"association_score\", \"direction\": \"descending\"}], \"checks\": [], \"evidence\": [{\"attribute\": \"tractability\", \"of_type\": \"target\"}], \"analyses\": [{\"name\": \"first_in_class_opportunities\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "PDAC",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic ductal adenocarcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "PDAC",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "max_genetic_somatic_score",
+            "on_type": "target",
+            "value": {
+              "gte": 0.5
+            }
+          }
+        ],
+        "ranking": [
+          {
+            "on_type": "target",
+            "metric": "overall_association_score",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "tractability",
+            "of_type": "target"
+          }
+        ],
+        "analyses": [
+          {
+            "name": "first_in_class_opportunities"
+          }
+        ]
+      },
+      "errors": [],
+      "normalizations": [
+        "ranking: association_score -> overall_association_score"
+      ],
+      "input_tokens": 2500,
+      "output_tokens": 1180,
+      "entity_lookups": [
+        {
+          "mention": "PDAC",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "PDAC"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": null
+        }
+      ],
+      "lookup_seconds": 0.0004719169810414314,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "PDAC",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic ductal adenocarcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "PDAC",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [
+      {
+        "name": "max_genetic_somatic_score",
+        "on_type": "target",
+        "value": {
+          "gte": 0.5
+        }
+      }
+    ],
+    "ranking": [
+      {
+        "on_type": "target",
+        "metric": "overall_association_score",
+        "direction": "descending"
+      }
+    ],
+    "checks": [],
+    "evidence": [
+      {
+        "attribute": "tractability",
+        "of_type": "target"
+      }
+    ],
+    "analyses": [
+      {
+        "name": "first_in_class_opportunities"
+      }
+    ]
+  },
+  "entity_lookups": [
+    {
+      "mention": "PDAC",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "PDAC"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": null
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [
+    "filter_first_in_class_candidates needs genetic_somatic_evidence; added retrieve_genetic_and_somatic_evidence_4 from the table",
+    "filter_first_in_class_candidates needs target_drug_evidence; added retrieve_target_drugs_5 from the table",
+    "rank_opportunities needs first_in_class_candidates; added filter_first_in_class_candidates_6 from the table",
+    "discover_targets_2: direct association scores, because rank_targets_8 ranks or compares them"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "99b0eb55-1627-4889-a2a3-6188ca24ddcc",
+    "original_question": "幫我找 first-in-class 的機會：與 PDAC 的遺傳／體細胞突變證據分數 ≥ 0.5、但目前沒有任何藥物作用在上面的標的，並回報可成藥性（tractability）。",
+    "research_objective": "沿 「PDAC」disease → target 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "PDAC",
+        "entity_id": "MONDO_0005184",
+        "canonical_name": "pancreatic ductal adenocarcinoma",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_1",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「PDAC」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "discover_targets_2",
+        "operation": "discover_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得與疾病相關聯的標的。輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+        "depends_on": [
+          "resolve_disease_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {
+          "association_scope": "direct"
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association",
+          "target_candidates"
+        ],
+        "inputs": {
+          "resolve_disease_1": {
+            "step_id": "resolve_disease_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_tractability_3",
+        "operation": "retrieve_tractability",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得標的的可成藥性（tractability）。輸入已解析 target，取得可成藥性與小分子 tractability 證據；不表示已有藥物或療效。",
+        "depends_on": [
+          "discover_targets_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "tractability_evidence_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation",
+          "tractability_not_efficacy"
+        ],
+        "provides": [
+          "tractability_evidence"
+        ],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_genetic_and_somatic_evidence_4",
+        "operation": "retrieve_genetic_and_somatic_evidence",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得遺傳與體細胞突變證據並保持兩類可區分。",
+        "depends_on": [
+          "discover_targets_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "genetic_somatic_evidence_4"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "genetic_somatic_evidence"
+        ],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_target_drugs_5",
+        "operation": "retrieve_target_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "作用在標的上的已知藥物。輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+        "depends_on": [
+          "discover_targets_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "target_drug_evidence_5"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "target_drug_evidence"
+        ],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "filter_first_in_class_candidates_6",
+        "operation": "filter_first_in_class_candidates",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "有遺傳或體細胞突變證據、但在已查來源沒有任何藥物的標的。依強證據與來源限定的無已知藥物條件篩選候選，不宣稱絕對不存在藥物。",
+        "depends_on": [
+          "retrieve_genetic_and_somatic_evidence_4",
+          "retrieve_target_drugs_5"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "first_in_class_candidates_6"
+        ],
+        "filters": {
+          "max_genetic_somatic_score": {
+            "gte": 0.5
+          }
+        },
+        "ranking": null,
+        "aggregation": {
+          "target_evidence_drug_tractability_join": {
+            "within_steps": [
+              "retrieve_genetic_and_somatic_evidence_4",
+              "retrieve_target_drugs_5"
+            ]
+          }
+        },
+        "safeguards": [
+          "missing_not_negative",
+          "no_drug_claim_source_bounded_and_dated"
+        ],
+        "provides": [
+          "first_in_class_candidates"
+        ],
+        "inputs": {
+          "retrieve_genetic_and_somatic_evidence_4": {
+            "step_id": "retrieve_genetic_and_somatic_evidence_4",
+            "output": "genetic_somatic_evidence_4"
+          },
+          "retrieve_target_drugs_5": {
+            "step_id": "retrieve_target_drugs_5",
+            "output": "target_drug_evidence_5"
+          }
+        }
+      },
+      {
+        "step_id": "rank_opportunities_7",
+        "operation": "rank_opportunities",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "first-in-class 機會：上述標的依證據強度排序，並附 tractability 偏低警訊。依證據強度與明列警訊排序開發機會，不把排名解釋為成功機率。",
+        "depends_on": [
+          "filter_first_in_class_candidates_6",
+          "retrieve_tractability_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "opportunity_ranking_7"
+        ],
+        "filters": {},
+        "ranking": {
+          "primary_metric": "max_genetic_somatic_score",
+          "direction": "descending",
+          "secondary_metrics": []
+        },
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "opportunity_ranking"
+        ],
+        "inputs": {
+          "filter_first_in_class_candidates_6": {
+            "step_id": "filter_first_in_class_candidates_6",
+            "output": "first_in_class_candidates_6"
+          },
+          "retrieve_tractability_3": {
+            "step_id": "retrieve_tractability_3",
+            "output": "tractability_evidence_3"
+          }
+        }
+      },
+      {
+        "step_id": "rank_targets_8",
+        "operation": "rank_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "依 overall_association_score 排序target。對已取得的標的使用固定 ranking schema 排序；不負責擷取或分層證據。",
+        "depends_on": [
+          "discover_targets_2",
+          "retrieve_tractability_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "rank_targets_result_8"
+        ],
+        "filters": {},
+        "ranking": {
+          "primary_metric": "overall_association_score",
+          "direction": "descending",
+          "secondary_metrics": []
+        },
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          },
+          "retrieve_tractability_3": {
+            "step_id": "retrieve_tractability_3",
+            "output": "tractability_evidence_3"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "discover_targets: 輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+      "retrieve_tractability: 輸入已解析 target，取得可成藥性與小分子 tractability 證據；不表示已有藥物或療效。",
+      "retrieve_genetic_and_somatic_evidence: 取得遺傳與體細胞突變證據並保持兩類可區分。",
+      "retrieve_target_drugs: 輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "missing_not_negative",
+      "no_drug_claim_source_bounded_and_dated",
+      "provenance_pagination_truncation",
+      "tractability_not_efficacy"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": [
+        "evidence_directed",
+        "filter_and_rank"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-24T19:42:24.576337Z"
+  },
+  "plan_step_count": 8,
+  "slot_acceptance": {
+    "passed": false,
+    "missing": [],
+    "unexpected": [
+      "evidence tractability target",
+      "ranking target overall_association_score descending"
+    ]
+  },
+  "plan_acceptance": {
+    "case_id": "pdac_first_in_class_opportunity",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "discover_targets",
+      "filter_first_in_class_candidates",
+      "rank_opportunities",
+      "resolve_disease",
+      "retrieve_genetic_and_somatic_evidence",
+      "retrieve_target_drugs",
+      "retrieve_tractability"
+    ],
+    "actual_operations": [
+      "discover_targets",
+      "filter_first_in_class_candidates",
+      "rank_opportunities",
+      "rank_targets",
+      "resolve_disease",
+      "retrieve_genetic_and_somatic_evidence",
+      "retrieve_target_drugs",
+      "retrieve_tractability"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [
+    "slot table does not match the question set labels"
+  ],
+  "total_duration_seconds": 24.98577958252281,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-24T19:42:24.577528Z"
+}

@@ -1,0 +1,632 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "統計 kinase 家族在胰臟癌相關標的中被藥物覆蓋的比例，並與其在肺癌中的覆蓋率比較。",
+  "acceptance_case_id": "kinase_drug_coverage_pdac_vs_lung",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 28.76842062547803,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"肺癌\", \"type\": \"disease\", \"english_name\": \"lung carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"kinase 家族\", \"type\": \"target\", \"english_name\": \"kinase\", \"variants\": [], \"aliases\": [], \"role\": \"context\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"]}, {\"start\": \"肺癌\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [{\"name\": \"cancer_only\", \"on_type\": \"disease\", \"value\": true}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": [{\"name\": \"compare_kinase_drug_coverage\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          },
+          {
+            "mention": "肺癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "lung carcinoma",
+            "role": "named"
+          },
+          {
+            "mention": "kinase 家族",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "kinase",
+            "role": "context"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          },
+          {
+            "start": "肺癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "cancer_only",
+            "on_type": "disease",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": [
+          {
+            "name": "compare_kinase_drug_coverage"
+          }
+        ]
+      },
+      "errors": [
+        "filters: no path reaches 'disease' rows to filter"
+      ],
+      "normalizations": [],
+      "input_tokens": 2392,
+      "output_tokens": 1240,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 22.319605791941285,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"肺癌\", \"type\": \"disease\", \"english_name\": \"lung carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"kinase 家族\", \"type\": \"target\", \"english_name\": \"kinase\", \"variants\": [], \"aliases\": [], \"role\": \"context\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"]}, {\"start\": \"肺癌\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": [{\"name\": \"compare_kinase_drug_coverage\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          },
+          {
+            "mention": "肺癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "lung carcinoma",
+            "role": "named"
+          },
+          {
+            "mention": "kinase 家族",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "kinase",
+            "role": "context"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          },
+          {
+            "start": "肺癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": [
+          {
+            "name": "compare_kinase_drug_coverage"
+          }
+        ]
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2673,
+      "output_tokens": 407,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "胰臟癌"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+        },
+        {
+          "mention": "肺癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "肺癌"
+          ],
+          "entity_id": "MONDO_0008903",
+          "canonical_name": "lung cancer",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": null
+        }
+      ],
+      "lookup_seconds": 0.0004897499457001686,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic carcinoma",
+        "role": "named"
+      },
+      {
+        "mention": "肺癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "lung carcinoma",
+        "role": "named"
+      },
+      {
+        "mention": "kinase 家族",
+        "type": "target",
+        "variants": [],
+        "aliases": [],
+        "english_name": "kinase",
+        "role": "context"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      },
+      {
+        "start": "肺癌",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "analyses": [
+      {
+        "name": "compare_kinase_drug_coverage"
+      }
+    ]
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "胰臟癌"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+    },
+    {
+      "mention": "肺癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "肺癌"
+      ],
+      "entity_id": "MONDO_0008903",
+      "canonical_name": "lung cancer",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": null
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [
+    "define_coverage_denominators needs target_family_classification; added classify_kinase_targets_3 from the table",
+    "define_coverage_denominators needs target_drug_evidence; added retrieve_target_drugs_4 from the table",
+    "calculate_coverage_rates needs coverage_definition; added define_coverage_denominators_5 from the table",
+    "compare_disease_rates needs coverage_rates; added calculate_coverage_rates_6 from the table",
+    "胰臟癌: 胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "c0b1a617-5157-4a49-af4d-d97925b82870",
+    "original_question": "統計 kinase 家族在胰臟癌相關標的中被藥物覆蓋的比例，並與其在肺癌中的覆蓋率比較。",
+    "research_objective": "沿 「胰臟癌」disease → target、「肺癌」disease → target 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005184",
+        "canonical_name": "pancreatic ductal adenocarcinoma",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "disease_2",
+        "entity_type": "disease",
+        "mention": "肺癌",
+        "entity_id": "MONDO_0008903",
+        "canonical_name": "lung cancer",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "target_1",
+        "entity_type": "target",
+        "mention": "kinase 家族",
+        "entity_id": null,
+        "canonical_name": null,
+        "resolution_status": "unresolved"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_diseases_1",
+        "operation": "resolve_diseases",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "分別解析「胰臟癌」「肺癌」。分別解析多個疾病 mention，不合併不同疾病範圍。 範圍：胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1",
+          "disease_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "discover_targets_per_disease_2",
+        "operation": "discover_targets_per_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得每個疾病各自的相關聯標的，分開保留。對多個已解析疾病分別取得 associated targets，保留各疾病獨立結果。",
+        "depends_on": [
+          "resolve_diseases_1"
+        ],
+        "entity_refs": [
+          "disease_1",
+          "disease_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association",
+          "target_candidates"
+        ],
+        "inputs": {
+          "resolve_diseases_1": {
+            "step_id": "resolve_diseases_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "classify_kinase_targets_3",
+        "operation": "classify_kinase_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "將已解析標的依家族註記判定為 kinase 或非 kinase。",
+        "depends_on": [
+          "discover_targets_per_disease_2"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "target_family_classification_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "target_family_classification",
+          "target_candidates"
+        ],
+        "inputs": {
+          "discover_targets_per_disease_2": {
+            "step_id": "discover_targets_per_disease_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_target_drugs_4",
+        "operation": "retrieve_target_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "作用在標的上的已知藥物。輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+        "depends_on": [
+          "classify_kinase_targets_3"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "target_drug_evidence_4"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "target_drug_evidence"
+        ],
+        "inputs": {
+          "classify_kinase_targets_3": {
+            "step_id": "classify_kinase_targets_3",
+            "output": "target_family_classification_3"
+          }
+        }
+      },
+      {
+        "step_id": "define_coverage_denominators_5",
+        "operation": "define_coverage_denominators",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "覆蓋率的分子與分母：家族內的相關標的，以及其中有藥物紀錄者。在計算覆蓋率前明確定義符合資格的總體、分子與分母。",
+        "depends_on": [
+          "classify_kinase_targets_3",
+          "retrieve_target_drugs_4"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "coverage_definition_5"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "coverage_numerator_denominator": {
+            "within_steps": [
+              "classify_kinase_targets_3",
+              "retrieve_target_drugs_4"
+            ]
+          }
+        },
+        "safeguards": [
+          "define_drug_coverage",
+          "same_comparison_denominator"
+        ],
+        "provides": [
+          "coverage_definition"
+        ],
+        "inputs": {
+          "classify_kinase_targets_3": {
+            "step_id": "classify_kinase_targets_3",
+            "output": "target_family_classification_3"
+          },
+          "retrieve_target_drugs_4": {
+            "step_id": "retrieve_target_drugs_4",
+            "output": "target_drug_evidence_4"
+          }
+        }
+      },
+      {
+        "step_id": "calculate_coverage_rates_6",
+        "operation": "calculate_coverage_rates",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "使用已定義的分子與分母計算覆蓋率，不自行改變分母。",
+        "depends_on": [
+          "define_coverage_denominators_5"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "coverage_rates_6"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "coverage_rates"
+        ],
+        "inputs": {
+          "define_coverage_denominators_5": {
+            "step_id": "define_coverage_denominators_5",
+            "output": "coverage_definition_5"
+          }
+        }
+      },
+      {
+        "step_id": "compare_disease_rates_7",
+        "operation": "compare_disease_rates",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "幾個疾病的相關標的中，kinase 家族被藥物覆蓋的比例並列比較。比較各疾病已計算的比率，必須使用一致分母定義。",
+        "depends_on": [
+          "calculate_coverage_rates_6"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "disease_rate_comparison_7"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "compare_disease_rates": {
+            "within_steps": [
+              "calculate_coverage_rates_6"
+            ]
+          }
+        },
+        "safeguards": [
+          "same_comparison_denominator"
+        ],
+        "provides": [
+          "disease_rate_comparison"
+        ],
+        "inputs": {
+          "calculate_coverage_rates_6": {
+            "step_id": "calculate_coverage_rates_6",
+            "output": "coverage_rates_6"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "discover_targets_per_disease: 對多個已解析疾病分別取得 associated targets，保留各疾病獨立結果。",
+      "retrieve_target_drugs: 輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "define_drug_coverage",
+      "missing_not_negative",
+      "provenance_pagination_truncation",
+      "same_comparison_denominator"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": []
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-24T18:37:15.631120Z"
+  },
+  "plan_step_count": 7,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "kinase_drug_coverage_pdac_vs_lung",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "calculate_coverage_rates",
+      "classify_kinase_targets",
+      "compare_disease_rates",
+      "define_coverage_denominators",
+      "discover_targets_per_disease",
+      "resolve_diseases",
+      "retrieve_target_drugs"
+    ],
+    "actual_operations": [
+      "calculate_coverage_rates",
+      "classify_kinase_targets",
+      "compare_disease_rates",
+      "define_coverage_denominators",
+      "discover_targets_per_disease",
+      "resolve_diseases",
+      "retrieve_target_drugs"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 51.09244633279741,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-24T18:37:15.631898Z"
+}

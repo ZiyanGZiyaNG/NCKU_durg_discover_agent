@@ -1,0 +1,274 @@
+[
+ {
+  "step_id": "resolve_target_variants_1",
+  "operation": "resolve_target_variants",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "target_1": {
+    "id": "ENSG00000133703",
+    "name": "KRas proto-oncogene, GTPase",
+    "symbol": "KRAS",
+    "entity_type": "target",
+    "mention": "KRAS G12C",
+    "variant": "G12C",
+    "variant_as_written": "G12C",
+    "variant_evidence_scope": "gene_level_only"
+   },
+   "target_2": {
+    "id": "ENSG00000133703",
+    "name": "KRas proto-oncogene, GTPase",
+    "symbol": "KRAS",
+    "entity_type": "target",
+    "mention": "KRAS G12D",
+    "variant": "G12D",
+    "variant_as_written": "G12D",
+    "variant_evidence_scope": "gene_level_only"
+   }
+  },
+  "provides": [
+   "resolved_target",
+   "resolved_target_variants"
+  ],
+  "total_count": 2,
+  "fetched_count": 2,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.8879552902653813
+ },
+ {
+  "step_id": "retrieve_target_drugs_2",
+  "operation": "retrieve_target_drugs",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "by_target": {
+    "ENSG00000133703": {
+     "ensembl_id": "ENSG00000133703",
+     "efo_id": "",
+     "total_drug_count": 3,
+     "fetched_drug_count": 3,
+     "drugs": [
+      {
+       "drug_id": "CHEMBL4535757",
+       "drug_name": "SOTORASIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "APPROVAL",
+       "drug_max_clinical_stage": "APPROVAL",
+       "mechanisms_of_action": [
+        "GTPase KRas inhibitor"
+       ],
+       "disease_indications": [
+        "non-small cell lung carcinoma",
+        "neoplasm",
+        "colorectal cancer",
+        "lung cancer",
+        "non-small cell squamous lung carcinoma",
+        "breast cancer",
+        "pancreatic neoplasm",
+        "endometrial cancer",
+        "malignant pancreatic neoplasm",
+        "ovarian cancer",
+        "biliary tract cancer",
+        "colorectal adenocarcinoma",
+        "cancer",
+        "exocrine pancreatic carcinoma",
+        "neoplasm of thorax",
+        "brain neoplasm",
+        "pancreatic adenocarcinoma"
+       ],
+       "exact_disease_match": false
+      },
+      {
+       "drug_id": "CHEMBL4594350",
+       "drug_name": "ADAGRASIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "APPROVAL",
+       "drug_max_clinical_stage": "APPROVAL",
+       "mechanisms_of_action": [
+        "GTPase KRas inhibitor"
+       ],
+       "disease_indications": [
+        "non-small cell lung carcinoma",
+        "neoplasm",
+        "colorectal cancer",
+        "breast cancer",
+        "lung cancer",
+        "pancreatic ductal adenocarcinoma",
+        "biliary tract cancer",
+        "pancreatic neoplasm",
+        "malignant pancreatic neoplasm",
+        "cancer"
+       ],
+       "exact_disease_match": false
+      },
+      {
+       "drug_id": "CHEMBL23293",
+       "drug_name": "SALIRASIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2",
+       "drug_max_clinical_stage": "PHASE_2",
+       "mechanisms_of_action": [
+        "RAS inhibitor"
+       ],
+       "disease_indications": [
+        "lung cancer",
+        "non-small cell lung carcinoma",
+        "pancreatic neoplasm",
+        "malignant pancreatic neoplasm"
+       ],
+       "exact_disease_match": false
+      }
+     ]
+    }
+   },
+   "failed_targets": {},
+   "variant_context": {
+    "requested_variants": [
+     {
+      "target_id": "ENSG00000133703",
+      "target_symbol": "KRAS",
+      "variant": "G12C"
+     },
+     {
+      "target_id": "ENSG00000133703",
+      "target_symbol": "KRAS",
+      "variant": "G12D"
+     }
+    ],
+    "evidence_scope": "gene_level_only",
+    "statement": "Open Targets holds drug and mechanism records per target, not per variant. These results describe the target as a whole and do not show that a drug acts on the named variant."
+   }
+  },
+  "provides": [
+   "target_drug_evidence"
+  ],
+  "total_count": 3,
+  "fetched_count": 3,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.9189645843580365
+ },
+ {
+  "step_id": "retrieve_mechanisms_3",
+  "operation": "retrieve_mechanisms",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "by_drug": {
+    "CHEMBL4535757": {
+     "drug_id": "CHEMBL4535757",
+     "drug_name": "SOTORASIB",
+     "drug_type": "Small molecule",
+     "mechanism_count": 1,
+     "mechanisms": [
+      {
+       "action_type": "INHIBITOR",
+       "mechanism_of_action": "GTPase KRas inhibitor",
+       "target_ids": [
+        "ENSG00000133703"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "target_id": "ENSG00000133703",
+       "target_symbol": "KRAS",
+       "target_name": "KRas proto-oncogene, GTPase"
+      }
+     ],
+     "limitations": [
+      "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+     ]
+    },
+    "CHEMBL4594350": {
+     "drug_id": "CHEMBL4594350",
+     "drug_name": "ADAGRASIB",
+     "drug_type": "Small molecule",
+     "mechanism_count": 1,
+     "mechanisms": [
+      {
+       "action_type": "INHIBITOR",
+       "mechanism_of_action": "GTPase KRas inhibitor",
+       "target_ids": [
+        "ENSG00000133703"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "target_id": "ENSG00000133703",
+       "target_symbol": "KRAS",
+       "target_name": "KRas proto-oncogene, GTPase"
+      }
+     ],
+     "limitations": [
+      "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+     ]
+    },
+    "CHEMBL23293": {
+     "drug_id": "CHEMBL23293",
+     "drug_name": "SALIRASIB",
+     "drug_type": "Small molecule",
+     "mechanism_count": 1,
+     "mechanisms": [
+      {
+       "action_type": "INHIBITOR",
+       "mechanism_of_action": "RAS inhibitor",
+       "target_ids": [
+        "ENSG00000174775",
+        "ENSG00000213281",
+        "ENSG00000133703"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "target_id": "ENSG00000174775",
+       "target_symbol": "HRAS",
+       "target_name": "HRas proto-oncogene, GTPase"
+      },
+      {
+       "target_id": "ENSG00000213281",
+       "target_symbol": "NRAS",
+       "target_name": "NRAS proto-oncogene, GTPase"
+      },
+      {
+       "target_id": "ENSG00000133703",
+       "target_symbol": "KRAS",
+       "target_name": "KRas proto-oncogene, GTPase"
+      }
+     ],
+     "limitations": [
+      "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+     ]
+    }
+   },
+   "failed_drugs": {},
+   "variant_context": {
+    "requested_variants": [
+     {
+      "target_id": "ENSG00000133703",
+      "target_symbol": "KRAS",
+      "variant": "G12C"
+     },
+     {
+      "target_id": "ENSG00000133703",
+      "target_symbol": "KRAS",
+      "variant": "G12D"
+     }
+    ],
+    "evidence_scope": "gene_level_only",
+    "statement": "Open Targets holds drug and mechanism records per target, not per variant. These results describe the target as a whole and do not show that a drug acts on the named variant."
+   }
+  },
+  "provides": [
+   "mechanism_evidence"
+  ],
+  "total_count": 3,
+  "fetched_count": 3,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 1.4661468341946602
+ }
+]

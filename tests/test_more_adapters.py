@@ -162,7 +162,7 @@ def _discover_stub(failing=()):
         CRC["id"]: _by_disease_board()["disease_target_association"]["by_disease"][CRC["id"]],
     }
 
-    def fake(disease_name, top_n=10, disease_id=None):
+    def fake(disease_name, top_n=10, disease_id=None, indirect=True):
         if disease_id in failing:
             raise OpenTargetsError("timeout")
         return found[disease_id]
@@ -219,7 +219,7 @@ def test_single_disease_keeps_the_old_payload_shape(monkeypatch):
 def test_top_n_filter_is_passed_through(monkeypatch):
     seen = {}
 
-    def fake(disease_name, top_n=10, disease_id=None):
+    def fake(disease_name, top_n=10, disease_id=None, indirect=True):
         seen["top_n"] = top_n
         return _found(PDAC, [_row("T1", "KRAS", 1, 0.9)])
 
@@ -368,6 +368,62 @@ def test_ranking_spec_can_override_the_default():
     )
     ranked = result.payload["by_pair"][f"{PDAC['id']}|T1"]
     assert [row["datasource_id"] for row in ranked] == ["somatic_mutation", "literature"]
+
+
+def _kras_pdac_scores():
+    # Live Open Targets 26.09 datasource scores for KRAS-PDAC (2026-11-24).
+    raw = {"europepmc": 0.996, "cancer_gene_census": 0.811, "clinical_precedence": 0.091, "eva": 0.0}
+    rows = [
+        {"disease_id": "MONDO_0005184", "target_id": "ENSG00000133703",
+         "datasource_id": name, "score": score}
+        for name, score in raw.items()
+    ]
+    return {"datasource_scores": {"rows": rows, "pair_count": 1, "limitations": []}}
+
+
+def test_the_largest_contribution_is_weighted_not_raw():
+    # europepmc has the highest raw score (0.996) but weighs 0.2 in the
+    # association score, so cancer_gene_census contributes most (0.811).
+    result = ADAPTERS["rank_datasource_contributions"].run(
+        _ctx(
+            "rank_datasource_contributions",
+            board=_kras_pdac_scores(),
+            ranking={"primary_metric": "datasource_score", "direction": "descending",
+                     "secondary_metrics": []},
+        )
+    )
+    assert result.status == "success", result.error
+    ranked = result.payload["by_pair"]["MONDO_0005184|ENSG00000133703"]
+    assert [row["datasource_id"] for row in ranked] == [
+        "cancer_gene_census", "europepmc", "clinical_precedence", "eva"
+    ]
+    europepmc = ranked[1]
+    assert europepmc["score"] == 0.996 and europepmc["weight"] == 0.2
+    assert abs(europepmc["weighted_contribution"] - 0.1992) < 1e-9
+    assert result.payload["ranking_spec"]["ranked_by"] == "weighted_contribution"
+
+
+def test_datasource_weights_reproduce_the_association_score():
+    import math
+    from query_opentargets import datasource_weight
+
+    raw = {"europepmc": 0.996, "cancer_gene_census": 0.811, "clinical_precedence": 0.091, "eva": 0.0}
+    terms = sorted((score * datasource_weight(name) for name, score in raw.items()), reverse=True)
+    harmonic = sum(term / i ** 2 for i, term in enumerate(terms, 1)) / (math.pi ** 2 / 6)
+    assert round(harmonic, 3) == 0.529  # Open Targets indirect score for KRAS-PDAC
+    assert datasource_weight("impc") == 0.2 and datasource_weight("cancer_biomarkers") == 0.5
+
+
+def test_ranking_datasources_by_another_metric_is_refused():
+    result = ADAPTERS["rank_datasource_contributions"].run(
+        _ctx(
+            "rank_datasource_contributions",
+            board=_kras_pdac_scores(),
+            ranking={"primary_metric": "overall_association_score", "direction": "descending",
+                     "secondary_metrics": []},
+        )
+    )
+    assert result.status == "error"
 
 
 # ---------- intersection and comparison ----------
@@ -934,7 +990,7 @@ def _target_diseases(target, rows, total=None):
 
 
 def _fake_associated_diseases(found, failing=()):
-    def fake(ensembl_id, top_n=10):
+    def fake(ensembl_id, top_n=10, indirect=False):
         if ensembl_id in failing:
             raise OpenTargetsError("timeout")
         return found[ensembl_id]
@@ -1446,9 +1502,12 @@ def test_datasource_evidence_groups_datasources_by_datatype(monkeypatch):
     kras, tp53 = result.payload["pairs"]
     by_type = {e["datatype_id"]: e for e in kras["datatypes"]}
     assert by_type["somatic_mutation"]["datatype_score"] == 0.9
-    assert by_type["somatic_mutation"]["datasources"] == [
-        {"datasource_id": "cancer_gene_census", "score": 0.9}
-    ]
+    [census] = by_type["somatic_mutation"]["datasources"]
+    assert census["datasource_id"] == "cancer_gene_census" and census["score"] == 0.9
+    assert census["weight"] == 1.0 and census["contribution"] > 0
+    # The types' shares add up to the pair's harmonic sum.
+    shares = [e["weighted_contribution"] or 0 for e in kras["datatypes"]]
+    assert all(share >= 0 for share in shares)
     tp53_types = {e["datatype_id"]: e for e in tp53["datatypes"]}
     assert tp53_types["unknown"]["datatype_score"] is None
     assert any("mystery_source" in text for text in result.payload["limitations"])
@@ -1502,9 +1561,18 @@ def test_datasource_evidence_reports_a_failed_lookup(monkeypatch):
     assert result.status == "error" and "metadata down" in result.error
 
 
-def _typed_board():
-    def entry(name, score):
-        return {"datatype_id": name, "datatype_score": score, "datasources": []}
+def _typed_board(shares=True):
+    # weighted_contribution: the type's share of the association score.
+    contribution = {
+        ("KRAS", "literature"): 0.05, ("KRAS", "somatic_mutation"): 0.5,
+        ("TP53", "literature"): 0.1, ("TP53", "somatic_mutation"): 0.1,
+        ("TP53", "clinical"): 0.3,
+    }
+
+    def entry(name, score, symbol="KRAS"):
+        share = contribution.get((symbol, name)) if shares else None
+        return {"datatype_id": name, "datatype_score": score,
+                "weighted_contribution": share, "datasources": []}
 
     return {
         "evidence_by_type": {
@@ -1524,9 +1592,9 @@ def _typed_board():
                     "target_id": TP53["id"],
                     "target_symbol": "TP53",
                     "datatypes": [
-                        entry("literature", 0.4),
-                        entry("somatic_mutation", 0.4),
-                        entry("clinical", 0.7),
+                        entry("literature", 0.4, "TP53"),
+                        entry("somatic_mutation", 0.4, "TP53"),
+                        entry("clinical", 0.7, "TP53"),
                     ],
                 },
             ]
@@ -1553,6 +1621,38 @@ def test_evidence_types_are_ranked_per_pair_with_missing_last_and_ties_flagged()
     assert tp53["top_evidence_type"] == "clinical"
     assert tp53["evidence_types"][1]["datatype_score"] == tp53["evidence_types"][2]["datatype_score"]
     OUTPUT_MODELS["compare_evidence_types"].model_validate(result.payload)
+
+
+def test_evidence_types_rank_by_share_not_by_datatype_score():
+    # KRAS-PDAC live (26.09): literature has the higher datatype score, but
+    # europepmc weighs 0.2, so somatic mutation carries more of the score.
+    board = _typed_board()
+    kras = board["evidence_by_type"]["pairs"][0]
+    for e in kras["datatypes"]:
+        if e["datatype_id"] == "literature":
+            e["datatype_score"], e["weighted_contribution"] = 0.996, 0.0303
+        if e["datatype_id"] == "somatic_mutation":
+            e["datatype_score"], e["weighted_contribution"] = 0.811, 0.4930
+    result = ADAPTERS["compare_evidence_types"].run(
+        _ctx("compare_evidence_types", board=board, ranking=_TYPE_RANKING)
+    )
+    ranked = result.payload["pairs"][0]
+    assert ranked["ranked_by"] == "weighted_contribution"
+    assert ranked["top_evidence_type"] == "somatic_mutation"
+    raw = ADAPTERS["compare_evidence_types"].run(
+        _ctx("compare_evidence_types", board=board,
+             ranking={**_TYPE_RANKING, "primary_metric": "datatype_score"})
+    )
+    assert raw.payload["pairs"][0]["top_evidence_type"] == "literature"
+
+
+def test_evidence_types_fall_back_to_datatype_score_without_shares():
+    result = ADAPTERS["compare_evidence_types"].run(
+        _ctx("compare_evidence_types", board=_typed_board(shares=False), ranking=_TYPE_RANKING)
+    )
+    kras = result.payload["pairs"][0]
+    assert kras["ranked_by"] == "datatype_score"
+    assert kras["top_evidence_type"] == "somatic_mutation"
 
 
 def test_evidence_type_ranking_refuses_other_metrics_and_needs_input():
@@ -1721,7 +1821,7 @@ _ASSOC_ROWS = [
 
 
 def _stub_assoc(monkeypatch, failing=()):
-    def fake(target_id, top_n=10):
+    def fake(target_id, top_n=10, indirect=False):
         if target_id in failing:
             raise OpenTargetsError("down")
         return {
@@ -2238,7 +2338,9 @@ def test_variant_context_follows_the_drugs_and_mechanisms(monkeypatch):
         _ctx("retrieve_target_drugs", board={"resolved_target": resolved})
     )
     context = drugs.payload["variant_context"]
-    assert context["evidence_scope"] == "gene_level_only"
+    # Drug variant groups come from ChEMBL mechanisms (stubbed: none recorded).
+    assert context["evidence_scope"] == "drug_mechanism_variant_from_chembl"
+    assert [d["drug_id"] for d in context["variant_groups"]["unannotated"]] == ["CHEMBL1"]
     assert [v["variant"] for v in context["requested_variants"]] == ["G12C", "G12D"]
     assert len(drugs.payload["by_target"]) == 1
 
@@ -2264,7 +2366,8 @@ def test_variant_context_follows_the_drugs_and_mechanisms(monkeypatch):
     mechanisms = ADAPTERS["retrieve_mechanisms"].run(
         _ctx("retrieve_mechanisms", board={"target_drug_evidence": drugs.payload})
     )
-    assert mechanisms.payload["variant_context"]["evidence_scope"] == "gene_level_only"
+    # The mechanism step carries the drug step's variant context forward.
+    assert mechanisms.payload["variant_context"]["evidence_scope"] == "drug_mechanism_variant_from_chembl"
 
 
 def test_plain_targets_get_no_variant_context(monkeypatch):
@@ -2626,3 +2729,129 @@ def test_integration_carries_failures_and_needs_some_input(monkeypatch):
     assert ADAPTERS["integrate_safety_and_expression"].run(
         _ctx("integrate_safety_and_expression", board={})
     ).status == "error"
+
+
+def test_a_tumour_suppressor_like_target_is_not_a_first_in_class_opportunity():
+    # Decision of 2026-11-22: a loss of function that raises risk means
+    # inhibiting the target goes the wrong way, so "no drug" is no opportunity.
+    board = _first_in_class_board()
+    for row in board["genetic_somatic_evidence"]["targets"]:
+        row["direction_of_effect"] = {"T6": "inhibition_inconsistent"}.get(row["target_id"], "unknown")
+    result = ADAPTERS["filter_first_in_class_candidates"].run(
+        _ctx("filter_first_in_class_candidates", board=board, filters=_STRONG)
+    )
+    assert [t["target_id"] for t in result.payload["targets"]] == ["T1"]
+    assert result.payload["not_an_inhibition_opportunity_ids"] == ["T6"]
+    OUTPUT_MODELS["filter_first_in_class_candidates"].model_validate(result.payload)
+
+
+def test_genetic_evidence_carries_germline_scope_and_direction(monkeypatch):
+    _fake_datatype_scores(monkeypatch, {
+        "T1": {"datatype_scores": [{"datatype_id": "somatic_mutation", "score": 0.8}]},
+        "T2": {"datatype_scores": [{"datatype_id": "genetic_association", "score": 0.5}]},
+    })
+    monkeypatch.setattr(more, "get_evidence_directions", lambda efo_id, ids: {
+        "disease_id": efo_id, "fetched_rows": 3, "total_rows": 3,
+        "by_target": {
+            "T1": {"germline": {}, "somatic": {"GoF/risk": 3}},
+            "T2": {"germline": {"LoF/risk": 1}, "somatic": {"LoF/risk": 2}},
+        },
+    })
+    board = {"resolved_disease": {"d": PDAC}, "target_candidates": {
+        "targets": [{"target_id": t, "target_symbol": t, "target_name": t} for t in ("T1", "T2", "T3")]}}
+    result = ADAPTERS["retrieve_genetic_and_somatic_evidence"].run(
+        _ctx("retrieve_genetic_and_somatic_evidence", board=board)
+    )
+    rows = {r["target_id"]: r for r in result.payload["targets"]}
+    assert rows["T1"]["direction_of_effect"] == "inhibition_consistent"
+    assert rows["T2"]["direction_of_effect"] == "inhibition_inconsistent"
+    assert rows["T3"]["direction_of_effect"] == "unknown"
+    assert "gwas_credible_sets" in result.payload["germline_datasources"]
+    assert "cancer_gene_census" in result.payload["somatic_datasources"]
+    assert any("germline" in note for note in result.payload["limitations"])
+
+
+def test_direction_summary():
+    from execution.analysis import direction_of_effect
+
+    assert direction_of_effect({"germline": {"GoF/risk": 1}, "somatic": {"LoF/risk": 1}}) == "mixed"
+    assert direction_of_effect({"germline": {"LoF/protect": 2}, "somatic": {}}) == "inhibition_consistent"
+    assert direction_of_effect({"germline": {"unrecorded/risk": 4}, "somatic": {}}) == "unknown"
+
+
+def test_variant_drugs_fall_into_three_groups(monkeypatch):
+    # Decision of 2026-11-23: variant-specific, source-confirmed multi-variant
+    # or pan-RAS, and unannotated (unknown, not assumed pan-RAS).
+    import requests
+
+    import execution.adapters as adapters_module
+
+    _stub_gene_resolution(monkeypatch)
+    resolved = ADAPTERS["resolve_target_variants"].run(
+        _ctx("resolve_target_variants", entities=_variant_entities("KRAS G12C", "KRAS G12D"))
+    ).payload
+
+    def drug(drug_id, name):
+        return {"drug_id": drug_id, "drug_name": name, "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL", "mechanisms_of_action": [],
+                "disease_indications": [], "exact_disease_match": False}
+
+    monkeypatch.setattr(adapters_module, "get_target_drug_evidence_by_ids", lambda e, d: {
+        "ensembl_id": e, "efo_id": d, "total_drug_count": 3, "fetched_drug_count": 3,
+        "drugs": [drug("SOTO", "SOTORASIB"), drug("SALI", "SALIRASIB"), drug("PLAIN", "PLAIN")],
+    })
+    kras = {"accessions": ["P01116"], "target_type": "SINGLE PROTEIN"}
+    monkeypatch.setattr(adapters_module, "get_mechanism_variants", lambda ids: {
+        "SOTO": [{"mutation": "G12C", **kras}],
+        "SALI": [{"mutation": None, "accessions": ["P01112", "P01111", "P01116"], "target_type": "PROTEIN FAMILY"}],
+        "PLAIN": [{"mutation": None, **kras}],
+    })
+    result = ADAPTERS["retrieve_target_drugs"].run(
+        _ctx("retrieve_target_drugs", board={"resolved_target": resolved})
+    )
+    groups = result.payload["variant_context"]["variant_groups"]
+    assert [d["drug_name"] for d in groups["variant_specific"]] == ["SOTORASIB"]
+    assert groups["variant_specific"][0]["matches_requested"] == ["G12C"]
+    assert [d["drug_name"] for d in groups["multi_variant_or_pan_ras"]] == ["SALIRASIB"]
+    assert groups["multi_variant_or_pan_ras"][0]["ras_proteins"] == ["HRAS", "KRAS", "NRAS"]
+    assert [d["drug_name"] for d in groups["unannotated"]] == ["PLAIN"]
+
+    def down(ids):
+        raise requests.ConnectionError("chembl down")
+
+    monkeypatch.setattr(adapters_module, "get_mechanism_variants", down)
+    failed = ADAPTERS["retrieve_target_drugs"].run(
+        _ctx("retrieve_target_drugs", board={"resolved_target": resolved})
+    )
+    context = failed.payload["variant_context"]
+    assert context["variant_groups"] is None and "chembl down" in context["variant_error"]
+    assert context["evidence_scope"] == "gene_level_only"
+
+
+def test_comparison_uses_the_narrowest_evidence_type_filter():
+    # CLDN18.2 plan: retrieve_evidence_by_type carries every type, while
+    # retrieve_datasource_evidence is filtered to the three types named.
+    wide = _typed_board()["evidence_by_type"]
+    wide = {**wide, "evidence_type_filter": ["clinical", "literature", "rna_expression", "somatic_mutation"]}
+    narrow = {**_typed_board()["evidence_by_type"], "evidence_type_filter": ["literature"]}
+    narrow["pairs"] = [
+        {**pair, "datatypes": [e for e in pair["datatypes"] if e["datatype_id"] == "literature"]}
+        for pair in narrow["pairs"]
+    ]
+    result = ADAPTERS["compare_evidence_types"].run(
+        _ctx("compare_evidence_types",
+             board={"evidence_by_type": wide, "datasource_evidence": narrow},
+             ranking=_TYPE_RANKING)
+    )
+    kras = result.payload["pairs"][0]
+    assert [e["datatype_id"] for e in kras["evidence_types"]] == ["literature"]
+
+
+def test_datasource_types_fall_back_to_the_checked_2609_mapping(monkeypatch):
+    import query_opentargets as qot
+
+    monkeypatch.setattr(qot, "_graphql", lambda query, variables: {"associationDatasources": []})
+    types = qot.get_association_datasource_types()
+    assert types["europepmc"] == "literature"
+    assert types["cancer_biomarkers"] == "affected_pathway"
+    assert "cancer_biomarkers" not in qot.SOMATIC_DATASOURCES

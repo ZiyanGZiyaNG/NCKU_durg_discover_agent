@@ -1,0 +1,667 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "比較 KRAS 和 CLDN18.2 在胰臟癌上的證據概況——一個是驅動突變、一個是表面抗原，證據類型分布有何不同？",
+  "acceptance_case_id": "compare_kras_cldn182_pdac",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 9.413794750347733,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [], \"aliases\": [\"CLDN18\"], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"], \"end\": \"KRAS\"}, {\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"], \"end\": \"CLDN18.2\"}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"evidence_by_type\", \"of_type\": \"association\"}], \"analyses\": [{\"name\": \"compare_targets\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          },
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          },
+          {
+            "mention": "CLDN18.2",
+            "type": "target",
+            "variants": [],
+            "aliases": [
+              "CLDN18"
+            ],
+            "english_name": "CLDN18",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": "KRAS"
+          },
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": "CLDN18.2"
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "evidence_by_type",
+            "of_type": "association"
+          }
+        ],
+        "analyses": [
+          {
+            "name": "compare_targets"
+          }
+        ]
+      },
+      "errors": [
+        "paths: no operation reads the edge disease -> target",
+        "paths: no operation reads the edge disease -> target"
+      ],
+      "normalizations": [],
+      "input_tokens": 2487,
+      "output_tokens": 1256,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 10.94202695786953,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [], \"aliases\": [\"CLDN18\"], \"role\": \"named\"}], \"paths\": [], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"evidence_by_type\", \"of_type\": \"association\"}], \"analyses\": [{\"name\": \"compare_targets\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          },
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          },
+          {
+            "mention": "CLDN18.2",
+            "type": "target",
+            "variants": [],
+            "aliases": [
+              "CLDN18"
+            ],
+            "english_name": "CLDN18",
+            "role": "named"
+          }
+        ],
+        "paths": [],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "evidence_by_type",
+            "of_type": "association"
+          }
+        ],
+        "analyses": [
+          {
+            "name": "compare_targets"
+          }
+        ]
+      },
+      "errors": [
+        "evidence: no path or named entity yields 'association' rows",
+        "entities: '胰臟癌' is not used by any path or check",
+        "entities: 'KRAS' is not used by any path or check",
+        "entities: 'CLDN18.2' is not used by any path or check"
+      ],
+      "normalizations": [],
+      "input_tokens": 2794,
+      "output_tokens": 1195,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 3,
+      "duration_seconds": 7.751532041467726,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [], \"aliases\": [\"CLDN18\"], \"role\": \"named\"}], \"paths\": [{\"start\": \"KRAS\", \"types\": [\"target\", \"disease\"], \"end\": \"胰臟癌\"}, {\"start\": \"CLDN18.2\", \"types\": [\"target\", \"disease\"], \"end\": \"胰臟癌\"}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": [{\"name\": \"compare_targets\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          },
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          },
+          {
+            "mention": "CLDN18.2",
+            "type": "target",
+            "variants": [],
+            "aliases": [
+              "CLDN18"
+            ],
+            "english_name": "CLDN18",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "KRAS",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": "胰臟癌"
+          },
+          {
+            "start": "CLDN18.2",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": "胰臟癌"
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": [
+          {
+            "name": "compare_targets"
+          }
+        ]
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2780,
+      "output_tokens": 1238,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "pancreatic carcinoma"
+          ],
+          "entity_id": "MONDO_0005192",
+          "canonical_name": "exocrine pancreatic carcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "synonym"
+        },
+        {
+          "mention": "KRAS",
+          "entity_type": "target",
+          "status": "verified",
+          "tried": [
+            "KRAS"
+          ],
+          "entity_id": "ENSG00000133703",
+          "canonical_name": "KRAS",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "name"
+        },
+        {
+          "mention": "CLDN18.2",
+          "entity_type": "target",
+          "status": "verified",
+          "tried": [
+            "CLDN18"
+          ],
+          "entity_id": "ENSG00000066405",
+          "canonical_name": "CLDN18",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "name"
+        }
+      ],
+      "lookup_seconds": 0.9212439991533756,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic carcinoma",
+        "role": "named"
+      },
+      {
+        "mention": "KRAS",
+        "type": "target",
+        "variants": [],
+        "aliases": [],
+        "english_name": "KRAS",
+        "role": "named"
+      },
+      {
+        "mention": "CLDN18.2",
+        "type": "target",
+        "variants": [],
+        "aliases": [
+          "CLDN18"
+        ],
+        "english_name": "CLDN18",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "KRAS",
+        "types": [
+          "target",
+          "disease"
+        ],
+        "via": [],
+        "end": "胰臟癌"
+      },
+      {
+        "start": "CLDN18.2",
+        "types": [
+          "target",
+          "disease"
+        ],
+        "via": [],
+        "end": "胰臟癌"
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "analyses": [
+      {
+        "name": "compare_targets"
+      }
+    ]
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "pancreatic carcinoma"
+      ],
+      "entity_id": "MONDO_0005192",
+      "canonical_name": "exocrine pancreatic carcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "synonym"
+    },
+    {
+      "mention": "KRAS",
+      "entity_type": "target",
+      "status": "verified",
+      "tried": [
+        "KRAS"
+      ],
+      "entity_id": "ENSG00000133703",
+      "canonical_name": "KRAS",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "name"
+    },
+    {
+      "mention": "CLDN18.2",
+      "entity_type": "target",
+      "status": "verified",
+      "tried": [
+        "CLDN18"
+      ],
+      "entity_id": "ENSG00000066405",
+      "canonical_name": "CLDN18",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "name"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [
+    "normalize_comparison_dimensions needs evidence_by_type; added retrieve_evidence_by_type_3 from the table",
+    "compare_targets needs normalized_comparison; added normalize_comparison_dimensions_4 from the table",
+    "CLDN18.2: resolved at gene level CLDN18 (isoform_resolved_to_gene_level)"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "839db924-538f-4f1b-8b37-9d676fb8c3b2",
+    "original_question": "比較 KRAS 和 CLDN18.2 在胰臟癌上的證據概況——一個是驅動突變、一個是表面抗原，證據類型分布有何不同？",
+    "research_objective": "沿 「KRAS」target → disease、「CLDN18.2」target → disease 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005192",
+        "canonical_name": "exocrine pancreatic carcinoma",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "target_1",
+        "entity_type": "target",
+        "mention": "KRAS",
+        "entity_id": "ENSG00000133703",
+        "canonical_name": "KRAS",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "target_2",
+        "entity_type": "target",
+        "mention": "CLDN18.2",
+        "entity_id": "ENSG00000066405",
+        "canonical_name": "CLDN18",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_targets_1",
+        "operation": "resolve_disease_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "分別解析「KRAS」「CLDN18.2」「胰臟癌」。分別解析一個疾病與多個標的，供多個 exact-pair 查詢使用。 「CLDN18.2」是 CLDN18 的異構體；Open Targets 以基因為單位，結果是 CLDN18 整個基因的證據，分不出異構體。",
+        "depends_on": [],
+        "entity_refs": [
+          "target_1",
+          "target_2",
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "isoform_resolved_to_gene_level"
+        ],
+        "provides": [
+          "resolved_disease",
+          "resolved_target"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_exact_pairs_2",
+        "operation": "retrieve_exact_pairs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得幾個指名標的各自與指名疾病之間的關聯，分開保留。對多個已解析 disease-target 配對分別執行 exact-pair 查詢。",
+        "depends_on": [
+          "resolve_disease_targets_1"
+        ],
+        "entity_refs": [
+          "target_1",
+          "target_2",
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association"
+        ],
+        "inputs": {
+          "resolve_disease_targets_1": {
+            "step_id": "resolve_disease_targets_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_evidence_by_type_3",
+        "operation": "retrieve_evidence_by_type",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "關聯依證據類型分開的分數。依指定 evidence type 取得可比較的證據並保留 datasource。",
+        "depends_on": [
+          "retrieve_exact_pairs_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "evidence_by_type_3"
+        ],
+        "filters": {
+          "evidence_type": {
+            "in": [
+              "genetic_association",
+              "genetic_literature",
+              "somatic_mutation",
+              "clinical",
+              "affected_pathway",
+              "rna_expression",
+              "literature",
+              "animal_model"
+            ]
+          }
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "datasource_score_not_record_count",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "evidence_by_type"
+        ],
+        "inputs": {
+          "retrieve_exact_pairs_2": {
+            "step_id": "retrieve_exact_pairs_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "normalize_comparison_dimensions_4",
+        "operation": "normalize_comparison_dimensions",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "在比較前統一證據類別、缺失值與分母定義。",
+        "depends_on": [
+          "retrieve_evidence_by_type_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "normalized_comparison_4"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "same_comparison_denominator"
+        ],
+        "provides": [
+          "normalized_comparison"
+        ],
+        "inputs": {
+          "retrieve_evidence_by_type_3": {
+            "step_id": "retrieve_evidence_by_type_3",
+            "output": "evidence_by_type_3"
+          }
+        }
+      },
+      {
+        "step_id": "compare_targets_5",
+        "operation": "compare_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "在相同證據類型維度上並列比較幾個標的與同一疾病的關聯。依一致比較維度並列多個標的的證據，不把缺失值視為零。",
+        "depends_on": [
+          "normalize_comparison_dimensions_4"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "target_comparison_5"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "group_by_target_and_evidence_type": {
+            "within_steps": [
+              "normalize_comparison_dimensions_4"
+            ]
+          }
+        },
+        "safeguards": [],
+        "provides": [
+          "target_comparison"
+        ],
+        "inputs": {
+          "normalize_comparison_dimensions_4": {
+            "step_id": "normalize_comparison_dimensions_4",
+            "output": "normalized_comparison_4"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_exact_pairs: 對多個已解析 disease-target 配對分別執行 exact-pair 查詢。",
+      "retrieve_evidence_by_type: 依指定 evidence type 取得可比較的證據並保留 datasource。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "datasource_score_not_record_count",
+      "isoform_resolved_to_gene_level",
+      "missing_not_negative",
+      "provenance_pagination_truncation",
+      "same_comparison_denominator"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": []
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-26T16:25:51.784266Z"
+  },
+  "plan_step_count": 5,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "compare_kras_cldn182_pdac",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "compare_targets",
+      "normalize_comparison_dimensions",
+      "resolve_disease_targets",
+      "retrieve_evidence_by_type",
+      "retrieve_exact_pairs"
+    ],
+    "actual_operations": [
+      "compare_targets",
+      "normalize_comparison_dimensions",
+      "resolve_disease_targets",
+      "retrieve_evidence_by_type",
+      "retrieve_exact_pairs"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 29.033871499821544,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-26T16:25:51.785355Z"
+}

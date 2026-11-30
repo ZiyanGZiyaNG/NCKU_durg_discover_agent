@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+from dataclasses import dataclass
 from operator import itemgetter
 from typing import Any
 
@@ -64,6 +66,10 @@ def translation_layer(
     return "disease_association_only"
 
 
+# Open Targets small-molecule tractability buckets that mean a binding pocket.
+SM_POCKET_LABELS = frozenset({"High-Quality Pocket", "Med-Quality Pocket"})
+
+
 def stratify_targets(
     association_rows: list[dict[str, Any]],
     drug_evidence: dict[str, Any],
@@ -85,11 +91,15 @@ def stratify_targets(
             drug_truncated = drug["fetched_drug_count"] < drug["total_drug_count"]
 
         if tractability is None:
-            bucket_count = modalities = None
+            bucket_count = modalities = sm_pocket = None
         else:
             positives = [a for a in tractability["assessments"] if a["value"]]
             bucket_count = len(positives)
             modalities = sorted({a["modality"] for a in positives})
+            sm_pocket = any(
+                a["modality"] == "SM" and a.get("label") in SM_POCKET_LABELS
+                for a in positives
+            )
 
         stratified.append(
             {
@@ -107,6 +117,7 @@ def stratify_targets(
                 ),
                 "tractable_bucket_count": bucket_count,
                 "tractable_modalities": modalities,
+                "small_molecule_pocket": sm_pocket,
                 "target_translation_layer": translation_layer(
                     known_drug_count, bucket_count
                 ),
@@ -188,29 +199,91 @@ def filter_rows(
         (kept if passed else rejected).append(row["target_id"])
     return kept, rejected, unevaluable
 
+@dataclass(frozen=True)
+class ApprovalScope:
+    """Broader terms whose approval bears on a disease (reviewed list).
+
+    specific: approvals here are taken to cover the disease.
+    mixed: the term also covers other diseases with their own approvals, so
+    an approval here is reported but not taken as approval for this disease.
+    """
+
+    specific: frozenset[str]
+    mixed: frozenset[str] = frozenset()
+
+
+# Reviewed 2026-11-22 (drafted by the assistant; the approach was endorsed by
+# an external review). A disease's ancestors run up to "neoplasm" and
+# "phenotype", and an approval there says nothing about the disease: adagrasib
+# has one on "neoplasm" but no pancreatic approval. For PDAC only the
+# pancreatic-neoplasm branch bears on it. Its two top nodes are mixed: in Open
+# Targets 26.09 "pancreatic neoplasm" carries the approvals of PDAC drugs
+# (olaparib, erlotinib, paclitaxel, irinotecan, fluorouracil, oxaliplatin)
+# together with pancreatic neuroendocrine tumour drugs (everolimus,
+# streptozocin) and non-treatments (bentiromide, uridine triacetate).
+APPROVAL_SCOPES: dict[str, ApprovalScope] = {
+    "MONDO_0005184": ApprovalScope(  # pancreatic ductal adenocarcinoma
+        specific=frozenset({
+            "MONDO_0006047",  # pancreatic adenocarcinoma
+            "MONDO_0005192",  # exocrine pancreatic carcinoma
+            "MONDO_0002116",  # malignant exocrine pancreas neoplasm
+            "MONDO_0021076",  # pancreatic exocrine neoplasm
+        }),
+        mixed=frozenset({
+            "MONDO_0009831",  # malignant pancreatic neoplasm (includes pNET)
+            "MONDO_0021040",  # pancreatic neoplasm (includes pNET, benign)
+        }),
+    ),
+}
+
+
 def classify_indication(
         indications: list[dict[str, Any]],
         disease_id: str,
         ancestor_ids: list[str],
+        descendant_ids: list[str] = (),
+        broader_scope: ApprovalScope | None = None,
 ) -> dict[str, Any]:
-    """Compare one drug's indication rows with one disease.
+    """Compare one drug's indication rows with one disease, across its ontology.
     Rows look like {"disease_id", "disease_name", "max_clinical_stage"}.
-    An approval recorded on a broader (ancestor) term is reported on its own:
-    it does not mean the specific disease is approved. Ancestors can be very
-    broad, so the matched terms are always listed for the reader to judge.
+    ChEMBL often records an approval on a broader term than the label's
+    disease (olaparib and erlotinib in pancreatic cancer are approved on
+    "pancreatic neoplasm", while PDAC itself shows Phase 2 and Phase 1/2).
+    An approval on a broader (ancestor) term or a narrower (descendant) term is
+    reported on its own, with the matched terms listed for the reader to judge:
+    a broader term can be very broad, and a narrower one covers only a subtype.
+    With a broader_scope (APPROVAL_SCOPES), only its specific ancestors count
+    as covering the disease; approvals on its mixed ancestors are reported as
+    approved_on_mixed_term (needs official confirmation), and approvals on
+    other ancestors are listed under generic_approvals without setting the
+    status. Without a scope, every ancestor counts, as before.
     """
-    ancestors = set(ancestor_ids)
-    exact = next((row for row in indications if row["disease_id"] == disease_id), None)
-    broader = [
-        {"disease_id": row["disease_id"], "disease_name": row["disease_name"]}
-        for row in indications
-        if row["disease_id"] in ancestors and row["max_clinical_stage"] == APPROVED_STAGE
-    ]
+    ancestors, descendants = set(ancestor_ids), set(descendant_ids)
+    if broader_scope is None:
+        in_scope, mixed_ids = ancestors, set()
+    else:
+        in_scope = ancestors & set(broader_scope.specific)
+        mixed_ids = ancestors & set(broader_scope.mixed)
 
+    def approved_in(ids: set[str]) -> list[dict[str, str]]:
+        return [
+            {"disease_id": row["disease_id"], "disease_name": row["disease_name"]}
+            for row in indications
+            if row["disease_id"] in ids and row["max_clinical_stage"] == APPROVED_STAGE
+        ]
+
+    exact = next((row for row in indications if row["disease_id"] == disease_id), None)
+    broader, narrower = approved_in(in_scope), approved_in(descendants)
+    mixed = approved_in(mixed_ids)
+    generic = approved_in(ancestors - in_scope - mixed_ids)
     if exact is not None and exact["max_clinical_stage"] == APPROVED_STAGE:
         status = "approved_exact"
-    elif broader: 
+    elif broader:
         status = "approved_on_broader_term"
+    elif narrower:
+        status = "approved_on_narrower_term"
+    elif mixed:
+        status = "approved_on_mixed_term"
     elif exact is not None:
         status = "studied_not_approved"
     else:
@@ -219,4 +292,138 @@ def classify_indication(
         "status": status,
         "exact_stage": exact["max_clinical_stage"] if exact is not None else None,
         "broader_approvals": broader,
+        "narrower_approvals": narrower,
+        "mixed_approvals": mixed,
+        "generic_approvals": generic,
     }
+
+
+# Four answer states (decision of 2026-11-22). A reviewed label row decides
+# when there is one (execution/reviewed_labels.py); otherwise the database
+# status maps as below, and only an explicit record moves a drug off "unknown".
+APPROVAL_STATES = ("approved", "approved_with_conditions", "not_approved", "unknown")
+_STATE_FROM_DATABASE = {
+    "approved_exact": "approved",
+    "approved_on_broader_term": "approved",
+    "approved_on_narrower_term": "approved_with_conditions",  # a subtype only
+    "approved_on_mixed_term": "unknown",
+    "studied_not_approved": "not_approved",  # in the sources checked, as of the snapshot
+    "not_found_in_source": "unknown",
+}
+APPROVED_STATES = frozenset({"approved", "approved_with_conditions"})
+
+
+def approval_state(
+    drug_id: str | None, drug_name: str | None, disease_id: str, verdict: dict[str, Any]
+) -> dict[str, Any]:
+    """Four-state answer for one drug and disease, matched at product level.
+
+    verdict is classify_indication's result. The database status is kept, and
+    database_agrees says whether it points the same way as the label. Without
+    a reviewed approval scope, a broader-term approval may sit on a term as
+    wide as "neoplasm", so it maps to unknown.
+    """
+    from execution.reviewed_labels import LABEL_SOURCE, label_for
+
+    status = verdict["status"]
+    database_state = _STATE_FROM_DATABASE[status]
+    if status == "approved_on_broader_term" and disease_id not in APPROVAL_SCOPES:
+        database_state = "unknown"
+    label = label_for(drug_id, drug_name, disease_id)
+    if label is None:
+        conditions = []
+        if status == "approved_on_narrower_term":
+            names = ", ".join(row["disease_name"] for row in verdict["narrower_approvals"])
+            conditions.append(f"subtype only: {names}")
+        return {
+            "approval_state": database_state,
+            "state_source": "database",
+            "conditions": conditions,
+            "formulation": None,
+            "label": None,
+            "database_agrees": None,
+        }
+    conditions = [
+        text
+        for text in (
+            label.biomarker and f"biomarker: {label.biomarker}",
+            label.formulation and f"formulation: {label.formulation}",
+        )
+        if text
+    ]
+    if database_state == "unknown":
+        agrees = None
+    else:
+        agrees = (database_state in APPROVED_STATES) == (label.state in APPROVED_STATES)
+    return {
+        "approval_state": label.state,
+        "state_source": "official_label",
+        "conditions": conditions,
+        "formulation": label.formulation,
+        "label": {
+            "products": list(label.products),
+            "label_scope": label.label_scope,
+            "label_text": label.label_text,
+            "set_id": label.set_id,
+            "effective_time": label.effective_time,
+            "source": LABEL_SOURCE,
+            "note": label.note,
+        },
+        "database_agrees": agrees,
+    }
+
+
+
+# Direction of effect (decision of 2026-11-22). Inhibiting a target is in the
+# right direction when a gain of function raises risk (or a loss protects);
+# when a loss of function raises risk the target behaves like a tumour
+# suppressor, and "no drug yet" is not an inhibitor opportunity.
+DIRECTIONS = ("inhibition_consistent", "inhibition_inconsistent", "mixed", "unknown")
+
+
+def direction_of_effect(counts: dict[str, dict[str, int]]) -> str:
+    """Summarise {origin: {"LoF/risk": n, ...}} into one of DIRECTIONS."""
+    total: dict[str, int] = {}
+    for origin in counts.values():
+        for key, n in origin.items():
+            total[key] = total.get(key, 0) + n
+    consistent = total.get("GoF/risk", 0) + total.get("LoF/protect", 0)
+    inconsistent = total.get("LoF/risk", 0) + total.get("GoF/protect", 0)
+    if consistent and inconsistent:
+        return "mixed"
+    if consistent:
+        return "inhibition_consistent"
+    if inconsistent:
+        return "inhibition_inconsistent"
+    return "unknown"
+
+
+# Variant groups for drugs on a variant-named target (decision of 2026-11-23).
+# Three groups, because a missing variant annotation is not evidence of
+# pan-RAS activity (no allergy on file is not "no allergy").
+RAS_ACCESSIONS = {"P01116": "KRAS", "P01112": "HRAS", "P01111": "NRAS"}
+VARIANT_GROUPS = ("variant_specific", "multi_variant_or_pan_ras", "unannotated")
+
+
+def variant_group(mechanisms: list[dict[str, Any]]) -> dict[str, Any]:
+    """Group one drug from its ChEMBL mechanism rows.
+
+    variant_specific: exactly one mutation is named (e.g. G12C).
+    multi_variant_or_pan_ras: the source names several mutations, or the
+    drug acts on a target covering two or more RAS proteins (a RAS family).
+    unannotated: neither; the variant scope is unknown.
+    """
+    mutations = sorted({m["mutation"] for m in mechanisms if m.get("mutation")})
+    ras = sorted({
+        RAS_ACCESSIONS[a] for m in mechanisms if not m.get("mutation")
+        for a in m.get("accessions") or [] if a in RAS_ACCESSIONS
+    })
+    if len(mutations) == 1 and len(ras) < 2:
+        group, basis = "variant_specific", f"ChEMBL mechanism names {mutations[0]}"
+    elif len(mutations) > 1:
+        group, basis = "multi_variant_or_pan_ras", f"ChEMBL mechanisms name {', '.join(mutations)}"
+    elif len(ras) >= 2:
+        group, basis = "multi_variant_or_pan_ras", f"ChEMBL target covers {', '.join(ras)}"
+    else:
+        group, basis = "unannotated", "no variant or multi-RAS target in ChEMBL mechanisms"
+    return {"variant_group": group, "variants": mutations, "ras_proteins": ras, "basis": basis}

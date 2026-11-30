@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "幫我找 first-in-class 的機會：與 PDAC 的遺傳／體細胞突變證據分數 ≥ 0.5、但目前沒有任何藥物作用在上面的標的，並回報可成藥性（tractability）。",
+  "acceptance_case_id": "pdac_first_in_class_opportunity",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 31.534889542497694,
+      "raw_response": "{\"entities\": [{\"mention\": \"PDAC\", \"type\": \"disease\", \"english_name\": \"pancreatic ductal adenocarcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"PDAC\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [{\"name\": \"max_genetic_somatic_score\", \"on_type\": \"association\", \"value\": {\"gte\": 0.5}}, {\"name\": \"exclude_index_disease\", \"on_type\": \"target\", \"value\": true}], \"ranking\": [{\"on_type\": \"target\", \"metric\": \"overall_association_score\", \"direction\": \"descending\"}], \"checks\": [], \"evidence\": [{\"attribute\": \"tractability\", \"of_type\": \"target\"}], \"analyses\": [{\"name\": \"first_in_class_opportunities\"}, {\"name\": \"supported_without_clinical_drug\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "PDAC",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic ductal adenocarcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "PDAC",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "max_genetic_somatic_score",
+            "on_type": "association",
+            "value": {
+              "gte": 0.5
+            }
+          },
+          {
+            "name": "exclude_index_disease",
+            "on_type": "target",
+            "value": true
+          }
+        ],
+        "ranking": [
+          {
+            "on_type": "target",
+            "metric": "overall_association_score",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "tractability",
+            "of_type": "target"
+          }
+        ],
+        "analyses": [
+          {
+            "name": "first_in_class_opportunities"
+          },
+          {
+            "name": "supported_without_clinical_drug"
+          }
+        ]
+      },
+      "errors": [
+        "filters: no path reaches 'association' rows to filter"
+      ],
+      "normalizations": [],
+      "input_tokens": 2403,
+      "output_tokens": 1216,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 26.126661958172917,
+      "raw_response": "{\"entities\": [{\"mention\": \"PDAC\", \"type\": \"disease\", \"english_name\": \"pancreatic ductal adenocarcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"PDAC\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [{\"name\": \"exclude_index_disease\", \"on_type\": \"target\", \"value\": true}], \"ranking\": [{\"on_type\": \"target\", \"metric\": \"overall_association_score\", \"direction\": \"descending\"}], \"checks\": [], \"evidence\": [{\"attribute\": \"tractability\", \"of_type\": \"target\"}], \"analyses\": [{\"name\": \"first_in_class_opportunities\"}, {\"name\": \"supported_without_clinical_drug\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "PDAC",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic ductal adenocarcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "PDAC",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "exclude_index_disease",
+            "on_type": "target",
+            "value": true
+          }
+        ],
+        "ranking": [
+          {
+            "on_type": "target",
+            "metric": "overall_association_score",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "tractability",
+            "of_type": "target"
+          }
+        ],
+        "analyses": [
+          {
+            "name": "first_in_class_opportunities"
+          },
+          {
+            "name": "supported_without_clinical_drug"
+          }
+        ]
+      },
+      "errors": [
+        "analyses: filter_first_in_class_candidates needs a stated max_genetic_somatic_score threshold; the question gives none and the project has not defined one"
+      ],
+      "normalizations": [],
+      "input_tokens": 2660,
+      "output_tokens": 1186,
+      "entity_lookups": [
+        {
+          "mention": "PDAC",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "PDAC"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": null
+        }
+      ],
+      "lookup_seconds": 0.0005100416019558907,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "PDAC",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic ductal adenocarcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "PDAC",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [
+      {
+        "name": "exclude_index_disease",
+        "on_type": "target",
+        "value": true
+      }
+    ],
+    "ranking": [
+      {
+        "on_type": "target",
+        "metric": "overall_association_score",
+        "direction": "descending"
+      }
+    ],
+    "checks": [],
+    "evidence": [
+      {
+        "attribute": "tractability",
+        "of_type": "target"
+      }
+    ],
+    "analyses": [
+      {
+        "name": "first_in_class_opportunities"
+      },
+      {
+        "name": "supported_without_clinical_drug"
+      }
+    ]
+  },
+  "entity_lookups": [
+    {
+      "mention": "PDAC",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "PDAC"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": null
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": {
+    "passed": false,
+    "missing": [
+      "filter max_genetic_somatic_score target {'gte': 0.5}"
+    ],
+    "unexpected": [
+      "analysis supported_without_clinical_drug",
+      "evidence tractability target",
+      "filter exclude_index_disease target True",
+      "ranking target overall_association_score descending"
+    ]
+  },
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "analyses: filter_first_in_class_candidates needs a stated max_genetic_somatic_score threshold; the question gives none and the project has not defined one"
+  ],
+  "total_duration_seconds": 57.66555479168892,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-24T17:58:02.111595Z"
+}

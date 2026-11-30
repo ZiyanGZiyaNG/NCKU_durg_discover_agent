@@ -350,7 +350,7 @@ have not yet been tested (user requested implementation only).
 ```powershell
 python agent.py plan-query `
   --acceptance-case pdac_known_targets `
-  --question "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）目前有哪些已知的治療標的？" `
+  --question "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）有哪些相關聯的標的？" `
   --output "D:\NCKU_Drug_Discovery\outputs\plans\pdac_known_targets_blind.json"
 ```
 
@@ -359,7 +359,7 @@ To compare the staged route on the same case:
 ```powershell
 python agent.py plan-query-staged `
   --acceptance-case pdac_known_targets `
-  --question "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）目前有哪些已知的治療標的？" `
+  --question "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）有哪些相關聯的標的？" `
   --output "D:\NCKU_Drug_Discovery\outputs\plans\pdac_known_targets_staged_v1.json"
 ```
 
@@ -374,9 +374,18 @@ The model fills only a small table; Python assembles the whole Plan from
   a `context` entity.
 - `paths`: the entity types walked from a named entity, e.g.
   `["disease", "target"]`, optionally with named middle entities (`via`) or a
-  named end (`end`, the one edge between two named entities).
+  named end (`end`, the one edge between two named entities). `clinical_trial`
+  (「臨床」, trial records) is a path type too, e.g.
+  `["disease", "clinical_trial", "drug"]`; the table refuses it unless the
+  question asks about clinical trials (臨床, 試驗, 終止, 撤回 …).
 - Conditions the question states: `combine` (join a path, intersect paths),
-  `filters`, `ranking`, `checks`, `evidence` and named `analyses`.
+  `filters`, `ranking`, `checks`, `evidence`, `classify` (sort rows by a
+  rule, e.g. drugs by mechanism category), `count` (count rows per value; the
+  groups are rows a ranking can order) and named `analyses`.
+
+Every operation in `OPERATION_TABLE` has a label (`path_role`): a hop with a
+start and an end, an attribute of one row type, or a tool on one row type
+(filter, rank, classify, count, check, combine). A test fails if one has none.
 
 Each entity gets a resolve step, each hop is looked up in the table's path index
 (`HOP_INDEX`, e.g. disease → target is `discover_targets`), a named analysis
@@ -384,19 +393,95 @@ gets its prerequisites from the table's `requires`/`provides`, and step IDs,
 `depends_on`, inputs, outputs, sources and safeguards are filled from the table.
 The model cannot write a dependency or an operation name. The prompt is
 generated from the same table. On NIM the table call uses
-`reasoning_effort=low` (`SLOT_PLANNER_REASONING_EFFORT=default` turns it off).
+`reasoning_effort=low` (`SLOT_PLANNER_REASONING_EFFORT=default` turns it off)
+and caps hidden reasoning at 1000 tokens through
+`chat_template_kwargs.reasoning_budget` (`SLOT_PLANNER_REASONING_BUDGET` sets
+another cap; `default` sends none). Without the cap, one call wrote up to 27k
+reasoning tokens, and the same 18 questions took 819–1265 s from run to run.
+
+The table is also checked against the question's wording
+(`question_grounding_problems`). This catches a table that is well formed
+but reads the question wrongly:
+- **Additions:** every filter, ranking and extra fact needs its topic in the
+  question, and every threshold must be written there with the same
+  comparison.
+- **Omissions:** a condition the question states outright must be in the
+  table:
+  - a threshold such as `> 0.7`;
+  - 「已核准用於」;
+  - evidence types it names, when the table compares evidence types;
+  - a side-by-side analysis when it asks to compare (比較).
+- **Links:** a path of two or more hops that no analysis uses must be joined,
+  so its rows keep the links they came through.
+
+Problems from this check, from assembly and from the plan's operation rules
+go back to the model as a fix-up; the model gets up to three attempts. If the
+third attempt still fails, the run fails visibly.
+
+The model only fills the table. Plans are built by the program. Answers come
+from the executor's database queries; no model writes facts into them.
+
+Before assembly, each named disease, target and drug is looked up in Open
+Targets by its `english_name` (the model writes it; Open Targets search is
+English), then by the question's own Latin-letter names. One rule, with no
+per-name exceptions, the same one execution uses (`resolve_entity`): a hit
+whose name is the searched name, or if none, a hit that lists it as an exact
+synonym (disease ontology exact synonyms; target symbol and name synonyms; drug
+synonyms and trade names), taken only when exactly one hit matches. Its ID goes
+into the Plan's entity (`resolution_status: verified`), so execution resolves
+it by ID. A near hit or a synonym several hits share is never taken, and
+nothing goes back to the model: such an entity stays unresolved, and the report
+says why in `lookup_warnings`. A failed search skips the lookup.
+`SLOT_ENTITY_LOOKUP=off` turns it off; tests that inject an agent run without it.
+The node a disease name reaches depends on the English name the model writes:
+胰臟癌 written as "pancreatic carcinoma" reaches exocrine pancreatic carcinoma
+(MONDO_0005192), not PDAC; written as "pancreatic cancer" it stays
+unresolved (question set v1.7).
+
+A few names are fixed by a reviewed table (`REVIEWED_NAMES`) instead of a
+search: 胰臟癌 and PDAC → PDAC (MONDO_0005184), with the scope stated in the
+plan; 肺癌 and 非小細胞肺癌 → their own nodes. A target written as an isoform
+of its gene (CLDN18.2 → CLDN18) gets the safeguard
+`isoform_resolved_to_gene_level`. The acceptance set's version and changes are
+in `tests/fixtures/planner_acceptance_cases.CHANGELOG.md`.
 
 Acceptance compares the table with `expected_slots`, the question set's own
 labels in the acceptance fixture, and also runs the plan rubric, operation rules
-and the execution compiler. 16 of the 18 questions are labelled; the two left
-(`pdac_clinical_mechanism_distribution`, `pdac_withdrawn_terminated_drugs`) need
-executor changes first, and `pdac_first_in_class_opportunity` waits for a
-definition of "strong" evidence.
+and the execution compiler.
+
+The set is version 1.6, reviewed against Open Targets 26.09:
+- **15 scored questions.** Each label builds a plan that passes its own answer
+  sheet.
+- **3 unscored questions.** Each states its `not_scored_reason`. Two have no
+  label: `pdac_clinical_mechanism_distribution` and
+  `pdac_withdrawn_terminated_drugs`. The third,
+  `shp2_fak_safety_expression`, has a label that cannot carry its tissue
+  ranking. All three need a planner vocabulary extension, which is not planned
+  for now.
+- **Definitions.** Each case's `definitions` field fixes how its wording is
+  read. Examples: Phase 2 or above, genetic = germline, weighted datasource
+  contribution.
+- **Dependencies.** The rubric accepts a required dependency from any step of
+  that operation, not only the first.
+
+The owner waived human sign-off on 2026-11-24. The assistant decided, running
+as Claude Opus 5.5 (`claude-opus-5-5`), after live checks and a multi-model
+review. The review used these models:
+- **Claude Code subagents:** `claude-opus-5-5`, `claude-sonnet-5-5` and
+  `claude-haiku-5-5`.
+- **NVIDIA NIM, temperature 0:** `nvidia/nemotron-3.5-super-vl-120b-a12b`,
+  `nvidia/nemotron-3-ultra-550b-a55b` and `moonshotai/kimi-k3.1-pro`.
+- **No result:** `mistralai/mistral-large-4-1t-a52b` and `z-ai/glm-5.3-flash`.
+
+The review packet, `tests/fixtures/planner_acceptance_review_packet_v1.6.md`,
+records the live checks and which model did what. Approval answers read a reviewed
+official-label table first (`execution/reviewed_labels.py`). Every change is
+in the set's changelog.
 
 ```powershell
 python agent.py plan-query-slots `
   --acceptance-case pdac_known_targets `
-  --question "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）目前有哪些已知的治療標的？" `
+  --question "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）有哪些相關聯的標的？" `
   --output "D:\NCKU_Drug_Discovery\outputs\plans\pdac_known_targets_slots.json"
 ```
 

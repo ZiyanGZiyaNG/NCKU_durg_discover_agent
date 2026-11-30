@@ -1,0 +1,110 @@
+{
+  "reviewer": "H",
+  "findings": [
+    {
+      "case_id": "shp2_fak_safety_expression",
+      "field": "required_ranking",
+      "severity": "defect",
+      "problem": "The required_ranking lists 'expression_by_tissue', which is not a producible ranking metric (not in the planner's accepted ranking metrics). Accepted metrics for tissue expression are 'normal_tissue_expression' or 'tissue_expression'. This would cause a correct plan using the proper metric to fail the answer sheet check.",
+      "fix": {
+        "field": "required_ranking",
+        "new_value": ["normal_tissue_expression"]
+      },
+      "holdout_ok": "n/a",
+      "evidence": "Producible vocabulary ranking metrics list: 'normal_tissue_expression', 'tissue_expression' are accepted; 'expression_by_tissue' is not. Mechanical check flags 'ranking_metrics_not_accepted': ['expression_by_tissue'].",
+      "confidence": "high"
+    },
+    {
+      "case_id": "pdac_drug_repurposing",
+      "field": "required_safeguards",
+      "severity": "nit",
+      "problem": "The question's answer may be an empty list (no repurposing candidates found), so 'missing_not_negative' should be listed in required_safeguards per the rule: 'list only those the question's claims depend on, plus missing_not_negative wherever an absence is part of the answer.' It is currently missing.",
+      "fix": {
+        "field": "required_safeguards",
+        "new_value": ["association_does_not_imply_efficacy", "association_score_not_probability", "provenance_pagination_truncation", "missing_not_negative"]
+      },
+      "holdout_ok": "This is an internal_holdout case; the owner only changes holdouts for explicit fact/definition reasons. Adding a safeguard is a definition-level fix, but the owner did not include it in v1.5. Reported as nit.",
+      "evidence": "Rule from CHANGELOG v1.4 P3: 'missing_not_negative wherever an absence is part of the answer.' The question asks '有哪些現有藥物可能對胰臟癌有效？' – an empty result is a valid answer.",
+      "confidence": "medium"
+    },
+    {
+      "case_id": "pdac_clinical_mechanism_distribution",
+      "field": "required_safeguards",
+      "severity": "nit",
+      "problem": "The required_safeguards includes 'define_mechanism_denominator' and 'combination_therapy_multi_label_policy', which are not in the producible safeguards vocabulary. Since this case is unscored, it does not affect evaluation, but the fields should ideally use only producible names.",
+      "fix": {
+        "field": "required_safeguards",
+        "new_value": ["missing_not_negative", "provenance_pagination_truncation"]
+      },
+      "holdout_ok": "n/a",
+      "evidence": "Producible safeguards list does not contain those two names. Mechanical check flags 'safeguards_nothing_carries': ['combination_therapy_multi_label_policy', 'define_mechanism_denominator'].",
+      "confidence": "high"
+    },
+    {
+      "case_id": "pdac_withdrawn_terminated_drugs",
+      "field": "required_safeguards",
+      "severity": "nit",
+      "problem": "The required_safeguards includes 'absence_of_results_not_failure', which is not in the producible safeguards vocabulary. Case is unscored.",
+      "fix": {
+        "field": "required_safeguards",
+        "new_value": ["termination_reason_required", "missing_not_negative", "separate_fact_interpretation", "provenance_pagination_truncation"]
+      },
+      "holdout_ok": "n/a",
+      "evidence": "Producible safeguards list does not contain 'absence_of_results_not_failure'. Mechanical check flags 'safeguards_nothing_carries': ['absence_of_results_not_failure'].",
+      "confidence": "high"
+    },
+    {
+      "case_id": "kinase_drug_coverage_pdac_vs_lung",
+      "field": "definitions.related_targets.rule",
+      "severity": "nit",
+      "problem": "The definition includes an executor_gap note ('目前 discover_targets_per_disease 每個疾病只取前 10 個，答案須標為 partial') which is an implementation limitation, not a definition of the term. Definitions should state the decided rule only.",
+      "fix": {
+        "field": "definitions.related_targets.rule",
+        "new_value": "相關標的：Open Targets 26.09 中與該疾病節點（胰臟癌 → PDAC MONDO_0005184；肺癌 → MONDO_0008903）有任何關聯的全部標的，不設分數門檻、不取前 N；kinase 依家族註記判定；被藥物覆蓋 = 至少一個任何臨床階段的已知藥物（Open Targets／ChEMBL）。取不全時答案標為 partial 並列出 fetched／total。兩個節點寬窄不同（PDAC 窄、肺癌寬），比較時須註明。"
+      },
+      "holdout_ok": "n/a",
+      "evidence": "The definition field should contain the decided rule; executor gaps are recorded elsewhere.",
+      "confidence": "medium"
+    },
+    {
+      "case_id": "pdac_first_in_class_opportunity",
+      "field": "definitions.evidence_rule.direction",
+      "severity": "nit",
+      "problem": "The definition states that tumour-suppressor-like targets (direction inconsistent with inhibition) are not first-in-class inhibitor opportunities, but no operation in the plan enforces this direction filter. The filter_first_in_class_candidates operation only filters by max_genetic_somatic_score and absence of drugs. The definition is not actionable in the current vocabulary.",
+      "fix": {
+        "field": "definitions.evidence_rule.direction",
+        "new_value": "依 directionOnTarget／directionOnTrait，抑癌型（與抑制方向不一致）的標的即使沒有藥物也不算 first-in-class 抑制劑機會（註：目前 planner vocabulary 無方向過濾器，僅供人工解讀）"
+      },
+      "holdout_ok": "n/a",
+      "evidence": "Operation catalog shows filter_first_in_class_candidates supports only max_genetic_somatic_score filter. CHANGELOG v1.3 notes direction-of-effect safeguard not adopted because no operation contract carries it.",
+      "confidence": "medium"
+    },
+    {
+      "case_id": "kras_pdac_datasource_contribution",
+      "field": "required_safeguards",
+      "severity": "nit",
+      "problem": "The question's answer includes datasource contributions which could be missing; 'missing_not_negative' should be listed in required_safeguards per the rule. It is currently missing.",
+      "fix": {
+        "field": "required_safeguards",
+        "new_value": ["association_score_not_probability", "datasource_score_not_record_count", "provenance_pagination_truncation", "missing_not_negative"]
+      },
+      "holdout_ok": "This is an internal_holdout case; same reasoning as pdac_drug_repurposing.",
+      "evidence": "Rule from CHANGELOG v1.4 P3. The retrieve_datasource_scores operation carries missing_not_negative as a contract safeguard, but required_safeguards should list it when absence is part of the answer.",
+      "confidence": "medium"
+    }
+  ],
+  "cases_ok": [
+    "pdac_known_targets",
+    "kras_associated_diseases",
+    "kras_variant_drugs",
+    "olaparib_targets_indications",
+    "pdac_drugs_other_cancers",
+    "pdac_nsclc_shared_targets",
+    "cldn182_pdac_evidence_types",
+    "pdac_genetic_supported_without_clinical_drug",
+    "pdac_score_tractability_filter",
+    "pdac_phase2_not_approved",
+    "compare_kras_cldn182_pdac"
+  ],
+  "notes": "Top-level metadata (version 1.5, data_snapshot) consistent with CHANGELOG. All 18 cases reviewed. The three unscored cases (pdac_clinical_mechanism_distribution, shp2_fak_safety_expression, pdac_withdrawn_terminated_drugs) have accurate not_scored_reasons. The shp2_fak_safety_expression required_ranking defect is the only scored-vocabulary violation. Holdout cases pdac_drug_repurposing and kras_pdac_datasource_contribution miss missing_not_negative in required_safeguards per the established rule, but are internal_holdout and owner only changes them for fact/definition reasons; reported as nits."
+}

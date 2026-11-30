@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "胰臟癌臨床開發中的藥物，哪一種機制類別佔多數？標靶小分子、抗體類（單株抗體、ADC、雙特異性抗體）、細胞療法（CAR-T）、免疫檢查點抑制劑，還是化療組合？",
+  "acceptance_case_id": "pdac_clinical_mechanism_distribution",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 10.759129375219345,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [{\"on_type\": \"drug\", \"metric\": \"drug_count\", \"direction\": \"descending\"}], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_of_action\", \"of_type\": \"drug\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [
+          {
+            "on_type": "drug",
+            "metric": "drug_count",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_of_action",
+            "of_type": "drug"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [
+        "ranking: drug rows do not carry drug_count; it comes from an earlier hop, so the path must be joined (combine join_path)"
+      ],
+      "normalizations": [],
+      "input_tokens": 2409,
+      "output_tokens": 1151,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 14.086229791864753,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"]}], \"combine\": [{\"kind\": \"join_path\", \"paths\": [0]}], \"filters\": [], \"ranking\": [{\"on_type\": \"drug\", \"metric\": \"drug_count\", \"direction\": \"descending\"}], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_of_action\", \"of_type\": \"drug\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [
+          {
+            "kind": "join_path",
+            "paths": [
+              0
+            ]
+          }
+        ],
+        "filters": [],
+        "ranking": [
+          {
+            "on_type": "drug",
+            "metric": "drug_count",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_of_action",
+            "of_type": "drug"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [
+        "combine: no operation joins disease -> drug",
+        "ranking: drug rows do not carry drug_count; it comes from an earlier hop, so the path must be joined (combine join_path)"
+      ],
+      "normalizations": [],
+      "input_tokens": 2618,
+      "output_tokens": 1165,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    }
+  ],
+  "slots": null,
+  "entity_lookups": [],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "no valid slot table"
+  ],
+  "total_duration_seconds": 24.848122166469693,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-24T17:40:32.451247Z"
+}

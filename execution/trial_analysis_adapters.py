@@ -5,8 +5,15 @@ from __future__ import annotations
 import time
 import re
 
+from execution.analysis import (
+    APPROVAL_SCOPES,
+    APPROVED_STATES,
+    approval_state,
+    classify_indication,
+)
 from execution.common import _resolved_for_step, error_result
 from execution.contracts import StepContext, StepResult
+from query_opentargets import OpenTargetsError, get_disease_lineage
 
 ROW_KEYS = ("records", "rows", "targets", "items", "trials")
 
@@ -521,6 +528,20 @@ class AggregateFailedProgramsAdapter:
         )
 
 MIN_STAGE_RANK = 2
+# Decision of 2026-11-22: "Phase 2 or above" means the drug's highest stage in
+# any indication is Phase 2 or later. A drug whose highest stage is Phase 1/2
+# is not counted; it is listed apart so the reader can see it.
+PHASE_DEFINITION = (
+    "A drug counts as Phase 2 or above when its highest stage in any indication "
+    "(Open Targets maximumClinicalStage, from ChEMBL) is Phase 2 or later. Drugs whose "
+    "highest stage is Phase 1/2 are excluded with reason phase_1_2_only and counted "
+    "in phase_1_2_only_count."
+)
+
+
+def _is_phase_1_2(stage) -> bool:
+    text = str(stage or "").upper()
+    return "PHASE" in text and sorted(int(n) for n in re.findall(r"\d+", text)) == [1, 2]
 
 
 def _stage_rank(stage) -> int | None:
@@ -535,10 +556,6 @@ def _stage_rank(stage) -> int | None:
     if "PHASE" in text and numbers:
         return max(numbers)
     return None
-
-
-def _is_approved(stage) -> bool:
-    return str(stage or "").upper().startswith("APPROV")
 
 
 def _is_clinical_stage_payload(payload: dict) -> bool:
@@ -589,29 +606,63 @@ class FilterPhase2NotApprovedAdapter:
                 "(retrieve_approved_indications)",
             )
 
-        approved: set[str] = set()
+        # Approval is judged across the disease's ontology: ChEMBL often records
+        # a label approval on a broader term (olaparib and erlotinib in
+        # pancreatic cancer sit on "pancreatic neoplasm"), so an exact-ID match
+        # alone would count approved drugs as "not approved".
+        try:
+            lineage = get_disease_lineage(disease.get("id"))
+        except OpenTargetsError as exc:
+            return error_result(ctx, self.source, start, str(exc))
+        # A broader approval excludes a pair only on a reviewed specific term;
+        # on a mixed term (one that also covers other diseases) or without a
+        # reviewed scope it is kept and flagged in approval_status, since an
+        # ancestor can be as broad as "neoplasm".
+        scope = APPROVAL_SCOPES.get(disease.get("id"))
+        verdicts: dict[str, dict] = {}
+        states: dict[str, dict] = {}
         names: dict[str, str | None] = {}
         for drug_id, drug in approval["by_drug"].items():
             names[drug_id] = drug.get("drug_name")
-            for row in drug.get("indications") or []:
-                if row.get("disease_id") == disease.get("id") and _is_approved(
-                    row.get("max_clinical_stage")
-                ):
-                    approved.add(drug_id)
+            verdicts[drug_id] = classify_indication(
+                [
+                    {
+                        "disease_id": row.get("disease_id"),
+                        "disease_name": row.get("disease_name") or "",
+                        "max_clinical_stage": row.get("max_clinical_stage"),
+                    }
+                    for row in drug.get("indications") or []
+                ],
+                disease.get("id"),
+                lineage["ancestor_ids"],
+                lineage["descendant_ids"],
+                scope,
+            )
+            states[drug_id] = approval_state(
+                drug_id, names[drug_id], disease.get("id"), verdicts[drug_id]
+            )
 
         records: list[dict] = []
         excluded: list[dict] = []
         for target_id, target in stage_evidence["by_target"].items():
             for drug in target.get("drugs") or []:
                 drug_id = drug.get("drug_id")
-                stage = drug.get("max_clinical_stage")
+                stage = drug.get("drug_max_clinical_stage") or drug.get("max_clinical_stage")
+                stage_basis = (
+                    "drug_maximum" if drug.get("drug_max_clinical_stage") else "target_drug_row"
+                )
                 rank = _stage_rank(stage)
+                verdict = verdicts.get(drug_id)
+                approval_status = verdict["status"] if verdict else None
+                state = states.get(drug_id) or {}
                 if rank is None:
                     reason = "stage_unparsed"
+                elif _is_phase_1_2(stage):
+                    reason = "phase_1_2_only"
                 elif rank < MIN_STAGE_RANK:
                     reason = "below_phase_2"
-                elif drug_id in approved:
-                    reason = "approved_for_disease"
+                elif state.get("approval_state") in APPROVED_STATES:
+                    reason = state["approval_state"]
                 else:
                     reason = None
                 if reason:
@@ -621,6 +672,13 @@ class FilterPhase2NotApprovedAdapter:
                             "drug_id": drug_id,
                             "max_clinical_stage": stage,
                             "reason": reason,
+                            "approval_status": approval_status,
+                            "state_source": state.get("state_source"),
+                            "conditions": state.get("conditions", []),
+                            "approval_terms": (
+                                (verdict or {}).get("broader_approvals", [])
+                                + (verdict or {}).get("narrower_approvals", [])
+                            ),
                         }
                     )
                     continue
@@ -630,8 +688,16 @@ class FilterPhase2NotApprovedAdapter:
                         "drug_id": drug_id,
                         "drug_name": names.get(drug_id),
                         "max_clinical_stage": stage,
+                        "stage_basis": stage_basis,
                         "stage_rank": rank,
                         "approval_checked": drug_id in approval["by_drug"],
+                        "approval_status": approval_status,
+                        "approval_state": state.get("approval_state", "unknown"),
+                        "state_source": state.get("state_source", "database"),
+                        "approval_terms": (
+                            (verdict or {}).get("mixed_approvals", [])
+                            or (verdict or {}).get("broader_approvals", [])
+                        ) if approval_status and approval_status.startswith("approved") else [],
                     }
                 )
 
@@ -655,16 +721,34 @@ class FilterPhase2NotApprovedAdapter:
                 "disease_id": disease.get("id"),
                 "disease_name": disease.get("name"),
                 "min_stage_rank": MIN_STAGE_RANK,
+                "phase_definition": PHASE_DEFINITION,
+                "phase_1_2_only_count": len(
+                    {r["drug_id"] for r in excluded if r["reason"] == "phase_1_2_only"}
+                ),
                 "records": records,
                 "kept_target_ids": sorted({r["target_id"] for r in records}),
                 "excluded": excluded,
                 "failed": failed,
                 "limitations": [
-                    "Phase 2 or later is judged from each drug's recorded maximum "
-                    "clinical stage in the clinical stage evidence.",
-                    "Approval is checked by exact disease ID in the retrieved approved "
-                    "indications; approvals recorded under a broader or narrower disease "
-                    "term are not detected (see check_indication).",
+                    PHASE_DEFINITION,
+                    "stage_basis 'target_drug_row' means the drug's overall maximum was not "
+                    "available and the stage of its record for this target was used.",
+                    "A pair is excluded when the drug's four-state answer is approved or "
+                    "approved_with_conditions. A reviewed official label row decides first "
+                    "(state_source 'official_label', matched at product level, so a "
+                    "formulation- or biomarker-limited approval still counts as approved, "
+                    "with the limit in conditions); otherwise the database status below.",
+                    "Approval is checked across the disease's ontology: an approval on "
+                    "the disease or on a narrower subtype (approved_on_narrower_term) "
+                    "excludes the pair, and so does one on a broader term inside the "
+                    "disease's reviewed approval scope (approved_on_broader_term); the "
+                    "matched terms are listed in approval_terms. An approval on a mixed "
+                    "term (e.g. 'pancreatic neoplasm', which includes neuroendocrine "
+                    "tumours), or on a broader term without a reviewed scope, is kept "
+                    "and shown in approval_status: it needs official confirmation.",
+                    "Approvals are recorded per molecule, not per product: a "
+                    "formulation-specific approval (nab-paclitaxel, liposomal "
+                    "irinotecan) can appear on the plain molecule.",
                     "approval_checked is false when the drug has no approved-indication "
                     "record; such pairs are kept because approval was not confirmed, not "
                     "because it was ruled out.",

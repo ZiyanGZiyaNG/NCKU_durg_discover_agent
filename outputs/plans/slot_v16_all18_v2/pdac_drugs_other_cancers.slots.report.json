@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "已核准用於治療胰臟癌的 erlotinib 和 olaparib，它們的標的還牽涉哪些其他癌別？",
+  "acceptance_case_id": "pdac_drugs_other_cancers",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 121.91861454211175,
+      "raw_response": "{\"entities\": [{\"mention\": \"erlotinib\", \"type\": \"drug\", \"english_name\": \"erlotinib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"olaparib\", \"type\": \"drug\", \"english_name\": \"olaparib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"erlotinib\", \"types\": [\"drug\", \"target\", \"disease\"]}, {\"start\": \"olaparib\", \"types\": [\"drug\", \"target\", \"disease\"]}], \"combine\": [], \"filters\": [{\"name\": \"cancer_only\", \"on_type\": \"disease\", \"value\": true}, {\"name\": \"exclude_index_disease\", \"on_type\": \"disease\", \"value\": true}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "erlotinib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "erlotinib",
+            "role": "named"
+          },
+          {
+            "mention": "olaparib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "olaparib",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "erlotinib",
+            "types": [
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          },
+          {
+            "start": "olaparib",
+            "types": [
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "cancer_only",
+            "on_type": "disease",
+            "value": true
+          },
+          {
+            "name": "exclude_index_disease",
+            "on_type": "disease",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [
+        "paths: ['erlotinib', 'olaparib'] all walk drug -> target -> disease; only a single hop can keep several entities apart in one step",
+        "entities: '胰臟癌' is not used by any path or check"
+      ],
+      "normalizations": [],
+      "input_tokens": 2363,
+      "output_tokens": 12220,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 125.00598299968988,
+      "raw_response": "{\"entities\": [{\"mention\": \"erlotinib\", \"type\": \"drug\", \"english_name\": \"erlotinib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"olaparib\", \"type\": \"drug\", \"english_name\": \"olaparib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"erlotinib\", \"types\": [\"drug\", \"target\"]}, {\"start\": \"olaparib\", \"types\": [\"drug\", \"target\"]}, {\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"]}], \"combine\": [], \"filters\": [{\"name\": \"cancer_only\", \"on_type\": \"disease\", \"value\": true}, {\"name\": \"exclude_index_disease\", \"on_type\": \"disease\", \"value\": true}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "erlotinib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "erlotinib",
+            "role": "named"
+          },
+          {
+            "mention": "olaparib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "olaparib",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "erlotinib",
+            "types": [
+              "drug",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          },
+          {
+            "start": "olaparib",
+            "types": [
+              "drug",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          },
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "cancer_only",
+            "on_type": "disease",
+            "value": true
+          },
+          {
+            "name": "exclude_index_disease",
+            "on_type": "disease",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [
+        "paths: ['erlotinib', 'olaparib'] all walk drug -> target, and no operation keeps their results apart, so they would overwrite each other",
+        "filters: no path reaches 'disease' rows to filter",
+        "filters: no path reaches 'disease' rows to filter"
+      ],
+      "normalizations": [],
+      "input_tokens": 2699,
+      "output_tokens": 15268,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    }
+  ],
+  "slots": null,
+  "entity_lookups": [],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "no valid slot table"
+  ],
+  "total_duration_seconds": 246.92995279096067,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-24T16:18:26.112885Z"
+}

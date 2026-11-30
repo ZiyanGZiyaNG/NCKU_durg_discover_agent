@@ -1,0 +1,2449 @@
+{
+  "schema_version": "1.1",
+  "question": "KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？",
+  "acceptance_case_id": "kras_pdac_datasource_contribution",
+  "few_shot_mode": "off",
+  "operation_catalog_mode": "full",
+  "repair_mode": "local_patch",
+  "blind_first_attempt": true,
+  "resumed_from_plan": false,
+  "resume_source": null,
+  "initial_plan": null,
+  "status": "passed",
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "550e8400-e29b-41d4-a716-446655440001",
+    "original_question": "KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？",
+    "research_objective": "查詢 KRAS 與 PDAC 之間的 target-disease 關聯分數，並找出貢獻最大的資料來源。",
+    "entities": [
+      {
+        "entity_ref": "target_kras",
+        "entity_type": "target",
+        "mention": "KRAS",
+        "entity_id": null,
+        "canonical_name": null,
+        "resolution_status": "unresolved"
+      },
+      {
+        "entity_ref": "disease_pdac",
+        "entity_type": "disease",
+        "mention": "PDAC",
+        "entity_id": null,
+        "canonical_name": null,
+        "resolution_status": "unresolved"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_pdac",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "將疾病提及「PDAC」解析為標準疾病實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_pdac"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_pdac"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [],
+        "inputs": {}
+      },
+      {
+        "step_id": "resolve_target_kras",
+        "operation": "resolve_target",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "將標的提及「KRAS」解析為標準基因/標的實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。",
+        "depends_on": [],
+        "entity_refs": [
+          "target_kras"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_target_kras"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [],
+        "inputs": {}
+      },
+      {
+        "step_id": "resolve_disease_target",
+        "operation": "resolve_disease_target",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "將疾病提及「PDAC」與標的提及「KRAS」分別解析為標準實體，供 KRAS–PDAC exact-pair 關聯查詢使用。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_pdac",
+          "target_kras"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease",
+          "resolved_target"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_kras_pdac_association",
+        "operation": "retrieve_exact_pair",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。",
+        "depends_on": [
+          "resolve_disease_pdac",
+          "resolve_target_kras",
+          "resolve_disease_target"
+        ],
+        "entity_refs": [
+          "disease_pdac",
+          "target_kras"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "kras_pdac_association"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "datasource_contribution_comparison": true
+        },
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_kras_pdac_datasource_scores",
+        "operation": "retrieve_datasource_scores",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "針對 KRAS–PDAC 關聯取得資料來源層級的原始分數（datasource_score），不以紀錄數替代分數。",
+        "depends_on": [
+          "retrieve_kras_pdac_association"
+        ],
+        "entity_refs": [
+          "disease_pdac",
+          "target_kras"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "kras_pdac_datasource_scores"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "datasource_score_not_record_count",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [],
+        "inputs": {}
+      },
+      {
+        "step_id": "rank_kras_pdac_datasources",
+        "operation": "rank_datasource_contributions",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。",
+        "depends_on": [
+          "retrieve_kras_pdac_datasource_scores"
+        ],
+        "entity_refs": [
+          "disease_pdac",
+          "target_kras"
+        ],
+        "sources": [],
+        "outputs": [
+          "ranked_datasource_contributions"
+        ],
+        "filters": {},
+        "ranking": {
+          "primary_metric": "datasource_score",
+          "direction": "descending",
+          "secondary_metrics": []
+        },
+        "aggregation": null,
+        "safeguards": [
+          "datasource_score_not_record_count"
+        ],
+        "provides": [],
+        "inputs": {}
+      }
+    ],
+    "evidence_requirements": [
+      "KRAS–PDAC 關聯的 association_score 與其來源證據",
+      "各資料來源對該關聯的貢獻分數（datasource_score）"
+    ],
+    "completion_criteria": [
+      "取得 KRAS–PDAC exact pair 的 association_score 並保留來源與分頁資訊",
+      "依 datasource_score 降序排序資料來源，並識別貢獻最大者",
+      "未取得證據時標記為未知，不視為負面或零分"
+    ],
+    "global_safeguards": [
+      "association_score_not_probability",
+      "association_does_not_imply_efficacy",
+      "datasource_score_not_record_count",
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "evidence_directed",
+      "secondary": [
+        "filter_and_rank"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-26T18:09:26.209180Z"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "started_at": "2026-11-26T18:03:28.691674Z",
+      "duration_seconds": 51.79910462535918,
+      "schema_valid": true,
+      "generation_mode": "full_plan",
+      "applied_patch": null,
+      "repair_scope": null,
+      "promoted_to_repair_base": true,
+      "semantic_acceptance": {
+        "case_id": "kras_pdac_datasource_contribution",
+        "passed": false,
+        "missing_entities": [],
+        "missing_capabilities": [
+          "resolve_disease_target"
+        ],
+        "missing_operations": [
+          "resolve_disease_target"
+        ],
+        "missing_dependencies": [
+          "resolve_disease_target->retrieve_exact_pair"
+        ],
+        "missing_sources": [],
+        "missing_safeguards": [],
+        "missing_filters": [],
+        "missing_ranking": [],
+        "missing_aggregation": [
+          "datasource_contribution_comparison"
+        ],
+        "forbidden_findings": [],
+        "optional_capabilities_present": [],
+        "accepted_capabilities": [
+          "rank_datasource_contributions",
+          "retrieve_datasource_scores",
+          "retrieve_exact_pair"
+        ],
+        "actual_operations": [
+          "rank_datasource_contributions",
+          "resolve_disease",
+          "resolve_target",
+          "retrieve_datasource_scores",
+          "retrieve_exact_pair"
+        ],
+        "unrecognized_operations": [],
+        "proposed_operations": []
+      },
+      "operation_rule_evaluation": {
+        "passed": false,
+        "findings": [
+          {
+            "rule_id": "analysis_requires_upstream_data",
+            "severity": "hard_error",
+            "step_id": "rank_kras_pdac_datasources",
+            "operation": "rank_datasource_contributions",
+            "problem": "分析步驟 rank_datasource_contributions 直接填了資料來源，可能以分析代替資料擷取。",
+            "required_correction": "把資料來源放到上游 retrieve/discover 步驟；本步只透過 depends_on 使用其輸出。",
+            "missing": []
+          }
+        ]
+      },
+      "candidate_plan": {
+        "schema_version": "2.0",
+        "manifest_id": "550e8400-e29b-41d4-a716-446655440001",
+        "original_question": "KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？",
+        "research_objective": "查詢 KRAS 與 PDAC 之間的 target-disease 關聯分數，並找出貢獻最大的資料來源。",
+        "entities": [
+          {
+            "entity_ref": "target_kras",
+            "entity_type": "target",
+            "mention": "KRAS",
+            "entity_id": null,
+            "canonical_name": null,
+            "resolution_status": "unresolved"
+          },
+          {
+            "entity_ref": "disease_pdac",
+            "entity_type": "disease",
+            "mention": "PDAC",
+            "entity_id": null,
+            "canonical_name": null,
+            "resolution_status": "unresolved"
+          }
+        ],
+        "plan_steps": [
+          {
+            "step_id": "resolve_disease_pdac",
+            "operation": "resolve_disease",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將疾病提及「PDAC」解析為標準疾病實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "disease_pdac"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_disease_pdac"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "resolve_target_kras",
+            "operation": "resolve_target",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將標的提及「KRAS」解析為標準基因/標的實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_target_kras"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "retrieve_kras_pdac_association",
+            "operation": "retrieve_exact_pair",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。",
+            "depends_on": [
+              "resolve_disease_pdac",
+              "resolve_target_kras"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_association"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "association_does_not_imply_efficacy",
+              "association_score_not_probability",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "retrieve_kras_pdac_datasource_scores",
+            "operation": "retrieve_datasource_scores",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "針對 KRAS–PDAC 關聯取得資料來源層級的原始分數（datasource_score），不以紀錄數替代分數。",
+            "depends_on": [
+              "retrieve_kras_pdac_association"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_datasource_scores"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "datasource_score_not_record_count",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "rank_kras_pdac_datasources",
+            "operation": "rank_datasource_contributions",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。",
+            "depends_on": [
+              "retrieve_kras_pdac_datasource_scores"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "ranked_datasource_contributions"
+            ],
+            "filters": {},
+            "ranking": {
+              "primary_metric": "datasource_score",
+              "direction": "descending",
+              "secondary_metrics": []
+            },
+            "aggregation": null,
+            "safeguards": [
+              "datasource_score_not_record_count"
+            ],
+            "provides": [],
+            "inputs": {}
+          }
+        ],
+        "evidence_requirements": [
+          "KRAS–PDAC 關聯的 association_score 與其來源證據",
+          "各資料來源對該關聯的貢獻分數（datasource_score）"
+        ],
+        "completion_criteria": [
+          "取得 KRAS–PDAC exact pair 的 association_score 並保留來源與分頁資訊",
+          "依 datasource_score 降序排序資料來源，並識別貢獻最大者",
+          "未取得證據時標記為未知，不視為負面或零分"
+        ],
+        "global_safeguards": [
+          "association_score_not_probability",
+          "association_does_not_imply_efficacy",
+          "datasource_score_not_record_count",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "characteristics": {
+          "primary": "evidence_directed",
+          "secondary": [
+            "filter_and_rank"
+          ]
+        },
+        "created_before_retrieval": true,
+        "generated_at": "2026-11-26T18:04:20.489375Z"
+      },
+      "raw_candidate_payload": {
+        "schema_version": "2.0",
+        "manifest_id": "550e8400-e29b-41d4-a716-446655440001",
+        "original_question": "KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？",
+        "research_objective": "查詢 KRAS 與 PDAC 之間的 target-disease 關聯分數，並找出貢獻最大的資料來源。",
+        "entities": [
+          {
+            "entity_ref": "target_kras",
+            "entity_type": "target",
+            "mention": "KRAS",
+            "entity_id": null,
+            "canonical_name": null,
+            "resolution_status": "unresolved"
+          },
+          {
+            "entity_ref": "disease_pdac",
+            "entity_type": "disease",
+            "mention": "PDAC",
+            "entity_id": null,
+            "canonical_name": null,
+            "resolution_status": "unresolved"
+          }
+        ],
+        "plan_steps": [
+          {
+            "step_id": "resolve_disease_pdac",
+            "operation": "resolve_disease",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將疾病提及「PDAC」解析為標準疾病實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "disease_pdac"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_disease_pdac"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "resolve_target_kras",
+            "operation": "resolve_target",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將標的提及「KRAS」解析為標準基因/標的實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_target_kras"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "retrieve_kras_pdac_association",
+            "operation": "retrieve_exact_pair",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。",
+            "depends_on": [
+              "resolve_disease_pdac",
+              "resolve_target_kras"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_association"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "association_does_not_imply_efficacy",
+              "association_score_not_probability",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "retrieve_kras_pdac_datasource_scores",
+            "operation": "retrieve_datasource_scores",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "針對 KRAS–PDAC 關聯取得資料來源層級的原始分數（datasource_score），不以紀錄數替代分數。",
+            "depends_on": [
+              "retrieve_kras_pdac_association"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_datasource_scores"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "datasource_score_not_record_count",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "rank_kras_pdac_datasources",
+            "operation": "rank_datasource_contributions",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。",
+            "depends_on": [
+              "retrieve_kras_pdac_datasource_scores"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "ranked_datasource_contributions"
+            ],
+            "filters": {},
+            "ranking": {
+              "primary_metric": "datasource_score",
+              "direction": "descending",
+              "secondary_metrics": []
+            },
+            "aggregation": null,
+            "safeguards": [
+              "datasource_score_not_record_count"
+            ],
+            "provides": [],
+            "inputs": {}
+          }
+        ],
+        "evidence_requirements": [
+          "KRAS–PDAC 關聯的 association_score 與其來源證據",
+          "各資料來源對該關聯的貢獻分數（datasource_score）"
+        ],
+        "completion_criteria": [
+          "取得 KRAS–PDAC exact pair 的 association_score 並保留來源與分頁資訊",
+          "依 datasource_score 降序排序資料來源，並識別貢獻最大者",
+          "未取得證據時標記為未知，不視為負面或零分"
+        ],
+        "global_safeguards": [
+          "association_score_not_probability",
+          "association_does_not_imply_efficacy",
+          "datasource_score_not_record_count",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "characteristics": {
+          "primary": "evidence_directed",
+          "secondary": [
+            "filter_and_rank"
+          ]
+        },
+        "created_before_retrieval": true,
+        "generated_at": "2026-11-26T18:04:20.488924Z"
+      },
+      "model_calls": [
+        {
+          "call_index": 1,
+          "run_id": "01a21906-d836-738c-96f6-138ddb4a5804",
+          "parent_run_id": null,
+          "started_at": "2026-11-26T18:03:28.694755Z",
+          "finished_at": "2026-11-26T18:04:20.487501Z",
+          "duration_seconds": 51.792746,
+          "status": "completed",
+          "input_messages": [
+            {
+              "content": "\nYou are the Research Planner inside Agent 1. You have no tools and must never\nretrieve evidence. Convert the user's complete natural-language research\nquestion into QueryManifestV2.\n\nPlan from the requested research objective, not from a six-class classifier.\nThe characteristics field is descriptive metadata only. A question may cross\ncategories or fit them imperfectly.\n\nRequirements:\n- Preserve original_question exactly.\n- Extract every explicitly named disease, target, drug, tissue, and mechanism.\n  Do not invent identifiers. Without verified context, use resolution_status\n  'unresolved' and leave entity_id/canonical_name null.\n- Create concrete, ordered operations. Every step has a unique `step_id`.\n  `depends_on` may contain only earlier `step_id` values, never an output name.\n  Example: if step `resolve_disease_1` outputs `resolved_disease_1`, the next\n  step must use `depends_on: [\"resolve_disease_1\"]`, not\n  `depends_on: [\"resolved_disease_1\"]`.\n  Use entity_refs to show which top-level entities each step uses.\n- `entity_refs` may contain only `entity_ref` values declared in the top-level\n  entities list. Never put a prior step's output name in entity_refs. Use\n  depends_on for step-to-step data flow and outputs only to name produced data.\n- Plan entity resolution before operations that require normalized IDs.\n- Assign only sources genuinely needed by each step: open_targets for disease,\n  target, association, tractability and integrated evidence; europe_pmc for\n  literature; clinicaltrials_gov for trials, status and posted results; chembl\n  for compounds, target mapping, assays, bioactivity and mechanisms.\n- When the user asks for therapeutic targets, do not equate every\n  disease-associated target with a therapeutic target. Plan separate evidence\n  collection for disease association and for translational support such as\n  known drug evidence or tractability, then stratify the results so those\n  evidence layers remain distinguishable.\n- Encode thresholds in filters and joins/comparisons/counts/grouping in\n  aggregation. When ordering is needed, ranking must use exactly:\n  {\"primary_metric\": \"snake_case_metric\", \"direction\": \"ascending|descending\",\n  \"secondary_metrics\": [\"optional_metric\"]}. Do not use criteria, sort,\n  sort_by, rank_by, or order_by.\n- Preserve provenance, retrieval time, pagination, truncation, and per-source\n  success/error state in safeguards.\n- Missing evidence remains unknown, not negative. Association scores are not\n  probabilities, association does not prove efficacy or indication, and\n  approval requires an explicit approval source.\n- This phase creates a plan only. Never claim evidence was retrieved or that a\n  scientific conclusion is established.\n- `characteristics` is metadata with exactly this shape:\n  {\"primary\": \"one_allowed_enum_value\", \"secondary\": [\"zero_or_more_other_allowed_values\"]}.\n  `primary` must be one of single_hop, multi_hop, evidence_directed,\n  filter_and_rank, comparison_and_aggregation, or safety_and_negative_knowledge.\n  Do not replace this shape with arbitrary boolean flags.\n- Do not generate `generated_at`; Python supplies authoritative runtime time.\n\nBefore choosing an operation, check the provided OPERATION_TABLE. If the needed\ncapability matches a canonical operation or reviewed equivalent, use the\ncanonical operation. If no equivalent exists, do not invent an approved\noperation: use operation='proposed_new_operation', operation_status='proposed',\nand provide proposed_operation_name and proposal_reason for human review.\n\nUse concise stable snake_case English operation/key/safeguard identifiers;\nnever put prose sentences in operation, key, or safeguard identifier fields.\nWrite descriptions and criteria in clear Traditional Chinese.\n\nReturn exactly one JSON object matching this schema:\n{\"$defs\": {\"PlannedEntityV2\": {\"description\": \"Entity mentioned by the user and carried into a plan without invention.\", \"properties\": {\"entity_ref\": {\"minLength\": 1, \"title\": \"Entity Ref\", \"type\": \"string\"}, \"entity_type\": {\"enum\": [\"disease\", \"target\", \"drug\", \"tissue\", \"mechanism\"], \"title\": \"Entity Type\", \"type\": \"string\"}, \"mention\": {\"minLength\": 1, \"title\": \"Mention\", \"type\": \"string\"}, \"entity_id\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Entity Id\"}, \"canonical_name\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Canonical Name\"}, \"resolution_status\": {\"enum\": [\"verified\", \"ambiguous\", \"unresolved\"], \"title\": \"Resolution Status\", \"type\": \"string\"}}, \"required\": [\"entity_ref\", \"entity_type\", \"mention\", \"resolution_status\"], \"title\": \"PlannedEntityV2\", \"type\": \"object\"}, \"QueryCharacteristicsV2\": {\"description\": \"Descriptive labels for indexing; they do not determine the plan.\", \"properties\": {\"primary\": {\"enum\": [\"single_hop\", \"multi_hop\", \"evidence_directed\", \"filter_and_rank\", \"comparison_and_aggregation\", \"safety_and_negative_knowledge\"], \"title\": \"Primary\", \"type\": \"string\"}, \"secondary\": {\"items\": {\"enum\": [\"single_hop\", \"multi_hop\", \"evidence_directed\", \"filter_and_rank\", \"comparison_and_aggregation\", \"safety_and_negative_knowledge\"], \"type\": \"string\"}, \"title\": \"Secondary\", \"type\": \"array\"}}, \"required\": [\"primary\"], \"title\": \"QueryCharacteristicsV2\", \"type\": \"object\"}, \"RankingSpecV2\": {\"additionalProperties\": false, \"description\": \"Deterministic ranking contract with conservative legacy normalization.\", \"properties\": {\"primary_metric\": {\"minLength\": 1, \"title\": \"Primary Metric\", \"type\": \"string\"}, \"direction\": {\"enum\": [\"ascending\", \"descending\"], \"title\": \"Direction\", \"type\": \"string\"}, \"secondary_metrics\": {\"items\": {\"type\": \"string\"}, \"title\": \"Secondary Metrics\", \"type\": \"array\"}}, \"required\": [\"primary_metric\", \"direction\"], \"title\": \"RankingSpecV2\", \"type\": \"object\"}, \"ResearchPlanStepV2\": {\"description\": \"One executable or analytical operation in a research plan.\", \"properties\": {\"step_id\": {\"minLength\": 1, \"title\": \"Step Id\", \"type\": \"string\"}, \"operation\": {\"minLength\": 1, \"title\": \"Operation\", \"type\": \"string\"}, \"operation_status\": {\"default\": \"approved\", \"enum\": [\"approved\", \"proposed\"], \"title\": \"Operation Status\", \"type\": \"string\"}, \"proposed_operation_name\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Proposed Operation Name\"}, \"proposal_reason\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Proposal Reason\"}, \"description\": {\"minLength\": 1, \"title\": \"Description\", \"type\": \"string\"}, \"depends_on\": {\"items\": {\"type\": \"string\"}, \"title\": \"Depends On\", \"type\": \"array\"}, \"entity_refs\": {\"items\": {\"type\": \"string\"}, \"title\": \"Entity Refs\", \"type\": \"array\"}, \"sources\": {\"items\": {\"enum\": [\"open_targets\", \"europe_pmc\", \"clinicaltrials_gov\", \"chembl\"], \"type\": \"string\"}, \"title\": \"Sources\", \"type\": \"array\"}, \"outputs\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Outputs\", \"type\": \"array\"}, \"filters\": {\"additionalProperties\": true, \"title\": \"Filters\", \"type\": \"object\"}, \"ranking\": {\"anyOf\": [{\"$ref\": \"#/$defs/RankingSpecV2\"}, {\"type\": \"null\"}], \"default\": null}, \"aggregation\": {\"anyOf\": [{\"additionalProperties\": true, \"type\": \"object\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Aggregation\"}, \"safeguards\": {\"items\": {\"type\": \"string\"}, \"title\": \"Safeguards\", \"type\": \"array\"}, \"provides\": {\"default\": [], \"items\": {\"type\": \"string\"}, \"title\": \"Provides\", \"type\": \"array\"}, \"inputs\": {\"additionalProperties\": {\"$ref\": \"#/$defs/StepInputRef\"}, \"default\": {}, \"title\": \"Inputs\", \"type\": \"object\"}}, \"required\": [\"step_id\", \"operation\", \"description\", \"outputs\"], \"title\": \"ResearchPlanStepV2\", \"type\": \"object\"}, \"StepInputRef\": {\"additionalProperties\": false, \"properties\": {\"step_id\": {\"minLength\": 1, \"title\": \"Step Id\", \"type\": \"string\"}, \"output\": {\"minLength\": 1, \"title\": \"Output\", \"type\": \"string\"}}, \"required\": [\"step_id\", \"output\"], \"title\": \"StepInputRef\", \"type\": \"object\"}}, \"description\": \"Plan-first contract for complex natural-language research questions.\", \"properties\": {\"schema_version\": {\"const\": \"2.0\", \"default\": \"2.0\", \"title\": \"Schema Version\", \"type\": \"string\"}, \"manifest_id\": {\"format\": \"uuid\", \"title\": \"Manifest Id\", \"type\": \"string\"}, \"original_question\": {\"minLength\": 1, \"title\": \"Original Question\", \"type\": \"string\"}, \"research_objective\": {\"minLength\": 1, \"title\": \"Research Objective\", \"type\": \"string\"}, \"entities\": {\"items\": {\"$ref\": \"#/$defs/PlannedEntityV2\"}, \"minItems\": 1, \"title\": \"Entities\", \"type\": \"array\"}, \"plan_steps\": {\"items\": {\"$ref\": \"#/$defs/ResearchPlanStepV2\"}, \"minItems\": 1, \"title\": \"Plan Steps\", \"type\": \"array\"}, \"evidence_requirements\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Evidence Requirements\", \"type\": \"array\"}, \"completion_criteria\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Completion Criteria\", \"type\": \"array\"}, \"global_safeguards\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Global Safeguards\", \"type\": \"array\"}, \"characteristics\": {\"$ref\": \"#/$defs/QueryCharacteristicsV2\"}, \"created_before_retrieval\": {\"const\": true, \"default\": true, \"title\": \"Created Before Retrieval\", \"type\": \"boolean\"}, \"generated_at\": {\"format\": \"date-time\", \"title\": \"Generated At\", \"type\": \"string\"}}, \"required\": [\"original_question\", \"research_objective\", \"entities\", \"plan_steps\", \"evidence_requirements\", \"completion_criteria\", \"global_safeguards\", \"characteristics\"], \"title\": \"QueryManifestV2\", \"type\": \"object\"}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "system",
+              "name": null,
+              "id": null
+            },
+            {
+              "content": "使用者原始問題：\nKRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？\n\n\nAgent 1 standard operation catalog with capability boundaries (choose only what\nthe question needs):\n- canonical=aggregate_category_distribution; equivalents=none; kind=analysis; requires_any=['mechanism_classification', 'termination_classification']; provides=['category_distribution']; requires_aggregation=true; meaning=輸入已分類紀錄，計算各類別數量或比例；不用來建立證據層級。\n- canonical=aggregate_failed_programs; equivalents=none; kind=analysis; requires_all=['termination_classification']; provides=['failed_program_summary']; meaning=依藥物計畫與終止原因彙整失敗紀錄；缺少結果不等於失敗。\n- canonical=calculate_coverage_rates; equivalents=none; kind=analysis; requires_all=['coverage_definition']; provides=['coverage_rates']; meaning=使用已定義的分子與分母計算覆蓋率，不自行改變分母。\n- canonical=check_indication; equivalents=none; kind=analysis; requires_all=['approval_evidence']; provides=['indication_check']; required_safeguards=['approval_requires_explicit_source', 'database_approval_requires_official_confirmation', 'formulation_specific_approval', 'missing_not_negative']; meaning=對比已取得的核准適應症與 entity_refs 指定的疾病;在已查來源找不到只能標為『未確認』，不得視為『未核准』。\n- canonical=classify_kinase_targets; equivalents=none; kind=analysis; requires_any=['target_candidates', 'resolved_target']; provides=['target_family_classification', 'target_candidates']; meaning=將已解析標的依家族註記判定為 kinase 或非 kinase。\n- canonical=classify_mechanism_categories; equivalents=none; kind=analysis; requires_all=['mechanism_evidence']; provides=['mechanism_classification']; meaning=依預先定義規則將藥物機制或 modality 分類，組合療法須遵守多標籤政策。\n- canonical=classify_termination_reasons; equivalents=none; kind=analysis; requires_any=['trial_termination_evidence', 'trial_status_evidence', 'clinical_trial_evidence']; provides=['termination_classification']; required_safeguards=['termination_reason_required']; meaning=將明確的試驗或計畫終止原因分類為安全性、療效或其他。\n- canonical=compare_association_evidence; equivalents=none; kind=analysis; requires_all=['disease_target_association']; provides=['association_comparison']; required_safeguards=['score_not_comparable_without_context']; meaning=以相同維度並列比較多個 disease-target 關聯證據，不建立未定義的綜合分數。\n- canonical=compare_disease_rank; equivalents=['compare_pdac_rank']; kind=analysis; requires_all=['disease_ranking']; provides=['disease_rank_comparison']; meaning=檢查 entity_refs 指定的疾病在已排序疾病中的相對位置，不重新查詢疾病清單；不在已取得範圍只能標為『未在已取得清單』，不得視為無關聯。\n- canonical=compare_disease_rates; equivalents=none; kind=analysis; requires_all=['coverage_rates']; provides=['disease_rate_comparison']; required_safeguards=['same_comparison_denominator']; meaning=比較各疾病已計算的比率，必須使用一致分母定義。\n- canonical=compare_evidence_types; equivalents=none; kind=analysis; requires_any=['datasource_evidence', 'evidence_by_type']; provides=['evidence_type_comparison']; required_safeguards=['datasource_score_not_record_count']; meaning=比較不同證據類型的分布或貢獻，不把紀錄數直接當 datasource score。\n- canonical=compare_targets; equivalents=none; kind=analysis; requires_all=['normalized_comparison']; provides=['target_comparison']; meaning=依一致比較維度並列多個標的的證據，不把缺失值視為零。\n- canonical=define_coverage_denominators; equivalents=none; kind=analysis; requires_all=['target_family_classification', 'target_drug_evidence']; provides=['coverage_definition']; required_safeguards=['define_drug_coverage', 'same_comparison_denominator']; meaning=在計算覆蓋率前明確定義符合資格的總體、分子與分母。\n- canonical=discover_targets; equivalents=['discover_targets_per_disease', 'retrieve_disease_targets', 'search_associated_targets', 'target_retrieval']; kind=retrieval; requires_all=['resolved_disease']; provides=['disease_target_association', 'target_candidates']; supported_filters=['association_scope']; required_safeguards=['association_does_not_imply_efficacy', 'association_score_not_probability', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。\n- canonical=discover_targets_per_disease; equivalents=none; kind=retrieval; requires_all=['resolved_disease']; provides=['disease_target_association', 'target_candidates']; supported_filters=['association_scope']; required_safeguards=['association_does_not_imply_efficacy', 'association_score_not_probability', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=對多個已解析疾病分別取得 associated targets，保留各疾病獨立結果。\n- canonical=filter_first_in_class_candidates; equivalents=none; kind=analysis; requires_all=['genetic_somatic_evidence', 'target_drug_evidence']; provides=['first_in_class_candidates']; supported_filters=['max_genetic_somatic_score']; required_safeguards=['missing_not_negative', 'no_drug_claim_source_bounded_and_dated']; meaning=依強證據與來源限定的無已知藥物條件篩選候選，不宣稱絕對不存在藥物。\n- canonical=filter_phase2_not_approved_for_disease; equivalents=['filter_phase2_not_pdac_approved']; kind=analysis; requires_all=['clinical_stage_evidence', 'approval_evidence']; required_safeguards=['approval_requires_explicit_source', 'database_approval_requires_official_confirmation', 'formulation_specific_approval', 'trial_phase_not_approval']; meaning=保留 Phase 2+ 且未在已查來源確認指定疾病核准的藥物或標的。\n- canonical=filter_supported_without_clinical_drug; equivalents=none; kind=analysis; requires_all=['genetic_evidence', 'clinical_stage_evidence']; provides=['supported_without_clinical_drug']; required_safeguards=['no_drug_claim_source_bounded_and_dated']; meaning=保留有指定證據且在已查來源與日期未發現臨床藥物的標的。\n- canonical=filter_targets; equivalents=none; kind=analysis; requires_any=['target_candidates', 'stratified_target_evidence']; supported_filters=['overall_association_score', 'rank', 'known_drug_count', 'exact_disease_drug_count', 'tractable_bucket_count', 'tractable_modalities', 'small_molecule_pocket']; meaning=依 Plan 明列的可執行條件篩選標的；不得以含糊的『足夠證據』代替門檻。\n- canonical=integrate_safety_and_expression; equivalents=none; kind=analysis; requires_any=['safety_evidence', 'trial_termination_evidence', 'normal_tissue_expression']; provides=['safety_expression_integration']; required_safeguards=['separate_fact_interpretation']; meaning=並列整合安全性、終止與正常組織表現，保持事實與風險推論分離。\n- canonical=intersect_targets; equivalents=none; kind=analysis; requires_all=['disease_target_association']; provides=['target_intersection']; meaning=計算各疾病 target 集合交集，保留每個 target 在各疾病的原始證據。\n- canonical=join_cross_indication_paths; equivalents=none; kind=analysis; requires_all=['disease_drug_evidence', 'target_drug_evidence', 'target_cancer_evidence']; provides=['cross_indication_paths']; required_safeguards=['association_does_not_imply_indication']; meaning=連接 disease-drug-target-other disease 路徑，不把關聯誤稱核准適應症。\n- canonical=join_disease_target_drug; equivalents=none; kind=analysis; requires_all=['disease_target_association', 'target_drug_evidence']; provides=['disease_target_drug_edges']; supported_filters=['existing_drug']; required_safeguards=['association_does_not_imply_efficacy']; meaning=連接 disease-target 與 target-drug 邊並保留來源；不推論藥物對疾病有效。\n- canonical=normalize_comparison_dimensions; equivalents=none; kind=analysis; requires_any=['evidence_by_type', 'datasource_evidence']; provides=['normalized_comparison']; required_safeguards=['same_comparison_denominator']; meaning=在比較前統一證據類別、缺失值與分母定義。\n- canonical=rank_candidates; equivalents=none; kind=analysis; requires_any=['disease_target_drug_edges', 'stratified_target_evidence', 'target_candidates']; meaning=以明列的主要與次要指標排序候選，ranking 必須使用固定 schema。\n- canonical=rank_datasource_contributions; equivalents=none; kind=analysis; requires_all=['datasource_scores']; meaning=依 datasource score 或明定貢獻指標排序來源，不依紀錄數替代。\n- canonical=rank_diseases; equivalents=none; kind=analysis; requires_all=['disease_target_association']; provides=['disease_ranking']; meaning=依明列的 disease-target 關聯指標排序疾病。\n- canonical=rank_mechanism_categories; equivalents=none; kind=analysis; requires_all=['category_distribution']; meaning=在完成分類與計數後依 category_count 排序機制類別。\n- canonical=rank_opportunities; equivalents=none; kind=analysis; requires_all=['first_in_class_candidates', 'tractability_evidence']; provides=['opportunity_ranking']; meaning=依證據強度與明列警訊排序開發機會，不把排名解釋為成功機率。\n- canonical=rank_targets; equivalents=['prioritize_targets', 'order_targets']; kind=analysis; requires_any=['target_candidates', 'stratified_target_evidence']; meaning=對已取得的標的使用固定 ranking schema 排序；不負責擷取或分層證據。\n- canonical=resolve_disease; equivalents=['entity_resolution', 'normalize_disease']; kind=resolution; provides=['resolved_disease']; meaning=將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。\n- canonical=resolve_disease_and_drugs; equivalents=none; kind=resolution; provides=['resolved_disease', 'resolved_drug']; meaning=分別解析一個疾病與多個藥物 mention，保留歧義。\n- canonical=resolve_disease_target; equivalents=none; kind=resolution; provides=['resolved_disease', 'resolved_target']; meaning=分別解析一個疾病與一個標的，供 exact-pair 查詢使用。\n- canonical=resolve_disease_targets; equivalents=none; kind=resolution; provides=['resolved_disease', 'resolved_target']; meaning=分別解析一個疾病與多個標的，供多個 exact-pair 查詢使用。\n- canonical=resolve_diseases; equivalents=none; kind=resolution; provides=['resolved_disease']; meaning=分別解析多個疾病 mention，不合併不同疾病範圍。\n- canonical=resolve_drug; equivalents=['normalize_drug']; kind=resolution; provides=['resolved_drug']; meaning=將藥物 mention 解析為候選標準實體，保留鹽型、品牌或成分歧義。\n- canonical=resolve_target; equivalents=['normalize_target']; kind=resolution; provides=['resolved_target']; meaning=將基因或標的 mention 解析為候選標準實體，保留同義詞歧義。\n- canonical=resolve_target_variants; equivalents=none; kind=resolution; provides=['resolved_target', 'resolved_target_variants']; required_safeguards=['variant_specificity_required']; meaning=解析 target 與特定變異型，變異證據不得回退為未分型 target 證據。\n- canonical=resolve_targets; equivalents=none; kind=resolution; provides=['resolved_target']; meaning=分別解析多個 target mention，不合併不同蛋白或基因。\n- canonical=retrieve_approved_indications; equivalents=none; kind=retrieval; requires_any=['resolved_drug', 'target_drug_evidence']; provides=['approval_evidence']; supported_filters=['approval_status']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=取得資料庫記錄的核准適應症；正式核准結論仍需官方來源確認。\n- canonical=retrieve_associated_diseases; equivalents=none; kind=retrieval; requires_all=['resolved_target']; provides=['disease_target_association']; supported_filters=['association_scope']; required_safeguards=['association_does_not_imply_efficacy', 'association_score_not_probability', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=輸入已解析 target，取得 target-associated diseases 與關聯證據。\n- canonical=retrieve_clinical_stage; equivalents=none; kind=retrieval; requires_all=['target_drug_evidence']; provides=['clinical_stage_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=取得 target-drug 或 drug program 的臨床開發階段；phase 不等於核准。\n- canonical=retrieve_clinical_trials; equivalents=none; kind=retrieval; requires_any=['resolved_disease', 'resolved_target', 'resolved_drug']; provides=['clinical_trial_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=依疾病、藥物或標的條件取得臨床試驗與狀態、日期及來源。\n- canonical=retrieve_datasource_evidence; equivalents=none; kind=retrieval; requires_all=['disease_target_association']; provides=['datasource_evidence']; supported_filters=['evidence_type']; required_safeguards=['datasource_score_not_record_count', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=取得 exact pair 的 datasource-level 原始證據與證據類型。\n- canonical=retrieve_datasource_scores; equivalents=none; kind=retrieval; requires_all=['disease_target_association']; provides=['datasource_scores']; required_safeguards=['datasource_score_not_record_count', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=取得 exact pair 的 datasource-level scores；score 不等於紀錄數或機率。\n- canonical=retrieve_disease_drugs; equivalents=none; kind=retrieval; requires_all=['resolved_disease']; provides=['disease_drug_evidence']; supported_filters=['approved_for_index_disease']; required_safeguards=['approval_requires_explicit_source', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=取得與疾病用途相關的藥物紀錄，並區分核准、試驗與關聯。\n- canonical=retrieve_drug_targets; equivalents=none; kind=retrieval; requires_all=['resolved_drug']; provides=['target_drug_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=輸入已解析藥物，取得其已知作用標的與 mechanism evidence。\n- canonical=retrieve_evidence_by_type; equivalents=none; kind=retrieval; requires_all=['disease_target_association']; provides=['evidence_by_type']; supported_filters=['evidence_type']; required_safeguards=['datasource_score_not_record_count', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=依指定 evidence type 取得可比較的證據並保留 datasource。\n- canonical=retrieve_exact_pair; equivalents=['retrieve_disease_target_pair', 'query_exact_association']; kind=retrieval; requires_all=['resolved_disease', 'resolved_target']; provides=['disease_target_association']; required_safeguards=['association_does_not_imply_efficacy', 'association_score_not_probability', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=以已解析 disease ID 與 target ID 直接查詢單一關聯，不用排名窗口代替。\n- canonical=retrieve_exact_pairs; equivalents=['retrieve_disease_target_pairs', 'query_exact_associations']; kind=retrieval; requires_all=['resolved_disease', 'resolved_target']; provides=['disease_target_association']; required_safeguards=['association_does_not_imply_efficacy', 'association_score_not_probability', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=對多個已解析 disease-target 配對分別執行 exact-pair 查詢。\n- canonical=retrieve_genetic_and_somatic_evidence; equivalents=none; kind=retrieval; requires_any=['target_candidates', 'disease_target_association']; provides=['genetic_somatic_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=取得遺傳與體細胞突變證據並保持兩類可區分。\n- canonical=retrieve_genetic_evidence; equivalents=none; kind=retrieval; requires_any=['target_candidates', 'disease_target_association']; provides=['genetic_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=取得 disease-target genetic evidence；不包含未指定的其他證據類型。\n- canonical=retrieve_interventions; equivalents=none; kind=retrieval; requires_all=['clinical_trial_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=從已取得臨床試驗抽取介入措施、組合與角色。\n- canonical=retrieve_mechanisms; equivalents=none; kind=retrieval; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=取得藥物-target 作用機制；不推論疾病療效或核准。\n- canonical=retrieve_mechanisms_and_modalities; equivalents=none; kind=retrieval; requires_any=['resolved_drug', 'target_drug_evidence']; provides=['mechanism_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=取得介入措施的 mechanism 與 modality，供一致分類使用。\n- canonical=retrieve_negative_publications; equivalents=none; kind=retrieval; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=查找明確報告負面、安全性或療效失敗的文獻；無文獻不等於成功。\n- canonical=retrieve_normal_tissue_expression; equivalents=none; kind=retrieval; requires_any=['resolved_target', 'target_candidates']; provides=['normal_tissue_expression']; required_safeguards=['expression_not_toxicity', 'missing_not_negative', 'provenance_pagination_truncation', 'specialized_expression_source_confirmation_required']; meaning=取得 target 在正常組織的表現資料；高表現不直接等於毒性。\n- canonical=retrieve_safety_evidence; equivalents=none; kind=retrieval; requires_any=['resolved_target', 'target_candidates']; provides=['safety_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=取得 target 或藥物的已知安全性證據與來源，不以機制推測代替事實。\n- canonical=retrieve_target_cancers; equivalents=none; kind=retrieval; requires_any=['target_drug_evidence', 'resolved_target', 'target_candidates']; provides=['target_cancer_evidence']; supported_filters=['cancer_only', 'exclude_index_disease']; required_safeguards=['association_does_not_imply_indication', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=輸入 target，取得其關聯癌別；關聯不代表治療適應症。\n- canonical=retrieve_target_drugs; equivalents=['retrieve_drugs_for_targets', 'search_target_drugs']; kind=retrieval; requires_any=['resolved_target', 'target_candidates']; provides=['target_drug_evidence']; supported_filters=['target_variant']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation']; meaning=輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。\n- canonical=retrieve_tractability; equivalents=none; kind=retrieval; requires_any=['resolved_target', 'target_candidates']; provides=['tractability_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation', 'tractability_not_efficacy']; meaning=輸入已解析 target，取得可成藥性與小分子 tractability 證據；不表示已有藥物或療效。\n- canonical=retrieve_trial_status_and_stop_reasons; equivalents=none; kind=retrieval; requires_any=['resolved_disease', 'resolved_target', 'resolved_drug']; provides=['trial_status_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation', 'termination_reason_required']; meaning=取得試驗狀態及明確停止原因，缺少結果不得推定失敗。\n- canonical=retrieve_trial_terminations; equivalents=none; kind=retrieval; requires_any=['resolved_target', 'target_candidates']; provides=['trial_termination_evidence']; required_safeguards=['missing_not_negative', 'provenance_pagination_truncation', 'termination_reason_required']; meaning=取得已終止試驗及原始終止理由，不自行推測原因。\n- canonical=stratify_target_evidence_layers; equivalents=none; kind=analysis; requires_all=['disease_target_association', 'target_drug_evidence', 'tractability_evidence']; provides=['stratified_target_evidence']; reserved_outputs=['target_translation_layer']; requires_aggregation=true; meaning=輸入疾病關聯、target-drug 與 tractability 證據，分層輸出疾病相關標的及具轉譯支持標的；不做類別計數。\n\nThis is the authoritative OPERATION_TABLE, not a per-question answer. Reviewed\nequivalents must be replaced by their canonical operation. A genuinely new\noperation must be marked proposed and cannot be executed before human review.\n\n\nReviewed metrics (metric -> required evidence capability):\napproval_status -> approval_evidence\napproved_indication_count -> approval_evidence\nassociation_confidence -> disease_target_association\nassociation_score -> disease_target_association\ncategory_count -> category_distribution\nclinical_phase -> clinical_stage_evidence\ndatasource_contribution -> datasource_evidence\ndatasource_score -> disease_target_association\ndrug_approval_status -> approval_evidence\ndrug_count -> target_drug_evidence\nhighest_clinical_stage -> clinical_stage_evidence\nknown_drug_count -> target_drug_evidence\nmax_genetic_somatic_score -> genetic_somatic_evidence\nmin_evidence_score -> disease_target_association\nnormal_tissue_expression -> normal_tissue_expression\noverall_association_score -> disease_target_association\nsafety_risk -> safety_evidence\ntissue_expression -> normal_tissue_expression\ntractability_score -> tractability_evidence",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": null
+            }
+          ],
+          "raw_response": {
+            "generations": [
+              [
+                {
+                  "text": "{\n  \"schema_version\": \"2.0\",\n  \"manifest_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"original_question\": \"KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？\",\n  \"research_objective\": \"查詢 KRAS 與 PDAC 之間的 target-disease 關聯分數，並找出貢獻最大的資料來源。\",\n  \"entities\": [\n    {\n      \"entity_ref\": \"target_kras\",\n      \"entity_type\": \"target\",\n      \"mention\": \"KRAS\",\n      \"entity_id\": null,\n      \"canonical_name\": null,\n      \"resolution_status\": \"unresolved\"\n    },\n    {\n      \"entity_ref\": \"disease_pdac\",\n      \"entity_type\": \"disease\",\n      \"mention\": \"PDAC\",\n      \"entity_id\": null,\n      \"canonical_name\": null,\n      \"resolution_status\": \"unresolved\"\n    }\n  ],\n  \"plan_steps\": [\n    {\n      \"step_id\": \"resolve_disease_pdac\",\n      \"operation\": \"resolve_disease\",\n      \"operation_status\": \"approved\",\n      \"description\": \"將疾病提及「PDAC」解析為標準疾病實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\"disease_pdac\"],\n      \"sources\": [\"open_targets\"],\n      \"outputs\": [\"resolved_disease_pdac\"],\n      \"filters\": {},\n      \"safeguards\": [\"missing_not_negative\", \"provenance_pagination_truncation\"]\n    },\n    {\n      \"step_id\": \"resolve_target_kras\",\n      \"operation\": \"resolve_target\",\n      \"operation_status\": \"approved\",\n      \"description\": \"將標的提及「KRAS」解析為標準基因/標的實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\"target_kras\"],\n      \"sources\": [\"open_targets\"],\n      \"outputs\": [\"resolved_target_kras\"],\n      \"filters\": {},\n      \"safeguards\": [\"missing_not_negative\", \"provenance_pagination_truncation\"]\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_association\",\n      \"operation\": \"retrieve_exact_pair\",\n      \"operation_status\": \"approved\",\n      \"description\": \"使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。\",\n      \"depends_on\": [\"resolve_disease_pdac\", \"resolve_target_kras\"],\n      \"entity_refs\": [\"disease_pdac\", \"target_kras\"],\n      \"sources\": [\"open_targets\"],\n      \"outputs\": [\"kras_pdac_association\"],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\"association_does_not_imply_efficacy\", \"association_score_not_probability\", \"missing_not_negative\", \"provenance_pagination_truncation\"]\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_datasource_scores\",\n      \"operation\": \"retrieve_datasource_scores\",\n      \"operation_status\": \"approved\",\n      \"description\": \"針對 KRAS–PDAC 關聯取得資料來源層級的原始分數（datasource_score），不以紀錄數替代分數。\",\n      \"depends_on\": [\"retrieve_kras_pdac_association\"],\n      \"entity_refs\": [\"disease_pdac\", \"target_kras\"],\n      \"sources\": [\"open_targets\"],\n      \"outputs\": [\"kras_pdac_datasource_scores\"],\n      \"filters\": {},\n      \"safeguards\": [\"datasource_score_not_record_count\", \"missing_not_negative\", \"provenance_pagination_truncation\"]\n    },\n    {\n      \"step_id\": \"rank_kras_pdac_datasources\",\n      \"operation\": \"rank_datasource_contributions\",\n      \"operation_status\": \"approved\",\n      \"description\": \"依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。\",\n      \"depends_on\": [\"retrieve_kras_pdac_datasource_scores\"],\n      \"entity_refs\": [\"disease_pdac\", \"target_kras\"],\n      \"sources\": [\"open_targets\"],\n      \"outputs\": [\"ranked_datasource_contributions\"],\n      \"filters\": {},\n      \"ranking\": {\n        \"primary_metric\": \"datasource_score\",\n        \"direction\": \"descending\",\n        \"secondary_metrics\": []\n      },\n      \"aggregation\": null,\n      \"safeguards\": [\"datasource_score_not_record_count\"]\n    }\n  ],\n  \"evidence_requirements\": [\n    \"KRAS–PDAC 關聯的 association_score 與其來源證據\",\n    \"各資料來源對該關聯的貢獻分數（datasource_score）\"\n  ],\n  \"completion_criteria\": [\n    \"取得 KRAS–PDAC exact pair 的 association_score 並保留來源與分頁資訊\",\n    \"依 datasource_score 降序排序資料來源，並識別貢獻最大者\",\n    \"未取得證據時標記為未知，不視為負面或零分\"\n  ],\n  \"global_safeguards\": [\n    \"association_score_not_probability\",\n    \"association_does_not_imply_efficacy\",\n    \"datasource_score_not_record_count\",\n    \"missing_not_negative\",\n    \"provenance_pagination_truncation\"\n  ],\n  \"characteristics\": {\n    \"primary\": \"evidence_directed\",\n    \"secondary\": [\"filter_and_rank\"]\n  },\n  \"created_before_retrieval\": true\n}",
+                  "generation_info": {
+                    "finish_reason": "stop",
+                    "logprobs": null
+                  },
+                  "type": "ChatGeneration",
+                  "message": {
+                    "content": "{\n  \"schema_version\": \"2.0\",\n  \"manifest_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"original_question\": \"KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？\",\n  \"research_objective\": \"查詢 KRAS 與 PDAC 之間的 target-disease 關聯分數，並找出貢獻最大的資料來源。\",\n  \"entities\": [\n    {\n      \"entity_ref\": \"target_kras\",\n      \"entity_type\": \"target\",\n      \"mention\": \"KRAS\",\n      \"entity_id\": null,\n      \"canonical_name\": null,\n      \"resolution_status\": \"unresolved\"\n    },\n    {\n      \"entity_ref\": \"disease_pdac\",\n      \"entity_type\": \"disease\",\n      \"mention\": \"PDAC\",\n      \"entity_id\": null,\n      \"canonical_name\": null,\n      \"resolution_status\": \"unresolved\"\n    }\n  ],\n  \"plan_steps\": [\n    {\n      \"step_id\": \"resolve_disease_pdac\",\n      \"operation\": \"resolve_disease\",\n      \"operation_status\": \"approved\",\n      \"description\": \"將疾病提及「PDAC」解析為標準疾病實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\"disease_pdac\"],\n      \"sources\": [\"open_targets\"],\n      \"outputs\": [\"resolved_disease_pdac\"],\n      \"filters\": {},\n      \"safeguards\": [\"missing_not_negative\", \"provenance_pagination_truncation\"]\n    },\n    {\n      \"step_id\": \"resolve_target_kras\",\n      \"operation\": \"resolve_target\",\n      \"operation_status\": \"approved\",\n      \"description\": \"將標的提及「KRAS」解析為標準基因/標的實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\"target_kras\"],\n      \"sources\": [\"open_targets\"],\n      \"outputs\": [\"resolved_target_kras\"],\n      \"filters\": {},\n      \"safeguards\": [\"missing_not_negative\", \"provenance_pagination_truncation\"]\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_association\",\n      \"operation\": \"retrieve_exact_pair\",\n      \"operation_status\": \"approved\",\n      \"description\": \"使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。\",\n      \"depends_on\": [\"resolve_disease_pdac\", \"resolve_target_kras\"],\n      \"entity_refs\": [\"disease_pdac\", \"target_kras\"],\n      \"sources\": [\"open_targets\"],\n      \"outputs\": [\"kras_pdac_association\"],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\"association_does_not_imply_efficacy\", \"association_score_not_probability\", \"missing_not_negative\", \"provenance_pagination_truncation\"]\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_datasource_scores\",\n      \"operation\": \"retrieve_datasource_scores\",\n      \"operation_status\": \"approved\",\n      \"description\": \"針對 KRAS–PDAC 關聯取得資料來源層級的原始分數（datasource_score），不以紀錄數替代分數。\",\n      \"depends_on\": [\"retrieve_kras_pdac_association\"],\n      \"entity_refs\": [\"disease_pdac\", \"target_kras\"],\n      \"sources\": [\"open_targets\"],\n      \"outputs\": [\"kras_pdac_datasource_scores\"],\n      \"filters\": {},\n      \"safeguards\": [\"datasource_score_not_record_count\", \"missing_not_negative\", \"provenance_pagination_truncation\"]\n    },\n    {\n      \"step_id\": \"rank_kras_pdac_datasources\",\n      \"operation\": \"rank_datasource_contributions\",\n      \"operation_status\": \"approved\",\n      \"description\": \"依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。\",\n      \"depends_on\": [\"retrieve_kras_pdac_datasource_scores\"],\n      \"entity_refs\": [\"disease_pdac\", \"target_kras\"],\n      \"sources\": [\"open_targets\"],\n      \"outputs\": [\"ranked_datasource_contributions\"],\n      \"filters\": {},\n      \"ranking\": {\n        \"primary_metric\": \"datasource_score\",\n        \"direction\": \"descending\",\n        \"secondary_metrics\": []\n      },\n      \"aggregation\": null,\n      \"safeguards\": [\"datasource_score_not_record_count\"]\n    }\n  ],\n  \"evidence_requirements\": [\n    \"KRAS–PDAC 關聯的 association_score 與其來源證據\",\n    \"各資料來源對該關聯的貢獻分數（datasource_score）\"\n  ],\n  \"completion_criteria\": [\n    \"取得 KRAS–PDAC exact pair 的 association_score 並保留來源與分頁資訊\",\n    \"依 datasource_score 降序排序資料來源，並識別貢獻最大者\",\n    \"未取得證據時標記為未知，不視為負面或零分\"\n  ],\n  \"global_safeguards\": [\n    \"association_score_not_probability\",\n    \"association_does_not_imply_efficacy\",\n    \"datasource_score_not_record_count\",\n    \"missing_not_negative\",\n    \"provenance_pagination_truncation\"\n  ],\n  \"characteristics\": {\n    \"primary\": \"evidence_directed\",\n    \"secondary\": [\"filter_and_rank\"]\n  },\n  \"created_before_retrieval\": true\n}",
+                    "additional_kwargs": {
+                      "refusal": null
+                    },
+                    "response_metadata": {
+                      "token_usage": {
+                        "completion_tokens": 4897,
+                        "prompt_tokens": 8439,
+                        "total_tokens": 13336,
+                        "completion_tokens_details": {
+                          "accepted_prediction_tokens": null,
+                          "audio_tokens": null,
+                          "reasoning_tokens": 3495,
+                          "rejected_prediction_tokens": null,
+                          "text_tokens": null
+                        },
+                        "prompt_tokens_details": {
+                          "audio_tokens": null,
+                          "cache_write_tokens": null,
+                          "cached_tokens": 0,
+                          "image_tokens": null,
+                          "text_tokens": null
+                        }
+                      },
+                      "model_provider": "openai",
+                      "model_name": "private/nvidia/nemotron-3.5-super-120b-a12b",
+                      "system_fingerprint": null,
+                      "id": "chatcmpl-0cc19387-2794-4d42-a5ab-de62097dc0c8",
+                      "finish_reason": "stop",
+                      "logprobs": null
+                    },
+                    "type": "ai",
+                    "name": null,
+                    "id": "lc_run--01a21906-d836-738c-96f6-138ddb4a5804-0"
+                  }
+                }
+              ]
+            ],
+            "llm_output": {
+              "token_usage": {
+                "completion_tokens": 4897,
+                "prompt_tokens": 8439,
+                "total_tokens": 13336,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 3495,
+                  "rejected_prediction_tokens": null,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "model_provider": "openai",
+              "model_name": "private/nvidia/nemotron-3.5-super-120b-a12b",
+              "system_fingerprint": null,
+              "id": "chatcmpl-0cc19387-2794-4d42-a5ab-de62097dc0c8"
+            },
+            "run": null,
+            "type": "LLMResult"
+          },
+          "error_type": null,
+          "error_message": null
+        }
+      ],
+      "repair_feedback_sent_next": {
+        "missing": [
+          {
+            "area": "research_capability",
+            "problem": "缺少必要項目：resolve_disease_target",
+            "required_correction": "補上 resolve_disease_target 的研究語意並保持整體 Plan 一致。"
+          },
+          {
+            "area": "dependency",
+            "problem": "缺少必要項目：resolve_disease_target->retrieve_exact_pair",
+            "required_correction": "找到 operation='retrieve_exact_pair' 的下游步驟，把 operation='resolve_disease_target' 的上游 step_id 加入該下游步驟的 depends_on。不可讓上游反過來依賴下游。"
+          },
+          {
+            "area": "aggregation",
+            "problem": "缺少必要項目：datasource_contribution_comparison",
+            "required_correction": "在適當分析步驟的 aggregation 物件中加入頂層 key 'datasource_contribution_comparison'；只放在 outputs、description 或巢狀文字不算完成。"
+          }
+        ],
+        "incorrect": [],
+        "preserve": [
+          {
+            "area": "accepted_capability",
+            "item": "rank_datasource_contributions",
+            "instruction": "此能力已通過；修復其他缺項時不得刪除或改壞。"
+          },
+          {
+            "area": "accepted_capability",
+            "item": "retrieve_datasource_scores",
+            "instruction": "此能力已通過；修復其他缺項時不得刪除或改壞。"
+          },
+          {
+            "area": "accepted_capability",
+            "item": "retrieve_exact_pair",
+            "instruction": "此能力已通過；修復其他缺項時不得刪除或改壞。"
+          }
+        ]
+      },
+      "errors": [
+        "plan failed hidden semantic acceptance",
+        "plan failed general operation rules"
+      ],
+      "corrected_model_claims": [],
+      "regressed_components": [],
+      "input_tokens": 8439,
+      "output_tokens": 4897,
+      "total_tokens": 13336,
+      "model_total_duration_ns": null,
+      "model_eval_duration_ns": null,
+      "model_eval_count": null,
+      "model_generation_timeout": false,
+      "ollama_stop_requested": false,
+      "ollama_stopping_detected": false,
+      "ollama_stopping_timeout": false,
+      "ollama_cleanup_succeeded": false,
+      "ollama_cleanup_error": null,
+      "repeated_repair_failure": false,
+      "evidence_collection_started": false,
+      "executed_retrieval_tools": []
+    },
+    {
+      "attempt": 2,
+      "started_at": "2026-11-26T18:04:20.492504Z",
+      "duration_seconds": 53.404741207137704,
+      "schema_valid": false,
+      "generation_mode": "local_patch",
+      "applied_patch": {
+        "remove_entity_refs": [],
+        "upsert_entities": [],
+        "remove_step_ids": [],
+        "upsert_steps": [
+          {
+            "step_id": "resolve_disease_target",
+            "operation": "resolve_disease_target",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "分別將疾病「PDAC」與標的「KRAS」解析為標準實體，供 exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_disease",
+              "resolved_target"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "retrieve_kras_pdac_association",
+            "operation": "retrieve_exact_pair",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。",
+            "depends_on": [
+              "resolve_disease_pdac",
+              "resolve_target_kras",
+              "resolve_disease_target"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_association"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "association_does_not_imply_efficacy",
+              "association_score_not_probability",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "rank_kras_pdac_datasources",
+            "operation": "rank_datasource_contributions",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。",
+            "depends_on": [
+              "retrieve_kras_pdac_datasource_scores"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "ranked_datasource_contributions"
+            ],
+            "filters": {},
+            "ranking": {
+              "primary_metric": "datasource_score",
+              "direction": "descending",
+              "secondary_metrics": []
+            },
+            "aggregation": {
+              "datasource_contribution_comparison": {
+                "primary_metric": "datasource_score",
+                "direction": "descending"
+              }
+            },
+            "safeguards": [
+              "datasource_score_not_record_count"
+            ],
+            "provides": [],
+            "inputs": {}
+          }
+        ],
+        "step_order": [
+          "resolve_disease_pdac",
+          "resolve_target_kras",
+          "resolve_disease_target",
+          "retrieve_kras_pdac_association",
+          "retrieve_kras_pdac_datasource_scores",
+          "rank_kras_pdac_datasources"
+        ],
+        "research_objective": null,
+        "evidence_requirements": null,
+        "completion_criteria": null,
+        "global_safeguards": null,
+        "characteristics": null
+      },
+      "repair_scope": {
+        "entity_refs": [],
+        "step_ids": [
+          "retrieve_kras_pdac_association"
+        ],
+        "new_operations": [
+          "resolve_disease_target"
+        ],
+        "top_level_fields": [],
+        "allow_new_entities": false,
+        "allow_step_order": true
+      },
+      "promoted_to_repair_base": false,
+      "semantic_acceptance": null,
+      "operation_rule_evaluation": null,
+      "candidate_plan": null,
+      "raw_candidate_payload": {
+        "remove_entity_refs": [],
+        "upsert_entities": [],
+        "remove_step_ids": [],
+        "upsert_steps": [
+          {
+            "step_id": "resolve_disease_target",
+            "operation": "resolve_disease_target",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "分別將疾病「PDAC」與標的「KRAS」解析為標準實體，供 exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_disease",
+              "resolved_target"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "retrieve_kras_pdac_association",
+            "operation": "retrieve_exact_pair",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。",
+            "depends_on": [
+              "resolve_disease_pdac",
+              "resolve_target_kras",
+              "resolve_disease_target"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_association"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "association_does_not_imply_efficacy",
+              "association_score_not_probability",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "rank_kras_pdac_datasources",
+            "operation": "rank_datasource_contributions",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。",
+            "depends_on": [
+              "retrieve_kras_pdac_datasource_scores"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "ranked_datasource_contributions"
+            ],
+            "filters": {},
+            "ranking": {
+              "primary_metric": "datasource_score",
+              "direction": "descending",
+              "secondary_metrics": []
+            },
+            "aggregation": {
+              "datasource_contribution_comparison": {
+                "primary_metric": "datasource_score",
+                "direction": "descending"
+              }
+            },
+            "safeguards": [
+              "datasource_score_not_record_count"
+            ],
+            "provides": [],
+            "inputs": {}
+          }
+        ],
+        "step_order": [
+          "resolve_disease_pdac",
+          "resolve_target_kras",
+          "resolve_disease_target",
+          "retrieve_kras_pdac_association",
+          "retrieve_kras_pdac_datasource_scores",
+          "rank_kras_pdac_datasources"
+        ],
+        "research_objective": null,
+        "evidence_requirements": null,
+        "completion_criteria": null,
+        "global_safeguards": null,
+        "characteristics": null
+      },
+      "model_calls": [
+        {
+          "call_index": 1,
+          "run_id": "01a21907-a292-7112-9b4d-05d13ae24d49",
+          "parent_run_id": null,
+          "started_at": "2026-11-26T18:04:20.498198Z",
+          "finished_at": "2026-11-26T18:05:13.896477Z",
+          "duration_seconds": 53.398279,
+          "status": "completed",
+          "input_messages": [
+            {
+              "content": "\nYou repair an existing QueryManifestV2. You have no tools and must never\nretrieve evidence. Return only a QueryManifestPatch, not a complete manifest.\n\nApply only the supplied concrete errors. Preserve every correct entity, step,\ndependency, source, safeguard, and accepted capability. Use remove_* only for\nincorrect items and upsert_* only for new or changed items. For an existing\nstep_id, include the changed fields and Python preserves omitted fields from the\nbase step. A new step must include every required ResearchPlanStepV2 field.\nAn entity upsert replaces the full entity with the same entity_ref; otherwise it\nappends it. Supply\nstep_order only when adding/removing/reordering steps, and then list every final\nstep_id exactly once, or omit it and let Python order the declared dependencies.\nPython preserves dependency direction and rejects cycles. Leave unrelated\noptional replacement fields null. For an existing step, lists replace the whole\nlist and objects replace the whole field: include the complete intended ranking\nor aggregation object when changing it. Omission preserves; [] explicitly clears.\n\nDo not include schema_version, manifest_id, original_question, generated_at, or\nother parent-Plan metadata in the patch. Python owns and preserves those fields.\n\nDo not invent verified IDs or research findings. Do not change the original\nquestion. Analysis steps consume upstream results through depends_on and must\nnot attach sources. Top-level entities may only represent entities explicitly\nnamed in the question; generated collections remain step outputs. A repair is\nstill only a Plan and never evidence retrieval.\n\nReturn exactly one JSON object matching this schema:\n{\"$defs\": {\"PlannedEntityV2\": {\"description\": \"Entity mentioned by the user and carried into a plan without invention.\", \"properties\": {\"entity_ref\": {\"minLength\": 1, \"title\": \"Entity Ref\", \"type\": \"string\"}, \"entity_type\": {\"enum\": [\"disease\", \"target\", \"drug\", \"tissue\", \"mechanism\"], \"title\": \"Entity Type\", \"type\": \"string\"}, \"mention\": {\"minLength\": 1, \"title\": \"Mention\", \"type\": \"string\"}, \"entity_id\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Entity Id\"}, \"canonical_name\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Canonical Name\"}, \"resolution_status\": {\"enum\": [\"verified\", \"ambiguous\", \"unresolved\"], \"title\": \"Resolution Status\", \"type\": \"string\"}}, \"required\": [\"entity_ref\", \"entity_type\", \"mention\", \"resolution_status\"], \"title\": \"PlannedEntityV2\", \"type\": \"object\"}, \"QueryCharacteristicsV2\": {\"description\": \"Descriptive labels for indexing; they do not determine the plan.\", \"properties\": {\"primary\": {\"enum\": [\"single_hop\", \"multi_hop\", \"evidence_directed\", \"filter_and_rank\", \"comparison_and_aggregation\", \"safety_and_negative_knowledge\"], \"title\": \"Primary\", \"type\": \"string\"}, \"secondary\": {\"items\": {\"enum\": [\"single_hop\", \"multi_hop\", \"evidence_directed\", \"filter_and_rank\", \"comparison_and_aggregation\", \"safety_and_negative_knowledge\"], \"type\": \"string\"}, \"title\": \"Secondary\", \"type\": \"array\"}}, \"required\": [\"primary\"], \"title\": \"QueryCharacteristicsV2\", \"type\": \"object\"}, \"RankingSpecV2\": {\"additionalProperties\": false, \"description\": \"Deterministic ranking contract with conservative legacy normalization.\", \"properties\": {\"primary_metric\": {\"minLength\": 1, \"title\": \"Primary Metric\", \"type\": \"string\"}, \"direction\": {\"enum\": [\"ascending\", \"descending\"], \"title\": \"Direction\", \"type\": \"string\"}, \"secondary_metrics\": {\"items\": {\"type\": \"string\"}, \"title\": \"Secondary Metrics\", \"type\": \"array\"}}, \"required\": [\"primary_metric\", \"direction\"], \"title\": \"RankingSpecV2\", \"type\": \"object\"}, \"ResearchPlanStepV2\": {\"description\": \"One executable or analytical operation in a research plan.\", \"properties\": {\"step_id\": {\"minLength\": 1, \"title\": \"Step Id\", \"type\": \"string\"}, \"operation\": {\"minLength\": 1, \"title\": \"Operation\", \"type\": \"string\"}, \"operation_status\": {\"default\": \"approved\", \"enum\": [\"approved\", \"proposed\"], \"title\": \"Operation Status\", \"type\": \"string\"}, \"proposed_operation_name\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Proposed Operation Name\"}, \"proposal_reason\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Proposal Reason\"}, \"description\": {\"minLength\": 1, \"title\": \"Description\", \"type\": \"string\"}, \"depends_on\": {\"items\": {\"type\": \"string\"}, \"title\": \"Depends On\", \"type\": \"array\"}, \"entity_refs\": {\"items\": {\"type\": \"string\"}, \"title\": \"Entity Refs\", \"type\": \"array\"}, \"sources\": {\"items\": {\"enum\": [\"open_targets\", \"europe_pmc\", \"clinicaltrials_gov\", \"chembl\"], \"type\": \"string\"}, \"title\": \"Sources\", \"type\": \"array\"}, \"outputs\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Outputs\", \"type\": \"array\"}, \"filters\": {\"additionalProperties\": true, \"title\": \"Filters\", \"type\": \"object\"}, \"ranking\": {\"anyOf\": [{\"$ref\": \"#/$defs/RankingSpecV2\"}, {\"type\": \"null\"}], \"default\": null}, \"aggregation\": {\"anyOf\": [{\"additionalProperties\": true, \"type\": \"object\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Aggregation\"}, \"safeguards\": {\"items\": {\"type\": \"string\"}, \"title\": \"Safeguards\", \"type\": \"array\"}, \"provides\": {\"default\": [], \"items\": {\"type\": \"string\"}, \"title\": \"Provides\", \"type\": \"array\"}, \"inputs\": {\"additionalProperties\": {\"$ref\": \"#/$defs/StepInputRef\"}, \"default\": {}, \"title\": \"Inputs\", \"type\": \"object\"}}, \"required\": [\"step_id\"], \"title\": \"ResearchPlanStepV2\", \"type\": \"object\"}, \"StepInputRef\": {\"additionalProperties\": false, \"properties\": {\"step_id\": {\"minLength\": 1, \"title\": \"Step Id\", \"type\": \"string\"}, \"output\": {\"minLength\": 1, \"title\": \"Output\", \"type\": \"string\"}}, \"required\": [\"step_id\", \"output\"], \"title\": \"StepInputRef\", \"type\": \"object\"}}, \"description\": \"Bounded edits applied by Python to the last schema-valid manifest.\", \"properties\": {\"remove_entity_refs\": {\"items\": {\"type\": \"string\"}, \"title\": \"Remove Entity Refs\", \"type\": \"array\"}, \"upsert_entities\": {\"items\": {\"$ref\": \"#/$defs/PlannedEntityV2\"}, \"title\": \"Upsert Entities\", \"type\": \"array\"}, \"remove_step_ids\": {\"items\": {\"type\": \"string\"}, \"title\": \"Remove Step Ids\", \"type\": \"array\"}, \"upsert_steps\": {\"items\": {\"$ref\": \"#/$defs/ResearchPlanStepV2\"}, \"title\": \"Upsert Steps\", \"type\": \"array\"}, \"step_order\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Step Order\"}, \"research_objective\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Research Objective\"}, \"evidence_requirements\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Evidence Requirements\"}, \"completion_criteria\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Completion Criteria\"}, \"global_safeguards\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Global Safeguards\"}, \"characteristics\": {\"anyOf\": [{\"$ref\": \"#/$defs/QueryCharacteristicsV2\"}, {\"type\": \"null\"}], \"default\": null}}, \"title\": \"QueryManifestPatch\", \"type\": \"object\"}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "system",
+              "name": null,
+              "id": null
+            },
+            {
+              "content": "使用者原始問題：\nKRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？\n\nRelevant authoritative OPERATION_TABLE entries for this repair:\n- canonical=rank_datasource_contributions; equivalents=none; kind=analysis; requires_all=['datasource_scores']; meaning=依 datasource score 或明定貢獻指標排序來源，不依紀錄數替代。\n- canonical=resolve_disease; equivalents=['entity_resolution', 'normalize_disease']; kind=resolution; provides=['resolved_disease']; meaning=將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。\n- canonical=resolve_disease_target; equivalents=none; kind=resolution; provides=['resolved_disease', 'resolved_target']; meaning=分別解析一個疾病與一個標的，供 exact-pair 查詢使用。\n- canonical=resolve_target; equivalents=['normalize_target']; kind=resolution; provides=['resolved_target']; meaning=將基因或標的 mention 解析為候選標準實體，保留同義詞歧義。\n- canonical=retrieve_datasource_scores; equivalents=none; kind=retrieval; requires_all=['disease_target_association']; provides=['datasource_scores']; required_safeguards=['datasource_score_not_record_count', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=取得 exact pair 的 datasource-level scores；score 不等於紀錄數或機率。\n- canonical=retrieve_exact_pair; equivalents=['retrieve_disease_target_pair', 'query_exact_association']; kind=retrieval; requires_all=['resolved_disease', 'resolved_target']; provides=['disease_target_association']; required_safeguards=['association_does_not_imply_efficacy', 'association_score_not_probability', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=以已解析 disease ID 與 target ID 直接查詢單一關聯，不用排名窗口代替。\nUse no other approved operation unless it is explicitly named in the repair scope.\n\nReviewed metrics (metric -> required evidence capability):\napproval_status -> approval_evidence\napproved_indication_count -> approval_evidence\nassociation_confidence -> disease_target_association\nassociation_score -> disease_target_association\ncategory_count -> category_distribution\nclinical_phase -> clinical_stage_evidence\ndatasource_contribution -> datasource_evidence\ndatasource_score -> disease_target_association\ndrug_approval_status -> approval_evidence\ndrug_count -> target_drug_evidence\nhighest_clinical_stage -> clinical_stage_evidence\nknown_drug_count -> target_drug_evidence\nmax_genetic_somatic_score -> genetic_somatic_evidence\nmin_evidence_score -> disease_target_association\nnormal_tissue_expression -> normal_tissue_expression\noverall_association_score -> disease_target_association\nsafety_risk -> safety_evidence\ntissue_expression -> normal_tissue_expression\ntractability_score -> tractability_evidence\n\n這是不可直接覆寫的基礎 Plan：\n{\n  \"schema_version\": \"2.0\",\n  \"manifest_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"original_question\": \"KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？\",\n  \"research_objective\": \"查詢 KRAS 與 PDAC 之間的 target-disease 關聯分數，並找出貢獻最大的資料來源。\",\n  \"entities\": [\n    {\n      \"entity_ref\": \"target_kras\",\n      \"entity_type\": \"target\",\n      \"mention\": \"KRAS\",\n      \"entity_id\": null,\n      \"canonical_name\": null,\n      \"resolution_status\": \"unresolved\"\n    },\n    {\n      \"entity_ref\": \"disease_pdac\",\n      \"entity_type\": \"disease\",\n      \"mention\": \"PDAC\",\n      \"entity_id\": null,\n      \"canonical_name\": null,\n      \"resolution_status\": \"unresolved\"\n    }\n  ],\n  \"plan_steps\": [\n    {\n      \"step_id\": \"resolve_disease_pdac\",\n      \"operation\": \"resolve_disease\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"將疾病提及「PDAC」解析為標準疾病實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"disease_pdac\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_disease_pdac\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"resolve_target_kras\",\n      \"operation\": \"resolve_target\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"將標的提及「KRAS」解析為標準基因/標的實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_target_kras\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_association\",\n      \"operation\": \"retrieve_exact_pair\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。\",\n      \"depends_on\": [\n        \"resolve_disease_pdac\",\n        \"resolve_target_kras\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"kras_pdac_association\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"association_does_not_imply_efficacy\",\n        \"association_score_not_probability\",\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_datasource_scores\",\n      \"operation\": \"retrieve_datasource_scores\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"針對 KRAS–PDAC 關聯取得資料來源層級的原始分數（datasource_score），不以紀錄數替代分數。\",\n      \"depends_on\": [\n        \"retrieve_kras_pdac_association\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"kras_pdac_datasource_scores\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"datasource_score_not_record_count\",\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"rank_kras_pdac_datasources\",\n      \"operation\": \"rank_datasource_contributions\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。\",\n      \"depends_on\": [\n        \"retrieve_kras_pdac_datasource_scores\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"ranked_datasource_contributions\"\n      ],\n      \"filters\": {},\n      \"ranking\": {\n        \"primary_metric\": \"datasource_score\",\n        \"direction\": \"descending\",\n        \"secondary_metrics\": []\n      },\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"datasource_score_not_record_count\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    }\n  ],\n  \"evidence_requirements\": [\n    \"KRAS–PDAC 關聯的 association_score 與其來源證據\",\n    \"各資料來源對該關聯的貢獻分數（datasource_score）\"\n  ],\n  \"completion_criteria\": [\n    \"取得 KRAS–PDAC exact pair 的 association_score 並保留來源與分頁資訊\",\n    \"依 datasource_score 降序排序資料來源，並識別貢獻最大者\",\n    \"未取得證據時標記為未知，不視為負面或零分\"\n  ],\n  \"global_safeguards\": [\n    \"association_score_not_probability\",\n    \"association_does_not_imply_efficacy\",\n    \"datasource_score_not_record_count\",\n    \"missing_not_negative\",\n    \"provenance_pagination_truncation\"\n  ],\n  \"characteristics\": {\n    \"primary\": \"evidence_directed\",\n    \"secondary\": [\n      \"filter_and_rank\"\n    ]\n  },\n  \"created_before_retrieval\": true,\n  \"generated_at\": \"2026-11-26T18:04:20.489375Z\"\n}\n\nPython 授權的修改範圍：\n{\n  \"entity_refs\": [],\n  \"step_ids\": [\n    \"retrieve_kras_pdac_association\"\n  ],\n  \"new_operations\": [\n    \"resolve_disease_target\"\n  ],\n  \"top_level_fields\": [],\n  \"allow_new_entities\": false,\n  \"allow_step_order\": true\n}\n\n只回傳 QueryManifestPatch。保留 preserve 中已通過的項目，只修正 missing 與 incorrect；不要回傳完整 Plan：\n{\n  \"missing\": [\n    {\n      \"area\": \"research_capability\",\n      \"problem\": \"缺少必要項目：resolve_disease_target\",\n      \"required_correction\": \"補上 resolve_disease_target 的研究語意並保持整體 Plan 一致。\"\n    },\n    {\n      \"area\": \"dependency\",\n      \"problem\": \"缺少必要項目：resolve_disease_target->retrieve_exact_pair\",\n      \"required_correction\": \"找到 operation='retrieve_exact_pair' 的下游步驟，把 operation='resolve_disease_target' 的上游 step_id 加入該下游步驟的 depends_on。不可讓上游反過來依賴下游。\"\n    },\n    {\n      \"area\": \"aggregation\",\n      \"problem\": \"缺少必要項目：datasource_contribution_comparison\",\n      \"required_correction\": \"在適當分析步驟的 aggregation 物件中加入頂層 key 'datasource_contribution_comparison'；只放在 outputs、description 或巢狀文字不算完成。\"\n    }\n  ],\n  \"incorrect\": [],\n  \"preserve\": [\n    {\n      \"area\": \"accepted_capability\",\n      \"item\": \"rank_datasource_contributions\",\n      \"instruction\": \"此能力已通過；修復其他缺項時不得刪除或改壞。\"\n    },\n    {\n      \"area\": \"accepted_capability\",\n      \"item\": \"retrieve_datasource_scores\",\n      \"instruction\": \"此能力已通過；修復其他缺項時不得刪除或改壞。\"\n    },\n    {\n      \"area\": \"accepted_capability\",\n      \"item\": \"retrieve_exact_pair\",\n      \"instruction\": \"此能力已通過；修復其他缺項時不得刪除或改壞。\"\n    }\n  ]\n}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": null
+            }
+          ],
+          "raw_response": {
+            "generations": [
+              [
+                {
+                  "text": "{\n  \"upsert_steps\": [\n    {\n      \"step_id\": \"resolve_disease_target\",\n      \"operation\": \"resolve_disease_target\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"分別將疾病「PDAC」與標的「KRAS」解析為標準實體，供 exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_disease\",\n        \"resolved_target\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_association\",\n      \"depends_on\": [\n        \"resolve_disease_pdac\",\n        \"resolve_target_kras\",\n        \"resolve_disease_target\"\n      ]\n    },\n    {\n      \"step_id\": \"rank_kras_pdac_datasources\",\n      \"aggregation\": {\n        \"datasource_contribution_comparison\": {\n          \"primary_metric\": \"datasource_score\",\n          \"direction\": \"descending\"\n        }\n      }\n    }\n  ],\n  \"step_order\": [\n    \"resolve_disease_pdac\",\n    \"resolve_target_kras\",\n    \"resolve_disease_target\",\n    \"retrieve_kras_pdac_association\",\n    \"retrieve_kras_pdac_datasource_scores\",\n    \"rank_kras_pdac_datasources\"\n  ]\n}",
+                  "generation_info": {
+                    "finish_reason": "stop",
+                    "logprobs": null
+                  },
+                  "type": "ChatGeneration",
+                  "message": {
+                    "content": "{\n  \"upsert_steps\": [\n    {\n      \"step_id\": \"resolve_disease_target\",\n      \"operation\": \"resolve_disease_target\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"分別將疾病「PDAC」與標的「KRAS」解析為標準實體，供 exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_disease\",\n        \"resolved_target\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_association\",\n      \"depends_on\": [\n        \"resolve_disease_pdac\",\n        \"resolve_target_kras\",\n        \"resolve_disease_target\"\n      ]\n    },\n    {\n      \"step_id\": \"rank_kras_pdac_datasources\",\n      \"aggregation\": {\n        \"datasource_contribution_comparison\": {\n          \"primary_metric\": \"datasource_score\",\n          \"direction\": \"descending\"\n        }\n      }\n    }\n  ],\n  \"step_order\": [\n    \"resolve_disease_pdac\",\n    \"resolve_target_kras\",\n    \"resolve_disease_target\",\n    \"retrieve_kras_pdac_association\",\n    \"retrieve_kras_pdac_datasource_scores\",\n    \"rank_kras_pdac_datasources\"\n  ]\n}",
+                    "additional_kwargs": {
+                      "refusal": null
+                    },
+                    "response_metadata": {
+                      "token_usage": {
+                        "completion_tokens": 6136,
+                        "prompt_tokens": 4996,
+                        "total_tokens": 11132,
+                        "completion_tokens_details": {
+                          "accepted_prediction_tokens": null,
+                          "audio_tokens": null,
+                          "reasoning_tokens": 5724,
+                          "rejected_prediction_tokens": null,
+                          "text_tokens": null
+                        },
+                        "prompt_tokens_details": {
+                          "audio_tokens": null,
+                          "cache_write_tokens": null,
+                          "cached_tokens": 0,
+                          "image_tokens": null,
+                          "text_tokens": null
+                        }
+                      },
+                      "model_provider": "openai",
+                      "model_name": "private/nvidia/nemotron-3.5-super-120b-a12b",
+                      "system_fingerprint": null,
+                      "id": "chatcmpl-7857701e-67e3-446d-b71f-42ea15dc49df",
+                      "finish_reason": "stop",
+                      "logprobs": null
+                    },
+                    "type": "ai",
+                    "name": null,
+                    "id": "lc_run--01a21907-a292-7112-9b4d-05d13ae24d49-0"
+                  }
+                }
+              ]
+            ],
+            "llm_output": {
+              "token_usage": {
+                "completion_tokens": 6136,
+                "prompt_tokens": 4996,
+                "total_tokens": 11132,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 5724,
+                  "rejected_prediction_tokens": null,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "model_provider": "openai",
+              "model_name": "private/nvidia/nemotron-3.5-super-120b-a12b",
+              "system_fingerprint": null,
+              "id": "chatcmpl-7857701e-67e3-446d-b71f-42ea15dc49df"
+            },
+            "run": null,
+            "type": "LLMResult"
+          },
+          "error_type": null,
+          "error_message": null
+        }
+      ],
+      "repair_feedback_sent_next": {
+        "missing": [
+          {
+            "area": "research_capability",
+            "problem": "缺少必要項目：resolve_disease_target",
+            "required_correction": "補上 resolve_disease_target 的研究語意並保持整體 Plan 一致。"
+          },
+          {
+            "area": "dependency",
+            "problem": "缺少必要項目：resolve_disease_target->retrieve_exact_pair",
+            "required_correction": "找到 operation='retrieve_exact_pair' 的下游步驟，把 operation='resolve_disease_target' 的上游 step_id 加入該下游步驟的 depends_on。不可讓上游反過來依賴下游。"
+          },
+          {
+            "area": "aggregation",
+            "problem": "缺少必要項目：datasource_contribution_comparison",
+            "required_correction": "在適當分析步驟的 aggregation 物件中加入頂層 key 'datasource_contribution_comparison'；只放在 outputs、description 或巢狀文字不算完成。"
+          }
+        ],
+        "incorrect": [
+          {
+            "area": "schema_or_integrity",
+            "problem": "patch attempted edits outside the authorized repair scope: upsert_steps:rank_kras_pdac_datasources",
+            "required_correction": "修正指定錯誤並保留原始問題。"
+          }
+        ],
+        "preserve": [
+          {
+            "area": "accepted_capability",
+            "item": "rank_datasource_contributions",
+            "instruction": "此能力已通過；修復其他缺項時不得刪除或改壞。"
+          },
+          {
+            "area": "accepted_capability",
+            "item": "retrieve_datasource_scores",
+            "instruction": "此能力已通過；修復其他缺項時不得刪除或改壞。"
+          },
+          {
+            "area": "accepted_capability",
+            "item": "retrieve_exact_pair",
+            "instruction": "此能力已通過；修復其他缺項時不得刪除或改壞。"
+          }
+        ]
+      },
+      "errors": [
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:rank_kras_pdac_datasources"
+      ],
+      "corrected_model_claims": [
+        "retrieve_kras_pdac_association: preserved omitted existing-step fields: aggregation, description, entity_refs, filters, inputs, operation, operation_status, outputs, proposal_reason, proposed_operation_name, provides, ranking, safeguards, sources",
+        "rank_kras_pdac_datasources: preserved omitted existing-step fields: depends_on, description, entity_refs, filters, inputs, operation, operation_status, outputs, proposal_reason, proposed_operation_name, provides, ranking, safeguards, sources"
+      ],
+      "regressed_components": [],
+      "input_tokens": 4996,
+      "output_tokens": 6136,
+      "total_tokens": 11132,
+      "model_total_duration_ns": null,
+      "model_eval_duration_ns": null,
+      "model_eval_count": null,
+      "model_generation_timeout": false,
+      "ollama_stop_requested": false,
+      "ollama_stopping_detected": false,
+      "ollama_stopping_timeout": false,
+      "ollama_cleanup_succeeded": false,
+      "ollama_cleanup_error": null,
+      "repeated_repair_failure": false,
+      "evidence_collection_started": false,
+      "executed_retrieval_tools": []
+    },
+    {
+      "attempt": 3,
+      "started_at": "2026-11-26T18:05:13.898792Z",
+      "duration_seconds": 233.63576675020158,
+      "schema_valid": true,
+      "generation_mode": "local_patch",
+      "applied_patch": {
+        "remove_entity_refs": [],
+        "upsert_entities": [],
+        "remove_step_ids": [],
+        "upsert_steps": [
+          {
+            "step_id": "retrieve_kras_pdac_association",
+            "operation": "retrieve_exact_pair",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。",
+            "depends_on": [
+              "resolve_disease_pdac",
+              "resolve_target_kras",
+              "resolve_disease_target"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_association"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": {
+              "datasource_contribution_comparison": true
+            },
+            "safeguards": [
+              "association_does_not_imply_efficacy",
+              "association_score_not_probability",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "resolve_disease_target",
+            "operation": "resolve_disease_target",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將疾病提及「PDAC」與標的提及「KRAS」分別解析為標準實體，供 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_disease",
+              "resolved_target"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          }
+        ],
+        "step_order": [
+          "resolve_disease_pdac",
+          "resolve_target_kras",
+          "resolve_disease_target",
+          "retrieve_kras_pdac_association",
+          "retrieve_kras_pdac_datasource_scores",
+          "rank_kras_pdac_datasources"
+        ],
+        "research_objective": null,
+        "evidence_requirements": null,
+        "completion_criteria": null,
+        "global_safeguards": null,
+        "characteristics": null
+      },
+      "repair_scope": {
+        "entity_refs": [],
+        "step_ids": [
+          "retrieve_kras_pdac_association"
+        ],
+        "new_operations": [
+          "resolve_disease_target"
+        ],
+        "top_level_fields": [],
+        "allow_new_entities": false,
+        "allow_step_order": true
+      },
+      "promoted_to_repair_base": true,
+      "semantic_acceptance": {
+        "case_id": "kras_pdac_datasource_contribution",
+        "passed": true,
+        "missing_entities": [],
+        "missing_capabilities": [],
+        "missing_operations": [],
+        "missing_dependencies": [],
+        "missing_sources": [],
+        "missing_safeguards": [],
+        "missing_filters": [],
+        "missing_ranking": [],
+        "missing_aggregation": [],
+        "forbidden_findings": [],
+        "optional_capabilities_present": [],
+        "accepted_capabilities": [
+          "rank_datasource_contributions",
+          "resolve_disease_target",
+          "retrieve_datasource_scores",
+          "retrieve_exact_pair"
+        ],
+        "actual_operations": [
+          "rank_datasource_contributions",
+          "resolve_disease",
+          "resolve_disease_target",
+          "resolve_target",
+          "retrieve_datasource_scores",
+          "retrieve_exact_pair"
+        ],
+        "unrecognized_operations": [],
+        "proposed_operations": []
+      },
+      "operation_rule_evaluation": {
+        "passed": false,
+        "findings": [
+          {
+            "rule_id": "analysis_requires_upstream_data",
+            "severity": "hard_error",
+            "step_id": "rank_kras_pdac_datasources",
+            "operation": "rank_datasource_contributions",
+            "problem": "分析步驟 rank_datasource_contributions 直接填了資料來源，可能以分析代替資料擷取。",
+            "required_correction": "把資料來源放到上游 retrieve/discover 步驟；本步只透過 depends_on 使用其輸出。",
+            "missing": []
+          }
+        ]
+      },
+      "candidate_plan": {
+        "schema_version": "2.0",
+        "manifest_id": "550e8400-e29b-41d4-a716-446655440001",
+        "original_question": "KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？",
+        "research_objective": "查詢 KRAS 與 PDAC 之間的 target-disease 關聯分數，並找出貢獻最大的資料來源。",
+        "entities": [
+          {
+            "entity_ref": "target_kras",
+            "entity_type": "target",
+            "mention": "KRAS",
+            "entity_id": null,
+            "canonical_name": null,
+            "resolution_status": "unresolved"
+          },
+          {
+            "entity_ref": "disease_pdac",
+            "entity_type": "disease",
+            "mention": "PDAC",
+            "entity_id": null,
+            "canonical_name": null,
+            "resolution_status": "unresolved"
+          }
+        ],
+        "plan_steps": [
+          {
+            "step_id": "resolve_disease_pdac",
+            "operation": "resolve_disease",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將疾病提及「PDAC」解析為標準疾病實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "disease_pdac"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_disease_pdac"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "resolve_target_kras",
+            "operation": "resolve_target",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將標的提及「KRAS」解析為標準基因/標的實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_target_kras"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "resolve_disease_target",
+            "operation": "resolve_disease_target",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將疾病提及「PDAC」與標的提及「KRAS」分別解析為標準實體，供 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_disease",
+              "resolved_target"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "retrieve_kras_pdac_association",
+            "operation": "retrieve_exact_pair",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。",
+            "depends_on": [
+              "resolve_disease_pdac",
+              "resolve_target_kras",
+              "resolve_disease_target"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_association"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": {
+              "datasource_contribution_comparison": true
+            },
+            "safeguards": [
+              "association_does_not_imply_efficacy",
+              "association_score_not_probability",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "retrieve_kras_pdac_datasource_scores",
+            "operation": "retrieve_datasource_scores",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "針對 KRAS–PDAC 關聯取得資料來源層級的原始分數（datasource_score），不以紀錄數替代分數。",
+            "depends_on": [
+              "retrieve_kras_pdac_association"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_datasource_scores"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "datasource_score_not_record_count",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "rank_kras_pdac_datasources",
+            "operation": "rank_datasource_contributions",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。",
+            "depends_on": [
+              "retrieve_kras_pdac_datasource_scores"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "ranked_datasource_contributions"
+            ],
+            "filters": {},
+            "ranking": {
+              "primary_metric": "datasource_score",
+              "direction": "descending",
+              "secondary_metrics": []
+            },
+            "aggregation": null,
+            "safeguards": [
+              "datasource_score_not_record_count"
+            ],
+            "provides": [],
+            "inputs": {}
+          }
+        ],
+        "evidence_requirements": [
+          "KRAS–PDAC 關聯的 association_score 與其來源證據",
+          "各資料來源對該關聯的貢獻分數（datasource_score）"
+        ],
+        "completion_criteria": [
+          "取得 KRAS–PDAC exact pair 的 association_score 並保留來源與分頁資訊",
+          "依 datasource_score 降序排序資料來源，並識別貢獻最大者",
+          "未取得證據時標記為未知，不視為負面或零分"
+        ],
+        "global_safeguards": [
+          "association_score_not_probability",
+          "association_does_not_imply_efficacy",
+          "datasource_score_not_record_count",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "characteristics": {
+          "primary": "evidence_directed",
+          "secondary": [
+            "filter_and_rank"
+          ]
+        },
+        "created_before_retrieval": true,
+        "generated_at": "2026-11-26T18:09:07.533771Z"
+      },
+      "raw_candidate_payload": {
+        "remove_entity_refs": [],
+        "upsert_entities": [],
+        "remove_step_ids": [],
+        "upsert_steps": [
+          {
+            "step_id": "retrieve_kras_pdac_association",
+            "operation": "retrieve_exact_pair",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。",
+            "depends_on": [
+              "resolve_disease_pdac",
+              "resolve_target_kras",
+              "resolve_disease_target"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_association"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": {
+              "datasource_contribution_comparison": true
+            },
+            "safeguards": [
+              "association_does_not_imply_efficacy",
+              "association_score_not_probability",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "resolve_disease_target",
+            "operation": "resolve_disease_target",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將疾病提及「PDAC」與標的提及「KRAS」分別解析為標準實體，供 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_disease",
+              "resolved_target"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          }
+        ],
+        "step_order": [
+          "resolve_disease_pdac",
+          "resolve_target_kras",
+          "resolve_disease_target",
+          "retrieve_kras_pdac_association",
+          "retrieve_kras_pdac_datasource_scores",
+          "rank_kras_pdac_datasources"
+        ],
+        "research_objective": null,
+        "evidence_requirements": null,
+        "completion_criteria": null,
+        "global_safeguards": null,
+        "characteristics": null
+      },
+      "model_calls": [
+        {
+          "call_index": 1,
+          "run_id": "01a21908-732f-74a0-bfb2-9992c89f3f55",
+          "parent_run_id": null,
+          "started_at": "2026-11-26T18:05:13.903772Z",
+          "finished_at": "2026-11-26T18:09:07.532519Z",
+          "duration_seconds": 233.628747,
+          "status": "completed",
+          "input_messages": [
+            {
+              "content": "\nYou repair an existing QueryManifestV2. You have no tools and must never\nretrieve evidence. Return only a QueryManifestPatch, not a complete manifest.\n\nApply only the supplied concrete errors. Preserve every correct entity, step,\ndependency, source, safeguard, and accepted capability. Use remove_* only for\nincorrect items and upsert_* only for new or changed items. For an existing\nstep_id, include the changed fields and Python preserves omitted fields from the\nbase step. A new step must include every required ResearchPlanStepV2 field.\nAn entity upsert replaces the full entity with the same entity_ref; otherwise it\nappends it. Supply\nstep_order only when adding/removing/reordering steps, and then list every final\nstep_id exactly once, or omit it and let Python order the declared dependencies.\nPython preserves dependency direction and rejects cycles. Leave unrelated\noptional replacement fields null. For an existing step, lists replace the whole\nlist and objects replace the whole field: include the complete intended ranking\nor aggregation object when changing it. Omission preserves; [] explicitly clears.\n\nDo not include schema_version, manifest_id, original_question, generated_at, or\nother parent-Plan metadata in the patch. Python owns and preserves those fields.\n\nDo not invent verified IDs or research findings. Do not change the original\nquestion. Analysis steps consume upstream results through depends_on and must\nnot attach sources. Top-level entities may only represent entities explicitly\nnamed in the question; generated collections remain step outputs. A repair is\nstill only a Plan and never evidence retrieval.\n\nReturn exactly one JSON object matching this schema:\n{\"$defs\": {\"PlannedEntityV2\": {\"description\": \"Entity mentioned by the user and carried into a plan without invention.\", \"properties\": {\"entity_ref\": {\"minLength\": 1, \"title\": \"Entity Ref\", \"type\": \"string\"}, \"entity_type\": {\"enum\": [\"disease\", \"target\", \"drug\", \"tissue\", \"mechanism\"], \"title\": \"Entity Type\", \"type\": \"string\"}, \"mention\": {\"minLength\": 1, \"title\": \"Mention\", \"type\": \"string\"}, \"entity_id\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Entity Id\"}, \"canonical_name\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Canonical Name\"}, \"resolution_status\": {\"enum\": [\"verified\", \"ambiguous\", \"unresolved\"], \"title\": \"Resolution Status\", \"type\": \"string\"}}, \"required\": [\"entity_ref\", \"entity_type\", \"mention\", \"resolution_status\"], \"title\": \"PlannedEntityV2\", \"type\": \"object\"}, \"QueryCharacteristicsV2\": {\"description\": \"Descriptive labels for indexing; they do not determine the plan.\", \"properties\": {\"primary\": {\"enum\": [\"single_hop\", \"multi_hop\", \"evidence_directed\", \"filter_and_rank\", \"comparison_and_aggregation\", \"safety_and_negative_knowledge\"], \"title\": \"Primary\", \"type\": \"string\"}, \"secondary\": {\"items\": {\"enum\": [\"single_hop\", \"multi_hop\", \"evidence_directed\", \"filter_and_rank\", \"comparison_and_aggregation\", \"safety_and_negative_knowledge\"], \"type\": \"string\"}, \"title\": \"Secondary\", \"type\": \"array\"}}, \"required\": [\"primary\"], \"title\": \"QueryCharacteristicsV2\", \"type\": \"object\"}, \"RankingSpecV2\": {\"additionalProperties\": false, \"description\": \"Deterministic ranking contract with conservative legacy normalization.\", \"properties\": {\"primary_metric\": {\"minLength\": 1, \"title\": \"Primary Metric\", \"type\": \"string\"}, \"direction\": {\"enum\": [\"ascending\", \"descending\"], \"title\": \"Direction\", \"type\": \"string\"}, \"secondary_metrics\": {\"items\": {\"type\": \"string\"}, \"title\": \"Secondary Metrics\", \"type\": \"array\"}}, \"required\": [\"primary_metric\", \"direction\"], \"title\": \"RankingSpecV2\", \"type\": \"object\"}, \"ResearchPlanStepV2\": {\"description\": \"One executable or analytical operation in a research plan.\", \"properties\": {\"step_id\": {\"minLength\": 1, \"title\": \"Step Id\", \"type\": \"string\"}, \"operation\": {\"minLength\": 1, \"title\": \"Operation\", \"type\": \"string\"}, \"operation_status\": {\"default\": \"approved\", \"enum\": [\"approved\", \"proposed\"], \"title\": \"Operation Status\", \"type\": \"string\"}, \"proposed_operation_name\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Proposed Operation Name\"}, \"proposal_reason\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Proposal Reason\"}, \"description\": {\"minLength\": 1, \"title\": \"Description\", \"type\": \"string\"}, \"depends_on\": {\"items\": {\"type\": \"string\"}, \"title\": \"Depends On\", \"type\": \"array\"}, \"entity_refs\": {\"items\": {\"type\": \"string\"}, \"title\": \"Entity Refs\", \"type\": \"array\"}, \"sources\": {\"items\": {\"enum\": [\"open_targets\", \"europe_pmc\", \"clinicaltrials_gov\", \"chembl\"], \"type\": \"string\"}, \"title\": \"Sources\", \"type\": \"array\"}, \"outputs\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Outputs\", \"type\": \"array\"}, \"filters\": {\"additionalProperties\": true, \"title\": \"Filters\", \"type\": \"object\"}, \"ranking\": {\"anyOf\": [{\"$ref\": \"#/$defs/RankingSpecV2\"}, {\"type\": \"null\"}], \"default\": null}, \"aggregation\": {\"anyOf\": [{\"additionalProperties\": true, \"type\": \"object\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Aggregation\"}, \"safeguards\": {\"items\": {\"type\": \"string\"}, \"title\": \"Safeguards\", \"type\": \"array\"}, \"provides\": {\"default\": [], \"items\": {\"type\": \"string\"}, \"title\": \"Provides\", \"type\": \"array\"}, \"inputs\": {\"additionalProperties\": {\"$ref\": \"#/$defs/StepInputRef\"}, \"default\": {}, \"title\": \"Inputs\", \"type\": \"object\"}}, \"required\": [\"step_id\"], \"title\": \"ResearchPlanStepV2\", \"type\": \"object\"}, \"StepInputRef\": {\"additionalProperties\": false, \"properties\": {\"step_id\": {\"minLength\": 1, \"title\": \"Step Id\", \"type\": \"string\"}, \"output\": {\"minLength\": 1, \"title\": \"Output\", \"type\": \"string\"}}, \"required\": [\"step_id\", \"output\"], \"title\": \"StepInputRef\", \"type\": \"object\"}}, \"description\": \"Bounded edits applied by Python to the last schema-valid manifest.\", \"properties\": {\"remove_entity_refs\": {\"items\": {\"type\": \"string\"}, \"title\": \"Remove Entity Refs\", \"type\": \"array\"}, \"upsert_entities\": {\"items\": {\"$ref\": \"#/$defs/PlannedEntityV2\"}, \"title\": \"Upsert Entities\", \"type\": \"array\"}, \"remove_step_ids\": {\"items\": {\"type\": \"string\"}, \"title\": \"Remove Step Ids\", \"type\": \"array\"}, \"upsert_steps\": {\"items\": {\"$ref\": \"#/$defs/ResearchPlanStepV2\"}, \"title\": \"Upsert Steps\", \"type\": \"array\"}, \"step_order\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Step Order\"}, \"research_objective\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Research Objective\"}, \"evidence_requirements\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Evidence Requirements\"}, \"completion_criteria\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Completion Criteria\"}, \"global_safeguards\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Global Safeguards\"}, \"characteristics\": {\"anyOf\": [{\"$ref\": \"#/$defs/QueryCharacteristicsV2\"}, {\"type\": \"null\"}], \"default\": null}}, \"title\": \"QueryManifestPatch\", \"type\": \"object\"}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "system",
+              "name": null,
+              "id": null
+            },
+            {
+              "content": "使用者原始問題：\nKRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？\n\nRelevant authoritative OPERATION_TABLE entries for this repair:\n- canonical=rank_datasource_contributions; equivalents=none; kind=analysis; requires_all=['datasource_scores']; meaning=依 datasource score 或明定貢獻指標排序來源，不依紀錄數替代。\n- canonical=resolve_disease; equivalents=['entity_resolution', 'normalize_disease']; kind=resolution; provides=['resolved_disease']; meaning=將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。\n- canonical=resolve_disease_target; equivalents=none; kind=resolution; provides=['resolved_disease', 'resolved_target']; meaning=分別解析一個疾病與一個標的，供 exact-pair 查詢使用。\n- canonical=resolve_target; equivalents=['normalize_target']; kind=resolution; provides=['resolved_target']; meaning=將基因或標的 mention 解析為候選標準實體，保留同義詞歧義。\n- canonical=retrieve_datasource_scores; equivalents=none; kind=retrieval; requires_all=['disease_target_association']; provides=['datasource_scores']; required_safeguards=['datasource_score_not_record_count', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=取得 exact pair 的 datasource-level scores；score 不等於紀錄數或機率。\n- canonical=retrieve_exact_pair; equivalents=['retrieve_disease_target_pair', 'query_exact_association']; kind=retrieval; requires_all=['resolved_disease', 'resolved_target']; provides=['disease_target_association']; required_safeguards=['association_does_not_imply_efficacy', 'association_score_not_probability', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=以已解析 disease ID 與 target ID 直接查詢單一關聯，不用排名窗口代替。\nUse no other approved operation unless it is explicitly named in the repair scope.\n\nReviewed metrics (metric -> required evidence capability):\napproval_status -> approval_evidence\napproved_indication_count -> approval_evidence\nassociation_confidence -> disease_target_association\nassociation_score -> disease_target_association\ncategory_count -> category_distribution\nclinical_phase -> clinical_stage_evidence\ndatasource_contribution -> datasource_evidence\ndatasource_score -> disease_target_association\ndrug_approval_status -> approval_evidence\ndrug_count -> target_drug_evidence\nhighest_clinical_stage -> clinical_stage_evidence\nknown_drug_count -> target_drug_evidence\nmax_genetic_somatic_score -> genetic_somatic_evidence\nmin_evidence_score -> disease_target_association\nnormal_tissue_expression -> normal_tissue_expression\noverall_association_score -> disease_target_association\nsafety_risk -> safety_evidence\ntissue_expression -> normal_tissue_expression\ntractability_score -> tractability_evidence\n\n這是不可直接覆寫的基礎 Plan：\n{\n  \"schema_version\": \"2.0\",\n  \"manifest_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"original_question\": \"KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？\",\n  \"research_objective\": \"查詢 KRAS 與 PDAC 之間的 target-disease 關聯分數，並找出貢獻最大的資料來源。\",\n  \"entities\": [\n    {\n      \"entity_ref\": \"target_kras\",\n      \"entity_type\": \"target\",\n      \"mention\": \"KRAS\",\n      \"entity_id\": null,\n      \"canonical_name\": null,\n      \"resolution_status\": \"unresolved\"\n    },\n    {\n      \"entity_ref\": \"disease_pdac\",\n      \"entity_type\": \"disease\",\n      \"mention\": \"PDAC\",\n      \"entity_id\": null,\n      \"canonical_name\": null,\n      \"resolution_status\": \"unresolved\"\n    }\n  ],\n  \"plan_steps\": [\n    {\n      \"step_id\": \"resolve_disease_pdac\",\n      \"operation\": \"resolve_disease\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"將疾病提及「PDAC」解析為標準疾病實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"disease_pdac\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_disease_pdac\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"resolve_target_kras\",\n      \"operation\": \"resolve_target\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"將標的提及「KRAS」解析為標準基因/標的實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_target_kras\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_association\",\n      \"operation\": \"retrieve_exact_pair\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。\",\n      \"depends_on\": [\n        \"resolve_disease_pdac\",\n        \"resolve_target_kras\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"kras_pdac_association\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"association_does_not_imply_efficacy\",\n        \"association_score_not_probability\",\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_datasource_scores\",\n      \"operation\": \"retrieve_datasource_scores\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"針對 KRAS–PDAC 關聯取得資料來源層級的原始分數（datasource_score），不以紀錄數替代分數。\",\n      \"depends_on\": [\n        \"retrieve_kras_pdac_association\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"kras_pdac_datasource_scores\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"datasource_score_not_record_count\",\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"rank_kras_pdac_datasources\",\n      \"operation\": \"rank_datasource_contributions\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。\",\n      \"depends_on\": [\n        \"retrieve_kras_pdac_datasource_scores\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"ranked_datasource_contributions\"\n      ],\n      \"filters\": {},\n      \"ranking\": {\n        \"primary_metric\": \"datasource_score\",\n        \"direction\": \"descending\",\n        \"secondary_metrics\": []\n      },\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"datasource_score_not_record_count\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    }\n  ],\n  \"evidence_requirements\": [\n    \"KRAS–PDAC 關聯的 association_score 與其來源證據\",\n    \"各資料來源對該關聯的貢獻分數（datasource_score）\"\n  ],\n  \"completion_criteria\": [\n    \"取得 KRAS–PDAC exact pair 的 association_score 並保留來源與分頁資訊\",\n    \"依 datasource_score 降序排序資料來源，並識別貢獻最大者\",\n    \"未取得證據時標記為未知，不視為負面或零分\"\n  ],\n  \"global_safeguards\": [\n    \"association_score_not_probability\",\n    \"association_does_not_imply_efficacy\",\n    \"datasource_score_not_record_count\",\n    \"missing_not_negative\",\n    \"provenance_pagination_truncation\"\n  ],\n  \"characteristics\": {\n    \"primary\": \"evidence_directed\",\n    \"secondary\": [\n      \"filter_and_rank\"\n    ]\n  },\n  \"created_before_retrieval\": true,\n  \"generated_at\": \"2026-11-26T18:04:20.489375Z\"\n}\n\nPython 授權的修改範圍：\n{\n  \"entity_refs\": [],\n  \"step_ids\": [\n    \"retrieve_kras_pdac_association\"\n  ],\n  \"new_operations\": [\n    \"resolve_disease_target\"\n  ],\n  \"top_level_fields\": [],\n  \"allow_new_entities\": false,\n  \"allow_step_order\": true\n}\n\n只回傳 QueryManifestPatch。保留 preserve 中已通過的項目，只修正 missing 與 incorrect；不要回傳完整 Plan：\n{\n  \"missing\": [\n    {\n      \"area\": \"research_capability\",\n      \"problem\": \"缺少必要項目：resolve_disease_target\",\n      \"required_correction\": \"補上 resolve_disease_target 的研究語意並保持整體 Plan 一致。\"\n    },\n    {\n      \"area\": \"dependency\",\n      \"problem\": \"缺少必要項目：resolve_disease_target->retrieve_exact_pair\",\n      \"required_correction\": \"找到 operation='retrieve_exact_pair' 的下游步驟，把 operation='resolve_disease_target' 的上游 step_id 加入該下游步驟的 depends_on。不可讓上游反過來依賴下游。\"\n    },\n    {\n      \"area\": \"aggregation\",\n      \"problem\": \"缺少必要項目：datasource_contribution_comparison\",\n      \"required_correction\": \"在適當分析步驟的 aggregation 物件中加入頂層 key 'datasource_contribution_comparison'；只放在 outputs、description 或巢狀文字不算完成。\"\n    }\n  ],\n  \"incorrect\": [\n    {\n      \"area\": \"schema_or_integrity\",\n      \"problem\": \"patch attempted edits outside the authorized repair scope: upsert_steps:rank_kras_pdac_datasources\",\n      \"required_correction\": \"修正指定錯誤並保留原始問題。\"\n    }\n  ],\n  \"preserve\": [\n    {\n      \"area\": \"accepted_capability\",\n      \"item\": \"rank_datasource_contributions\",\n      \"instruction\": \"此能力已通過；修復其他缺項時不得刪除或改壞。\"\n    },\n    {\n      \"area\": \"accepted_capability\",\n      \"item\": \"retrieve_datasource_scores\",\n      \"instruction\": \"此能力已通過；修復其他缺項時不得刪除或改壞。\"\n    },\n    {\n      \"area\": \"accepted_capability\",\n      \"item\": \"retrieve_exact_pair\",\n      \"instruction\": \"此能力已通過；修復其他缺項時不得刪除或改壞。\"\n    }\n  ]\n}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": null
+            }
+          ],
+          "raw_response": {
+            "generations": [
+              [
+                {
+                  "text": "{\n  \"remove_entity_refs\": [],\n  \"upsert_entities\": [],\n  \"remove_step_ids\": [],\n  \"upsert_steps\": [\n    {\n      \"step_id\": \"retrieve_kras_pdac_association\",\n      \"operation\": \"retrieve_exact_pair\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。\",\n      \"depends_on\": [\n        \"resolve_disease_pdac\",\n        \"resolve_target_kras\",\n        \"resolve_disease_target\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"kras_pdac_association\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": {\n        \"datasource_contribution_comparison\": true\n      },\n      \"safeguards\": [\n        \"association_does_not_imply_efficacy\",\n        \"association_score_not_probability\",\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"resolve_disease_target\",\n      \"operation\": \"resolve_disease_target\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"將疾病提及「PDAC」與標的提及「KRAS」分別解析為標準實體，供 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_disease\",\n        \"resolved_target\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    }\n  ],\n  \"step_order\": [\n    \"resolve_disease_pdac\",\n    \"resolve_target_kras\",\n    \"resolve_disease_target\",\n    \"retrieve_kras_pdac_association\",\n    \"retrieve_kras_pdac_datasource_scores\",\n    \"rank_kras_pdac_datasources\"\n  ]\n}",
+                  "generation_info": {
+                    "finish_reason": "stop",
+                    "logprobs": null
+                  },
+                  "type": "ChatGeneration",
+                  "message": {
+                    "content": "{\n  \"remove_entity_refs\": [],\n  \"upsert_entities\": [],\n  \"remove_step_ids\": [],\n  \"upsert_steps\": [\n    {\n      \"step_id\": \"retrieve_kras_pdac_association\",\n      \"operation\": \"retrieve_exact_pair\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。\",\n      \"depends_on\": [\n        \"resolve_disease_pdac\",\n        \"resolve_target_kras\",\n        \"resolve_disease_target\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"kras_pdac_association\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": {\n        \"datasource_contribution_comparison\": true\n      },\n      \"safeguards\": [\n        \"association_does_not_imply_efficacy\",\n        \"association_score_not_probability\",\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"resolve_disease_target\",\n      \"operation\": \"resolve_disease_target\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"將疾病提及「PDAC」與標的提及「KRAS」分別解析為標準實體，供 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_disease\",\n        \"resolved_target\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    }\n  ],\n  \"step_order\": [\n    \"resolve_disease_pdac\",\n    \"resolve_target_kras\",\n    \"resolve_disease_target\",\n    \"retrieve_kras_pdac_association\",\n    \"retrieve_kras_pdac_datasource_scores\",\n    \"rank_kras_pdac_datasources\"\n  ]\n}",
+                    "additional_kwargs": {
+                      "refusal": null
+                    },
+                    "response_metadata": {
+                      "token_usage": {
+                        "completion_tokens": 20999,
+                        "prompt_tokens": 5065,
+                        "total_tokens": 26064,
+                        "completion_tokens_details": {
+                          "accepted_prediction_tokens": null,
+                          "audio_tokens": null,
+                          "reasoning_tokens": 20379,
+                          "rejected_prediction_tokens": null,
+                          "text_tokens": null
+                        },
+                        "prompt_tokens_details": {
+                          "audio_tokens": null,
+                          "cache_write_tokens": null,
+                          "cached_tokens": 4336,
+                          "image_tokens": null,
+                          "text_tokens": null
+                        }
+                      },
+                      "model_provider": "openai",
+                      "model_name": "private/nvidia/nemotron-3.5-super-120b-a12b",
+                      "system_fingerprint": null,
+                      "id": "chatcmpl-f651fb39-7f11-4421-8183-c7f80ec591b2",
+                      "finish_reason": "stop",
+                      "logprobs": null
+                    },
+                    "type": "ai",
+                    "name": null,
+                    "id": "lc_run--01a21908-732f-74a0-bfb2-9992c89f3f55-0"
+                  }
+                }
+              ]
+            ],
+            "llm_output": {
+              "token_usage": {
+                "completion_tokens": 20999,
+                "prompt_tokens": 5065,
+                "total_tokens": 26064,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 20379,
+                  "rejected_prediction_tokens": null,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 4336,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "model_provider": "openai",
+              "model_name": "private/nvidia/nemotron-3.5-super-120b-a12b",
+              "system_fingerprint": null,
+              "id": "chatcmpl-f651fb39-7f11-4421-8183-c7f80ec591b2"
+            },
+            "run": null,
+            "type": "LLMResult"
+          },
+          "error_type": null,
+          "error_message": null
+        }
+      ],
+      "repair_feedback_sent_next": {
+        "missing": [],
+        "incorrect": [
+          {
+            "area": "analysis_requires_upstream_data",
+            "problem": "step_id=rank_kras_pdac_datasources; 分析步驟 rank_datasource_contributions 直接填了資料來源，可能以分析代替資料擷取。",
+            "required_correction": "把資料來源放到上游 retrieve/discover 步驟；本步只透過 depends_on 使用其輸出。"
+          }
+        ],
+        "preserve": [
+          {
+            "area": "accepted_capability",
+            "item": "rank_datasource_contributions",
+            "instruction": "此能力已通過；修復其他缺項時不得刪除或改壞。"
+          },
+          {
+            "area": "accepted_capability",
+            "item": "resolve_disease_target",
+            "instruction": "此能力已通過；修復其他缺項時不得刪除或改壞。"
+          },
+          {
+            "area": "accepted_capability",
+            "item": "retrieve_datasource_scores",
+            "instruction": "此能力已通過；修復其他缺項時不得刪除或改壞。"
+          },
+          {
+            "area": "accepted_capability",
+            "item": "retrieve_exact_pair",
+            "instruction": "此能力已通過；修復其他缺項時不得刪除或改壞。"
+          }
+        ]
+      },
+      "errors": [
+        "plan failed general operation rules"
+      ],
+      "corrected_model_claims": [],
+      "regressed_components": [],
+      "input_tokens": 5065,
+      "output_tokens": 20999,
+      "total_tokens": 26064,
+      "model_total_duration_ns": null,
+      "model_eval_duration_ns": null,
+      "model_eval_count": null,
+      "model_generation_timeout": false,
+      "ollama_stop_requested": false,
+      "ollama_stopping_detected": false,
+      "ollama_stopping_timeout": false,
+      "ollama_cleanup_succeeded": false,
+      "ollama_cleanup_error": null,
+      "repeated_repair_failure": false,
+      "evidence_collection_started": false,
+      "executed_retrieval_tools": []
+    },
+    {
+      "attempt": 4,
+      "started_at": "2026-11-26T18:09:07.537096Z",
+      "duration_seconds": 18.67301370855421,
+      "schema_valid": true,
+      "generation_mode": "local_patch",
+      "applied_patch": {
+        "remove_entity_refs": [],
+        "upsert_entities": [],
+        "remove_step_ids": [],
+        "upsert_steps": [
+          {
+            "step_id": "rank_kras_pdac_datasources",
+            "operation": "rank_datasource_contributions",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。",
+            "depends_on": [
+              "retrieve_kras_pdac_datasource_scores"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [],
+            "outputs": [
+              "ranked_datasource_contributions"
+            ],
+            "filters": {},
+            "ranking": {
+              "primary_metric": "datasource_score",
+              "direction": "descending",
+              "secondary_metrics": []
+            },
+            "aggregation": null,
+            "safeguards": [
+              "datasource_score_not_record_count"
+            ],
+            "provides": [],
+            "inputs": {}
+          }
+        ],
+        "step_order": null,
+        "research_objective": null,
+        "evidence_requirements": null,
+        "completion_criteria": null,
+        "global_safeguards": null,
+        "characteristics": null
+      },
+      "repair_scope": {
+        "entity_refs": [],
+        "step_ids": [
+          "rank_kras_pdac_datasources"
+        ],
+        "new_operations": [],
+        "top_level_fields": [],
+        "allow_new_entities": false,
+        "allow_step_order": false
+      },
+      "promoted_to_repair_base": false,
+      "semantic_acceptance": {
+        "case_id": "kras_pdac_datasource_contribution",
+        "passed": true,
+        "missing_entities": [],
+        "missing_capabilities": [],
+        "missing_operations": [],
+        "missing_dependencies": [],
+        "missing_sources": [],
+        "missing_safeguards": [],
+        "missing_filters": [],
+        "missing_ranking": [],
+        "missing_aggregation": [],
+        "forbidden_findings": [],
+        "optional_capabilities_present": [],
+        "accepted_capabilities": [
+          "rank_datasource_contributions",
+          "resolve_disease_target",
+          "retrieve_datasource_scores",
+          "retrieve_exact_pair"
+        ],
+        "actual_operations": [
+          "rank_datasource_contributions",
+          "resolve_disease",
+          "resolve_disease_target",
+          "resolve_target",
+          "retrieve_datasource_scores",
+          "retrieve_exact_pair"
+        ],
+        "unrecognized_operations": [],
+        "proposed_operations": []
+      },
+      "operation_rule_evaluation": {
+        "passed": true,
+        "findings": []
+      },
+      "candidate_plan": {
+        "schema_version": "2.0",
+        "manifest_id": "550e8400-e29b-41d4-a716-446655440001",
+        "original_question": "KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？",
+        "research_objective": "查詢 KRAS 與 PDAC 之間的 target-disease 關聯分數，並找出貢獻最大的資料來源。",
+        "entities": [
+          {
+            "entity_ref": "target_kras",
+            "entity_type": "target",
+            "mention": "KRAS",
+            "entity_id": null,
+            "canonical_name": null,
+            "resolution_status": "unresolved"
+          },
+          {
+            "entity_ref": "disease_pdac",
+            "entity_type": "disease",
+            "mention": "PDAC",
+            "entity_id": null,
+            "canonical_name": null,
+            "resolution_status": "unresolved"
+          }
+        ],
+        "plan_steps": [
+          {
+            "step_id": "resolve_disease_pdac",
+            "operation": "resolve_disease",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將疾病提及「PDAC」解析為標準疾病實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "disease_pdac"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_disease_pdac"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "resolve_target_kras",
+            "operation": "resolve_target",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將標的提及「KRAS」解析為標準基因/標的實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_target_kras"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "resolve_disease_target",
+            "operation": "resolve_disease_target",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "將疾病提及「PDAC」與標的提及「KRAS」分別解析為標準實體，供 KRAS–PDAC exact-pair 關聯查詢使用。",
+            "depends_on": [],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "resolved_disease",
+              "resolved_target"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "retrieve_kras_pdac_association",
+            "operation": "retrieve_exact_pair",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。",
+            "depends_on": [
+              "resolve_disease_pdac",
+              "resolve_target_kras",
+              "resolve_disease_target"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_association"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": {
+              "datasource_contribution_comparison": true
+            },
+            "safeguards": [
+              "association_does_not_imply_efficacy",
+              "association_score_not_probability",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "retrieve_kras_pdac_datasource_scores",
+            "operation": "retrieve_datasource_scores",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "針對 KRAS–PDAC 關聯取得資料來源層級的原始分數（datasource_score），不以紀錄數替代分數。",
+            "depends_on": [
+              "retrieve_kras_pdac_association"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [
+              "open_targets"
+            ],
+            "outputs": [
+              "kras_pdac_datasource_scores"
+            ],
+            "filters": {},
+            "ranking": null,
+            "aggregation": null,
+            "safeguards": [
+              "datasource_score_not_record_count",
+              "missing_not_negative",
+              "provenance_pagination_truncation"
+            ],
+            "provides": [],
+            "inputs": {}
+          },
+          {
+            "step_id": "rank_kras_pdac_datasources",
+            "operation": "rank_datasource_contributions",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。",
+            "depends_on": [
+              "retrieve_kras_pdac_datasource_scores"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [],
+            "outputs": [
+              "ranked_datasource_contributions"
+            ],
+            "filters": {},
+            "ranking": {
+              "primary_metric": "datasource_score",
+              "direction": "descending",
+              "secondary_metrics": []
+            },
+            "aggregation": null,
+            "safeguards": [
+              "datasource_score_not_record_count"
+            ],
+            "provides": [],
+            "inputs": {}
+          }
+        ],
+        "evidence_requirements": [
+          "KRAS–PDAC 關聯的 association_score 與其來源證據",
+          "各資料來源對該關聯的貢獻分數（datasource_score）"
+        ],
+        "completion_criteria": [
+          "取得 KRAS–PDAC exact pair 的 association_score 並保留來源與分頁資訊",
+          "依 datasource_score 降序排序資料來源，並識別貢獻最大者",
+          "未取得證據時標記為未知，不視為負面或零分"
+        ],
+        "global_safeguards": [
+          "association_score_not_probability",
+          "association_does_not_imply_efficacy",
+          "datasource_score_not_record_count",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "characteristics": {
+          "primary": "evidence_directed",
+          "secondary": [
+            "filter_and_rank"
+          ]
+        },
+        "created_before_retrieval": true,
+        "generated_at": "2026-11-26T18:09:26.209180Z"
+      },
+      "raw_candidate_payload": {
+        "remove_entity_refs": [],
+        "upsert_entities": [],
+        "remove_step_ids": [],
+        "upsert_steps": [
+          {
+            "step_id": "rank_kras_pdac_datasources",
+            "operation": "rank_datasource_contributions",
+            "operation_status": "approved",
+            "proposed_operation_name": null,
+            "proposal_reason": null,
+            "description": "依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。",
+            "depends_on": [
+              "retrieve_kras_pdac_datasource_scores"
+            ],
+            "entity_refs": [
+              "disease_pdac",
+              "target_kras"
+            ],
+            "sources": [],
+            "outputs": [
+              "ranked_datasource_contributions"
+            ],
+            "filters": {},
+            "ranking": {
+              "primary_metric": "datasource_score",
+              "direction": "descending",
+              "secondary_metrics": []
+            },
+            "aggregation": null,
+            "safeguards": [
+              "datasource_score_not_record_count"
+            ],
+            "provides": [],
+            "inputs": {}
+          }
+        ],
+        "step_order": null,
+        "research_objective": null,
+        "evidence_requirements": null,
+        "completion_criteria": null,
+        "global_safeguards": null,
+        "characteristics": null
+      },
+      "model_calls": [
+        {
+          "call_index": 1,
+          "run_id": "01a2190c-03d6-71ea-ae93-7802f05f3bf4",
+          "parent_run_id": null,
+          "started_at": "2026-11-26T18:09:07.542411Z",
+          "finished_at": "2026-11-26T18:09:26.208050Z",
+          "duration_seconds": 18.665639,
+          "status": "completed",
+          "input_messages": [
+            {
+              "content": "\nYou repair an existing QueryManifestV2. You have no tools and must never\nretrieve evidence. Return only a QueryManifestPatch, not a complete manifest.\n\nApply only the supplied concrete errors. Preserve every correct entity, step,\ndependency, source, safeguard, and accepted capability. Use remove_* only for\nincorrect items and upsert_* only for new or changed items. For an existing\nstep_id, include the changed fields and Python preserves omitted fields from the\nbase step. A new step must include every required ResearchPlanStepV2 field.\nAn entity upsert replaces the full entity with the same entity_ref; otherwise it\nappends it. Supply\nstep_order only when adding/removing/reordering steps, and then list every final\nstep_id exactly once, or omit it and let Python order the declared dependencies.\nPython preserves dependency direction and rejects cycles. Leave unrelated\noptional replacement fields null. For an existing step, lists replace the whole\nlist and objects replace the whole field: include the complete intended ranking\nor aggregation object when changing it. Omission preserves; [] explicitly clears.\n\nDo not include schema_version, manifest_id, original_question, generated_at, or\nother parent-Plan metadata in the patch. Python owns and preserves those fields.\n\nDo not invent verified IDs or research findings. Do not change the original\nquestion. Analysis steps consume upstream results through depends_on and must\nnot attach sources. Top-level entities may only represent entities explicitly\nnamed in the question; generated collections remain step outputs. A repair is\nstill only a Plan and never evidence retrieval.\n\nReturn exactly one JSON object matching this schema:\n{\"$defs\": {\"PlannedEntityV2\": {\"description\": \"Entity mentioned by the user and carried into a plan without invention.\", \"properties\": {\"entity_ref\": {\"minLength\": 1, \"title\": \"Entity Ref\", \"type\": \"string\"}, \"entity_type\": {\"enum\": [\"disease\", \"target\", \"drug\", \"tissue\", \"mechanism\"], \"title\": \"Entity Type\", \"type\": \"string\"}, \"mention\": {\"minLength\": 1, \"title\": \"Mention\", \"type\": \"string\"}, \"entity_id\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Entity Id\"}, \"canonical_name\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Canonical Name\"}, \"resolution_status\": {\"enum\": [\"verified\", \"ambiguous\", \"unresolved\"], \"title\": \"Resolution Status\", \"type\": \"string\"}}, \"required\": [\"entity_ref\", \"entity_type\", \"mention\", \"resolution_status\"], \"title\": \"PlannedEntityV2\", \"type\": \"object\"}, \"QueryCharacteristicsV2\": {\"description\": \"Descriptive labels for indexing; they do not determine the plan.\", \"properties\": {\"primary\": {\"enum\": [\"single_hop\", \"multi_hop\", \"evidence_directed\", \"filter_and_rank\", \"comparison_and_aggregation\", \"safety_and_negative_knowledge\"], \"title\": \"Primary\", \"type\": \"string\"}, \"secondary\": {\"items\": {\"enum\": [\"single_hop\", \"multi_hop\", \"evidence_directed\", \"filter_and_rank\", \"comparison_and_aggregation\", \"safety_and_negative_knowledge\"], \"type\": \"string\"}, \"title\": \"Secondary\", \"type\": \"array\"}}, \"required\": [\"primary\"], \"title\": \"QueryCharacteristicsV2\", \"type\": \"object\"}, \"RankingSpecV2\": {\"additionalProperties\": false, \"description\": \"Deterministic ranking contract with conservative legacy normalization.\", \"properties\": {\"primary_metric\": {\"minLength\": 1, \"title\": \"Primary Metric\", \"type\": \"string\"}, \"direction\": {\"enum\": [\"ascending\", \"descending\"], \"title\": \"Direction\", \"type\": \"string\"}, \"secondary_metrics\": {\"items\": {\"type\": \"string\"}, \"title\": \"Secondary Metrics\", \"type\": \"array\"}}, \"required\": [\"primary_metric\", \"direction\"], \"title\": \"RankingSpecV2\", \"type\": \"object\"}, \"ResearchPlanStepV2\": {\"description\": \"One executable or analytical operation in a research plan.\", \"properties\": {\"step_id\": {\"minLength\": 1, \"title\": \"Step Id\", \"type\": \"string\"}, \"operation\": {\"minLength\": 1, \"title\": \"Operation\", \"type\": \"string\"}, \"operation_status\": {\"default\": \"approved\", \"enum\": [\"approved\", \"proposed\"], \"title\": \"Operation Status\", \"type\": \"string\"}, \"proposed_operation_name\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Proposed Operation Name\"}, \"proposal_reason\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Proposal Reason\"}, \"description\": {\"minLength\": 1, \"title\": \"Description\", \"type\": \"string\"}, \"depends_on\": {\"items\": {\"type\": \"string\"}, \"title\": \"Depends On\", \"type\": \"array\"}, \"entity_refs\": {\"items\": {\"type\": \"string\"}, \"title\": \"Entity Refs\", \"type\": \"array\"}, \"sources\": {\"items\": {\"enum\": [\"open_targets\", \"europe_pmc\", \"clinicaltrials_gov\", \"chembl\"], \"type\": \"string\"}, \"title\": \"Sources\", \"type\": \"array\"}, \"outputs\": {\"items\": {\"type\": \"string\"}, \"minItems\": 1, \"title\": \"Outputs\", \"type\": \"array\"}, \"filters\": {\"additionalProperties\": true, \"title\": \"Filters\", \"type\": \"object\"}, \"ranking\": {\"anyOf\": [{\"$ref\": \"#/$defs/RankingSpecV2\"}, {\"type\": \"null\"}], \"default\": null}, \"aggregation\": {\"anyOf\": [{\"additionalProperties\": true, \"type\": \"object\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Aggregation\"}, \"safeguards\": {\"items\": {\"type\": \"string\"}, \"title\": \"Safeguards\", \"type\": \"array\"}, \"provides\": {\"default\": [], \"items\": {\"type\": \"string\"}, \"title\": \"Provides\", \"type\": \"array\"}, \"inputs\": {\"additionalProperties\": {\"$ref\": \"#/$defs/StepInputRef\"}, \"default\": {}, \"title\": \"Inputs\", \"type\": \"object\"}}, \"required\": [\"step_id\"], \"title\": \"ResearchPlanStepV2\", \"type\": \"object\"}, \"StepInputRef\": {\"additionalProperties\": false, \"properties\": {\"step_id\": {\"minLength\": 1, \"title\": \"Step Id\", \"type\": \"string\"}, \"output\": {\"minLength\": 1, \"title\": \"Output\", \"type\": \"string\"}}, \"required\": [\"step_id\", \"output\"], \"title\": \"StepInputRef\", \"type\": \"object\"}}, \"description\": \"Bounded edits applied by Python to the last schema-valid manifest.\", \"properties\": {\"remove_entity_refs\": {\"items\": {\"type\": \"string\"}, \"title\": \"Remove Entity Refs\", \"type\": \"array\"}, \"upsert_entities\": {\"items\": {\"$ref\": \"#/$defs/PlannedEntityV2\"}, \"title\": \"Upsert Entities\", \"type\": \"array\"}, \"remove_step_ids\": {\"items\": {\"type\": \"string\"}, \"title\": \"Remove Step Ids\", \"type\": \"array\"}, \"upsert_steps\": {\"items\": {\"$ref\": \"#/$defs/ResearchPlanStepV2\"}, \"title\": \"Upsert Steps\", \"type\": \"array\"}, \"step_order\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Step Order\"}, \"research_objective\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Research Objective\"}, \"evidence_requirements\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Evidence Requirements\"}, \"completion_criteria\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Completion Criteria\"}, \"global_safeguards\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Global Safeguards\"}, \"characteristics\": {\"anyOf\": [{\"$ref\": \"#/$defs/QueryCharacteristicsV2\"}, {\"type\": \"null\"}], \"default\": null}}, \"title\": \"QueryManifestPatch\", \"type\": \"object\"}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "system",
+              "name": null,
+              "id": null
+            },
+            {
+              "content": "使用者原始問題：\nKRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？\n\nRelevant authoritative OPERATION_TABLE entries for this repair:\n- canonical=rank_datasource_contributions; equivalents=none; kind=analysis; requires_all=['datasource_scores']; meaning=依 datasource score 或明定貢獻指標排序來源，不依紀錄數替代。\n- canonical=resolve_disease; equivalents=['entity_resolution', 'normalize_disease']; kind=resolution; provides=['resolved_disease']; meaning=將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。\n- canonical=resolve_disease_target; equivalents=none; kind=resolution; provides=['resolved_disease', 'resolved_target']; meaning=分別解析一個疾病與一個標的，供 exact-pair 查詢使用。\n- canonical=resolve_target; equivalents=['normalize_target']; kind=resolution; provides=['resolved_target']; meaning=將基因或標的 mention 解析為候選標準實體，保留同義詞歧義。\n- canonical=retrieve_datasource_scores; equivalents=none; kind=retrieval; requires_all=['disease_target_association']; provides=['datasource_scores']; required_safeguards=['datasource_score_not_record_count', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=取得 exact pair 的 datasource-level scores；score 不等於紀錄數或機率。\n- canonical=retrieve_exact_pair; equivalents=['retrieve_disease_target_pair', 'query_exact_association']; kind=retrieval; requires_all=['resolved_disease', 'resolved_target']; provides=['disease_target_association']; required_safeguards=['association_does_not_imply_efficacy', 'association_score_not_probability', 'missing_not_negative', 'provenance_pagination_truncation']; meaning=以已解析 disease ID 與 target ID 直接查詢單一關聯，不用排名窗口代替。\nUse no other approved operation unless it is explicitly named in the repair scope.\n\nReviewed metrics (metric -> required evidence capability):\napproval_status -> approval_evidence\napproved_indication_count -> approval_evidence\nassociation_confidence -> disease_target_association\nassociation_score -> disease_target_association\ncategory_count -> category_distribution\nclinical_phase -> clinical_stage_evidence\ndatasource_contribution -> datasource_evidence\ndatasource_score -> disease_target_association\ndrug_approval_status -> approval_evidence\ndrug_count -> target_drug_evidence\nhighest_clinical_stage -> clinical_stage_evidence\nknown_drug_count -> target_drug_evidence\nmax_genetic_somatic_score -> genetic_somatic_evidence\nmin_evidence_score -> disease_target_association\nnormal_tissue_expression -> normal_tissue_expression\noverall_association_score -> disease_target_association\nsafety_risk -> safety_evidence\ntissue_expression -> normal_tissue_expression\ntractability_score -> tractability_evidence\n\n這是不可直接覆寫的基礎 Plan：\n{\n  \"schema_version\": \"2.0\",\n  \"manifest_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"original_question\": \"KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？\",\n  \"research_objective\": \"查詢 KRAS 與 PDAC 之間的 target-disease 關聯分數，並找出貢獻最大的資料來源。\",\n  \"entities\": [\n    {\n      \"entity_ref\": \"target_kras\",\n      \"entity_type\": \"target\",\n      \"mention\": \"KRAS\",\n      \"entity_id\": null,\n      \"canonical_name\": null,\n      \"resolution_status\": \"unresolved\"\n    },\n    {\n      \"entity_ref\": \"disease_pdac\",\n      \"entity_type\": \"disease\",\n      \"mention\": \"PDAC\",\n      \"entity_id\": null,\n      \"canonical_name\": null,\n      \"resolution_status\": \"unresolved\"\n    }\n  ],\n  \"plan_steps\": [\n    {\n      \"step_id\": \"resolve_disease_pdac\",\n      \"operation\": \"resolve_disease\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"將疾病提及「PDAC」解析為標準疾病實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"disease_pdac\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_disease_pdac\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"resolve_target_kras\",\n      \"operation\": \"resolve_target\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"將標的提及「KRAS」解析為標準基因/標的實體，以供後續 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_target_kras\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"resolve_disease_target\",\n      \"operation\": \"resolve_disease_target\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"將疾病提及「PDAC」與標的提及「KRAS」分別解析為標準實體，供 KRAS–PDAC exact-pair 關聯查詢使用。\",\n      \"depends_on\": [],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"resolved_disease\",\n        \"resolved_target\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_association\",\n      \"operation\": \"retrieve_exact_pair\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"使用已解析的疾病與標的 ID，直接查詢 KRAS–PDAC 單一 target-disease 關聯，取得 association score 與來源證據。\",\n      \"depends_on\": [\n        \"resolve_disease_pdac\",\n        \"resolve_target_kras\",\n        \"resolve_disease_target\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"kras_pdac_association\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": {\n        \"datasource_contribution_comparison\": true\n      },\n      \"safeguards\": [\n        \"association_does_not_imply_efficacy\",\n        \"association_score_not_probability\",\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"retrieve_kras_pdac_datasource_scores\",\n      \"operation\": \"retrieve_datasource_scores\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"針對 KRAS–PDAC 關聯取得資料來源層級的原始分數（datasource_score），不以紀錄數替代分數。\",\n      \"depends_on\": [\n        \"retrieve_kras_pdac_association\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"kras_pdac_datasource_scores\"\n      ],\n      \"filters\": {},\n      \"ranking\": null,\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"datasource_score_not_record_count\",\n        \"missing_not_negative\",\n        \"provenance_pagination_truncation\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    },\n    {\n      \"step_id\": \"rank_kras_pdac_datasources\",\n      \"operation\": \"rank_datasource_contributions\",\n      \"operation_status\": \"approved\",\n      \"proposed_operation_name\": null,\n      \"proposal_reason\": null,\n      \"description\": \"依 datasource_score 降序排序資料來源，找出對 KRAS–PDAC 關聯貢獻最大的來源。\",\n      \"depends_on\": [\n        \"retrieve_kras_pdac_datasource_scores\"\n      ],\n      \"entity_refs\": [\n        \"disease_pdac\",\n        \"target_kras\"\n      ],\n      \"sources\": [\n        \"open_targets\"\n      ],\n      \"outputs\": [\n        \"ranked_datasource_contributions\"\n      ],\n      \"filters\": {},\n      \"ranking\": {\n        \"primary_metric\": \"datasource_score\",\n        \"direction\": \"descending\",\n        \"secondary_metrics\": []\n      },\n      \"aggregation\": null,\n      \"safeguards\": [\n        \"datasource_score_not_record_count\"\n      ],\n      \"provides\": [],\n      \"inputs\": {}\n    }\n  ],\n  \"evidence_requirements\": [\n    \"KRAS–PDAC 關聯的 association_score 與其來源證據\",\n    \"各資料來源對該關聯的貢獻分數（datasource_score）\"\n  ],\n  \"completion_criteria\": [\n    \"取得 KRAS–PDAC exact pair 的 association_score 並保留來源與分頁資訊\",\n    \"依 datasource_score 降序排序資料來源，並識別貢獻最大者\",\n    \"未取得證據時標記為未知，不視為負面或零分\"\n  ],\n  \"global_safeguards\": [\n    \"association_score_not_probability\",\n    \"association_does_not_imply_efficacy\",\n    \"datasource_score_not_record_count\",\n    \"missing_not_negative\",\n    \"provenance_pagination_truncation\"\n  ],\n  \"characteristics\": {\n    \"primary\": \"evidence_directed\",\n    \"secondary\": [\n      \"filter_and_rank\"\n    ]\n  },\n  \"created_before_retrieval\": true,\n  \"generated_at\": \"2026-11-26T18:09:07.533771Z\"\n}\n\nPython 授權的修改範圍：\n{\n  \"entity_refs\": [],\n  \"step_ids\": [\n    \"rank_kras_pdac_datasources\"\n  ],\n  \"new_operations\": [],\n  \"top_level_fields\": [],\n  \"allow_new_entities\": false,\n  \"allow_step_order\": false\n}\n\n只回傳 QueryManifestPatch。保留 preserve 中已通過的項目，只修正 missing 與 incorrect；不要回傳完整 Plan：\n{\n  \"missing\": [],\n  \"incorrect\": [\n    {\n      \"area\": \"analysis_requires_upstream_data\",\n      \"problem\": \"step_id=rank_kras_pdac_datasources; 分析步驟 rank_datasource_contributions 直接填了資料來源，可能以分析代替資料擷取。\",\n      \"required_correction\": \"把資料來源放到上游 retrieve/discover 步驟；本步只透過 depends_on 使用其輸出。\"\n    }\n  ],\n  \"preserve\": [\n    {\n      \"area\": \"accepted_capability\",\n      \"item\": \"rank_datasource_contributions\",\n      \"instruction\": \"此能力已通過；修復其他缺項時不得刪除或改壞。\"\n    },\n    {\n      \"area\": \"accepted_capability\",\n      \"item\": \"resolve_disease_target\",\n      \"instruction\": \"此能力已通過；修復其他缺項時不得刪除或改壞。\"\n    },\n    {\n      \"area\": \"accepted_capability\",\n      \"item\": \"retrieve_datasource_scores\",\n      \"instruction\": \"此能力已通過；修復其他缺項時不得刪除或改壞。\"\n    },\n    {\n      \"area\": \"accepted_capability\",\n      \"item\": \"retrieve_exact_pair\",\n      \"instruction\": \"此能力已通過；修復其他缺項時不得刪除或改壞。\"\n    }\n  ]\n}",
+              "additional_kwargs": {},
+              "response_metadata": {},
+              "type": "human",
+              "name": null,
+              "id": null
+            }
+          ],
+          "raw_response": {
+            "generations": [
+              [
+                {
+                  "text": "{\n  \"upsert_steps\": [\n    {\n      \"step_id\": \"rank_kras_pdac_datasources\",\n      \"sources\": []\n    }\n  ]\n}",
+                  "generation_info": {
+                    "finish_reason": "stop",
+                    "logprobs": null
+                  },
+                  "type": "ChatGeneration",
+                  "message": {
+                    "content": "{\n  \"upsert_steps\": [\n    {\n      \"step_id\": \"rank_kras_pdac_datasources\",\n      \"sources\": []\n    }\n  ]\n}",
+                    "additional_kwargs": {
+                      "refusal": null
+                    },
+                    "response_metadata": {
+                      "token_usage": {
+                        "completion_tokens": 1799,
+                        "prompt_tokens": 5148,
+                        "total_tokens": 6947,
+                        "completion_tokens_details": {
+                          "accepted_prediction_tokens": null,
+                          "audio_tokens": null,
+                          "reasoning_tokens": 1760,
+                          "rejected_prediction_tokens": null,
+                          "text_tokens": null
+                        },
+                        "prompt_tokens_details": {
+                          "audio_tokens": null,
+                          "cache_write_tokens": null,
+                          "cached_tokens": 0,
+                          "image_tokens": null,
+                          "text_tokens": null
+                        }
+                      },
+                      "model_provider": "openai",
+                      "model_name": "private/nvidia/nemotron-3.5-super-120b-a12b",
+                      "system_fingerprint": null,
+                      "id": "chatcmpl-addaad0e-9aee-4967-8daa-f0bb6ae0dee0",
+                      "finish_reason": "stop",
+                      "logprobs": null
+                    },
+                    "type": "ai",
+                    "name": null,
+                    "id": "lc_run--01a2190c-03d6-71ea-ae93-7802f05f3bf4-0"
+                  }
+                }
+              ]
+            ],
+            "llm_output": {
+              "token_usage": {
+                "completion_tokens": 1799,
+                "prompt_tokens": 5148,
+                "total_tokens": 6947,
+                "completion_tokens_details": {
+                  "accepted_prediction_tokens": null,
+                  "audio_tokens": null,
+                  "reasoning_tokens": 1760,
+                  "rejected_prediction_tokens": null,
+                  "text_tokens": null
+                },
+                "prompt_tokens_details": {
+                  "audio_tokens": null,
+                  "cache_write_tokens": null,
+                  "cached_tokens": 0,
+                  "image_tokens": null,
+                  "text_tokens": null
+                }
+              },
+              "model_provider": "openai",
+              "model_name": "private/nvidia/nemotron-3.5-super-120b-a12b",
+              "system_fingerprint": null,
+              "id": "chatcmpl-addaad0e-9aee-4967-8daa-f0bb6ae0dee0"
+            },
+            "run": null,
+            "type": "LLMResult"
+          },
+          "error_type": null,
+          "error_message": null
+        }
+      ],
+      "repair_feedback_sent_next": null,
+      "errors": [],
+      "corrected_model_claims": [
+        "rank_kras_pdac_datasources: preserved omitted existing-step fields: aggregation, depends_on, description, entity_refs, filters, inputs, operation, operation_status, outputs, proposal_reason, proposed_operation_name, provides, ranking, safeguards"
+      ],
+      "regressed_components": [],
+      "input_tokens": 5148,
+      "output_tokens": 1799,
+      "total_tokens": 6947,
+      "model_total_duration_ns": null,
+      "model_eval_duration_ns": null,
+      "model_eval_count": null,
+      "model_generation_timeout": false,
+      "ollama_stop_requested": false,
+      "ollama_stopping_detected": false,
+      "ollama_stopping_timeout": false,
+      "ollama_cleanup_succeeded": false,
+      "ollama_cleanup_error": null,
+      "repeated_repair_failure": false,
+      "evidence_collection_started": false,
+      "executed_retrieval_tools": []
+    }
+  ],
+  "first_attempt_passed": false,
+  "repair_count": 3,
+  "total_duration_seconds": 357.520057708025,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-26T18:09:26.212605Z"
+}

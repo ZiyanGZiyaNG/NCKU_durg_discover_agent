@@ -1,0 +1,74 @@
+{
+ "reviewer": "B (facts)",
+ "findings": [
+  {
+   "case_id": "pdac_clinical_mechanism_distribution",
+   "field": "not_scored_reason",
+   "severity": "nit",
+   "problem": "Stale and self-contradicting. It says the scope of 「臨床開發中」 is undecided, but definitions.clinical_development (decided 2026-11-23) fixes it; it says definitions still need adding; and it says scoring resumes after 'human review', which the owner has waived.",
+   "fix": {
+    "field": "not_scored_reason",
+    "new_value": "標準答案未補齊：題目需要的臨床試驗→介入措施→機制與劑型→分類→分布→排序鏈（retrieve_clinical_trials、retrieve_interventions、retrieve_mechanisms_and_modalities、classify_mechanism_categories、aggregate_category_distribution、rank_mechanism_categories）在 operation table 沒有路徑角色，小表無法表達，所以沒有 expected_slots。「臨床開發中」的範圍與分類規則已在 definitions 定案，但 executor 的分類仍用 mechanism_category_rules_v1。補上詞彙與 operation、寫好小表後恢復計分。"
+   },
+   "holdout_ok": "n/a (development)",
+   "evidence": "Compared not_scored_reason with definitions.clinical_development and the owner's waiver of human review in the task.",
+   "confidence": "high"
+  },
+  {
+   "case_id": "shp2_fak_safety_expression",
+   "field": "not_scored_reason",
+   "severity": "nit",
+   "problem": "Says scoring resumes 'after human review'; human sign-off is waived, so the text is stale.",
+   "fix": {
+    "field": "not_scored_reason",
+    "new_value": "標準答案未補齊：答案表要的 expression_by_tissue 排序，小表還沒有對應的排序欄位。表現量指標已定（HPA 組織特異性分類＋GTEx median TPM，見 definitions），補進小表後恢復計分。"
+   },
+   "holdout_ok": "n/a (not_scored_reason is not question text)",
+   "evidence": "Task rule on stale 'human review' text. Facts in definitions.expression_metric re-checked live and correct: HPA PTPN11 and PTK2 both 'Low tissue specificity' / 'Detected in all'; GTEx v8 median TPM top tissues match (PTPN11 spinal cord 108.7, tibial artery 90.4, substantia nigra 83.1, aorta 73.7, tibial nerve 68.9; PTK2 tibial artery 51.7, coronary artery 32.4, tibial nerve 31.1, spinal cord 28.6, aorta 28.1). Cells_Cultured_fibroblasts is 111.4 for PTPN11 and is correctly excluded by the Cells_* rule.",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_withdrawn_terminated_drugs",
+   "field": "not_scored_reason",
+   "severity": "nit",
+   "problem": "Says scoring resumes after 'human review'; human sign-off is waived, so the text is stale.",
+   "fix": {
+    "field": "not_scored_reason",
+    "new_value": "標準答案未補齊：題目需要的試驗狀態與終止原因→原因分類→依藥物計畫彙整鏈（retrieve_trial_status_and_stop_reasons、classify_termination_reasons、aggregate_failed_programs）在 operation table 沒有路徑角色，小表無法表達，所以沒有 expected_slots；「撤回」指藥物撤市，目前沒有 operation 讀取。補上詞彙與 operation、寫好小表後恢復計分。"
+   },
+   "holdout_ok": "n/a",
+   "evidence": "Task rule on stale 'human review' text; rest of the text agrees with definitions.withdrawal_termination_rule.",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_first_in_class_opportunity",
+   "field": "definitions.evidence_rule.no_drug",
+   "severity": "nit",
+   "problem": "Wording differs from pdac_genetic_supported_without_clinical_drug.entered_clinic. Here 'no drug' = no drug record at all; there 'entered the clinic' = any clinical-stage drug record in known-drug. The two cases use the same Open Targets/ChEMBL known-drug source, so the definitions should say the same thing.",
+   "fix": {
+    "field": "definitions.evidence_rule.no_drug",
+    "new_value": "標的在 Open Targets known-drug（ChEMBL 臨床紀錄）沒有任何臨床階段的藥物紀錄；只代表查詢日在已查來源未找到"
+   },
+   "holdout_ok": "n/a (development)",
+   "evidence": "Compared the two definitions. Question text says 「沒有任何藥物作用在上面」, which the changed wording still fits.",
+   "confidence": "medium"
+  }
+ ],
+ "cases_ok": [
+  "pdac_known_targets",
+  "kras_associated_diseases",
+  "kras_variant_drugs",
+  "olaparib_targets_indications",
+  "pdac_drug_repurposing",
+  "pdac_drugs_other_cancers",
+  "pdac_nsclc_shared_targets",
+  "cldn182_pdac_evidence_types",
+  "kras_pdac_datasource_contribution",
+  "pdac_genetic_supported_without_clinical_drug",
+  "pdac_score_tractability_filter",
+  "pdac_phase2_not_approved",
+  "compare_kras_cldn182_pdac",
+  "kinase_drug_coverage_pdac_vs_lung"
+ ],
+ "notes": "Live checks, Open Targets 26.09 (API 26.9.0): MONDO_0005184 = pancreatic ductal adenocarcinoma; MONDO_0008903 = lung cancer; PTPN11 (SHP2), PTK2 (FAK), CLDN18 resolve. PDAC has 7656 associated targets; targets with max(genetic_association, somatic_mutation) >= 0.5 = 85, so '約 85' is right (all 85 qualify through somatic_mutation; none has germline >= 0.5, consistent with the CHANGELOG). Evidence fields directionOnTarget/directionOnTrait and datatype ids somatic_mutation/rna_expression/literature exist. CLDN18-PDAC has only literature 0.42 and rna_expression 0.06 (no somatic evidence), so the cldn182 question's options are still answerable. Erlotinib and olaparib are approved for PDAC in reality. Not reported because decided or unscored: shp2 required_sources lists only open_targets although definitions use HPA/GTEx (unscored case); mechanism categories in definitions (CD3 bispecifics in immune_mechanism) differ from the question's listed options, which the priority rule resolves. Could not confirm the Open Targets maxClinicalStage enum via introspection (no Phase 1/2 value found by schema scan), so the Phase 1/2 wording is unverified. Top-level version 1.5, query_date 2026-11-23, release 26.09, api 26.9.0 are consistent with live API."
+}

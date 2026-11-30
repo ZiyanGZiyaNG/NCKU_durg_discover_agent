@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "有哪些現有藥物可能對胰臟癌有效？依據是它們的標的與 PDAC 的關聯。",
+  "acceptance_case_id": "pdac_drug_repurposing",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 13.14510004222393,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"variants\": [], \"aliases\": [\"PDAC\"]}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\", \"drug\"]}], \"combine\": [{\"kind\": \"join_path\", \"paths\": [0]}], \"ranking\": [], \"checks\": [], \"evidence\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [
+              "PDAC"
+            ]
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target",
+              "drug"
+            ]
+          }
+        ],
+        "combine": [
+          {
+            "kind": "join_path",
+            "paths": [
+              0
+            ]
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": []
+      },
+      "errors": [],
+      "input_tokens": 1156,
+      "output_tokens": 1512
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [
+          "PDAC"
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "target",
+          "drug"
+        ]
+      }
+    ],
+    "combine": [
+      {
+        "kind": "join_path",
+        "paths": [
+          0
+        ]
+      }
+    ],
+    "ranking": [],
+    "checks": [],
+    "evidence": []
+  },
+  "assembly_notes": [],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "d9b33474-ed05-4dad-a587-8a5da56dd1be",
+    "original_question": "有哪些現有藥物可能對胰臟癌有效？依據是它們的標的與 PDAC 的關聯。",
+    "research_objective": "沿 「胰臟癌」disease → target → drug 規劃查詢；連接路徑上的每條邊。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": null,
+        "canonical_name": null,
+        "resolution_status": "unresolved"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_1",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "discover_targets_2",
+        "operation": "discover_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得與疾病相關聯的標的。輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+        "depends_on": [
+          "resolve_disease_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association",
+          "target_candidates"
+        ],
+        "inputs": {
+          "resolve_disease_1": {
+            "step_id": "resolve_disease_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_target_drugs_3",
+        "operation": "retrieve_target_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得作用在標的上的已知藥物。輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+        "depends_on": [
+          "discover_targets_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "target_drug_evidence_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "target_drug_evidence"
+        ],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "join_disease_target_drug_4",
+        "operation": "join_disease_target_drug",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "把每個藥物經由它的標的連回起點疾病，保留每條邊與關聯分數。連接 disease-target 與 target-drug 邊並保留來源；不推論藥物對疾病有效。",
+        "depends_on": [
+          "discover_targets_2",
+          "retrieve_target_drugs_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "disease_target_drug_edges_4"
+        ],
+        "filters": {
+          "existing_drug": true
+        },
+        "ranking": null,
+        "aggregation": {
+          "disease_target_drug_join": {
+            "path": "disease -> target -> drug",
+            "edge_steps": [
+              "discover_targets_2",
+              "retrieve_target_drugs_3"
+            ],
+            "start_entity_refs": [
+              "disease_1"
+            ]
+          }
+        },
+        "safeguards": [
+          "association_does_not_imply_efficacy"
+        ],
+        "provides": [
+          "disease_target_drug_edges"
+        ],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          },
+          "retrieve_target_drugs_3": {
+            "step_id": "retrieve_target_drugs_3",
+            "output": "target_drug_evidence_3"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "discover_targets: 輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+      "retrieve_target_drugs: 輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "multi_hop",
+      "secondary": []
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-19T14:31:56.579789Z"
+  },
+  "plan_step_count": 4,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "pdac_drug_repurposing",
+    "passed": false,
+    "missing_entities": [],
+    "missing_capabilities": [
+      "rank_candidates"
+    ],
+    "missing_operations": [
+      "rank_candidates"
+    ],
+    "missing_dependencies": [
+      "join_disease_target_drug->rank_candidates"
+    ],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [
+      "target_association_and_drug_maturity"
+    ],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "discover_targets",
+      "join_disease_target_drug",
+      "resolve_disease",
+      "retrieve_target_drugs"
+    ],
+    "actual_operations": [
+      "discover_targets",
+      "join_disease_target_drug",
+      "resolve_disease",
+      "retrieve_target_drugs"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [
+    "assembled plan failed the plan rubric"
+  ],
+  "total_duration_seconds": 13.146335541270673,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-19T14:31:56.580434Z"
+}

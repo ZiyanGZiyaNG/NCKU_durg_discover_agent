@@ -1,0 +1,512 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "KRAS 與哪些疾病有關聯？證據強度如何？胰臟癌是不是關聯最強的？",
+  "acceptance_case_id": "kras_associated_diseases",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 13.744005332700908,
+      "raw_response": "{\"entities\": [{\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"KRAS\", \"types\": [\"target\", \"disease\"]}], \"combine\": [], \"filters\": [], \"ranking\": [{\"on_type\": \"disease\", \"metric\": \"overall_association_score\", \"direction\": \"descending\"}], \"checks\": [{\"kind\": \"rank_position\", \"entity\": \"胰臟癌\"}], \"evidence\": [{\"attribute\": \"evidence_by_type\", \"of_type\": \"disease\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "KRAS",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [
+          {
+            "on_type": "disease",
+            "metric": "overall_association_score",
+            "direction": "descending"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "rank_position",
+            "entity": "胰臟癌"
+          }
+        ],
+        "evidence": [
+          {
+            "attribute": "evidence_by_type",
+            "of_type": "disease"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [
+        "evidence: 'evidence_by_type' is not available for disease"
+      ],
+      "normalizations": [],
+      "input_tokens": 2465,
+      "output_tokens": 1203,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 4.4040962075814605,
+      "raw_response": "{\"entities\": [{\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"KRAS\", \"types\": [\"target\", \"disease\"]}], \"combine\": [], \"filters\": [], \"ranking\": [{\"on_type\": \"disease\", \"metric\": \"overall_association_score\", \"direction\": \"descending\"}], \"checks\": [{\"kind\": \"rank_position\", \"entity\": \"胰臟癌\"}], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "KRAS",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [
+          {
+            "on_type": "disease",
+            "metric": "overall_association_score",
+            "direction": "descending"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "rank_position",
+            "entity": "胰臟癌"
+          }
+        ],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2710,
+      "output_tokens": 469,
+      "entity_lookups": [
+        {
+          "mention": "KRAS",
+          "entity_type": "target",
+          "status": "verified",
+          "tried": [
+            "KRAS"
+          ],
+          "entity_id": "ENSG00000133703",
+          "canonical_name": "KRAS",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "scope_note": null
+        },
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "胰臟癌"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+        }
+      ],
+      "lookup_seconds": 0.4028971251100302,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "KRAS",
+        "type": "target",
+        "variants": [],
+        "aliases": [],
+        "english_name": "KRAS",
+        "role": "named"
+      },
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic carcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "KRAS",
+        "types": [
+          "target",
+          "disease"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [
+      {
+        "on_type": "disease",
+        "metric": "overall_association_score",
+        "direction": "descending"
+      }
+    ],
+    "checks": [
+      {
+        "kind": "rank_position",
+        "entity": "胰臟癌"
+      }
+    ],
+    "evidence": [],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "KRAS",
+      "entity_type": "target",
+      "status": "verified",
+      "tried": [
+        "KRAS"
+      ],
+      "entity_id": "ENSG00000133703",
+      "canonical_name": "KRAS",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "scope_note": null
+    },
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "胰臟癌"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [
+    "胰臟癌: 胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內",
+    "retrieve_associated_diseases_3: direct association scores, because rank_diseases_4 ranks or compares them"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "110aef6b-1fcc-441c-8c90-be263e856072",
+    "original_question": "KRAS 與哪些疾病有關聯？證據強度如何？胰臟癌是不是關聯最強的？",
+    "research_objective": "沿 「KRAS」target → disease 規劃查詢；核對「胰臟癌」的 rank_position。",
+    "entities": [
+      {
+        "entity_ref": "target_1",
+        "entity_type": "target",
+        "mention": "KRAS",
+        "entity_id": "ENSG00000133703",
+        "canonical_name": "KRAS",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005184",
+        "canonical_name": "pancreatic ductal adenocarcinoma",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_target_1",
+        "operation": "resolve_target",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「KRAS」。將基因或標的 mention 解析為候選標準實體，保留同義詞歧義。",
+        "depends_on": [],
+        "entity_refs": [
+          "target_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_target_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_target"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "resolve_disease_2",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。 範圍：胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_associated_diseases_3",
+        "operation": "retrieve_associated_diseases",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得與標的相關聯的疾病。輸入已解析 target，取得 target-associated diseases 與關聯證據。",
+        "depends_on": [
+          "resolve_target_1"
+        ],
+        "entity_refs": [
+          "target_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_3"
+        ],
+        "filters": {
+          "association_scope": "direct"
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association"
+        ],
+        "inputs": {
+          "resolve_target_1": {
+            "step_id": "resolve_target_1",
+            "output": "resolved_target_1"
+          }
+        }
+      },
+      {
+        "step_id": "rank_diseases_4",
+        "operation": "rank_diseases",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "依 overall_association_score 排序disease。依明列的 disease-target 關聯指標排序疾病。",
+        "depends_on": [
+          "retrieve_associated_diseases_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "disease_ranking_4"
+        ],
+        "filters": {},
+        "ranking": {
+          "primary_metric": "overall_association_score",
+          "direction": "descending",
+          "secondary_metrics": []
+        },
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "disease_ranking"
+        ],
+        "inputs": {
+          "retrieve_associated_diseases_3": {
+            "step_id": "retrieve_associated_diseases_3",
+            "output": "disease_target_association_3"
+          }
+        }
+      },
+      {
+        "step_id": "compare_disease_rank_5",
+        "operation": "compare_disease_rank",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "核對「胰臟癌」：指名的疾病在排序結果中的位置（例如是否最強）。檢查 entity_refs 指定的疾病在已排序疾病中的相對位置，不重新查詢疾病清單；不在已取得範圍只能標為『未在已取得清單』，不得視為無關聯。",
+        "depends_on": [
+          "rank_diseases_4",
+          "resolve_disease_2"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [],
+        "outputs": [
+          "disease_rank_comparison_5"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "disease_relative_rank": {
+            "entity_refs": [
+              "disease_1"
+            ],
+            "within_step": "rank_diseases_4",
+            "metric": "overall_association_score"
+          }
+        },
+        "safeguards": [],
+        "provides": [
+          "disease_rank_comparison"
+        ],
+        "inputs": {
+          "rank_diseases_4": {
+            "step_id": "rank_diseases_4",
+            "output": "disease_ranking_4"
+          },
+          "resolve_disease_2": {
+            "step_id": "resolve_disease_2",
+            "output": "resolved_disease_2"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_associated_diseases: 輸入已解析 target，取得 target-associated diseases 與關聯證據。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": [
+        "comparison_and_aggregation"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-25T13:21:07.064295Z"
+  },
+  "plan_step_count": 5,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "kras_associated_diseases",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "compare_disease_rank",
+      "rank_diseases",
+      "resolve_disease",
+      "resolve_target",
+      "retrieve_associated_diseases"
+    ],
+    "actual_operations": [
+      "compare_disease_rank",
+      "rank_diseases",
+      "resolve_disease",
+      "resolve_target",
+      "retrieve_associated_diseases"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 18.554289375431836,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-25T13:21:07.064966Z"
+}

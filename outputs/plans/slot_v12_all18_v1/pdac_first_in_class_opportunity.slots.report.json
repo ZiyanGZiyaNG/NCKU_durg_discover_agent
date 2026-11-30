@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "幫我找 first-in-class 的機會：與 PDAC 有強遺傳／體細胞突變證據、但目前沒有任何藥物作用在上面的標的。",
+  "acceptance_case_id": "pdac_first_in_class_opportunity",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 9.893789333291352,
+      "raw_response": "{\"entities\":[{\"mention\":\"PDAC\",\"type\":\"disease\",\"english_name\":\"pancreatic ductal adenocarcinoma\",\"variants\":[],\"aliases\":[],\"role\":\"named\"}],\"paths\":[{\"start\":\"PDAC\",\"types\":[\"disease\",\"target\"]}],\"combine\":[],\"filters\":[],\"ranking\":[{\"on_type\":\"target\",\"metric\":\"max_genetic_somatic_score\",\"direction\":\"descending\"}],\"checks\":[],\"evidence\":[],\"analyses\":[{\"name\":\"first_in_class_opportunities\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "PDAC",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic ductal adenocarcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "PDAC",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [
+          {
+            "on_type": "target",
+            "metric": "max_genetic_somatic_score",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [],
+        "analyses": [
+          {
+            "name": "first_in_class_opportunities"
+          }
+        ]
+      },
+      "errors": [
+        "ranking: target rows do not carry max_genetic_somatic_score; it comes from an earlier hop, so the path must be joined (combine join_path)"
+      ],
+      "normalizations": [],
+      "input_tokens": 2368,
+      "output_tokens": 1657,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 17.613917000591755,
+      "raw_response": "{\"entities\":[{\"mention\":\"PDAC\",\"type\":\"disease\",\"english_name\":\"pancreatic ductal adenocarcinoma\",\"variants\":[],\"aliases\":[],\"role\":\"named\"}],\"paths\":[{\"start\":\"PDAC\",\"types\":[\"disease\",\"target\",\"drug\"]}],\"combine\":[{\"kind\":\"join_path\",\"paths\":[0]}],\"filters\":[],\"ranking\":[{\"on_type\":\"target\",\"metric\":\"max_genetic_somatic_score\",\"direction\":\"descending\"}],\"checks\":[],\"evidence\":[],\"analyses\":[{\"name\":\"first_in_class_opportunities\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "PDAC",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic ductal adenocarcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "PDAC",
+            "types": [
+              "disease",
+              "target",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [
+          {
+            "kind": "join_path",
+            "paths": [
+              0
+            ]
+          }
+        ],
+        "filters": [],
+        "ranking": [
+          {
+            "on_type": "target",
+            "metric": "max_genetic_somatic_score",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [],
+        "analyses": [
+          {
+            "name": "first_in_class_opportunities"
+          }
+        ]
+      },
+      "errors": [
+        "ranking: target rows do not carry max_genetic_somatic_score; it comes from an earlier hop, so the path must be joined (combine join_path)"
+      ],
+      "normalizations": [],
+      "input_tokens": 2548,
+      "output_tokens": 2636,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    }
+  ],
+  "slots": null,
+  "entity_lookups": [],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "no valid slot table"
+  ],
+  "total_duration_seconds": 27.51036237552762,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-22T16:44:33.335644Z"
+}

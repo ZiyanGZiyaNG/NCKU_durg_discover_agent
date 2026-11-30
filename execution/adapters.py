@@ -1,5 +1,7 @@
 from __future__ import annotations
 import time
+
+import requests
 from collections.abc import Callable
 from execution.common import _collect_per_target, _resolved_for_step, _targets_for_step
 from execution.contracts import Adapter, StepContext, StepResult
@@ -39,10 +41,11 @@ from execution.more_adapters import (
     RetrieveNormalTissueExpressionAdapter,
     IntegrateSafetyAndExpressionAdapter,
 )
+from query_chembl import get_mechanism_variants
 from query_opentargets import (
     OpenTargetsError,
     discover_disease_targets,
-    get_disease_ancestors,
+    get_disease_lineage,
     get_disease_target_evidence_by_ids,
     get_drug_indications_by_id,
     get_drug_targets_by_id,
@@ -52,12 +55,16 @@ from query_opentargets import (
     resolve_mention,
 )
 from execution.analysis import (
+    APPROVAL_SCOPES,
+    VARIANT_GROUPS,
     RULE_NOTE,
     RULE_VERSION,
+    approval_state,
     classify_indication,
     filter_rows,
     rank_rows,
     stratify_targets,
+    variant_group,
 )
 
 from execution.more_adapters import RankDiseasesAdapter
@@ -65,6 +72,7 @@ from execution.common import (
     _collect_per_target,
     _resolved_for_step,
     _targets_for_step,
+    association_scope,
     error_result,
     variant_payload,
 )
@@ -222,8 +230,10 @@ class DiscoverTargetsAdapter:
         disease = diseases[0]
         top_n = ctx.filters.get("top_n", 10)
         try:
+            indirect = association_scope(ctx, "indirect") == "indirect"
             found = discover_disease_targets(
-                disease.get("name", ""), top_n=top_n, disease_id=disease["id"]
+                disease.get("name", ""), top_n=top_n, disease_id=disease["id"],
+                indirect=indirect,
             )
         except (OpenTargetsError, ValueError) as exc:
             return StepResult(
@@ -249,6 +259,38 @@ class DiscoverTargetsAdapter:
             truncated=returned < total,
             elapsed_seconds=time.monotonic() - start,
         )
+
+
+def _variant_groups(by_target: dict, variants: dict) -> dict:
+    """Drugs of variant-named targets in three groups, from ChEMBL mechanisms."""
+    drugs = {
+        drug["drug_id"]: drug.get("drug_name")
+        for record in by_target.values() for drug in record.get("drugs") or []
+    }
+    try:
+        mechanisms = get_mechanism_variants(list(drugs))
+    except requests.RequestException as exc:
+        return {"variant_groups": None, "variant_error": f"ChEMBL mechanisms: {exc}"}
+    requested = {item["variant"].upper() for item in variants["variant_context"]["requested_variants"]}
+    groups: dict[str, list[dict]] = {name: [] for name in VARIANT_GROUPS}
+    for drug_id, name in drugs.items():
+        found = variant_group(mechanisms.get(drug_id) or [])
+        groups[found["variant_group"]].append({
+            "drug_id": drug_id, "drug_name": name, **found,
+            "matches_requested": sorted(requested & {v.upper() for v in found["variants"]}),
+        })
+    return {
+        "variant_groups": groups,
+        "variant_source": "ChEMBL mechanism variant_sequence (EBI ChEMBL API, live)",
+        "evidence_scope": "drug_mechanism_variant_from_chembl",
+        "statement": (
+            "Drugs are grouped by ChEMBL's mechanism records: variant_specific names one "
+            "mutation; multi_variant_or_pan_ras names several or acts on a target covering "
+            "several RAS proteins; unannotated has neither and its variant scope is unknown. "
+            "A missing annotation is not evidence of pan-RAS activity. Association and "
+            "disease evidence stay gene level."
+        ),
+    }
 
 
 class RetrieveTargetDrugsAdapter:
@@ -299,6 +341,9 @@ class RetrieveTargetDrugsAdapter:
         else:
             status = "success"
 
+        variants = variant_payload(targets)
+        if variants:
+            variants["variant_context"].update(_variant_groups(by_target, variants))
         return StepResult(
             step_id=ctx.step_id,
             operation=ctx.operation,
@@ -307,7 +352,7 @@ class RetrieveTargetDrugsAdapter:
             payload={
                 "by_target": by_target,
                 "failed_targets": failed_targets,
-                **variant_payload(targets),
+                **variants,
             },
             provides=["target_drug_evidence"],
             total_count=total,
@@ -470,6 +515,82 @@ class StratifyTargetEvidenceAdapter:
 
 
 
+# Fields the source returns sorted from high to low (discover_targets sorts by
+# association score), so a lower-bound threshold can be judged on a partial
+# fetch: once the lowest fetched value is at or below it, no unfetched row can
+# pass.
+SORTED_DESCENDING_FIELDS = {"overall_association_score"}
+NEAREST_ROWS = 5
+
+
+def threshold_report(
+    view: list[dict], filters: dict, base: dict
+) -> list[dict]:
+    """How each numeric threshold met the data, so an empty result shows its work.
+
+    For each threshold: rows scanned, the observed range, the rows closest to
+    the threshold that did not pass, and whether the fetch reached below the
+    threshold on a source sorted by that field (then nothing unfetched passes).
+    """
+    fetched = base.get("returned_target_count")
+    total = base.get("total_associated_target_count")
+    reports = []
+    for field, condition in filters.items():
+        if not isinstance(condition, dict):
+            continue
+        bounds = {
+            op: value for op, value in condition.items()
+            if op in {"gt", "gte", "lt", "lte"}
+            and isinstance(value, (int, float)) and not isinstance(value, bool)
+        }
+        if not bounds:
+            continue
+        valued = [row for row in view if isinstance(row.get(field), (int, float))]
+        values = [row[field] for row in valued]
+
+        def passes(value: float) -> bool:
+            return all(
+                (op == "gt" and value > limit) or (op == "gte" and value >= limit)
+                or (op == "lt" and value < limit) or (op == "lte" and value <= limit)
+                for op, limit in bounds.items()
+            )
+
+        limit = next(iter(bounds.values()))
+        nearest = sorted(
+            (row for row in valued if not passes(row[field])),
+            key=lambda row: abs(row[field] - limit),
+        )[:NEAREST_ROWS]
+        lower_bound = set(bounds) <= {"gt", "gte"}
+        report = {
+            "field": field,
+            "condition": condition,
+            # Which association score the threshold met (direct or indirect).
+            "association_scope": base.get("association_scope"),
+            "rows_scanned": len(view),
+            "rows_with_value": len(values),
+            "rows_passing": sum(1 for value in values if passes(value)),
+            "observed_max": max(values) if values else None,
+            "observed_min": min(values) if values else None,
+            "nearest_not_passing": [
+                {
+                    "target_id": row.get("target_id"),
+                    "target_symbol": row.get("target_symbol"),
+                    field: row[field],
+                }
+                for row in nearest
+            ],
+            "source_rows_fetched": fetched,
+            "source_rows_total": total,
+            "source_complete": (
+                fetched is not None and total is not None and fetched >= total
+            ),
+        }
+        if field in SORTED_DESCENDING_FIELDS and lower_bound:
+            report["threshold_covered_by_fetch"] = bool(values) and min(values) <= limit
+        reports.append(report)
+    return reports
+
+
 class FilterTargetsAdapter:
     source = "local_analysis"
 
@@ -487,6 +608,7 @@ class FilterTargetsAdapter:
         kept_rows: list[dict] = []
         rejected: list[str] = []
         unevaluable: list[str] = []
+        thresholds: list[dict] = []
 
         if problem is None:
             rows = base.get("targets", [])
@@ -505,6 +627,7 @@ class FilterTargetsAdapter:
             else:
                 kept_ids = set(kept)
                 kept_rows = [row for row in rows if row["target_id"] in kept_ids]
+                thresholds = threshold_report(view, ctx.filters, base)
         if problem is not None:
             return StepResult(
                 step_id=ctx.step_id,
@@ -525,6 +648,7 @@ class FilterTargetsAdapter:
                 "filter_spec": ctx.filters,
                 "excluded_target_ids": rejected,
                 "unevaluable_target_ids": unevaluable,
+                "threshold_report": thresholds,
             },
             provides=[capability],
             total_count=len(rows),
@@ -647,14 +771,18 @@ class CheckIndicationAdapter:
             disease = _disease_for_check(ctx)
             if disease is None:
                 return fail("check_indication needs exactly one disease")
-            ancestors = get_disease_ancestors(disease["id"])
+            lineage = get_disease_lineage(disease["id"])
         except OpenTargetsError as exc:
             return fail(str(exc))
 
         checks = []
         for drug_id, entry in by_drug.items():
             verdict = classify_indication(
-                entry["indications"], disease["id"], ancestors["ancestor_ids"]
+                entry["indications"],
+                disease["id"],
+                lineage["ancestor_ids"],
+                lineage["descendant_ids"],
+                APPROVAL_SCOPES.get(disease["id"]),
             )
             checks.append(
                 {
@@ -663,6 +791,7 @@ class CheckIndicationAdapter:
                     "disease_id": disease["id"],
                     "disease_name": disease.get("name", ""),
                     **verdict,
+                    **approval_state(drug_id, entry["drug_name"], disease["id"], verdict),
                     "indications_truncated": (
                         entry["fetched_indication_count"]
                         < entry["total_indication_count"]
@@ -682,8 +811,14 @@ class CheckIndicationAdapter:
                 "unchecked_drugs": unchecked,
                 "limitations": [
                     "Stages are Open Targets database records, not an official approval conclusion.",
-                    "approved_on_broader_term means approval is recorded on a broader disease term; it is not approval for the specific disease.",
+                    "approved_on_broader_term means approval is recorded on a broader disease term (ChEMBL often records label approvals there); the matched terms are listed, and the label decides whether the specific disease is covered.",
+                    "approved_on_narrower_term means approval is recorded on a narrower subtype only.",
+                    "approved_on_mixed_term means approval is recorded on a broader term that also covers other diseases with their own approvals (e.g. 'pancreatic neoplasm' includes neuroendocrine tumours); confirm with the official label.",
+                    "generic_approvals are approvals on broader terms outside the disease's reviewed approval scope (e.g. 'neoplasm'); they do not count as approval for this disease.",
+                    "Approvals are recorded per molecule, not per product: a formulation-specific approval (nab-paclitaxel, liposomal irinotecan) can appear on the plain molecule.",
                     "not_found_in_source means unconfirmed in this source, not 'not approved'.",
+                    "approval_state is the four-state answer (approved, approved_with_conditions, not_approved, unknown). With state_source 'official_label' it comes from a reviewed label row matched at product level (biomarker and formulation limits are in conditions); with 'database' it is mapped from status and still needs official confirmation.",
+                    "database_agrees compares the database status with the label; False marks a database that lags or over-reads the label.",
                 ],
             },
             provides=["indication_check"],

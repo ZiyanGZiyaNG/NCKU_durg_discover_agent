@@ -1,0 +1,319 @@
+{
+ "reviewer": "B",
+ "cases": [
+  {
+   "case_id": "cldn182_pdac_evidence_types",
+   "diagnosis": "Answer sheet over-asks europe_pmc. Open Targets already carries the Europe PMC literature datasource (europepmc) that answers the 'literature' option; the question names no separate literature search. Label is fine.",
+   "wrong_side": [
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets"
+     ],
+     "why": "literature evidence is an Open Targets datatype; no separate source is needed (rule 6)"
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a",
+   "verified": "ran check: passed (rubric, rules, compile all clean)",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_genetic_supported_without_clinical_drug",
+   "diagnosis": "Answer sheet over-asks clinicaltrials_gov (clinical stage comes from ChEMBL via Open Targets drug records, the question says 'drug enters clinic', not trial listings) and lists two filter names, genetic_evidence and clinical_stage, that no step can carry; the filtering is done inside filter_supported_without_clinical_drug. The question states no threshold, so no real filter exists.",
+   "wrong_side": [
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets",
+      "chembl"
+     ],
+     "why": "drug and clinical stage come from ChEMBL/Open Targets"
+    },
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "names are not producible filter keys (rule 8); the operation itself applies the conditions"
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a",
+   "verified": "ran check: passed",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_phase2_not_approved",
+   "diagnosis": "Answer sheet contradicts the decided Phase 2 definition (drug's highest ChEMBL stage in any indication >= 2), which uses retrieve_clinical_stage, not ClinicalTrials.gov trials. So retrieve_clinical_trials, its dependencies and clinicaltrials_gov are not needed. Filters minimum_phase and exclude_pdac_approval are names nothing can produce; both conditions live inside filter_phase2_not_approved_for_disease.",
+   "wrong_side": [
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_operations",
+     "new_value": [
+      "resolve_disease",
+      "discover_targets",
+      "retrieve_target_drugs",
+      "retrieve_clinical_stage",
+      "retrieve_approved_indications",
+      "filter_phase2_not_approved_for_disease"
+     ],
+     "why": "retrieve_clinical_trials replaced by retrieve_clinical_stage per the definition"
+    },
+    {
+     "field": "required_dependencies",
+     "new_value": [
+      [
+       "resolve_disease",
+       "discover_targets"
+      ],
+      [
+       "discover_targets",
+       "retrieve_target_drugs"
+      ],
+      [
+       "retrieve_target_drugs",
+       "retrieve_clinical_stage"
+      ],
+      [
+       "retrieve_target_drugs",
+       "retrieve_approved_indications"
+      ],
+      [
+       "retrieve_clinical_stage",
+       "filter_phase2_not_approved_for_disease"
+      ],
+      [
+       "retrieve_approved_indications",
+       "filter_phase2_not_approved_for_disease"
+      ]
+     ],
+     "why": "follow the replacement"
+    },
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets",
+      "chembl"
+     ],
+     "why": "ChEMBL stage and approval data; no trial registry needed"
+    },
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "non-producible names (rule 8)"
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "Definition fix: the 2026-11-22 decision defines Phase 2+ by the drug's highest ChEMBL stage, which makes trial retrieval and ClinicalTrials.gov unnecessary; plus rule 8 filter-name defect. Question text and expected_slots unchanged; not derived from system output.",
+   "verified": "ran check: passed",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_first_in_class_opportunity",
+   "diagnosis": "The question says 'strong' evidence with no number, but the operation needs a stated max_genetic_somatic_score threshold and the project defines no 'strong' (rule 5), so the label cannot assemble. Only the question text can supply the number. Answer-sheet filter names strong_genetic_or_somatic_evidence and no_known_drug are not producible; the real filter key is max_genetic_somatic_score, and 'no drug' is applied by the operation.",
+   "wrong_side": [
+    "question_text",
+    "expected_slots",
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "question",
+     "new_value": "幫我找 first-in-class 的機會：與 PDAC 的遺傳／體細胞突變證據分數 ≥ 0.5、但目前沒有任何藥物作用在上面的標的。",
+     "why": "replace undefined 強 with an explicit threshold (development question; threshold 0.5 matches the example in FILTER_MEANINGS; owner may pick another number, the check works for any)"
+    },
+    {
+     "field": "expected_slots.filters",
+     "new_value": [
+      {
+       "name": "max_genetic_somatic_score",
+       "on_type": "target",
+       "value": {
+        "gte": 0.5
+       }
+      }
+     ],
+     "why": "state the threshold in the label"
+    },
+    {
+     "field": "required_filters",
+     "new_value": [
+      "max_genetic_somatic_score"
+     ],
+     "why": "producible name; no_known_drug is not a filter key"
+    }
+   ],
+   "vocabulary_change": "none (alternative if the owner will not add a number: remove 強 from the question and drop needs_stated_filter from filter_first_in_class_candidates; not recommended)",
+   "holdout_ok": "n/a",
+   "verified": "ran check with the edits: passed. Without the question edit the label still fails to assemble.",
+   "confidence": "medium (the number 0.5 is the owner's choice; the structure is verified)"
+  },
+  {
+   "case_id": "compare_kras_cldn182_pdac",
+   "diagnosis": "Answer sheet over-asks europe_pmc; the question names no literature or any source, and Open Targets evidence by type already includes the Europe PMC literature datasource. evidence_type filter kept per the 2026-11-22 decision.",
+   "wrong_side": [
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets"
+     ],
+     "why": "rule 6"
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a",
+   "verified": "ran check: passed",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_clinical_mechanism_distribution",
+   "diagnosis": "Question genuinely needs trial retrieval, interventions, modality, classification, aggregation and category ranking, all role NONE, so no label can be written. The answer sheet also lists filters pdac_trials and clinical_development that no step can carry (disease scope is the resolved disease; 'clinical development' is the trial retrieval).",
+   "wrong_side": [
+    "vocabulary",
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "non-producible names (rule 8)"
+    }
+   ],
+   "vocabulary_change": "Give rank_mechanism_categories an analysis role: kind=analysis, subject_type=drug, name='mechanism_category_distribution', default_metric='category_count', aggregation_key='mechanism_category_distribution', with an ordered prerequisite chain [retrieve_clinical_trials, retrieve_interventions, retrieve_mechanisms_and_modalities, classify_mechanism_categories, aggregate_category_distribution] (the existing contracts for these are empty, so requires cannot pull them in; a chain field like 'then' but placed before the op is the smallest addition). Give retrieve_clinical_trials default source clinicaltrials_gov and retrieve_mechanisms_and_modalities chembl. Then expected_slots = disease entity 胰臟癌, path disease->drug, analyses [{name: mechanism_category_distribution}]. Until then leave expected_slots null (answer-sheet scoring only) and say in not_scored_reason or the paper that it has no label.",
+   "holdout_ok": "n/a",
+   "verified": "not run (needs the vocabulary change; answer-sheet edit is only a filter-name removal)",
+   "confidence": "medium"
+  },
+  {
+   "case_id": "kinase_drug_coverage_pdac_vs_lung",
+   "diagnosis": "Answer sheet filter target_family_kinase is a name nothing can produce; the kinase restriction is carried by classify_kinase_targets and the label's context entity. Everything else agrees.",
+   "wrong_side": [
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "rule 8"
+    }
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "Defect of a filter name no plan can carry (rule 8), not a change of what the question requires; the kinase scope stays required through classify_kinase_targets, define_coverage_denominators and the context entity. Not derived from system output.",
+   "verified": "ran check: passed",
+   "confidence": "high"
+  },
+  {
+   "case_id": "shp2_fak_safety_expression",
+   "diagnosis": "Three defects: (1) sources europe_pmc and clinicaltrials_gov over-ask: Open Targets target safety evidence (which itself cites literature) and its trial-termination records cover 'known safety risks'; (2) filters safety_evidence and normal_tissue are non-producible names, the attribute evidence is already in the label; (3) the question asks which tissues are high, so the ranking expression_by_tissue stands, but the label has no way to express a ranking over tissues (rank slots take target/disease/drug rows and need target candidates; 'expression_by_tissue' is not a reviewed metric).",
+   "wrong_side": [
+    "answer_sheet",
+    "vocabulary"
+   ],
+   "edits": [
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets"
+     ],
+     "why": "rule 6"
+    },
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "rule 8"
+    }
+   ],
+   "vocabulary_change": "Add 'expression_by_tissue' to _METRIC_REQUIREMENTS (requires normal_tissue_expression) and let a ranking slot with on_type target attach its ranking to the retrieve_normal_tissue_expression step (ordering the tissue rows by GTEx median TPM) when no target_candidates path exists. Then expected_slots.ranking = [{on_type: target, metric: expression_by_tissue, direction: descending}] and scored can return to true after review. Keep scored=false until then.",
+   "holdout_ok": "Fact/definition reasons: source over-ask (the safety and expression data are Open Targets records) and unproducible filter names; the ranking requirement is kept, not weakened. Not derived from system output.",
+   "verified": "ran check with the two answer-sheet edits and required_ranking emptied: passed, but that drops the ranking, so do NOT apply it; with the ranking kept it fails until the vocabulary change exists (tried ranking on target with metric expression_by_tissue and tissue_expression: 'no path reaches target rows' / not a reviewed metric).",
+   "confidence": "medium"
+  },
+  {
+   "case_id": "pdac_withdrawn_terminated_drugs",
+   "diagnosis": "Question needs trial status with stop reasons, reason classification and failed-program aggregation, all role NONE, so no label. The answer sheet also over-asks: retrieve_negative_publications/europe_pmc (the question asks for withdrawal or termination records, not for papers on failed trials; the changelog itself says a missed endpoint is not a termination); it requires a ranking the question never asks for (clinical_stage_and_termination_evidence, same reason as the five removals in v1.1); and filters withdrawn_or_terminated and safety_or_efficacy_reason are non-producible names.",
+   "wrong_side": [
+    "vocabulary",
+    "answer_sheet"
+   ],
+   "edits": [
+    {
+     "field": "required_operations",
+     "new_value": [
+      "resolve_disease",
+      "discover_targets",
+      "retrieve_target_drugs",
+      "retrieve_trial_status_and_stop_reasons",
+      "classify_termination_reasons",
+      "aggregate_failed_programs"
+     ],
+     "why": "drop retrieve_negative_publications"
+    },
+    {
+     "field": "required_dependencies",
+     "new_value": [
+      [
+       "resolve_disease",
+       "discover_targets"
+      ],
+      [
+       "discover_targets",
+       "retrieve_target_drugs"
+      ],
+      [
+       "retrieve_target_drugs",
+       "retrieve_trial_status_and_stop_reasons"
+      ],
+      [
+       "retrieve_trial_status_and_stop_reasons",
+       "classify_termination_reasons"
+      ],
+      [
+       "classify_termination_reasons",
+       "aggregate_failed_programs"
+      ]
+     ],
+     "why": "follow the operation change"
+    },
+    {
+     "field": "required_sources",
+     "new_value": [
+      "open_targets",
+      "clinicaltrials_gov",
+      "chembl"
+     ],
+     "why": "europe_pmc dropped with the negative-publications step"
+    },
+    {
+     "field": "required_filters",
+     "new_value": [],
+     "why": "rule 8"
+    },
+    {
+     "field": "required_ranking",
+     "new_value": [],
+     "why": "question asks for no order"
+    }
+   ],
+   "vocabulary_change": "Give aggregate_failed_programs an analysis role: kind=analysis, subject_type=drug, name='failed_programs', aggregation_key='group_by_drug_program_and_reason', with the ordered chain [retrieve_trial_status_and_stop_reasons, classify_termination_reasons] before it; default source clinicaltrials_gov for retrieve_trial_status_and_stop_reasons. Then expected_slots = disease 胰臟癌, path disease->target->drug, analyses [{name: failed_programs}]. Until then leave expected_slots null. If the owner wants negative publications kept, that is a question-text change ('及文獻報告的失敗'), not an answer-sheet one.",
+   "holdout_ok": "n/a",
+   "verified": "not run (label needs the vocabulary change)",
+   "confidence": "medium"
+  }
+ ],
+ "other_problems": [
+  "kras_variant_drugs: required entity 'KRAS G12D' is not written that way in the question (already noted in the changelog).",
+  "cldn182_pdac_evidence_types: question options omit known_drug/clinical evidence; open item in the changelog, a question-text issue, not fixed here.",
+  "Several already-consistent cases may carry non-producible filter names; run a check that every required_filters name is a step filter key or FILTER_RULES name.",
+  "pdac_clinical_mechanism_distribution and pdac_withdrawn_terminated_drugs are scored true with no label; the label-match score cannot include them."
+ ]
+}

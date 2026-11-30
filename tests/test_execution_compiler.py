@@ -150,7 +150,7 @@ def test_discover_targets_uses_disease_resolved_upstream():
     assert [r.status for r in trace] == ["success", "success"]
     assert trace[1].provides == ["disease_target_association", "target_candidates"]
     discover.assert_called_once_with(
-        "pancreatic cancer", top_n=10, disease_id="disease_ID"
+        "pancreatic cancer", top_n=10, disease_id="disease_ID", indirect=True
     )
 
 

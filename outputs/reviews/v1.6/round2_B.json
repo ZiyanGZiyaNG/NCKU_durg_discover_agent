@@ -1,0 +1,31 @@
+{
+ "reviewer": "B (facts)",
+ "round": 2,
+ "positions": {
+  "R1": {
+   "agree": true,
+   "why": "Naming the two drugs removes the 「如」 ambiguity and matches what the plan can execute; my round 1 had flagged the 'for example' reading as a risk. Keep the label and the definitions.named_drugs note."
+  },
+  "R2": {
+   "agree": true,
+   "why": "Defining 「貢獻最大」 by weight times score is a fact-based rule and the numbers match the API (KRAS-PDAC indirect 0.529, my check). Recording the executor gap is fine."
+  },
+  "R3": {
+   "agree": true,
+   "why": "Rule 7 limits dependencies to the main chain; the tractability-for-candidates-only plan is correct."
+  },
+  "R4": {
+   "agree": true,
+   "why": "I confirmed PDAC associated-target data has only somatic_mutation, rna_expression, literature, clinical and genetic_association datatype scores, and no PDAC target has genetic_association or genetic_literature above 0; so adding genetic_literature to the germline definition changes no answer. Vocabulary fix is reasonable; I did not independently confirm the eight-id list in other diseases."
+  },
+  "R5": {
+   "agree": true,
+   "why": "Verified live: no PDAC target has an overall score above 0.7 (max KRAS 0.529, TP53 0.499, CDKN2A 0.496), so the tractability answer is empty under the indirect score. The other definitions are clarifications consistent with the question text; chembl_version '37' and the multi-source note I could not verify."
+  },
+  "R6": {
+   "agree": true,
+   "why": "Agree with not adopting all of them: expression_by_tissue rename was decided in v1.4, the missing_not_negative additions are not needed where no absence is answered, and the question text should not be reworded for holdouts or settled categories."
+  }
+ },
+ "anything_else": "My earlier round 1 finding on first-in-class no_drug wording is in the applied list. Counts check: 85 PDAC targets reach max(germline, somatic) >= 0.5 on the indirect score, all through somatic_mutation."
+}

@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "胰臟癌和非小細胞肺癌共享哪些標的？",
+  "acceptance_case_id": "pdac_nsclc_shared_targets",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 29.66883941553533,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"非小細胞肺癌\", \"type\": \"disease\", \"english_name\": \"non-small cell lung carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"]}, {\"start\": \"非小細胞肺癌\", \"types\": [\"disease\", \"target\"]}], \"combine\": [{\"kind\": \"intersect\", \"paths\": [0, 1]}], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          },
+          {
+            "mention": "非小細胞肺癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "non-small cell lung carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          },
+          {
+            "start": "非小細胞肺癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [
+          {
+            "kind": "intersect",
+            "paths": [
+              0,
+              1
+            ]
+          }
+        ],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2344,
+      "output_tokens": 939,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "胰臟癌"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+        },
+        {
+          "mention": "非小細胞肺癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "非小細胞肺癌"
+          ],
+          "entity_id": "MONDO_0005233",
+          "canonical_name": "non-small cell lung carcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": null
+        }
+      ],
+      "lookup_seconds": 0.00042562466114759445,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic carcinoma",
+        "role": "named"
+      },
+      {
+        "mention": "非小細胞肺癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "non-small cell lung carcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      },
+      {
+        "start": "非小細胞肺癌",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [
+      {
+        "kind": "intersect",
+        "paths": [
+          0,
+          1
+        ]
+      }
+    ],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "胰臟癌"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+    },
+    {
+      "mention": "非小細胞肺癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "非小細胞肺癌"
+      ],
+      "entity_id": "MONDO_0005233",
+      "canonical_name": "non-small cell lung carcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": null
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [
+    "胰臟癌: 胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "694bf631-e3d1-4615-9ce8-def19fb9ad15",
+    "original_question": "胰臟癌和非小細胞肺癌共享哪些標的？",
+    "research_objective": "沿 「胰臟癌」disease → target、「非小細胞肺癌」disease → target 規劃查詢；連接路徑上的每條邊。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005184",
+        "canonical_name": "pancreatic ductal adenocarcinoma",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "disease_2",
+        "entity_type": "disease",
+        "mention": "非小細胞肺癌",
+        "entity_id": "MONDO_0005233",
+        "canonical_name": "non-small cell lung carcinoma",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_diseases_1",
+        "operation": "resolve_diseases",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "分別解析「胰臟癌」「非小細胞肺癌」。分別解析多個疾病 mention，不合併不同疾病範圍。 範圍：胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1",
+          "disease_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "discover_targets_per_disease_2",
+        "operation": "discover_targets_per_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得每個疾病各自的相關聯標的，分開保留。對多個已解析疾病分別取得 associated targets，保留各疾病獨立結果。",
+        "depends_on": [
+          "resolve_diseases_1"
+        ],
+        "entity_refs": [
+          "disease_1",
+          "disease_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association",
+          "target_candidates"
+        ],
+        "inputs": {
+          "resolve_diseases_1": {
+            "step_id": "resolve_diseases_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "intersect_targets_3",
+        "operation": "intersect_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "幾個疾病都有的相關聯標的（交集），各疾病的分數分開保留。計算各疾病 target 集合交集，保留每個 target 在各疾病的原始證據。",
+        "depends_on": [
+          "discover_targets_per_disease_2"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "target_intersection_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "target_set_intersection": {
+            "entity_refs": [
+              "disease_1",
+              "disease_2"
+            ],
+            "per_entity_steps": [
+              "discover_targets_per_disease_2"
+            ]
+          }
+        },
+        "safeguards": [],
+        "provides": [
+          "target_intersection"
+        ],
+        "inputs": {
+          "discover_targets_per_disease_2": {
+            "step_id": "discover_targets_per_disease_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "compare_association_evidence_4",
+        "operation": "compare_association_evidence",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "並列各疾病的關聯分數，不合成單一分數。以相同維度並列比較多個 disease-target 關聯證據，不建立未定義的綜合分數。",
+        "depends_on": [
+          "intersect_targets_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "association_comparison_4"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "report_scores_per_disease": {
+            "entity_refs": [
+              "disease_1",
+              "disease_2"
+            ],
+            "within_step": "intersect_targets_3",
+            "combined_score": false
+          }
+        },
+        "safeguards": [
+          "score_not_comparable_without_context"
+        ],
+        "provides": [
+          "association_comparison"
+        ],
+        "inputs": {
+          "intersect_targets_3": {
+            "step_id": "intersect_targets_3",
+            "output": "target_intersection_3"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "discover_targets_per_disease: 對多個已解析疾病分別取得 associated targets，保留各疾病獨立結果。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "missing_not_negative",
+      "provenance_pagination_truncation",
+      "score_not_comparable_without_context"
+    ],
+    "characteristics": {
+      "primary": "multi_hop",
+      "secondary": [
+        "comparison_and_aggregation"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-23T17:34:11.648286Z"
+  },
+  "plan_step_count": 4,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "pdac_nsclc_shared_targets",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "discover_targets_per_disease",
+      "intersect_targets",
+      "resolve_diseases"
+    ],
+    "actual_operations": [
+      "compare_association_evidence",
+      "discover_targets_per_disease",
+      "intersect_targets",
+      "resolve_diseases"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 29.670436499640346,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-23T17:34:11.648711Z"
+}

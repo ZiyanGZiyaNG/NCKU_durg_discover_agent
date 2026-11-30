@@ -13,7 +13,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from planner_acceptance import load_acceptance_cases
+from planner_acceptance import load_acceptance_cases, load_acceptance_set_info
 from slot_planner import SlotPlanner, check_assembled_plan, configured_model_label
 
 CATEGORY_1 = [
@@ -52,6 +52,8 @@ def run_slots(case, output: Path, max_attempts: int) -> dict:
         "slot_labels_match": report.slot_acceptance.passed if report.slot_acceptance else None,
         "slot_missing": report.slot_acceptance.missing if report.slot_acceptance else [],
         "slot_unexpected": report.slot_acceptance.unexpected if report.slot_acceptance else [],
+        "entities_verified": sum(lookup.status == "verified" for lookup in report.entity_lookups),
+        "lookup_warnings": report.lookup_warnings,
         "errors": report.errors,
         **_plan_checks(report.final_plan, case),
     }
@@ -89,17 +91,14 @@ def main() -> None:
     parser.add_argument(
         "--planners", nargs="+", choices=["slots", "baseline"], default=["slots", "baseline"]
     )
-    parser.add_argument("--slot-attempts", type=int, default=2)
+    parser.add_argument("--slot-attempts", type=int, default=3)
     parser.add_argument("--baseline-attempts", type=int, default=4)
     args = parser.parse_args()
     load_dotenv()
 
-    cases = {
-        case.case_id: case
-        for case in load_acceptance_cases(
-            Path(__file__).parent / "tests/fixtures/planner_acceptance_cases.json"
-        )
-    }
+    fixture = Path(__file__).parent / "tests/fixtures/planner_acceptance_cases.json"
+    cases = {case.case_id: case for case in load_acceptance_cases(fixture)}
+    set_info = load_acceptance_set_info(fixture)
     if args.cases == ["all"]:
         args.cases = list(cases)
     output = Path(args.output)
@@ -107,6 +106,12 @@ def main() -> None:
     summary_path = output / "summary.json"
     summary = {
         "model": configured_model_label(),
+        "acceptance_set_version": set_info.get("version"),
+        "acceptance_data_snapshot": set_info.get("data_snapshot"),
+        # Questions kept in the set but left out of scores, with the reason.
+        "not_scored": {
+            case.case_id: case.not_scored_reason for case in cases.values() if not case.scored
+        },
         "started_at": datetime.now(timezone.utc).isoformat(),
         "evidence_collection_started": False,
         "runs": [],
@@ -120,7 +125,12 @@ def main() -> None:
                 row = runners[planner](case, output, attempts)
             except Exception as exc:  # keep the batch going; record the failure
                 row = {"planner": planner, "status": "crashed", "errors": [f"{type(exc).__name__}: {exc}"]}
-            row = {"case_id": case_id, "evaluation_set": case.evaluation_set, **row}
+            row = {
+                "case_id": case_id,
+                "evaluation_set": case.evaluation_set,
+                "scored": case.scored,
+                **row,
+            }
             summary["runs"].append(row)
             summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
             print(json.dumps(row, ensure_ascii=False), flush=True)

@@ -1,0 +1,32 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "started_at": "2026-11-19T14:28:09.958352+00:00",
+  "evidence_collection_started": false,
+  "runs": [
+    {
+      "case_id": "pdac_nsclc_shared_targets",
+      "evaluation_set": "development",
+      "planner": "plan-query",
+      "status": "passed",
+      "seconds": 112.65,
+      "model_calls": 2,
+      "attempts": 2,
+      "first_attempt_passed": false,
+      "errors": [
+        "plan failed hidden semantic acceptance",
+        "plan failed general operation rules"
+      ],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 4,
+      "operations": [
+        "resolve_diseases",
+        "discover_targets_per_disease",
+        "intersect_targets",
+        "compare_association_evidence"
+      ]
+    }
+  ],
+  "finished_at": "2026-11-19T14:30:02.993649+00:00"
+}

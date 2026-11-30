@@ -1114,3 +1114,839 @@ Live run, NIM `nvidia/nemotron-3.5-super-vl-120b-a12b`
   of 12 final Plans pass the operation rules and compile.
 
 Automated regression: 433 tests passed.
+
+### Entity lookup before assembly (2026-11-20)
+
+The table now carries an `english_name` per entity, and the slot planner
+searches Open Targets for every named disease, target and drug before
+assembling. The label comparison ignores `english_name`.
+
+- Rule: an entity is verified only when exactly one search hit has the searched
+  name, which is the rule `resolve_entity` applies at execution. A verified ID
+  goes into the Plan entity (`entity_id`, `canonical_name`,
+  `resolution_status: verified`), so execution resolves by ID. A gene with
+  variants keeps the gene's ID; the variant resolver splits the variant as
+  before.
+- Names searched: `english_name`, then the mention and aliases when written in
+  Latin letters. Chinese names are not sent, because the search is English.
+- Verify only. Nothing goes back to the model. An entity without an exact
+  name stays unresolved, as before, and `lookup_warnings` says why. The
+  reasons are: no exact name (closest hits listed), a name found only under
+  another type, several hits sharing one name, or a failed search (the lookup
+  is then skipped). The lookup runs once, on the accepted table.
+- The first version sent near hits back to the model in the fix-up call. The
+  live run below showed this moved 胰臟癌 onto three different diseases, so it
+  was removed.
+- `SLOT_ENTITY_LOOKUP=off` turns the lookup off. It is off by default when an
+  agent is injected, so the tests make no network calls.
+
+Why: execution resolves names by exact match. A live search of the 11 named
+entities in the labelled tables found that only KRAS, Olaparib and erlotinib
+resolve from the question's own words:
+- 胰臟癌, 非小細胞肺癌, 肺癌 and CLDN18.2 return nothing;
+- PDAC, SHP2 and FAK return other names first (pancreatic ductal
+  adenocarcinoma, PTPN11, PTK2).
+
+Live lookup timings, run against Open Targets with hand-written English names
+and no model:
+- right names: 1–3 s per table (CLDN18.2 → CLDN18, SHP2 → PTPN11, FAK → PTK2
+  all verified);
+- "non-small cell lung cancer" (Open Targets: "non-small cell lung carcinoma"):
+  about 5 s and a fix-up call.
+
+Live run of the first version, which sent near hits back
+(`outputs/plans/slot_lookup_all18_v1`, same NIM model, all 18 questions),
+compared with `slot_all18_v1`:
+- Names: the model wrote exact Open Targets names for every target and drug,
+  including the aliases (SHP2 → PTPN11, FAK → PTK2, CLDN18.2 → CLDN18), and for
+  NSCLC and lung cancer after a fix-up. 16 of 18 tables ended with every named
+  entity verified.
+- Disease scope drifted for 胰臟癌. The model wrote "pancreatic carcinoma" or
+  "pancreatic cancer", neither an Open Targets name. On the fix-up it took a
+  near hit from the returned list, and the closest hits did not include PDAC:
+  - exocrine pancreatic carcinoma in 10 questions;
+  - pancreatic neoplasm, which includes benign tumours, in 2;
+  - pancreatic ductal adenocarcinoma only in the 3 questions that write PDAC.
+
+  The question set means PDAC, so near hits are no longer returned. A
+  reviewed table of disease names (e.g. 胰臟癌 → PDAC) would resolve these,
+  but what 胰臟癌 covers needs a person's decision.
+- Speed: 361 s → 937 s in total, median 15.4 s → 39.7 s.
+  - First calls took 329 s → 639 s, with output tokens 40.5k → 67.9k. This is
+    one run, so prompt effect and NIM variance are not separated.
+  - Fix-ups went from 2 to 14 (32 s → 190 s); 11 were lookup problems, 9 of
+    them on 胰臟癌.
+  - The lookups took 108 s in total.
+- Labels: 12 of 16 matched, as before, but not the same 12.
+  `compare_kras_cldn182_pdac` now matches. `pdac_drug_repurposing` now misses
+  its `join_path`, which is unrelated to the lookup.
+- Executable: 17 of 18 pass the operation rules and compile. The exception is
+  first-in-class, which is blocked as before.
+
+Live run of the verify-only version (`outputs/plans/slot_verify_all18_v1`,
+same NIM model, all 18 questions):
+
+| | no lookup (`slot_all18_v1`) | near hits returned | verify only |
+|---|---|---|---|
+| total / median | 361 s / 15.4 s | 937 s / 39.7 s | 635 s / 21.1 s |
+| first calls / output tokens | 329 s / 40.5k | 639 s / 67.9k | 580 s / 67.1k |
+| questions with a fix-up | 2 | 14 | 3 |
+| lookup time | — | 108 s | 18 s |
+| tables matching labels | 12/16 | 12/16 | 12/16 |
+| pass rules and compile | 16/18 | 17/18 | 17/18 |
+| entities with an ID | — | 27/29 (胰臟癌 drifted) | 16/29 |
+
+- Verified: every target and drug, including the aliases (KRAS, CLDN18.2 →
+  CLDN18, SHP2 → PTPN11, FAK → PTK2, olaparib, erlotinib). Also verified:
+  PDAC where the question writes it, and 肺癌 → lung carcinoma.
+- Unresolved: 胰臟癌 in 12 questions, which the model writes as "pancreatic
+  carcinoma" or "pancreatic cancer", and 非小細胞肺癌 once ("non-small cell lung
+  cancer"). Open Targets search finds no hit for "胰臟癌", so these questions
+  still stop at the resolve step in execution, as they did before the lookup.
+  A reviewed disease-name table would settle them, but what 胰臟癌 covers needs
+  a person's decision.
+- Cost: the lookup itself is about 1 s per question. Both runs with
+  `english_name` in the prompt used about 66% more output tokens on the first
+  call than the run without it. That is most of the extra time: the median went
+  from 15.4 s to 21.1 s.
+- The fix-ups were the usual validation catches: a filter or evidence row on
+  association rows that no path reaches.
+- Label mismatches: CLDN18.2 (filter vs evidence), Phase 2 (path stops at
+  targets), KRAS vs CLDN18.2 (compare_evidence_types instead of
+  compare_targets) and SHP2/FAK (context entities left out). These are
+  reading errors that also showed up in the earlier runs; none comes from the
+  lookup.
+- The fourth row went from 16 to 17 because the CLDN18.2 assembler fix came
+  after `slot_all18_v1`, not because of the lookup.
+
+Automated regression: 443 tests passed.
+
+### Review of the acceptance set (2026-11-22)
+
+An external reviewer checked the set's medical and biological premises, in two
+rounds. The set is now v1.1. Its file has a top-level `version` and a
+`data_snapshot` (Open Targets 26.09, query date 2026-11-22).
+`tests/fixtures/planner_acceptance_cases.CHANGELOG.md` lists:
+- every change, with the reason for the one holdout change;
+- the definitions decided but not yet built;
+- the time-sensitive facts (daraxonrasib approval);
+- the open decisions.
+
+Changes to the set (facts and definitions only):
+- `pdac_known_targets`: the question text now matches its intent.
+- `pdac_clinical_mechanism_distribution`: ADC is no longer filed under
+  immunotherapy. The categories still overlap, which is open.
+- `pdac_phase2_not_approved` (holdout): now requires
+  `database_approval_requires_official_confirmation`. The approval-filter
+  contract now adds it.
+- `pdac_score_tractability_filter`: the answer sheet and the label both use
+  `overall_association_score` and `small_molecule_pocket`. Scoring-side aliases
+  were tried first and then removed, because they quietly narrowed "all small
+  molecule tractability" to pockets.
+- Both CLDN18.2 questions now require `isoform_resolved_to_gene_level`.
+
+Code changes:
+- The pocket filter counts only High- and Med-Quality Pocket buckets
+  (`SM_POCKET_LABELS`, `execution/analysis.py`); the old one counted every SM
+  bucket.
+- Reviewed disease names (`REVIEWED_NAMES`):
+  - 胰臟癌 and PDAC → MONDO_0005184, with the scope stated on the resolve step;
+  - 肺癌 → MONDO_0008903;
+  - 非小細胞肺癌 → MONDO_0005233.
+- The planner adds `isoform_resolved_to_gene_level` to any target written as
+  `SYMBOL.N`. It reads only the mention, so no lookup is needed.
+- `load_acceptance_set_info` reads the set's version and data snapshot, and
+  `compare_slot_planner.py` records both in `summary.json`.
+
+Automated regression: 449 tests passed.
+
+Correctness run on set v1.1 (`outputs/plans/slot_v11_all18_v1`, same NIM
+model, all 18 questions). The run used the first-round v1.1 code. Its tables
+were then rescored offline against the second-round set; the prompt did not
+change between the rounds, so the model's tables stand.
+- Entity IDs: all 29 named entities resolved, and every ID is the intended one:
+  - 胰臟癌 and PDAC → MONDO_0005184 in all 18 questions;
+  - 肺癌 → MONDO_0008903, 非小細胞肺癌 → MONDO_0005233;
+  - CLDN18.2 → CLDN18, SHP2 → PTPN11, FAK → PTK2;
+  - KRAS, olaparib and erlotinib.
+- Reading: 12 of 16 tables match the labels. The four misses repeat the
+  earlier runs:
+  - CLDN18.2: evidence types not written as a filter;
+  - KRAS vs CLDN18.2: an extra `evidence_by_type`;
+  - Phase 2: the path stops at targets;
+  - SHP2/FAK: the context entity 正常組織 is left out.
+- Plans: 17 of 18 pass the operation rules and compile. First-in-class is
+  blocked by design.
+- Answer sheet: 7 of 18 pass it in full, the same 7 as the label tables. For
+  the 12 matching tables, the plans have exactly the label plans' known gaps.
+  Two misreads add gaps of their own: CLDN18.2 misses the `evidence_type`
+  filter, and SHP2/FAK misses the `tissue:正常組織` entity. The other two
+  misreads assemble the same plan as their labels.
+
+Audit of the set against Open Targets 26.09 and the ontology decision
+(2026-11-22). The full table is in the set's change log.
+- 胰臟癌 → PDAC: Open Targets records much on broader terms. The highest PDAC
+  association score is 0.529, so "score > 0.7" is empty on the PDAC node. That
+  is still open. Olaparib's and erlotinib's approvals sit on pancreatic
+  neoplasm.
+- Decision: approval checks use the ontology.
+  - `classify_indication` now also reports narrower-subtype approvals.
+  - A broader approval counts only inside a reviewed scope (`APPROVAL_SCOPES`;
+    for PDAC, the pancreatic-neoplasm branch). Approvals on "neoplasm" and
+    similar terms are listed as `generic_approvals`.
+  - `check_indication` and the Phase 2 filter both use the scope. The Phase 2
+    filter used to compare the exact disease ID only.
+- Live: olaparib, erlotinib and paclitaxel → `approved_on_broader_term`;
+  adagrasib → `studied_not_approved`. Gemcitabine and irinotecan are approved
+  for pancreatic cancer, but ChEMBL has them only on "neoplasm", so they also
+  come out `studied_not_approved`. Only an official source can settle those.
+- An earlier audit note said `check_indication` would answer "not approved"
+  for olaparib. It already handled ancestors, so that note was corrected.
+
+Automated regression: 455 tests passed.
+
+Third review round (2026-11-22):
+- `pdac_score_tractability_filter` keeps 0.7 and the PDAC node.
+  - 0.529 is already PDAC's indirect (default) score; direct scores reach
+    0.487.
+  - `filter_targets` now returns a `threshold_report` (rows scanned, observed
+    range, nearest rows, fetched/total, `threshold_covered_by_fetch`), so the
+    empty answer shows its work. Live: 10 of 7,656 fetched, maximum 0.529,
+    covered.
+- `APPROVAL_SCOPES` splits PDAC's branch into specific and mixed terms.
+  "Pancreatic neoplasm" and "malignant pancreatic neoplasm" also hold pNET
+  drugs (everolimus, streptozocin), so approvals there come out
+  `approved_on_mixed_term` and need official confirmation.
+- Salt forms are merged into the parent drug's indications. Gemcitabine's
+  approval sits on its hydrochloride, so it now comes out
+  `approved_on_broader_term`.
+- `formulation_specific_approval` is now on both approval contracts and both
+  approval answer sheets. ChEMBL records approvals per molecule, so
+  nab-paclitaxel and liposomal irinotecan show up on the plain molecule.
+
+Automated regression: 458 tests passed.
+
+Ranking decision (2026-11-22): the question text decides. Five answer sheets
+required a ranking their question does not ask for, and those rankings were
+removed:
+- `pdac_drug_repurposing` (holdout): the `rank_candidates` step as well;
+- `pdac_score_tractability_filter`: the `rank_targets` step as well;
+- `pdac_genetic_supported_without_clinical_drug`;
+- `pdac_phase2_not_approved` (holdout);
+- `pdac_first_in_class_opportunity`: only the named order; its
+  `rank_opportunities` step is the label's own analysis.
+
+Full answer-sheet passes went from 7 to 9, for both the label tables and the
+v1.1 model tables. The two added are repurposing (holdout) and the score
+filter. Results tables must state the set version.
+
+Still open:
+- the `evidence_type` filter in `compare_kras_cldn182_pdac`, which the same
+  rule would remove; kept for now by decision;
+- the missing expression ranking in the SHP2/FAK label.
+
+Automated regression: 458 tests passed.
+
+### Set v1.2 and the executor changes (2026-11-23)
+
+Fourth review round. Details and the effect of each change are in
+`tests/fixtures/planner_acceptance_cases.CHANGELOG.md` (v1.2).
+
+Set changes:
+- `pdac_drugs_other_cancers`:
+  - 「目前用於」 → 「已核准用於」;
+  - new `approved_for_index_disease` filter;
+  - two approval safeguards added.
+- `pdac_clinical_mechanism_distribution`: a priority rule, one category per
+  drug, in a new `definitions` field.
+- `shp2_fak_safety_expression`:
+  - marked `scored: false` with a reason;
+  - expression metric fixed: HPA tissue specificity plus GTEx median TPM;
+  - both genes are "Low tissue specificity".
+
+Executor changes, in order:
+1. Four-state approval answers, from a reviewed openFDA label table
+   (`execution/reviewed_labels.py`, 13 rows, product level).
+2. Phase 2 means the drug's highest stage in any indication; Phase 1/2 is
+   listed apart.
+3. Explicit direct or indirect association scores; rankings use direct.
+4. Genetic means germline; direction of effect on every genetic row.
+5. KRAS variant drugs in three groups, from ChEMBL mechanism records.
+
+After each change the 18 saved plans were run again (`outputs/executions/`).
+Answers changed in three questions:
+- olaparib: approved with conditions;
+- Phase 2: 112 → 109 → 115 kept pairs, same 7 targets;
+- KRAS variants: G12C-specific vs RAS-family groups.
+
+Review packet: `tests/fixtures/planner_acceptance_review_packet_v1.6.md` (human sign-off waived in v1.6).
+It covers names, the six scope nodes with their approvals, the label rows and
+the new definitions, and has room for two reviewers.
+
+Still open:
+- sign-off by a named reviewer;
+- the executor's mechanism classifier still uses rule v1 (action-type keywords),
+  not the new priority rule;
+- the SHP2/FAK label needs a slot for the expression ranking;
+- answer-level data versions.
+
+Automated regression: 478 tests passed.
+
+Model run on v1.2 (`outputs/plans/slot_v12_all18_v1`, executed in
+`outputs/executions/v12_run`). Scored against v1.2, on 17 scored questions:
+
+| | v1.1 run | v1.2 run |
+|---|---|---|
+| Model table matches the label | 11 | 12 |
+| Plan meets the whole answer sheet | 7 | 8 |
+
+New failure: the model put the new approval filter on `association` rows, and
+the fix-up dropped it. The validator's message does not say which row type the
+filter belongs to.
+
+### Set v1.3: consistency review by four LLM reviewers (2026-11-23)
+
+Four reviewers checked the nine questions whose two halves disagreed: Claude
+Opus 5.5 (`claude-opus-5-5`), Sonnet 5.5 (`claude-sonnet-5-5`) and Haiku 5.5
+(`claude-haiku-5-5`), and the project's NIM model, NVIDIA Nemotron 3.5 Super
+(`nvidia/nemotron-3.5-super-vl-120b-a12b`). They
+reviewed independently, then discussed the disputed points in a second round.
+Records are in `outputs/reviews/v1.3/`; the changes are in the
+changelog (v1.3).
+
+Most defects were in the answer sheets:
+- sources no step reads;
+- filter names no operation can carry;
+- a Phase 2 requirement that contradicted the decided definition.
+
+The first-in-class question now states its threshold (≥ 0.5) and asks for
+tractability. Two questions without a label are now unscored, with reasons.
+
+Result: all 18 questions are consistent. The 15 scored ones pass their own
+answer sheets from their labels, and the 3 unscored ones state why.
+
+Still open:
+- the planner vocabulary extension that would let those three be labelled;
+- owner confirmation of the 撤回 definition;
+- a signed human review.
+
+Automated regression: 480 tests passed.
+
+
+### Set v1.4: all 18 answer sheets reviewed against their questions (2026-11-23)
+
+Four new reviewers reviewed every answer sheet from the question text, the
+owner's definitions and the operation catalog only, without the labels. They
+were the same four models as v1.3: `claude-opus-5-5`, `claude-sonnet-5-5`,
+`claude-haiku-5-5` and `nvidia/nemotron-3.5-super-vl-120b-a12b`. A second
+round settled the disputed points, and the owner decided the one that split
+2–2 (dependency edges: main chain only). Records are in
+`outputs/reviews/v1.4/`.
+
+Changes, all in the development set:
+- olaparib: resolve 胰臟癌 before the approval check;
+- shared targets: the unasked score comparison removed;
+- `missing_not_negative` added where an absence is part of the answer (other
+  cancers, score filter, shared targets);
+- an unneeded score safeguard removed from the genetic question.
+
+No holdout sheet changed; two holdout gaps are flagged in the changelog.
+
+Result: the 15 scored questions pass their own answer sheets from their labels,
+and 480 tests passed.
+
+Still open:
+- the vocabulary extension for the three unscored questions;
+- owner confirmation of the 撤回 definition;
+- a signed human review;
+- the scorer's substring entity matching.
+
+### Set v1.5: the owner's last decisions on the set (2026-11-23)
+
+- The planner vocabulary is not extended. The three unscored questions stay
+  unscored with their reasons.
+- `kras_associated_diseases` (holdout) now resolves 胰臟癌 before the
+  rank-position check and requires `missing_not_negative`; this is the same
+  definition fix as olaparib.
+- 「現有藥物」 in the repurposing question is defined: any drug with a
+  clinical-stage record for the target, approved drugs included.
+- The 撤回 definition is confirmed.
+
+Result: the 15 scored questions pass their own answer sheets, and 480 tests
+passed. Remaining work is outside the JSON: the signed human review, executor
+gaps and the scorer's entity matching.
+
+### Set v1.6: whole-case review; human sign-off waived (2026-11-24)
+
+The owner waived human sign-off; the assistant decides. The assistant re-checked
+the review packet's three tables live: the 13 label rows against openFDA, and
+the disease IDs and approval-scope nodes against Open Targets 26.09. Five LLM
+reviewers then reviewed every field of every case:
+- Claude: Opus 5.5 (`claude-opus-5-5`), Sonnet 5.5 (`claude-sonnet-5-5`) and
+  Haiku 5.5 (`claude-haiku-5-5`);
+- on NIM: Nemotron 3.5 Super (`nvidia/nemotron-3.5-super-vl-120b-a12b`) and
+  Nemotron 3 Ultra (`nvidia/nemotron-3-ultra-550b-a55b`).
+
+Four of them took part in a second round: Opus, Sonnet, Haiku and Nemotron
+Ultra. Three more NIM models were tried:
+- Kimi K3.1 Pro (`moonshotai/kimi-k3.1-pro`), re-run after a timeout, found only
+  the stale text already fixed.
+- Mistral Large 4 (`mistralai/mistral-large-4-1t-a52b`) and GLM 5.3 Flash
+  (`z-ai/glm-5.3-flash`) returned nothing.
+
+The assistant that decided is Claude Opus 5.5 (`claude-opus-5-5`).
+
+Records are in `outputs/reviews/v1.6/`.
+
+Facts the set had wrong, now corrected:
+- **Evidence types.** Open Targets 26.09 has no `known_drug` evidence type: it
+  is `clinical`, and germline literature moved to `genetic_literature`. The
+  planner's evidence-type list was fixed in `planner_acceptance.py`.
+- **Datasource contribution.** It is weighted (europepmc 0.2). For KRAS–PDAC
+  the largest contributor is cancer_gene_census, not europepmc.
+- **Clinical records.** Open Targets clinical records are multi-source since
+  26.03, not ChEMBL-only.
+
+Other changes:
+- The other-cancers question now names its two drugs: the label never covered
+  every approved drug.
+- First-in-class and the score-filter question: tractability may be fetched
+  for the candidates only. The scorer now accepts a required edge from any step
+  of an operation, not only the first, so a correct plan with two filter steps
+  passes.
+- Several definitions spell out their readings. Two answers are empty in 26.09:
+  no PDAC target is above 0.7, and none has germline evidence.
+
+Result: the 15 scored questions pass their own answer sheets from their labels,
+and 482 tests passed.
+
+Remaining, outside the set:
+- **Executor:**
+  - weighted contribution ranking;
+  - reading `genetic_literature`;
+  - mechanism rule v1.
+- **Scorer:**
+  - no check of filter values;
+  - substring entity matching.
+
+Model run on v1.6 (`outputs/plans/slot_v16_all18_v1`; slot planner only, NIM
+`nvidia/nemotron-3.5-super-vl-120b-a12b`, 2026-11-24):
+- **All 18 questions:** 818.5 s in total. Of that, 814.3 s were NIM model
+  calls; lookup, assembly and checks took 4.2 s.
+- **The 12 questions of the plan-query baseline (`plan_query_new12_v1`):**
+
+| | plan-query (old) | first slot run (`slot_all18_v1`) | v1.6 run |
+|---|---|---|---|
+| Seconds | 3340.5 | 275.8 | 644.6 |
+| Runnable (rules pass and compiles) | 7/12 | 10/12 | 12/12 |
+
+- **15 scored questions:** all runnable; 14/15 pass their answer sheet.
+  - 11/15 tables equal the label.
+  - Three of the four mismatches still build the label's exact plan: a
+    redundant evidence slot, or a shorter path the analysis extends.
+  - The only real miss is `cldn182_pdac_evidence_types`. The model left out
+    the filter for the three evidence types the question lists.
+- **Timing varies from run to run on the same model.** For example, the
+  withdrawn/terminated question took 39 s in the first slot run and 143 s now,
+  one model call each.
+
+Repeat runs on v1.6 (`outputs/plans/slot_v16_all18_v2`, `slot_v16_all18_v3`).
+These used the same code, set and model, and ran one after the other on
+2026-11-25:
+
+| | first slot run (11-19) | v1.6 run 1 | run 2 | run 3 |
+|---|---|---|---|---|
+| All 18 questions, s | 361.0 | 818.5 | 1264.8 | 958.6 |
+| 12 baseline questions, s | 275.8 | 644.6 | 1104.2 | 803.0 |
+| Runnable, 12 baseline questions | 10/12 | 12/12 | 11/12 | 12/12 |
+| Scored 15: answer sheet passed | (older sheets) | 14/15 | 13/15 | 14/15 |
+| Scored 15: table equals label | (older labels) | 11/15 | 10/15 | 11/15 |
+| Model output tokens, 18 questions | 43,714 | 70,630 | 90,239 | 91,009 |
+| Output tokens per second | 121.1 | 86.7 | 71.6 | 95.6 |
+| Name lookup, s | none | 4.1 | 4.5 | 6.7 |
+
+- **Results are stable.**
+  - The same four tables differ from the label in all three runs:
+    - `cldn182_pdac_evidence_types`, the real miss;
+    - three tables that build the label's plan.
+  - The only other miss is in run 2. `pdac_drugs_other_cancers` gave no
+    valid table in two attempts (247 s). The model walked erlotinib and
+    olaparib along one path that cannot keep the two drugs apart.
+- **Seconds are not stable.**
+  - The same code took 819–1265 s for all 18 questions.
+  - One question, withdrawn/terminated, took 143, 460 and 110 s, with one
+    model call each time.
+  - Generation speed across all slot runs since 11-19 ranged from 72 to
+    154 tokens/s.
+- **Why the 11-19 run was faster: the model now writes far more output.**
+  - The 11-19 run wrote 43.7k output tokens. Every slot run since 11-20
+    (six runs) wrote 69k–91k, and 15 of the 18 questions write more than
+    they did on 11-19.
+  - The acceptance JSON is not in the prompt; it only scores the result.
+  - The prompt is built from `slot_planner.py` and `planner_acceptance.py`.
+    Both changed after 11-19:
+    - the `english_name` field and its instructions, added with the name
+      lookup;
+    - evidence-type values `known_drug` → `clinical`, plus
+      `genetic_literature`;
+    - the `small_molecule_pocket` filter.
+  - Input per model call grew from 2,203 to about 2,400 tokens.
+  - The lookup itself runs after the model and takes 4–7 s.
+  - Not tested: whether these prompt changes cause the longer reasoning. That
+    needs the old and new code run back to back.
+
+#### Faster, steadier slot runs (2026-11-25)
+
+Goal: fewer seconds and less spread on the same NIM model, without losing
+accuracy. Changes in `slot_planner.py`, plus one filter text in
+`planner_acceptance.py`:
+- **Reasoning cap.** The table call sends
+  `chat_template_kwargs.reasoning_budget=1000`; `SLOT_PLANNER_REASONING_BUDGET`
+  sets another cap, and `default` sends none.
+  - NIM honours it: each reply is the budget plus the table.
+  - `max_thinking_tokens` and `thinking_budget` are rejected with HTTP 400.
+  - Alternating capped and uncapped calls on the same question showed no
+    added wait: each call took 7–25 s either way.
+- **Assembly failures get a fix-up.** A table that passes the checks can
+  still fail assembly (a filter no step on its paths supports). The model now
+  gets the reason and the remaining attempts. Before, the run stopped there.
+- **Three attempts instead of two:** `run_with_report`, `agent.py
+  plan-query-slots` and `compare_slot_planner.py`.
+- **Prompt and fix-up messages, all general rules:**
+  - `via` also covers named middle entities ("the X drugs A and B");
+  - association rows exist only for a path with an end, and a listed row's
+    score belongs to that row (targets of a disease → `on_type` target);
+  - how strong results are is a ranking, not evidence;
+  - a fact about a named start entity is not a filter;
+  - `approved_for_index_disease` applies even when the drugs are named.
+  - The fix-up messages now say the fix: use `via` for merged starts, which
+    rows a filter applies to, and that an analysis name put in `combine` goes
+    in `analyses`.
+
+Other settings tried, one run each of the 18 questions:
+
+| Setting | Output tokens | Runnable | Answer sheet |
+|---|---|---|---|
+| Thinking off (`enable_thinking: false`) | 5,205 | 13/18 | 10/15 |
+| `reasoning_effort: none` | 5,157 | 12/18 | 9/15 |
+| Cap 1,000 / 2,000 / 4,000 (before the fixes) | 27k / 41k / 50k | 18/18 each | 14 / 13 / 12 of 15 |
+
+Thinking off answers in about 140 tokens, but it misreads too many questions.
+
+Three runs each, one after the other: uncapped (`slot_v16_all18_v1`–`v3`)
+against the final version (`slot_v16_cap1000_v3_r1`–`r3`):
+
+| | Uncapped | Final (cap 1000 + fixes) |
+|---|---|---|
+| All 18 questions, s | 819 / 1265 / 959 (mean 1014) | 751 / 614 / 577 (mean 647) |
+| 12 baseline questions, s | 645 / 1104 / 803 | 574 / 425 / 385 |
+| Slowest question, s | 143 / 460 / 148 | 102 / 64 / 70 |
+| Output tokens | 70k / 90k / 91k | 28k / 24k / 24k |
+| Model calls | 21 / 22 / 20 | 26 / 21 / 22 |
+| Runnable | 18 / 17 / 18 | 18 / 18 / 18 |
+| Scored 15: answer sheet, as scored | 14 / 13 / 14 | 14 / 15 / 14 |
+| Scored 15: answer sheet, CLDN18.2 counted as a miss | 14 / 13 / 14 | 13 / 14 / 13 |
+| Scored 15: table equals label | 11 / 10 / 11 | 8 / 10 / 9 |
+
+- **Seconds:** the mean is down 36%. The spread across runs went from 446 s
+  to 174 s, and no question took more than 102 s.
+  - The withdrawn/terminated question went from 110–460 s to 31–64 s.
+  - The erlotinib/olaparib question went from 67–247 s to 45–102 s.
+- **Accuracy: slightly lower than uncapped, not equal.**
+  - Runnable is 18/18 in every run.
+  - The capped `cldn182_pdac_evidence_types` passes are false passes. The
+    capped tables add an `evidence_by_type` row. Its step carries the fixed
+    `evidence_type` filter with all eight types, and the answer sheet checks
+    the filter name only. The three types the question asks for are still
+    missing, as in the uncapped runs.
+  - Counted correctly, the answer sheet passes 40 of 45 runs, against 41 of
+    45 uncapped.
+  - Scorer limit: `required_filters` checks names only. It cannot be changed
+    to ignore filters that keep every value: `compare_kras_cldn182_pdac`
+    requires the same `evidence_type` name and legitimately keeps every type
+    to compare them. The question-to-table check below catches the CLDN18.2
+    reading instead.
+  - The label matches less often (8–10 vs 10–11). The extra mismatches pass
+    the answer sheet; the tables add an evidence or ranking row that is not
+    in the label (`pdac_drug_repurposing`).
+  - `pdac_drugs_other_cancers` misses `approved_for_index_disease` and the
+    join in 2 of 3 capped runs. Uncapped it failed 1 of 3, with no valid
+    table.
+  - `pdac_drug_repurposing` adds a mechanism row and a ranking the question
+    does not ask for in all 3 capped runs. The answer sheet still passes.
+- **What is left is NIM's wait per call.** At about 1,100 tokens a call
+  takes 8–35 s, so time now follows the number of calls.
+  - Fix-ups are the remaining lever. `kras_associated_diseases` still adds
+    `evidence_by_type` on its first attempt in most runs.
+  - Intermediate runs: `slot_v16_cap1000_r1`–`r3` (cap only, 404–618 s,
+    runnable 15–17/18), `slot_v16_cap1000_fix_r1`–`r3` and
+    `slot_v16_cap1000_v2_r1`–`r3`.
+- Tests: 484 passed.
+
+#### Question-to-table check against misreadings (2026-11-25)
+
+A table can be well formed and still read the question wrongly. Before this
+check, such a table assembled and ran, and nothing downstream noticed.
+`question_grounding_problems` in `slot_planner.py` now runs with the table
+checks:
+- **Additions are refused.**
+  - Every filter, ranking and extra fact needs its topic word in the
+    question.
+  - Every threshold must be written in the question with the same comparison.
+- **Omissions are refused.** These must be in the table:
+  - a stated threshold (`> 0.7`, `≥ 0.5`);
+  - 「已核准用於」 → `approved_for_index_disease`;
+  - the evidence types the question names, when the table compares evidence
+    types;
+  - a side-by-side analysis (meaning 並列比較) when the question says 比較.
+- **Links are kept.** A path of two or more hops that no analysis uses must
+  be joined.
+- **The plan's own operation rules are checked inside the fix-up loop.** In
+  one live run, a fix-up wrote CLDN18.2 as mention `CLDN18` with variant
+  `18.2`. The plan was refused only after the last attempt.
+
+The model is told each problem and gets up to three attempts. None of the 16
+labels triggers a problem. Run over every earlier model table, the check
+flagged none of the tables that equal their label, and it caught the known
+misreadings:
+- CLDN18.2 types: 14 of 15;
+- missing 「已核准用於」: 6 of 6;
+- unasked repurposing extras: 9 of 10;
+- the compare question without a side-by-side analysis;
+- the erlotinib/olaparib path without its join.
+
+Answer-sheet limit found on the way: `required_filters` checks names only.
+`compare_kras_cldn182_pdac` legitimately keeps every evidence type under the
+same name, so the scorer was left as it is; the check above covers CLDN18.2.
+
+Three runs per version. A plan is counted as correct when it passes the
+answer sheet; for CLDN18.2, only when its `evidence_type` filter is exactly
+the three named types:
+
+| Version | Correct (45) | Silently wrong | Visible failure | 18 questions, s | 12 baseline questions, s | Slowest, s |
+|---|---|---|---|---|---|---|
+| Uncapped | 41 | 3 | 1 | 819 / 1265 / 959 | 645 / 1104 / 803 | 143 / 460 / 148 |
+| Cap 1000 + fixes | 40 | 5 | 0 | 751 / 614 / 577 | 574 / 425 / 385 | 102 / 64 / 70 |
+| + question check (first) | 40 | 2 | 3 | 276 / 272 / 253 | 195 / 199 / 179 | — |
+| + compare and join rules | 44 | 0 | 1 | 297 / 315 / 306 | 194 / 205 / 218 | 33 / 29 / 49 |
+| + plan rules in the fix-up (final) | **45** | **0** | **0** | 270 / 281 / 251 | 177 / 165 / 178 | 30 / 29 / 27 |
+
+The final runs are `outputs/plans/slot_v16_grounded3_r1`–`r3`.
+- In run 3, NIM returned `OpenAIConnectionError` for two unscored questions.
+  They were rerun into `slot_v16_grounded3_r3b` and copied in.
+- Every plan was runnable, 12/12 of the baseline questions in each run.
+- The table equals the label in 33 of 45. The other 12 differ only in wording
+  the answer sheet accepts: phase 2, first-in-class and the compare question.
+
+Read these numbers with care:
+- **NIM speed.** Since the check was added, NIM has generated at
+  86–112 tokens/s, against 37–42 in the cap-only runs. Much of the drop in
+  seconds is NIM, not the code. The check itself adds fix-up calls: 23–27
+  calls per run, against 20–22 uncapped.
+- **The rules were written while looking at these 18 questions, holdouts
+  included.** 45/45 on the same questions is not an unbiased measure. New
+  questions are needed for that.
+- **The rules match words.** A new phrasing (核可 for 核准, a threshold
+  written in words) is not caught. A topic word that is missing from the list
+  sends a correct table back for a fix-up.
+- **What holds by construction:**
+  - answers come from database queries, and no model writes facts into them;
+  - entity IDs come only from exact-name lookups;
+  - steps come from the operation table;
+  - the model only reads the question, and the check above covers that
+    reading for the condition types it lists.
+- Tests: 507 passed.
+
+
+#### Weighted contribution in the executor (2026-11-25)
+
+"Which datasource contributes most" and "which evidence type does the
+association mainly come from" are now answered by contribution to the
+association score, as question set v1.6 defines. Before, they were answered
+by raw score. Details and live checks are in
+`tests/fixtures/planner_acceptance_cases.CHANGELOG.md` ("v1.6 corrections").
+- **Weights.** `query_opentargets.ASSOCIATION_DATASOURCE_WEIGHTS`:
+  europepmc, expression_atlas and impc 0.2; cancer_biomarkers 0.5; others 1.
+  With them the harmonic sum reproduces the API score exactly (110
+  associations).
+- **`rank_datasource_contributions`.** It ranks by weight × score. It used to
+  fail at execution (`metric not available in data: datasource_score`).
+  Live KRAS–PDAC: cancer_gene_census first, not europepmc.
+- **`compare_evidence_types`.** It ranks by each type's share of the score,
+  and it uses the narrowest evidence_type filter. Live CLDN18.2: literature,
+  over the three named types only. KRAS: somatic mutation, where the raw
+  scores said literature.
+- **Datasource → type mapping.** 26.09 returns none, so a checked mapping is
+  used (`ASSOCIATION_DATASOURCE_TYPES_2609`). `SOMATIC_DATASOURCES` drops
+  cancer_biomarkers, which is `affected_pathway`.
+- **Still open:**
+  - the direct score is not reported;
+  - `genetic_literature` is not read by the genetic adapters;
+  - mechanism rule v1;
+  - targets are capped at the top 10 per disease.
+- Tests: 514 passed.
+
+#### Names looked up before the table (2026-11-26)
+
+The 2026-11-20 suggestion was to look the question's names up first and give
+the model what was found, so it plans with that knowledge. Both earlier
+lookups ran after the table: the 11-20 version sent near hits back in a
+fix-up, and the current one only verifies IDs. This version looked up first.
+It was tried behind a switch and then removed (see the end of this section).
+- One extra model call lists the question's diseases,
+  targets and drugs with English names. Names not written in the question are
+  dropped.
+- The program looks them up with the same rule as the check after the table
+  (reviewed names first, then exact-name search) and adds a note to the table
+  call: verified names with ID and scope; for the rest "not verified" and the
+  closest hits, with an instruction not to copy one. Fix-ups keep the note.
+- The lookup after the table still decided every ID. Searches were cached per
+  run, so a name was searched once.
+
+Three runs of all 18 questions (`slot_v16_prelookup_r1`–`r3`) against the
+current version (`slot_v16_grounded3_r1`–`r3`), same NIM model:
+
+| | Current | Names looked up first |
+|---|---|---|
+| Correct (15 scored × 3) | 45 | 44 |
+| Silently wrong | 0 | 1 |
+| Table equals label | 33 | 35 |
+| 18 questions, s | 270 / 281 / 251 | 407 / 320 / 416 |
+| 12 baseline questions, s | 177 / 165 / 178 | 265 / 207 / 303 |
+| Name step, s | — | 122 / 115 / 134 |
+| Table attempts | 25 / 23 / 25 | 28 / 24 / 27 |
+| Runnable | 18 / 18 / 18 | 18 / 18 / 18 |
+
+- No accuracy gain here. Every ID was already right with the current version
+  (29/29), and the remaining errors were reading errors, not name errors.
+  Fix-ups did not drop.
+- About 7 s more per question: one extra call.
+- The note steers which entities go into the table:
+  - run 2, `kinase_drug_coverage_pdac_vs_lung`: the note listed only the two
+    diseases, and the table left out the context entity 「kinase 家族」. The
+    plan ran but failed the answer sheet (silently wrong);
+  - runs 1 and 3, `shp2_fak_safety_expression` (unscored): KRAS, written only
+    inside 「KRAS pathway」, became a named entity.
+- Not tested: questions with names outside the reviewed table, where a
+  lookup before the table could matter most. The 18 questions cannot show it.
+- Removed at the owner's request (2026-11-26): the code, its tests and the
+  `compare_slot_planner.py` fields are gone; the planner is as in
+  "Question-to-table check against misreadings". The run outputs stay in
+  `outputs/plans/slot_v16_prelookup_r1`–`r3` and `slot_prelookup_smoke`.
+- Tests: 514 passed after the removal.
+
+#### One name rule, no reviewed names (2026-11-27)
+
+The owner asked for no per-name exceptions. The reviewed disease-name table
+(`REVIEWED_NAMES`, four names) is removed. One rule now resolves every
+disease, target and drug, in the planner's lookup and at execution
+(`query_opentargets.exact_name_matches`, used by `resolve_entity` and the
+slot lookup):
+- a search hit whose name is the searched English name; if none, a hit that
+  lists it as an exact synonym (`candidate_synonyms`: disease ontology exact
+  synonyms; target symbol and name synonyms; drug synonyms and trade names,
+  fetched only when no hit carries the name itself);
+- taken only when exactly one hit matches; otherwise the entity stays
+  unresolved, as before.
+- The lookup reports `matched_on` (name or synonym). The plan no longer
+  states a 胰臟癌 = PDAC scope.
+- Question set v1.7 (`tests/fixtures/planner_acceptance_cases.CHANGELOG.md`):
+  the definitions that fixed 胰臟癌 to PDAC now follow the rule, and the facts
+  on the node 胰臟癌 now reaches were rechecked live.
+- Tests: 515 passed.
+
+Three runs of all 18 questions (`slot_v17_namerule_r1`–`r3`) against the
+previous version (`slot_v16_grounded3_r1`–`r3`):
+
+| | Reviewed names | One name rule |
+|---|---|---|
+| Correct (15 scored × 3) | 45 | 43 |
+| Silently wrong / visible failure | 0 / 0 | 1 / 1 |
+| 18 questions, s | 270 / 281 / 251 | 252 / 243 / 254 |
+| 12 baseline questions, s | 177 / 165 / 178 | 181 / 177 / 178 |
+| Names with a verified ID | 87/87 | 72/84 |
+
+- The two misses (run 2) are reading errors, not lookups: the lookup runs
+  after the table and nothing from it goes back to the model.
+  `cldn182_pdac_evidence_types` lost the CLDN18.2 entity, and
+  `pdac_drugs_other_cancers` found no valid table in three attempts (both
+  have failed this way in earlier versions).
+- Where names land: 胰臟癌 → MONDO_0005192 exocrine pancreatic carcinoma in
+  25 of 38 lookups, unresolved (several hits share "pancreatic cancer") in
+  12, PDAC in 1. 肺癌 → MONDO_0005138 lung carcinoma. PDAC, 非小細胞肺癌,
+  KRAS, CLDN18.2 (→ CLDN18), SHP2 (→ PTPN11), FAK (→ PTK2), olaparib and
+  erlotinib are verified every time.
+- An unresolved 胰臟癌 stops execution at its resolve step: about one run in
+  three for those questions.
+- Executed live: the score-and-pocket plan with 胰臟癌 → MONDO_0005192 returns
+  TP53, PALB2, SMAD4 and STK11, the four the v1.7 recheck found. The step is
+  `partial_truncated` because discovery takes the top 10 targets.
+- Still PDAC-specific: the executor's approval scope (`APPROVAL_SCOPES`).
+- The `python -m execution` report printer expects ranked rows and fails
+  with `KeyError: 'ranked_position'` on a plan that ends in a filter. The
+  run itself completes.
+
+#### Every operation labelled; clinical trials as a path type (2026-11-27)
+
+The 11.20 point "some operations have no start or end" meant that 20 of the
+64 operations had no `path_role`, so no table could reach them (11 were never
+used; 9 only as automatic prerequisites). Now every operation has one:
+- `clinical_trial` (「臨床」 in the table) is an entity and row type. Hops:
+  disease → clinical_trial (`retrieve_clinical_trials`) and
+  clinical_trial → drug (`retrieve_interventions`).
+- Attributes: trial status and stop reason; drug mechanism and modality,
+  clinical stage; target genetic evidence, genetic and somatic evidence,
+  terminated trials, negative publications; association datasource scores
+  and datasource evidence.
+- Tools work on rows, so they have no start or end, only the row type:
+  - new kinds `classify` (rule on a row type: mechanism_category,
+    termination_reason, kinase_family, evidence_layer) and `count` (rows per
+    field; the groups are rows of `object_type`: drug categories are mechanism
+    rows, so a ranking can order them);
+  - `rank_mechanism_categories` ranks mechanism rows by `category_count`;
+  - `normalize_comparison_dimensions` is a follow-up the table adds.
+- The small table gains `classify` and `count`, and paths may walk through
+  `clinical_trial`. The prompt lists them from the table.
+- Wording check: a clinical_trial path or trial evidence needs a trial word in
+  the question (臨床, 試驗, 終止, 撤回 …); classify and count need their topic.
+- Contracts for the trial chain and the tools (`requires`/`provides`), so
+  prerequisites are added from the table. `retrieve_mechanisms_and_modalities`
+  requires a resolved drug or target-drug records: trial interventions carry
+  drug names only, so "trial drugs → mechanisms" is refused at compile time
+  until those names are resolved to IDs (executor gap).
+- Tests: 521 passed. New: every operation has a label; a trial path needs
+  trial wording; the stopped-trials table assembles from general tools and
+  compiles; the mechanism-distribution table assembles and is refused for the
+  gap above; no labelled question's plan has a trial step.
+- Executed live: disease → clinical_trial → status and stop reason → classify
+  termination reason → count by drug program ran end to end (12 terminated
+  records, 13 programs). The trials are those registered for the disease, not
+  for drugs on its targets, which is what the withdrawn/terminated question
+  asks; and 胰臟癌 reached exocrine pancreatic carcinoma, so non-oncology
+  trials (pancrelipase) appear.
+
+Three runs of all 18 questions (`slot_v17_labels_r1`–`r3`) against the name
+rule runs (`slot_v17_namerule_r1`–`r3`):
+
+| | Name rule | Every operation labelled |
+|---|---|---|
+| Correct (15 scored × 3) | 43 | 43 |
+| Silently wrong / visible failure | 1 / 1 | 1 / 1 |
+| 18 questions, s | 252 / 243 / 254 | 299 / 262 / 386 |
+| 12 baseline questions, s | 181 / 177 / 178 | 214 / 195 / 305 |
+| Runnable | 18 / 17 / 18 | 17 / 17 / 16 |
+
+- The misses are reading errors seen before: `pdac_drugs_other_cancers`
+  without `cancer_only` (run 1) and `compare_kras_cldn182_pdac` with no valid
+  table in three attempts (run 3).
+- Trial steps appear only in `pdac_clinical_mechanism_distribution`
+  (unscored), in runs 1 and 3: disease → clinical_trial → drug, classify by
+  mechanism_category, count, ranked. Both were refused at compile for the
+  executor gap; run 2 gave no valid table. No other question's plan has a
+  trial step. The withdrawn/terminated question kept its old reading.
+- In run 3 `kinase_drug_coverage_pdac_vs_lung` used `classify` kinase_family
+  and `count` drug_coverage instead of the named analysis; it still passes the
+  answer sheet.
+- Slower: the prompt is longer (9.3k characters). Run 3 was the slowest of
+  any recent run; NIM speed varies, so part of it may be NIM.
+- The question set is unchanged (v1.7); the two trial questions stay unscored.

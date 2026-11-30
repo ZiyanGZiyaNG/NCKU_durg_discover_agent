@@ -1,0 +1,54 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "started_at": "2026-11-19T14:32:21.847066+00:00",
+  "evidence_collection_started": false,
+  "runs": [
+    {
+      "case_id": "pdac_nsclc_shared_targets",
+      "evaluation_set": "development",
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 5.02,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 4,
+      "operations": [
+        "resolve_diseases",
+        "discover_targets_per_disease",
+        "intersect_targets",
+        "compare_association_evidence"
+      ]
+    },
+    {
+      "case_id": "pdac_drug_repurposing",
+      "evaluation_set": "internal_holdout",
+      "planner": "plan-query-slots",
+      "status": "failed",
+      "seconds": 27.91,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "errors": [
+        "assembled plan failed the plan rubric"
+      ],
+      "plan_rubric": false,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 4,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_target_drugs",
+        "join_disease_target_drug"
+      ]
+    }
+  ],
+  "finished_at": "2026-11-19T14:32:55.149799+00:00"
+}

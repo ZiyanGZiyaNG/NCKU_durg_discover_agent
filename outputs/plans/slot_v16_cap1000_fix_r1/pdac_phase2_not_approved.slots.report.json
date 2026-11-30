@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "哪些胰臟癌相關標的已有 Phase 2 以上的臨床藥物，但這些藥物尚未核准用於胰臟癌？",
+  "acceptance_case_id": "pdac_phase2_not_approved",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 25.475467834621668,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": [{\"name\": \"phase2_not_approved_for_disease\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": [
+          {
+            "name": "phase2_not_approved_for_disease"
+          }
+        ]
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2383,
+      "output_tokens": 1120,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "胰臟癌"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+        }
+      ],
+      "lookup_seconds": 0.0004734992980957031,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic carcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "analyses": [
+      {
+        "name": "phase2_not_approved_for_disease"
+      }
+    ]
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "胰臟癌"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [
+    "retrieve_clinical_stage needs target_drug_evidence; added retrieve_target_drugs_3 from the table",
+    "filter_phase2_not_approved_for_disease needs clinical_stage_evidence; added retrieve_clinical_stage_4 from the table",
+    "filter_phase2_not_approved_for_disease needs approval_evidence; added retrieve_approved_indications_5 from the table",
+    "胰臟癌: 胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "f3a71248-0f72-40dd-972e-7fa881f96250",
+    "original_question": "哪些胰臟癌相關標的已有 Phase 2 以上的臨床藥物，但這些藥物尚未核准用於胰臟癌？",
+    "research_objective": "沿 「胰臟癌」disease → target 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005184",
+        "canonical_name": "pancreatic ductal adenocarcinoma",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_1",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。 範圍：胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "discover_targets_2",
+        "operation": "discover_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得與疾病相關聯的標的。輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+        "depends_on": [
+          "resolve_disease_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association",
+          "target_candidates"
+        ],
+        "inputs": {
+          "resolve_disease_1": {
+            "step_id": "resolve_disease_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_target_drugs_3",
+        "operation": "retrieve_target_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "作用在標的上的已知藥物。輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+        "depends_on": [
+          "discover_targets_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "target_drug_evidence_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "target_drug_evidence"
+        ],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_clinical_stage_4",
+        "operation": "retrieve_clinical_stage",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得 target-drug 或 drug program 的臨床開發階段；phase 不等於核准。",
+        "depends_on": [
+          "retrieve_target_drugs_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "clinical_stage_evidence_4"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "clinical_stage_evidence"
+        ],
+        "inputs": {
+          "retrieve_target_drugs_3": {
+            "step_id": "retrieve_target_drugs_3",
+            "output": "target_drug_evidence_3"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_approved_indications_5",
+        "operation": "retrieve_approved_indications",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "藥物的核准適應症。取得資料庫記錄的核准適應症；正式核准結論仍需官方來源確認。",
+        "depends_on": [
+          "retrieve_target_drugs_3"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "approval_evidence_5"
+        ],
+        "filters": {
+          "approval_status": "approved"
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "approval_evidence"
+        ],
+        "inputs": {
+          "retrieve_target_drugs_3": {
+            "step_id": "retrieve_target_drugs_3",
+            "output": "target_drug_evidence_3"
+          }
+        }
+      },
+      {
+        "step_id": "filter_phase2_not_approved_for_disease_6",
+        "operation": "filter_phase2_not_approved_for_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "已有 Phase 2 以上藥物、但這些藥物在已查來源尚未核准用於起點疾病的標的。保留 Phase 2+ 且未在已查來源確認指定疾病核准的藥物或標的。",
+        "depends_on": [
+          "retrieve_clinical_stage_4",
+          "retrieve_approved_indications_5"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "filter_phase2_not_approved_for_disease_result_6"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "target_drug_trial_indication_join": {
+            "within_steps": [
+              "retrieve_clinical_stage_4",
+              "retrieve_approved_indications_5"
+            ]
+          }
+        },
+        "safeguards": [
+          "approval_requires_explicit_source",
+          "database_approval_requires_official_confirmation",
+          "formulation_specific_approval",
+          "trial_phase_not_approval"
+        ],
+        "provides": [],
+        "inputs": {
+          "retrieve_clinical_stage_4": {
+            "step_id": "retrieve_clinical_stage_4",
+            "output": "clinical_stage_evidence_4"
+          },
+          "retrieve_approved_indications_5": {
+            "step_id": "retrieve_approved_indications_5",
+            "output": "approval_evidence_5"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "discover_targets: 輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+      "retrieve_target_drugs: 輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+      "retrieve_clinical_stage: 取得 target-drug 或 drug program 的臨床開發階段；phase 不等於核准。",
+      "retrieve_approved_indications: 取得資料庫記錄的核准適應症；正式核准結論仍需官方來源確認。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "approval_requires_explicit_source",
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "database_approval_requires_official_confirmation",
+      "formulation_specific_approval",
+      "missing_not_negative",
+      "provenance_pagination_truncation",
+      "trial_phase_not_approval"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": []
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-24T17:57:04.441042Z"
+  },
+  "plan_step_count": 6,
+  "slot_acceptance": {
+    "passed": false,
+    "missing": [
+      "path '胰臟癌' disease->target->drug"
+    ],
+    "unexpected": [
+      "path '胰臟癌' disease->target"
+    ]
+  },
+  "plan_acceptance": {
+    "case_id": "pdac_phase2_not_approved",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "discover_targets",
+      "filter_phase2_not_approved_for_disease",
+      "resolve_disease",
+      "retrieve_approved_indications",
+      "retrieve_clinical_stage",
+      "retrieve_target_drugs"
+    ],
+    "actual_operations": [
+      "discover_targets",
+      "filter_phase2_not_approved_for_disease",
+      "resolve_disease",
+      "retrieve_approved_indications",
+      "retrieve_clinical_stage",
+      "retrieve_target_drugs"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [
+    "slot table does not match the question set labels"
+  ],
+  "total_duration_seconds": 25.478090540505946,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-24T17:57:04.442138Z"
+}

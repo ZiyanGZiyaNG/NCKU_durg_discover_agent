@@ -150,3 +150,13 @@ def variant_payload(targets: list[dict[str, Any]]) -> dict[str, Any]:
             ),
         }
     }
+
+ASSOCIATION_SCOPES = ("direct", "indirect")
+
+
+def association_scope(ctx: StepContext, default: str) -> str:
+    """The association scope a step asks for (filters.association_scope)."""
+    scope = ctx.filters.get("association_scope", default)
+    if scope not in ASSOCIATION_SCOPES:
+        raise ValueError(f"association_scope must be one of {ASSOCIATION_SCOPES}, got {scope!r}")
+    return scope

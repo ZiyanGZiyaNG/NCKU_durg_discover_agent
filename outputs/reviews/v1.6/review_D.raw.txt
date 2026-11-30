@@ -1,0 +1,62 @@
+{
+  "reviewer": "D",
+  "findings": [
+    {
+      "case_id": "pdac_clinical_mechanism_distribution",
+      "field": "not_scored_reason",
+      "severity": "nit",
+      "problem": "not_scored_reason ends with “經人工審核後恢復計分” (resume scoring after human review), but human sign-off is waived (this review is the acceptance) and the real blocker is the missing planner vocabulary/small table, a separate change. The human-review clause is stale text.",
+      "fix": {
+        "field": "not_scored_reason",
+        "new_value": "標準答案未補齊：題目需要的臨床試驗→介入措施→機制與劑型→分類→分布→排序鏈（retrieve_clinical_trials、retrieve_interventions、retrieve_mechanisms_and_modalities、classify_mechanism_categories、aggregate_category_distribution、rank_mechanism_categories）在 operation table 沒有路徑角色，小表無法表達，所以沒有 expected_slots；「臨床開發中」的範圍也未定，executor 的分類仍是 mechanism_category_rules_v1。需擴充規劃詞彙並補上小表，才能恢復計分。"
+      },
+      "holdout_ok": "n/a",
+      "evidence": "Task statement: human sign-off waived, reviewers' and assistant's judgment is the acceptance; not_scored_reason text; stale-text rule (example: text that still says human review is needed).",
+      "confidence": "high"
+    },
+    {
+      "case_id": "shp2_fak_safety_expression",
+      "field": "not_scored_reason",
+      "severity": "nit",
+      "problem": "not_scored_reason ends with “經人工審核後恢復計分” (resume scoring after human review), but human sign-off is waived and the blocker is the missing small-table sorting column / planner vocabulary, a separate change. The human-review clause is stale text.",
+      "fix": {
+        "field": "not_scored_reason",
+        "new_value": "標準答案未補齊：答案表要的 expression_by_tissue 排序，小表還沒有對應的排序欄位。表現量指標已定（HPA 組織特異性分類＋GTEx median TPM，見 definitions），需補進小表並加入對應的排序欄位，才能恢復計分。"
+      },
+      "holdout_ok": "n/a — not a holdout question-text change; only rewording stale not_scored_reason wording",
+      "evidence": "Task statement: human sign-off waived; not_scored_reason text; stale-text rule.",
+      "confidence": "high"
+    },
+    {
+      "case_id": "pdac_withdrawn_terminated_drugs",
+      "field": "not_scored_reason",
+      "severity": "nit",
+      "problem": "not_scored_reason ends with “經人工審核後恢復計分” (resume scoring after human review), but human sign-off is waived and the blocker is the missing operation/path role and small table, a separate change. The human-review clause is stale text.",
+      "fix": {
+        "field": "not_scored_reason",
+        "new_value": "標準答案未補齊：題目需要的試驗狀態與終止原因→原因分類→依藥物計畫彙整鏈（retrieve_trial_status_and_stop_reasons、classify_termination_reasons、aggregate_failed_programs）在 operation table 沒有路徑角色，小表無法表達，所以沒有 expected_slots；「撤回」指藥物撤市，目前沒有 operation 讀取。需擴充規劃詞彙與 operation 並補上小表，才能恢復計分。"
+      },
+      "holdout_ok": "n/a",
+      "evidence": "Task statement: human sign-off waived; not_scored_reason text; stale-text rule.",
+      "confidence": "high"
+    }
+  ],
+  "cases_ok": [
+    "pdac_known_targets",
+    "kras_associated_diseases",
+    "kras_variant_drugs",
+    "olaparib_targets_indications",
+    "pdac_drug_repurposing",
+    "pdac_drugs_other_cancers",
+    "pdac_nsclc_shared_targets",
+    "cldn182_pdac_evidence_types",
+    "kras_pdac_datasource_contribution",
+    "pdac_genetic_supported_without_clinical_drug",
+    "pdac_score_tractability_filter",
+    "pdac_phase2_not_approved",
+    "pdac_first_in_class_opportunity",
+    "compare_kras_cldn182_pdac",
+    "kinase_drug_coverage_pdac_vs_lung"
+  ],
+  "notes": "All 15 scored cases assemble from their labels and pass their own answer sheets; top-level metadata (version 1.5, query date 2026-11-23, Open Targets 26.09 / API 26.9.0) is consistent; no holdout question text was changed. The only issues are three nits: the not_scored_reason of the three unscored cases still says scoring resumes after human review, but human sign-off is waived and the blocker is the missing planner vocabulary/small table. No CHANGELOG-decided point was overturned."
+}

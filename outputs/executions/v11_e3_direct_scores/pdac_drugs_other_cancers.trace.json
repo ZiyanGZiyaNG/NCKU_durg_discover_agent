@@ -1,0 +1,5329 @@
+[
+ {
+  "step_id": "resolve_disease_and_drugs_1",
+  "operation": "resolve_disease_and_drugs",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "disease_1": {
+    "id": "MONDO_0005184",
+    "name": "pancreatic ductal adenocarcinoma",
+    "symbol": "",
+    "entity_type": "disease"
+   },
+   "drug_1": {
+    "id": "CHEMBL553",
+    "name": "ERLOTINIB",
+    "symbol": "",
+    "entity_type": "drug"
+   },
+   "drug_2": {
+    "id": "CHEMBL521686",
+    "name": "OLAPARIB",
+    "symbol": "",
+    "entity_type": "drug"
+   }
+  },
+  "provides": [
+   "resolved_disease",
+   "resolved_drug"
+  ],
+  "total_count": 3,
+  "fetched_count": 3,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 1.2584339585155249
+ },
+ {
+  "step_id": "retrieve_disease_drugs_2",
+  "operation": "retrieve_disease_drugs",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "by_disease": {
+    "MONDO_0005184": {
+     "disease_id": "MONDO_0005184",
+     "disease_name": "pancreatic ductal adenocarcinoma",
+     "total_drug_count": 240,
+     "fetched_drug_count": 240,
+     "drugs": [
+      {
+       "drug_id": "CHEMBL553",
+       "drug_name": "ERLOTINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL521686",
+       "drug_name": "OLAPARIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      }
+     ],
+     "named_drugs_not_found": []
+    }
+   },
+   "failed_diseases": {},
+   "limitations": [
+    "Only records filed under the exact disease id are listed; a drug recorded under a broader or narrower disease term does not appear.",
+    "A named drug with no record here is not found in this source; that is not evidence that it is unused or unapproved.",
+    "A stage is the Open Targets record for this drug and disease, not an approval conclusion; approval needs an explicit source."
+   ]
+  },
+  "provides": [
+   "disease_drug_evidence"
+  ],
+  "total_count": 240,
+  "fetched_count": 240,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.4388797078281641
+ },
+ {
+  "step_id": "retrieve_drug_targets_3",
+  "operation": "retrieve_drug_targets",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "by_drug": {
+    "CHEMBL553": {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "drug_type": "Small molecule",
+     "mechanism_count": 1,
+     "mechanisms": [
+      {
+       "action_type": "INHIBITOR",
+       "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+       "target_ids": [
+        "ENSG00000146648"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "target_id": "ENSG00000146648",
+       "target_symbol": "EGFR",
+       "target_name": "epidermal growth factor receptor"
+      }
+     ],
+     "limitations": [
+      "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+     ]
+    },
+    "CHEMBL521686": {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "drug_type": "Small molecule",
+     "mechanism_count": 1,
+     "mechanisms": [
+      {
+       "action_type": "INHIBITOR",
+       "mechanism_of_action": "PARP 1, 2 and 3 inhibitor",
+       "target_ids": [
+        "ENSG00000143799",
+        "ENSG00000041880",
+        "ENSG00000129484"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "target_id": "ENSG00000143799",
+       "target_symbol": "PARP1",
+       "target_name": "poly(ADP-ribose) polymerase 1"
+      },
+      {
+       "target_id": "ENSG00000041880",
+       "target_symbol": "PARP3",
+       "target_name": "poly(ADP-ribose) polymerase family member 3"
+      },
+      {
+       "target_id": "ENSG00000129484",
+       "target_symbol": "PARP2",
+       "target_name": "poly(ADP-ribose) polymerase 2"
+      }
+     ],
+     "limitations": [
+      "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+     ]
+    }
+   },
+   "failed_drugs": {}
+  },
+  "provides": [
+   "target_drug_evidence"
+  ],
+  "total_count": 4,
+  "fetched_count": 4,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.7582378331571817
+ },
+ {
+  "step_id": "retrieve_target_cancers_4",
+  "operation": "retrieve_target_cancers",
+  "status": "partial_truncated",
+  "source": "open_targets",
+  "payload": {
+   "by_target": {
+    "ENSG00000146648": {
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "total_associated_disease_count": 5860,
+     "fetched_disease_count": 100,
+     "diseases": [
+      {
+       "disease_id": "MONDO_0005233",
+       "disease_name": "non-small cell lung carcinoma",
+       "overall_association_score": 0.8503239816603523,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005061",
+       "disease_name": "lung adenocarcinoma",
+       "overall_association_score": 0.7744562914488016,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0010150",
+       "disease_name": "head and neck squamous cell carcinoma",
+       "overall_association_score": 0.7252247339566977,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008903",
+       "disease_name": "lung cancer",
+       "overall_association_score": 0.7173442514015181,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007254",
+       "disease_name": "breast cancer",
+       "overall_association_score": 0.6827418446468533,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005008",
+       "disease_name": "colorectal adenocarcinoma",
+       "overall_association_score": 0.6754513550151908,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018177",
+       "disease_name": "glioblastoma",
+       "overall_association_score": 0.664960901578177,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005627",
+       "disease_name": "head and neck cancer",
+       "overall_association_score": 0.622052426717903,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005575",
+       "disease_name": "colorectal cancer",
+       "overall_association_score": 0.6160580058815038,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015277",
+       "disease_name": "medullary thyroid gland carcinoma",
+       "overall_association_score": 0.5958441811946065,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004986",
+       "disease_name": "urinary bladder carcinoma",
+       "overall_association_score": 0.5938546168756557,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004989",
+       "disease_name": "breast carcinoma",
+       "overall_association_score": 0.5767023296518397,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "EFO_0022194",
+       "disease_name": "EGFR-related lung cancer",
+       "overall_association_score": 0.5675723626131711,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0024331",
+       "disease_name": "colorectal carcinoma",
+       "overall_association_score": 0.5653530094613316,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0001187",
+       "disease_name": "urinary bladder cancer",
+       "overall_association_score": 0.5617081164659625,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005096",
+       "disease_name": "squamous cell carcinoma",
+       "overall_association_score": 0.5543908688755536,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005138",
+       "disease_name": "lung carcinoma",
+       "overall_association_score": 0.5408841036589324,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005097",
+       "disease_name": "squamous cell lung carcinoma",
+       "overall_association_score": 0.5314867365918944,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021100",
+       "disease_name": "breast neoplasm",
+       "overall_association_score": 0.49326461112282816,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0056806",
+       "disease_name": "non-small cell squamous lung carcinoma",
+       "overall_association_score": 0.4854561224338235,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015075",
+       "disease_name": "thyroid gland carcinoma",
+       "overall_association_score": 0.4849847693227656,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005335",
+       "disease_name": "colorectal neoplasm",
+       "overall_association_score": 0.4731239785527816,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0003219",
+       "disease_name": "gastroesophageal junction adenocarcinoma",
+       "overall_association_score": 0.4573046123315737,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005595",
+       "disease_name": "laryngeal squamous cell carcinoma",
+       "overall_association_score": 0.4572872406237776,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005580",
+       "disease_name": "esophageal squamous cell carcinoma",
+       "overall_association_score": 0.4536375254217032,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021042",
+       "disease_name": "glioma",
+       "overall_association_score": 0.45348504449681437,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005036",
+       "disease_name": "gastric adenocarcinoma",
+       "overall_association_score": 0.45162348623826354,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0019086",
+       "disease_name": "carcinoma of esophagus",
+       "overall_association_score": 0.4504542153422396,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002038",
+       "disease_name": "head and neck carcinoma",
+       "overall_association_score": 0.434537848841627,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021063",
+       "disease_name": "malignant colon neoplasm",
+       "overall_association_score": 0.4309450769687202,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015459",
+       "disease_name": "nasopharyngeal carcinoma",
+       "overall_association_score": 0.4284895014693018,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "EFO_1001480",
+       "disease_name": "metastatic colorectal cancer",
+       "overall_association_score": 0.42371428038774817,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008170",
+       "disease_name": "ovarian cancer",
+       "overall_association_score": 0.4225068309833209,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006143",
+       "disease_name": "cervical squamous cell carcinoma",
+       "overall_association_score": 0.420240682885617,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015074",
+       "disease_name": "thyroid tumor",
+       "overall_association_score": 0.41753068333107934,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002169",
+       "disease_name": "rectum adenocarcinoma",
+       "overall_association_score": 0.41539944654638683,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002032",
+       "disease_name": "colon carcinoma",
+       "overall_association_score": 0.4127687376823489,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "EFO_1001941",
+       "disease_name": "bronchioloalveolar carcinoma",
+       "overall_association_score": 0.4047565323144155,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007576",
+       "disease_name": "esophageal cancer",
+       "overall_association_score": 0.4020958607576685,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005586",
+       "disease_name": "head and neck neoplasm",
+       "overall_association_score": 0.40013873202081185,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002271",
+       "disease_name": "colon adenocarcinoma",
+       "overall_association_score": 0.3998329079662425,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0020325",
+       "disease_name": "anaplastic large cell lymphoma",
+       "overall_association_score": 0.3991225283521357,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0044704",
+       "disease_name": "oropharynx squamous cell carcinoma",
+       "overall_association_score": 0.3980907011634001,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0001056",
+       "disease_name": "gastric cancer",
+       "overall_association_score": 0.3968835933187031,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021637",
+       "disease_name": "low grade glioma",
+       "overall_association_score": 0.3881158179142426,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007256",
+       "disease_name": "hepatocellular carcinoma",
+       "overall_association_score": 0.3865713960263632,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021310",
+       "disease_name": "malignant tumor of neck",
+       "overall_association_score": 0.38500194153755096,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005140",
+       "disease_name": "ovarian carcinoma",
+       "overall_association_score": 0.3833712502685798,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005028",
+       "disease_name": "esophageal adenocarcinoma",
+       "overall_association_score": 0.3828078852440621,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004958",
+       "disease_name": "oral cavity squamous cell carcinoma",
+       "overall_association_score": 0.3827293156720495,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0044638",
+       "disease_name": "hypopharynx squamous cell carcinoma",
+       "overall_association_score": 0.38175541219975256,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004973",
+       "disease_name": "adenosquamous lung carcinoma",
+       "overall_association_score": 0.3789615143615726,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018874",
+       "disease_name": "acute myeloid leukemia",
+       "overall_association_score": 0.37860037848178607,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0017043",
+       "disease_name": "congenital mesoblastic nephroma",
+       "overall_association_score": 0.3780770975892945,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002974",
+       "disease_name": "cervical cancer",
+       "overall_association_score": 0.3774402471870044,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002752",
+       "disease_name": "ovarian adenocarcinoma",
+       "overall_association_score": 0.3752042092162154,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0016748",
+       "disease_name": "hemangioblastoma",
+       "overall_association_score": 0.37516024912373513,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006211",
+       "disease_name": "fibrous hamartoma of infancy",
+       "overall_association_score": 0.37262298233159685,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005105",
+       "disease_name": "melanoma",
+       "overall_association_score": 0.371560483050466,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0040679",
+       "disease_name": "urothelial carcinoma",
+       "overall_association_score": 0.3707546569399963,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "EFO_1000101",
+       "disease_name": "Atypical Meningioma",
+       "overall_association_score": 0.3706423967669203,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005157",
+       "disease_name": "lymphoid neoplasm",
+       "overall_association_score": 0.370637263713383,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "EFO_1000602",
+       "disease_name": "Transitional Meningioma",
+       "overall_association_score": 0.3695798546847018,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006336",
+       "disease_name": "ovarian endometrioid adenocarcinoma with squamous differentiation",
+       "overall_association_score": 0.3695798546847018,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018078",
+       "disease_name": "soft tissue sarcoma",
+       "overall_association_score": 0.351811058611676,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015356",
+       "disease_name": "hereditary neoplastic syndrome",
+       "overall_association_score": 0.3513895097351163,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005611",
+       "disease_name": "bladder transitional cell carcinoma",
+       "overall_association_score": 0.35035204065046244,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002447",
+       "disease_name": "endometrial carcinoma",
+       "overall_association_score": 0.3490538046871129,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006639",
+       "disease_name": "adrenal cortex carcinoma",
+       "overall_association_score": 0.33425354031853527,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005494",
+       "disease_name": "triple-negative breast carcinoma",
+       "overall_association_score": 0.3315794575693132,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004950",
+       "disease_name": "gastric carcinoma",
+       "overall_association_score": 0.32943645873076816,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0009693",
+       "disease_name": "plasma cell myeloma",
+       "overall_association_score": 0.3282742172716463,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004608",
+       "disease_name": "oropharynx cancer",
+       "overall_association_score": 0.32679127100801003,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002501",
+       "disease_name": "brain glioblastoma",
+       "overall_association_score": 0.3205112445343362,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008433",
+       "disease_name": "small cell lung carcinoma",
+       "overall_association_score": 0.3196457407278502,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0016642",
+       "disease_name": "meningioma",
+       "overall_association_score": 0.31779983189364974,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002108",
+       "disease_name": "thyroid cancer",
+       "overall_association_score": 0.31675142152074914,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005075",
+       "disease_name": "thyroid gland papillary carcinoma",
+       "overall_association_score": 0.3150498561070085,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0009807",
+       "disease_name": "osteosarcoma",
+       "overall_association_score": 0.31427557157497493,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002529",
+       "disease_name": "skin squamous cell carcinoma",
+       "overall_association_score": 0.3139503139789322,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0016681",
+       "disease_name": "gliosarcoma",
+       "overall_association_score": 0.31004881544516644,
+       "is_cancer": true
+      }
+     ],
+     "non_cancer_count": 10,
+     "unclassified_count": 0,
+     "excluded_index_count": 9
+    },
+    "ENSG00000143799": {
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "total_associated_disease_count": 1218,
+     "fetched_disease_count": 100,
+     "diseases": [
+      {
+       "disease_id": "MONDO_0008170",
+       "disease_name": "ovarian cancer",
+       "overall_association_score": 0.6213666842244865,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007254",
+       "disease_name": "breast cancer",
+       "overall_association_score": 0.5794008130398383,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005140",
+       "disease_name": "ovarian carcinoma",
+       "overall_association_score": 0.5711481319053181,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002158",
+       "disease_name": "fallopian tube cancer",
+       "overall_association_score": 0.5552866253251312,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008315",
+       "disease_name": "prostate cancer",
+       "overall_association_score": 0.5361277738952273,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015686",
+       "disease_name": "primary peritoneal carcinoma",
+       "overall_association_score": 0.5242790025434608,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021100",
+       "disease_name": "breast neoplasm",
+       "overall_association_score": 0.5105350770178799,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021068",
+       "disease_name": "ovarian neoplasm",
+       "overall_association_score": 0.5103561468598755,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002087",
+       "disease_name": "peritoneum cancer",
+       "overall_association_score": 0.5037288689733226,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006206",
+       "disease_name": "fallopian tube carcinoma",
+       "overall_association_score": 0.4863455148087606,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006901",
+       "disease_name": "peritoneal neoplasm",
+       "overall_association_score": 0.4619748183558772,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "EFO_0010819",
+       "disease_name": "clonal hematopoiesis",
+       "overall_association_score": 0.43459011582977025,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005233",
+       "disease_name": "non-small cell lung carcinoma",
+       "overall_association_score": 0.42484372299438994,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004989",
+       "disease_name": "breast carcinoma",
+       "overall_association_score": 0.4082507155732958,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005494",
+       "disease_name": "triple-negative breast carcinoma",
+       "overall_association_score": 0.4066181111220424,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005012",
+       "disease_name": "cutaneous melanoma",
+       "overall_association_score": 0.4029025856244726,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005105",
+       "disease_name": "melanoma",
+       "overall_association_score": 0.39754240177913325,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0011962",
+       "disease_name": "endometrial cancer",
+       "overall_association_score": 0.39696005046561317,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021092",
+       "disease_name": "fallopian tube neoplasm",
+       "overall_association_score": 0.38805884741893687,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008433",
+       "disease_name": "small cell lung carcinoma",
+       "overall_association_score": 0.3787775616541501,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "EFO_0004251",
+       "disease_name": "myeloproliferative disorder",
+       "overall_association_score": 0.3748302287993995,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018364",
+       "disease_name": "malignant epithelial tumor of ovary",
+       "overall_association_score": 0.3557608334563866,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018177",
+       "disease_name": "glioblastoma",
+       "overall_association_score": 0.3549387591251453,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0001056",
+       "disease_name": "gastric cancer",
+       "overall_association_score": 0.32705000668025785,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005575",
+       "disease_name": "colorectal cancer",
+       "overall_association_score": 0.3222904142802959,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021440",
+       "disease_name": "benign neoplasm of skin",
+       "overall_association_score": 0.31843869739137776,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007886",
+       "disease_name": "uterine corpus leiomyoma",
+       "overall_association_score": 0.3083086392824311,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018078",
+       "disease_name": "soft tissue sarcoma",
+       "overall_association_score": 0.2999948686859032,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006335",
+       "disease_name": "ovarian endometrioid adenocarcinoma",
+       "overall_association_score": 0.29366712592175653,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0056806",
+       "disease_name": "non-small cell squamous lung carcinoma",
+       "overall_association_score": 0.27718489101352634,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005058",
+       "disease_name": "leiomyosarcoma",
+       "overall_association_score": 0.2245866935963967,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002928",
+       "disease_name": "carcinosarcoma",
+       "overall_association_score": 0.21905819275728242,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0016262",
+       "disease_name": "leiomyosarcoma of the corpus uteri",
+       "overall_association_score": 0.21148180573624606,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018874",
+       "disease_name": "acute myeloid leukemia",
+       "overall_association_score": 0.13968081628076343,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002974",
+       "disease_name": "cervical cancer",
+       "overall_association_score": 0.13660423770473268,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0010150",
+       "disease_name": "head and neck squamous cell carcinoma",
+       "overall_association_score": 0.13620086215932517,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0019087",
+       "disease_name": "cholangiocarcinoma",
+       "overall_association_score": 0.13606475648453167,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005086",
+       "disease_name": "renal cell carcinoma",
+       "overall_association_score": 0.13208742752711952,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005131",
+       "disease_name": "cervical carcinoma",
+       "overall_association_score": 0.1287841491837078,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021042",
+       "disease_name": "glioma",
+       "overall_association_score": 0.12834447407548757,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0009807",
+       "disease_name": "osteosarcoma",
+       "overall_association_score": 0.12834214656896933,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007256",
+       "disease_name": "hepatocellular carcinoma",
+       "overall_association_score": 0.1259824473057731,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018908",
+       "disease_name": "non-Hodgkin lymphoma",
+       "overall_association_score": 0.12479685821108072,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0024331",
+       "disease_name": "colorectal carcinoma",
+       "overall_association_score": 0.12348035707849359,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0009693",
+       "disease_name": "plasma cell myeloma",
+       "overall_association_score": 0.12225175271456616,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008903",
+       "disease_name": "lung cancer",
+       "overall_association_score": 0.12203436144110653,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005072",
+       "disease_name": "neuroblastoma",
+       "overall_association_score": 0.12194481074293186,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015075",
+       "disease_name": "thyroid gland carcinoma",
+       "overall_association_score": 0.11824634186777629,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0012817",
+       "disease_name": "Ewing sarcoma",
+       "overall_association_score": 0.11567716091267916,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0003060",
+       "disease_name": "biliary tract cancer",
+       "overall_association_score": 0.11495538869377062,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005112",
+       "disease_name": "malignant pleural mesothelioma",
+       "overall_association_score": 0.11489154499454268,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018881",
+       "disease_name": "myelodysplastic syndrome",
+       "overall_association_score": 0.11318142588174075,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0040679",
+       "disease_name": "urothelial carcinoma",
+       "overall_association_score": 0.11099940194849017,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0003008",
+       "disease_name": "hereditary renal cell carcinoma",
+       "overall_association_score": 0.11087395640541053,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004948",
+       "disease_name": "B-cell chronic lymphocytic leukemia",
+       "overall_association_score": 0.11076313685970415,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002447",
+       "disease_name": "endometrial carcinoma",
+       "overall_association_score": 0.1094325845547186,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005036",
+       "disease_name": "gastric adenocarcinoma",
+       "overall_association_score": 0.10834849406506505,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005065",
+       "disease_name": "mesothelioma",
+       "overall_association_score": 0.10764000120789512,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0100342",
+       "disease_name": "malignant glioma",
+       "overall_association_score": 0.10720650913327838,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0000548",
+       "disease_name": "ovarian clear cell cancer",
+       "overall_association_score": 0.10654165921993984,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015459",
+       "disease_name": "nasopharyngeal carcinoma",
+       "overall_association_score": 0.10606002363144866,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018876",
+       "disease_name": "mantle cell lymphoma",
+       "overall_association_score": 0.10499763877464222,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005040",
+       "disease_name": "germ cell tumor",
+       "overall_association_score": 0.10439909229417961,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004986",
+       "disease_name": "urinary bladder carcinoma",
+       "overall_association_score": 0.10402240752731955,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004967",
+       "disease_name": "acute lymphoblastic leukemia",
+       "overall_association_score": 0.10213844428070931,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005611",
+       "disease_name": "bladder transitional cell carcinoma",
+       "overall_association_score": 0.10091560082818998,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005580",
+       "disease_name": "esophageal squamous cell carcinoma",
+       "overall_association_score": 0.10087389101523368,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0019496",
+       "disease_name": "neuroendocrine neoplasm",
+       "overall_association_score": 0.1008095951540399,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015278",
+       "disease_name": "familial pancreatic carcinoma",
+       "overall_association_score": 0.10075904912466656,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006486",
+       "disease_name": "uveal melanoma",
+       "overall_association_score": 0.09991543404703344,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005089",
+       "disease_name": "sarcoma",
+       "overall_association_score": 0.09808991624426451,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005211",
+       "disease_name": "ovarian serous adenocarcinoma",
+       "overall_association_score": 0.0975296916842212,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007763",
+       "disease_name": "nonpapillary renal cell carcinoma",
+       "overall_association_score": 0.0970931902337503,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0000448",
+       "disease_name": "paraganglioma",
+       "overall_association_score": 0.09675805917786984,
+       "is_cancer": true
+      }
+     ],
+     "non_cancer_count": 18,
+     "unclassified_count": 0,
+     "excluded_index_count": 8
+    },
+    "ENSG00000041880": {
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "total_associated_disease_count": 159,
+     "fetched_disease_count": 100,
+     "diseases": [
+      {
+       "disease_id": "MONDO_0008170",
+       "disease_name": "ovarian cancer",
+       "overall_association_score": 0.579340585221034,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005140",
+       "disease_name": "ovarian carcinoma",
+       "overall_association_score": 0.5204204398677985,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002158",
+       "disease_name": "fallopian tube cancer",
+       "overall_association_score": 0.5203719957632422,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015686",
+       "disease_name": "primary peritoneal carcinoma",
+       "overall_association_score": 0.5174860449214179,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021068",
+       "disease_name": "ovarian neoplasm",
+       "overall_association_score": 0.4628063730289178,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007254",
+       "disease_name": "breast cancer",
+       "overall_association_score": 0.4282294206071418,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008315",
+       "disease_name": "prostate cancer",
+       "overall_association_score": 0.4003448358615776,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005233",
+       "disease_name": "non-small cell lung carcinoma",
+       "overall_association_score": 0.39869285284692935,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0011962",
+       "disease_name": "endometrial cancer",
+       "overall_association_score": 0.3761622438169401,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021100",
+       "disease_name": "breast neoplasm",
+       "overall_association_score": 0.3741996028682606,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005494",
+       "disease_name": "triple-negative breast carcinoma",
+       "overall_association_score": 0.3670760245238148,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018364",
+       "disease_name": "malignant epithelial tumor of ovary",
+       "overall_association_score": 0.34782492937773135,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002087",
+       "disease_name": "peritoneum cancer",
+       "overall_association_score": 0.3424660241585913,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008433",
+       "disease_name": "small cell lung carcinoma",
+       "overall_association_score": 0.30292577646550095,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005575",
+       "disease_name": "colorectal cancer",
+       "overall_association_score": 0.300415628488164,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0001056",
+       "disease_name": "gastric cancer",
+       "overall_association_score": 0.2988258222892811,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005105",
+       "disease_name": "melanoma",
+       "overall_association_score": 0.2982163790061122,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018078",
+       "disease_name": "soft tissue sarcoma",
+       "overall_association_score": 0.28918597018370457,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006206",
+       "disease_name": "fallopian tube carcinoma",
+       "overall_association_score": 0.28565442935005075,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006335",
+       "disease_name": "ovarian endometrioid adenocarcinoma",
+       "overall_association_score": 0.26332564646285,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0056806",
+       "disease_name": "non-small cell squamous lung carcinoma",
+       "overall_association_score": 0.25870589827929125,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018177",
+       "disease_name": "glioblastoma",
+       "overall_association_score": 0.2370732148930601,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005058",
+       "disease_name": "leiomyosarcoma",
+       "overall_association_score": 0.21610155391980482,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0016262",
+       "disease_name": "leiomyosarcoma of the corpus uteri",
+       "overall_association_score": 0.203268920076586,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018874",
+       "disease_name": "acute myeloid leukemia",
+       "overall_association_score": 0.11364009619023482,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002974",
+       "disease_name": "cervical cancer",
+       "overall_association_score": 0.11099170236818423,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0003060",
+       "disease_name": "biliary tract cancer",
+       "overall_association_score": 0.11023745776678687,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0010150",
+       "disease_name": "head and neck squamous cell carcinoma",
+       "overall_association_score": 0.10924332729945592,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018908",
+       "disease_name": "non-Hodgkin lymphoma",
+       "overall_association_score": 0.10847168734995996,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0019087",
+       "disease_name": "cholangiocarcinoma",
+       "overall_association_score": 0.10818423635187187,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004989",
+       "disease_name": "breast carcinoma",
+       "overall_association_score": 0.10528502235372147,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021042",
+       "disease_name": "glioma",
+       "overall_association_score": 0.10280479624479452,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005036",
+       "disease_name": "gastric adenocarcinoma",
+       "overall_association_score": 0.10086450200769986,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0009693",
+       "disease_name": "plasma cell myeloma",
+       "overall_association_score": 0.10086450200769986,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0040679",
+       "disease_name": "urothelial carcinoma",
+       "overall_association_score": 0.10086450200769986,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005086",
+       "disease_name": "renal cell carcinoma",
+       "overall_association_score": 0.10060784933083547,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0100342",
+       "disease_name": "malignant glioma",
+       "overall_association_score": 0.09855462791592048,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0019496",
+       "disease_name": "neuroendocrine neoplasm",
+       "overall_association_score": 0.09419153240922606,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008903",
+       "disease_name": "lung cancer",
+       "overall_association_score": 0.0930231467630687,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005089",
+       "disease_name": "sarcoma",
+       "overall_association_score": 0.09278507574000931,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0000448",
+       "disease_name": "paraganglioma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002447",
+       "disease_name": "endometrial carcinoma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002928",
+       "disease_name": "carcinosarcoma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005040",
+       "disease_name": "germ cell tumor",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005611",
+       "disease_name": "bladder transitional cell carcinoma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006292",
+       "disease_name": "malignant mesothelioma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015075",
+       "disease_name": "thyroid gland carcinoma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002715",
+       "disease_name": "uterine cancer",
+       "overall_association_score": 0.0918816583174467,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0012817",
+       "disease_name": "Ewing sarcoma",
+       "overall_association_score": 0.08763148998857262,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018881",
+       "disease_name": "myelodysplastic syndrome",
+       "overall_association_score": 0.08394493093809273,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0009807",
+       "disease_name": "osteosarcoma",
+       "overall_association_score": 0.08352504715874261,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "EFO_0004251",
+       "disease_name": "myeloproliferative disorder",
+       "overall_association_score": 0.0831554673040579,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005131",
+       "disease_name": "cervical carcinoma",
+       "overall_association_score": 0.0831554673040579,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006519",
+       "disease_name": "rectal cancer",
+       "overall_association_score": 0.0831554673040579,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005062",
+       "disease_name": "lymphoma",
+       "overall_association_score": 0.07940481579479326,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004948",
+       "disease_name": "B-cell chronic lymphocytic leukemia",
+       "overall_association_score": 0.07783762383942802,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0019781",
+       "disease_name": "astrocytoma (excluding glioblastoma)",
+       "overall_association_score": 0.07483992057365212,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004986",
+       "disease_name": "urinary bladder carcinoma",
+       "overall_association_score": 0.07447034071896741,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005059",
+       "disease_name": "leukemia",
+       "overall_association_score": 0.07447034071896741,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0000430",
+       "disease_name": "mature T-cell and NK-cell non-Hodgkin lymphoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0001416",
+       "disease_name": "female reproductive organ cancer",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002142",
+       "disease_name": "undifferentiated pleomorphic sarcoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002229",
+       "disease_name": "ovarian epithelial tumor",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0003219",
+       "disease_name": "gastroesophageal junction adenocarcinoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004643",
+       "disease_name": "myeloid leukemia",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005065",
+       "disease_name": "mesothelioma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005082",
+       "disease_name": "prostate adenocarcinoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005211",
+       "disease_name": "ovarian serous adenocarcinoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006485",
+       "disease_name": "uterine carcinosarcoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006486",
+       "disease_name": "uveal melanoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006804",
+       "disease_name": "inflammatory breast carcinoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008233",
+       "disease_name": "pheochromocytoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0010108",
+       "disease_name": "testicular germ cell tumor",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015459",
+       "disease_name": "nasopharyngeal carcinoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0016259",
+       "disease_name": "carcinosarcoma of the corpus uteri",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0016695",
+       "disease_name": "oligodendroglioma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0020563",
+       "disease_name": "dedifferentiated liposarcoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021092",
+       "disease_name": "fallopian tube neoplasm",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0000402",
+       "disease_name": "small cell carcinoma",
+       "overall_association_score": 0.05543697820270527,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0003869",
+       "disease_name": "childhood brain stem glioma",
+       "overall_association_score": 0.05543697820270527,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005028",
+       "disease_name": "esophageal adenocarcinoma",
+       "overall_association_score": 0.05543697820270527,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005627",
+       "disease_name": "head and neck cancer",
+       "overall_association_score": 0.05543697820270527,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018876",
+       "disease_name": "mantle cell lymphoma",
+       "overall_association_score": 0.05543697820270527,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007256",
+       "disease_name": "hepatocellular carcinoma",
+       "overall_association_score": 0.04739846439233514,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002714",
+       "disease_name": "central nervous system cancer",
+       "overall_association_score": 0.0466594566539436,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005212",
+       "disease_name": "rhabdomyosarcoma",
+       "overall_association_score": 0.04619748183558772,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006130",
+       "disease_name": "central nervous system neoplasm",
+       "overall_association_score": 0.04619748183558772,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0010643",
+       "disease_name": "acute leukemia",
+       "overall_association_score": 0.04619748183558772,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0044881",
+       "disease_name": "hematopoietic and lymphoid cell neoplasm",
+       "overall_association_score": 0.043887607743808336,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005072",
+       "disease_name": "neuroblastoma",
+       "overall_association_score": 0.039036872151071635,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0001187",
+       "disease_name": "urinary bladder cancer",
+       "overall_association_score": 0.03751235525049724,
+       "is_cancer": true
+      }
+     ],
+     "non_cancer_count": 1,
+     "unclassified_count": 0,
+     "excluded_index_count": 8
+    },
+    "ENSG00000129484": {
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "total_associated_disease_count": 457,
+     "fetched_disease_count": 100,
+     "diseases": [
+      {
+       "disease_id": "MONDO_0008170",
+       "disease_name": "ovarian cancer",
+       "overall_association_score": 0.5972395690175182,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007254",
+       "disease_name": "breast cancer",
+       "overall_association_score": 0.5566117283590115,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002158",
+       "disease_name": "fallopian tube cancer",
+       "overall_association_score": 0.553761441127597,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005140",
+       "disease_name": "ovarian carcinoma",
+       "overall_association_score": 0.5468358974614448,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015686",
+       "disease_name": "primary peritoneal carcinoma",
+       "overall_association_score": 0.5242790025434608,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008315",
+       "disease_name": "prostate cancer",
+       "overall_association_score": 0.5233793010598806,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021100",
+       "disease_name": "breast neoplasm",
+       "overall_association_score": 0.5075069537919618,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021068",
+       "disease_name": "ovarian neoplasm",
+       "overall_association_score": 0.503870801327218,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002087",
+       "disease_name": "peritoneum cancer",
+       "overall_association_score": 0.49813130521218785,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006206",
+       "disease_name": "fallopian tube carcinoma",
+       "overall_association_score": 0.4863455148087606,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006901",
+       "disease_name": "peritoneal neoplasm",
+       "overall_association_score": 0.4619748183558772,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005233",
+       "disease_name": "non-small cell lung carcinoma",
+       "overall_association_score": 0.39919944914365796,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021092",
+       "disease_name": "fallopian tube neoplasm",
+       "overall_association_score": 0.38805884741893687,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0011962",
+       "disease_name": "endometrial cancer",
+       "overall_association_score": 0.38632960689039114,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004989",
+       "disease_name": "breast carcinoma",
+       "overall_association_score": 0.3857562621147842,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005494",
+       "disease_name": "triple-negative breast carcinoma",
+       "overall_association_score": 0.3817818976767568,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018364",
+       "disease_name": "malignant epithelial tumor of ovary",
+       "overall_association_score": 0.35511406871068835,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008433",
+       "disease_name": "small cell lung carcinoma",
+       "overall_association_score": 0.3507658094804199,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018177",
+       "disease_name": "glioblastoma",
+       "overall_association_score": 0.32865437094297617,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0001056",
+       "disease_name": "gastric cancer",
+       "overall_association_score": 0.3193153535483135,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005105",
+       "disease_name": "melanoma",
+       "overall_association_score": 0.3059852379356925,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005575",
+       "disease_name": "colorectal cancer",
+       "overall_association_score": 0.30263421974348664,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018078",
+       "disease_name": "soft tissue sarcoma",
+       "overall_association_score": 0.29252245498294144,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006335",
+       "disease_name": "ovarian endometrioid adenocarcinoma",
+       "overall_association_score": 0.29075668456611453,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0056806",
+       "disease_name": "non-small cell squamous lung carcinoma",
+       "overall_association_score": 0.27718489101352634,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005058",
+       "disease_name": "leiomyosarcoma",
+       "overall_association_score": 0.22111141417219743,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002928",
+       "disease_name": "carcinosarcoma",
+       "overall_association_score": 0.21905819275728242,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0016262",
+       "disease_name": "leiomyosarcoma of the corpus uteri",
+       "overall_association_score": 0.21148180573624606,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0010150",
+       "disease_name": "head and neck squamous cell carcinoma",
+       "overall_association_score": 0.11831859782247878,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018874",
+       "disease_name": "acute myeloid leukemia",
+       "overall_association_score": 0.11725468393816162,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002974",
+       "disease_name": "cervical cancer",
+       "overall_association_score": 0.11523280125351643,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0003060",
+       "disease_name": "biliary tract cancer",
+       "overall_association_score": 0.11232341549252643,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018908",
+       "disease_name": "non-Hodgkin lymphoma",
+       "overall_association_score": 0.11194629319182774,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0019087",
+       "disease_name": "cholangiocarcinoma",
+       "overall_association_score": 0.11156917089112908,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021042",
+       "disease_name": "glioma",
+       "overall_association_score": 0.1115025381528223,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005086",
+       "disease_name": "renal cell carcinoma",
+       "overall_association_score": 0.10972415241305812,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0040679",
+       "disease_name": "urothelial carcinoma",
+       "overall_association_score": 0.1085843002591964,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0009693",
+       "disease_name": "plasma cell myeloma",
+       "overall_association_score": 0.10847168734995996,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002447",
+       "disease_name": "endometrial carcinoma",
+       "overall_association_score": 0.10542265354881117,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005065",
+       "disease_name": "mesothelioma",
+       "overall_association_score": 0.10522759751439426,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015075",
+       "disease_name": "thyroid gland carcinoma",
+       "overall_association_score": 0.10522759751439426,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0100342",
+       "disease_name": "malignant glioma",
+       "overall_association_score": 0.10407266046850457,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0000548",
+       "disease_name": "ovarian clear cell cancer",
+       "overall_association_score": 0.10291772342261485,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005036",
+       "disease_name": "gastric adenocarcinoma",
+       "overall_association_score": 0.10234282142643865,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005131",
+       "disease_name": "cervical carcinoma",
+       "overall_association_score": 0.10194259156644508,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0012817",
+       "disease_name": "Ewing sarcoma",
+       "overall_association_score": 0.10183119799161273,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0008903",
+       "disease_name": "lung cancer",
+       "overall_association_score": 0.09969159927442967,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007256",
+       "disease_name": "hepatocellular carcinoma",
+       "overall_association_score": 0.09721589996851897,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005040",
+       "disease_name": "germ cell tumor",
+       "overall_association_score": 0.09650140650100547,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0019496",
+       "disease_name": "neuroendocrine neoplasm",
+       "overall_association_score": 0.09566985182796488,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0000448",
+       "disease_name": "paraganglioma",
+       "overall_association_score": 0.09444818508609046,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0015459",
+       "disease_name": "nasopharyngeal carcinoma",
+       "overall_association_score": 0.09433525790827012,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005611",
+       "disease_name": "bladder transitional cell carcinoma",
+       "overall_association_score": 0.0933189133078872,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005112",
+       "disease_name": "malignant pleural mesothelioma",
+       "overall_association_score": 0.0929493334532025,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004986",
+       "disease_name": "urinary bladder carcinoma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005211",
+       "disease_name": "ovarian serous adenocarcinoma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006196",
+       "disease_name": "endometrial serous adenocarcinoma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006292",
+       "disease_name": "malignant mesothelioma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006486",
+       "disease_name": "uveal melanoma",
+       "overall_association_score": 0.09239496367117545,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002715",
+       "disease_name": "uterine cancer",
+       "overall_association_score": 0.0918816583174467,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018876",
+       "disease_name": "mantle cell lymphoma",
+       "overall_association_score": 0.0918816583174467,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005089",
+       "disease_name": "sarcoma",
+       "overall_association_score": 0.09098337394842138,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018881",
+       "disease_name": "myelodysplastic syndrome",
+       "overall_association_score": 0.09000107569327483,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005627",
+       "disease_name": "head and neck cancer",
+       "overall_association_score": 0.0888377575698352,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "EFO_0004251",
+       "disease_name": "myeloproliferative disorder",
+       "overall_association_score": 0.08726191013388793,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0009807",
+       "disease_name": "osteosarcoma",
+       "overall_association_score": 0.0856815969413632,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006519",
+       "disease_name": "rectal cancer",
+       "overall_association_score": 0.08520868871897291,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0024331",
+       "disease_name": "colorectal carcinoma",
+       "overall_association_score": 0.08490091082887716,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005062",
+       "disease_name": "lymphoma",
+       "overall_association_score": 0.0815940631284464,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005059",
+       "disease_name": "leukemia",
+       "overall_association_score": 0.07647479812527819,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005097",
+       "disease_name": "squamous cell lung carcinoma",
+       "overall_association_score": 0.07483992057365212,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0021085",
+       "disease_name": "gastric neoplasm",
+       "overall_association_score": 0.07447034071896741,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0000430",
+       "disease_name": "mature T-cell and NK-cell non-Hodgkin lymphoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0001416",
+       "disease_name": "female reproductive organ cancer",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0002229",
+       "disease_name": "ovarian epithelial tumor",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0003219",
+       "disease_name": "gastroesophageal junction adenocarcinoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004643",
+       "disease_name": "myeloid leukemia",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0004956",
+       "disease_name": "metastatic prostate carcinoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005082",
+       "disease_name": "prostate adenocarcinoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0005512",
+       "disease_name": "malignant peritoneal mesothelioma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006485",
+       "disease_name": "uterine carcinosarcoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0006804",
+       "disease_name": "inflammatory breast carcinoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0007888",
+       "disease_name": "hereditary leiomyomatosis and renal cell cancer",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0010108",
+       "disease_name": "testicular germ cell tumor",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0016259",
+       "disease_name": "carcinosarcoma of the corpus uteri",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0018352",
+       "disease_name": "squamous cell carcinoma of penis",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0019781",
+       "disease_name": "astrocytoma (excluding glioblastoma)",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      },
+      {
+       "disease_id": "MONDO_0020563",
+       "disease_name": "dedifferentiated liposarcoma",
+       "overall_association_score": 0.07391597093694036,
+       "is_cancer": true
+      }
+     ],
+     "non_cancer_count": 3,
+     "unclassified_count": 0,
+     "excluded_index_count": 9
+    }
+   },
+   "failed_targets": {},
+   "cancer_only": true,
+   "index_disease_ids": [
+    "MONDO_0005184"
+   ],
+   "index_exclusion_term_count": 31,
+   "truncated": true,
+   "limitations": [
+    "Only the top 100 associated diseases of each target were fetched, so lower-ranked diseases are not listed.",
+    "An association is not a treatment indication; it does not show that a drug works or is approved in that disease.",
+    "Cancer follows the Open Targets therapeutic areas 'cancer or benign tumor' / 'neoplasm' (benign tumours included). Diseases with no therapeutic area are counted as unclassified and left out, not treated as non-cancer.",
+    "Index disease exclusion removes the disease together with its ancestors and descendants in the ontology."
+   ]
+  },
+  "provides": [
+   "target_cancer_evidence"
+  ],
+  "total_count": 7694,
+  "fetched_count": 400,
+  "truncated": true,
+  "error": null,
+  "elapsed_seconds": 2.1033911677077413
+ },
+ {
+  "step_id": "join_cross_indication_paths_5",
+  "operation": "join_cross_indication_paths",
+  "status": "partial_truncated",
+  "source": "local_analysis",
+  "payload": {
+   "drugs": [
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "index_disease_records": [
+      {
+       "disease_id": "MONDO_0005184",
+       "disease_name": "pancreatic ductal adenocarcinoma",
+       "found_in_source": true,
+       "max_clinical_stage": "PHASE_1_2"
+      }
+     ]
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "index_disease_records": [
+      {
+       "disease_id": "MONDO_0005184",
+       "disease_name": "pancreatic ductal adenocarcinoma",
+       "found_in_source": true,
+       "max_clinical_stage": "PHASE_2"
+      }
+     ]
+    }
+   ],
+   "paths": [
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005233",
+     "disease_name": "non-small cell lung carcinoma",
+     "overall_association_score": 0.8503239816603523
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005061",
+     "disease_name": "lung adenocarcinoma",
+     "overall_association_score": 0.7744562914488016
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0010150",
+     "disease_name": "head and neck squamous cell carcinoma",
+     "overall_association_score": 0.7252247339566977
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0008903",
+     "disease_name": "lung cancer",
+     "overall_association_score": 0.7173442514015181
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0007254",
+     "disease_name": "breast cancer",
+     "overall_association_score": 0.6827418446468533
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005008",
+     "disease_name": "colorectal adenocarcinoma",
+     "overall_association_score": 0.6754513550151908
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0018177",
+     "disease_name": "glioblastoma",
+     "overall_association_score": 0.664960901578177
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005627",
+     "disease_name": "head and neck cancer",
+     "overall_association_score": 0.622052426717903
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005575",
+     "disease_name": "colorectal cancer",
+     "overall_association_score": 0.6160580058815038
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0015277",
+     "disease_name": "medullary thyroid gland carcinoma",
+     "overall_association_score": 0.5958441811946065
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0004986",
+     "disease_name": "urinary bladder carcinoma",
+     "overall_association_score": 0.5938546168756557
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0004989",
+     "disease_name": "breast carcinoma",
+     "overall_association_score": 0.5767023296518397
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "EFO_0022194",
+     "disease_name": "EGFR-related lung cancer",
+     "overall_association_score": 0.5675723626131711
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0024331",
+     "disease_name": "colorectal carcinoma",
+     "overall_association_score": 0.5653530094613316
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0001187",
+     "disease_name": "urinary bladder cancer",
+     "overall_association_score": 0.5617081164659625
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005096",
+     "disease_name": "squamous cell carcinoma",
+     "overall_association_score": 0.5543908688755536
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005138",
+     "disease_name": "lung carcinoma",
+     "overall_association_score": 0.5408841036589324
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005097",
+     "disease_name": "squamous cell lung carcinoma",
+     "overall_association_score": 0.5314867365918944
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0021100",
+     "disease_name": "breast neoplasm",
+     "overall_association_score": 0.49326461112282816
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0056806",
+     "disease_name": "non-small cell squamous lung carcinoma",
+     "overall_association_score": 0.4854561224338235
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0015075",
+     "disease_name": "thyroid gland carcinoma",
+     "overall_association_score": 0.4849847693227656
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005335",
+     "disease_name": "colorectal neoplasm",
+     "overall_association_score": 0.4731239785527816
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0003219",
+     "disease_name": "gastroesophageal junction adenocarcinoma",
+     "overall_association_score": 0.4573046123315737
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005595",
+     "disease_name": "laryngeal squamous cell carcinoma",
+     "overall_association_score": 0.4572872406237776
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005580",
+     "disease_name": "esophageal squamous cell carcinoma",
+     "overall_association_score": 0.4536375254217032
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0021042",
+     "disease_name": "glioma",
+     "overall_association_score": 0.45348504449681437
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005036",
+     "disease_name": "gastric adenocarcinoma",
+     "overall_association_score": 0.45162348623826354
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0019086",
+     "disease_name": "carcinoma of esophagus",
+     "overall_association_score": 0.4504542153422396
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0002038",
+     "disease_name": "head and neck carcinoma",
+     "overall_association_score": 0.434537848841627
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0021063",
+     "disease_name": "malignant colon neoplasm",
+     "overall_association_score": 0.4309450769687202
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0015459",
+     "disease_name": "nasopharyngeal carcinoma",
+     "overall_association_score": 0.4284895014693018
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "EFO_1001480",
+     "disease_name": "metastatic colorectal cancer",
+     "overall_association_score": 0.42371428038774817
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0008170",
+     "disease_name": "ovarian cancer",
+     "overall_association_score": 0.4225068309833209
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0006143",
+     "disease_name": "cervical squamous cell carcinoma",
+     "overall_association_score": 0.420240682885617
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0015074",
+     "disease_name": "thyroid tumor",
+     "overall_association_score": 0.41753068333107934
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0002169",
+     "disease_name": "rectum adenocarcinoma",
+     "overall_association_score": 0.41539944654638683
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0002032",
+     "disease_name": "colon carcinoma",
+     "overall_association_score": 0.4127687376823489
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "EFO_1001941",
+     "disease_name": "bronchioloalveolar carcinoma",
+     "overall_association_score": 0.4047565323144155
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0007576",
+     "disease_name": "esophageal cancer",
+     "overall_association_score": 0.4020958607576685
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005586",
+     "disease_name": "head and neck neoplasm",
+     "overall_association_score": 0.40013873202081185
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0002271",
+     "disease_name": "colon adenocarcinoma",
+     "overall_association_score": 0.3998329079662425
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0020325",
+     "disease_name": "anaplastic large cell lymphoma",
+     "overall_association_score": 0.3991225283521357
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0044704",
+     "disease_name": "oropharynx squamous cell carcinoma",
+     "overall_association_score": 0.3980907011634001
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0001056",
+     "disease_name": "gastric cancer",
+     "overall_association_score": 0.3968835933187031
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0021637",
+     "disease_name": "low grade glioma",
+     "overall_association_score": 0.3881158179142426
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0007256",
+     "disease_name": "hepatocellular carcinoma",
+     "overall_association_score": 0.3865713960263632
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0021310",
+     "disease_name": "malignant tumor of neck",
+     "overall_association_score": 0.38500194153755096
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005140",
+     "disease_name": "ovarian carcinoma",
+     "overall_association_score": 0.3833712502685798
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005028",
+     "disease_name": "esophageal adenocarcinoma",
+     "overall_association_score": 0.3828078852440621
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0004958",
+     "disease_name": "oral cavity squamous cell carcinoma",
+     "overall_association_score": 0.3827293156720495
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0044638",
+     "disease_name": "hypopharynx squamous cell carcinoma",
+     "overall_association_score": 0.38175541219975256
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0004973",
+     "disease_name": "adenosquamous lung carcinoma",
+     "overall_association_score": 0.3789615143615726
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0018874",
+     "disease_name": "acute myeloid leukemia",
+     "overall_association_score": 0.37860037848178607
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0017043",
+     "disease_name": "congenital mesoblastic nephroma",
+     "overall_association_score": 0.3780770975892945
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0002974",
+     "disease_name": "cervical cancer",
+     "overall_association_score": 0.3774402471870044
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0002752",
+     "disease_name": "ovarian adenocarcinoma",
+     "overall_association_score": 0.3752042092162154
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0016748",
+     "disease_name": "hemangioblastoma",
+     "overall_association_score": 0.37516024912373513
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0006211",
+     "disease_name": "fibrous hamartoma of infancy",
+     "overall_association_score": 0.37262298233159685
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005105",
+     "disease_name": "melanoma",
+     "overall_association_score": 0.371560483050466
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0040679",
+     "disease_name": "urothelial carcinoma",
+     "overall_association_score": 0.3707546569399963
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "EFO_1000101",
+     "disease_name": "Atypical Meningioma",
+     "overall_association_score": 0.3706423967669203
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005157",
+     "disease_name": "lymphoid neoplasm",
+     "overall_association_score": 0.370637263713383
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "EFO_1000602",
+     "disease_name": "Transitional Meningioma",
+     "overall_association_score": 0.3695798546847018
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0006336",
+     "disease_name": "ovarian endometrioid adenocarcinoma with squamous differentiation",
+     "overall_association_score": 0.3695798546847018
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0018078",
+     "disease_name": "soft tissue sarcoma",
+     "overall_association_score": 0.351811058611676
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0015356",
+     "disease_name": "hereditary neoplastic syndrome",
+     "overall_association_score": 0.3513895097351163
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005611",
+     "disease_name": "bladder transitional cell carcinoma",
+     "overall_association_score": 0.35035204065046244
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0002447",
+     "disease_name": "endometrial carcinoma",
+     "overall_association_score": 0.3490538046871129
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0006639",
+     "disease_name": "adrenal cortex carcinoma",
+     "overall_association_score": 0.33425354031853527
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005494",
+     "disease_name": "triple-negative breast carcinoma",
+     "overall_association_score": 0.3315794575693132
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0004950",
+     "disease_name": "gastric carcinoma",
+     "overall_association_score": 0.32943645873076816
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0009693",
+     "disease_name": "plasma cell myeloma",
+     "overall_association_score": 0.3282742172716463
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0004608",
+     "disease_name": "oropharynx cancer",
+     "overall_association_score": 0.32679127100801003
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0002501",
+     "disease_name": "brain glioblastoma",
+     "overall_association_score": 0.3205112445343362
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0008433",
+     "disease_name": "small cell lung carcinoma",
+     "overall_association_score": 0.3196457407278502
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0016642",
+     "disease_name": "meningioma",
+     "overall_association_score": 0.31779983189364974
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0002108",
+     "disease_name": "thyroid cancer",
+     "overall_association_score": 0.31675142152074914
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0005075",
+     "disease_name": "thyroid gland papillary carcinoma",
+     "overall_association_score": 0.3150498561070085
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0009807",
+     "disease_name": "osteosarcoma",
+     "overall_association_score": 0.31427557157497493
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0002529",
+     "disease_name": "skin squamous cell carcinoma",
+     "overall_association_score": 0.3139503139789322
+    },
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "disease_id": "MONDO_0016681",
+     "disease_name": "gliosarcoma",
+     "overall_association_score": 0.31004881544516644
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0008170",
+     "disease_name": "ovarian cancer",
+     "overall_association_score": 0.6213666842244865
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0007254",
+     "disease_name": "breast cancer",
+     "overall_association_score": 0.5794008130398383
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005140",
+     "disease_name": "ovarian carcinoma",
+     "overall_association_score": 0.5711481319053181
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0002158",
+     "disease_name": "fallopian tube cancer",
+     "overall_association_score": 0.5552866253251312
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0008315",
+     "disease_name": "prostate cancer",
+     "overall_association_score": 0.5361277738952273
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0015686",
+     "disease_name": "primary peritoneal carcinoma",
+     "overall_association_score": 0.5242790025434608
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0021100",
+     "disease_name": "breast neoplasm",
+     "overall_association_score": 0.5105350770178799
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0021068",
+     "disease_name": "ovarian neoplasm",
+     "overall_association_score": 0.5103561468598755
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0002087",
+     "disease_name": "peritoneum cancer",
+     "overall_association_score": 0.5037288689733226
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0006206",
+     "disease_name": "fallopian tube carcinoma",
+     "overall_association_score": 0.4863455148087606
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0006901",
+     "disease_name": "peritoneal neoplasm",
+     "overall_association_score": 0.4619748183558772
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "EFO_0010819",
+     "disease_name": "clonal hematopoiesis",
+     "overall_association_score": 0.43459011582977025
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005233",
+     "disease_name": "non-small cell lung carcinoma",
+     "overall_association_score": 0.42484372299438994
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0004989",
+     "disease_name": "breast carcinoma",
+     "overall_association_score": 0.4082507155732958
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005494",
+     "disease_name": "triple-negative breast carcinoma",
+     "overall_association_score": 0.4066181111220424
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005012",
+     "disease_name": "cutaneous melanoma",
+     "overall_association_score": 0.4029025856244726
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005105",
+     "disease_name": "melanoma",
+     "overall_association_score": 0.39754240177913325
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0011962",
+     "disease_name": "endometrial cancer",
+     "overall_association_score": 0.39696005046561317
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0021092",
+     "disease_name": "fallopian tube neoplasm",
+     "overall_association_score": 0.38805884741893687
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0008433",
+     "disease_name": "small cell lung carcinoma",
+     "overall_association_score": 0.3787775616541501
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "EFO_0004251",
+     "disease_name": "myeloproliferative disorder",
+     "overall_association_score": 0.3748302287993995
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0018364",
+     "disease_name": "malignant epithelial tumor of ovary",
+     "overall_association_score": 0.3557608334563866
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0018177",
+     "disease_name": "glioblastoma",
+     "overall_association_score": 0.3549387591251453
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0001056",
+     "disease_name": "gastric cancer",
+     "overall_association_score": 0.32705000668025785
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005575",
+     "disease_name": "colorectal cancer",
+     "overall_association_score": 0.3222904142802959
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0021440",
+     "disease_name": "benign neoplasm of skin",
+     "overall_association_score": 0.31843869739137776
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0007886",
+     "disease_name": "uterine corpus leiomyoma",
+     "overall_association_score": 0.3083086392824311
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0018078",
+     "disease_name": "soft tissue sarcoma",
+     "overall_association_score": 0.2999948686859032
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0006335",
+     "disease_name": "ovarian endometrioid adenocarcinoma",
+     "overall_association_score": 0.29366712592175653
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0056806",
+     "disease_name": "non-small cell squamous lung carcinoma",
+     "overall_association_score": 0.27718489101352634
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005058",
+     "disease_name": "leiomyosarcoma",
+     "overall_association_score": 0.2245866935963967
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0002928",
+     "disease_name": "carcinosarcoma",
+     "overall_association_score": 0.21905819275728242
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0016262",
+     "disease_name": "leiomyosarcoma of the corpus uteri",
+     "overall_association_score": 0.21148180573624606
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0018874",
+     "disease_name": "acute myeloid leukemia",
+     "overall_association_score": 0.13968081628076343
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0002974",
+     "disease_name": "cervical cancer",
+     "overall_association_score": 0.13660423770473268
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0010150",
+     "disease_name": "head and neck squamous cell carcinoma",
+     "overall_association_score": 0.13620086215932517
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0019087",
+     "disease_name": "cholangiocarcinoma",
+     "overall_association_score": 0.13606475648453167
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005086",
+     "disease_name": "renal cell carcinoma",
+     "overall_association_score": 0.13208742752711952
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005131",
+     "disease_name": "cervical carcinoma",
+     "overall_association_score": 0.1287841491837078
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0021042",
+     "disease_name": "glioma",
+     "overall_association_score": 0.12834447407548757
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0009807",
+     "disease_name": "osteosarcoma",
+     "overall_association_score": 0.12834214656896933
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0007256",
+     "disease_name": "hepatocellular carcinoma",
+     "overall_association_score": 0.1259824473057731
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0018908",
+     "disease_name": "non-Hodgkin lymphoma",
+     "overall_association_score": 0.12479685821108072
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0024331",
+     "disease_name": "colorectal carcinoma",
+     "overall_association_score": 0.12348035707849359
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0009693",
+     "disease_name": "plasma cell myeloma",
+     "overall_association_score": 0.12225175271456616
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0008903",
+     "disease_name": "lung cancer",
+     "overall_association_score": 0.12203436144110653
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005072",
+     "disease_name": "neuroblastoma",
+     "overall_association_score": 0.12194481074293186
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0015075",
+     "disease_name": "thyroid gland carcinoma",
+     "overall_association_score": 0.11824634186777629
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0012817",
+     "disease_name": "Ewing sarcoma",
+     "overall_association_score": 0.11567716091267916
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0003060",
+     "disease_name": "biliary tract cancer",
+     "overall_association_score": 0.11495538869377062
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005112",
+     "disease_name": "malignant pleural mesothelioma",
+     "overall_association_score": 0.11489154499454268
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0018881",
+     "disease_name": "myelodysplastic syndrome",
+     "overall_association_score": 0.11318142588174075
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0040679",
+     "disease_name": "urothelial carcinoma",
+     "overall_association_score": 0.11099940194849017
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0003008",
+     "disease_name": "hereditary renal cell carcinoma",
+     "overall_association_score": 0.11087395640541053
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0004948",
+     "disease_name": "B-cell chronic lymphocytic leukemia",
+     "overall_association_score": 0.11076313685970415
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0002447",
+     "disease_name": "endometrial carcinoma",
+     "overall_association_score": 0.1094325845547186
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005036",
+     "disease_name": "gastric adenocarcinoma",
+     "overall_association_score": 0.10834849406506505
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005065",
+     "disease_name": "mesothelioma",
+     "overall_association_score": 0.10764000120789512
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0100342",
+     "disease_name": "malignant glioma",
+     "overall_association_score": 0.10720650913327838
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0000548",
+     "disease_name": "ovarian clear cell cancer",
+     "overall_association_score": 0.10654165921993984
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0015459",
+     "disease_name": "nasopharyngeal carcinoma",
+     "overall_association_score": 0.10606002363144866
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0018876",
+     "disease_name": "mantle cell lymphoma",
+     "overall_association_score": 0.10499763877464222
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005040",
+     "disease_name": "germ cell tumor",
+     "overall_association_score": 0.10439909229417961
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0004986",
+     "disease_name": "urinary bladder carcinoma",
+     "overall_association_score": 0.10402240752731955
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0004967",
+     "disease_name": "acute lymphoblastic leukemia",
+     "overall_association_score": 0.10213844428070931
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005611",
+     "disease_name": "bladder transitional cell carcinoma",
+     "overall_association_score": 0.10091560082818998
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005580",
+     "disease_name": "esophageal squamous cell carcinoma",
+     "overall_association_score": 0.10087389101523368
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0019496",
+     "disease_name": "neuroendocrine neoplasm",
+     "overall_association_score": 0.1008095951540399
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0015278",
+     "disease_name": "familial pancreatic carcinoma",
+     "overall_association_score": 0.10075904912466656
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0006486",
+     "disease_name": "uveal melanoma",
+     "overall_association_score": 0.09991543404703344
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005089",
+     "disease_name": "sarcoma",
+     "overall_association_score": 0.09808991624426451
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0005211",
+     "disease_name": "ovarian serous adenocarcinoma",
+     "overall_association_score": 0.0975296916842212
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0007763",
+     "disease_name": "nonpapillary renal cell carcinoma",
+     "overall_association_score": 0.0970931902337503
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "disease_id": "MONDO_0000448",
+     "disease_name": "paraganglioma",
+     "overall_association_score": 0.09675805917786984
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0008170",
+     "disease_name": "ovarian cancer",
+     "overall_association_score": 0.579340585221034
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005140",
+     "disease_name": "ovarian carcinoma",
+     "overall_association_score": 0.5204204398677985
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0002158",
+     "disease_name": "fallopian tube cancer",
+     "overall_association_score": 0.5203719957632422
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0015686",
+     "disease_name": "primary peritoneal carcinoma",
+     "overall_association_score": 0.5174860449214179
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0021068",
+     "disease_name": "ovarian neoplasm",
+     "overall_association_score": 0.4628063730289178
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0007254",
+     "disease_name": "breast cancer",
+     "overall_association_score": 0.4282294206071418
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0008315",
+     "disease_name": "prostate cancer",
+     "overall_association_score": 0.4003448358615776
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005233",
+     "disease_name": "non-small cell lung carcinoma",
+     "overall_association_score": 0.39869285284692935
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0011962",
+     "disease_name": "endometrial cancer",
+     "overall_association_score": 0.3761622438169401
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0021100",
+     "disease_name": "breast neoplasm",
+     "overall_association_score": 0.3741996028682606
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005494",
+     "disease_name": "triple-negative breast carcinoma",
+     "overall_association_score": 0.3670760245238148
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0018364",
+     "disease_name": "malignant epithelial tumor of ovary",
+     "overall_association_score": 0.34782492937773135
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0002087",
+     "disease_name": "peritoneum cancer",
+     "overall_association_score": 0.3424660241585913
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0008433",
+     "disease_name": "small cell lung carcinoma",
+     "overall_association_score": 0.30292577646550095
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005575",
+     "disease_name": "colorectal cancer",
+     "overall_association_score": 0.300415628488164
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0001056",
+     "disease_name": "gastric cancer",
+     "overall_association_score": 0.2988258222892811
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005105",
+     "disease_name": "melanoma",
+     "overall_association_score": 0.2982163790061122
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0018078",
+     "disease_name": "soft tissue sarcoma",
+     "overall_association_score": 0.28918597018370457
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0006206",
+     "disease_name": "fallopian tube carcinoma",
+     "overall_association_score": 0.28565442935005075
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0006335",
+     "disease_name": "ovarian endometrioid adenocarcinoma",
+     "overall_association_score": 0.26332564646285
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0056806",
+     "disease_name": "non-small cell squamous lung carcinoma",
+     "overall_association_score": 0.25870589827929125
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0018177",
+     "disease_name": "glioblastoma",
+     "overall_association_score": 0.2370732148930601
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005058",
+     "disease_name": "leiomyosarcoma",
+     "overall_association_score": 0.21610155391980482
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0016262",
+     "disease_name": "leiomyosarcoma of the corpus uteri",
+     "overall_association_score": 0.203268920076586
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0018874",
+     "disease_name": "acute myeloid leukemia",
+     "overall_association_score": 0.11364009619023482
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0002974",
+     "disease_name": "cervical cancer",
+     "overall_association_score": 0.11099170236818423
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0003060",
+     "disease_name": "biliary tract cancer",
+     "overall_association_score": 0.11023745776678687
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0010150",
+     "disease_name": "head and neck squamous cell carcinoma",
+     "overall_association_score": 0.10924332729945592
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0018908",
+     "disease_name": "non-Hodgkin lymphoma",
+     "overall_association_score": 0.10847168734995996
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0019087",
+     "disease_name": "cholangiocarcinoma",
+     "overall_association_score": 0.10818423635187187
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0004989",
+     "disease_name": "breast carcinoma",
+     "overall_association_score": 0.10528502235372147
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0021042",
+     "disease_name": "glioma",
+     "overall_association_score": 0.10280479624479452
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005036",
+     "disease_name": "gastric adenocarcinoma",
+     "overall_association_score": 0.10086450200769986
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0009693",
+     "disease_name": "plasma cell myeloma",
+     "overall_association_score": 0.10086450200769986
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0040679",
+     "disease_name": "urothelial carcinoma",
+     "overall_association_score": 0.10086450200769986
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005086",
+     "disease_name": "renal cell carcinoma",
+     "overall_association_score": 0.10060784933083547
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0100342",
+     "disease_name": "malignant glioma",
+     "overall_association_score": 0.09855462791592048
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0019496",
+     "disease_name": "neuroendocrine neoplasm",
+     "overall_association_score": 0.09419153240922606
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0008903",
+     "disease_name": "lung cancer",
+     "overall_association_score": 0.0930231467630687
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005089",
+     "disease_name": "sarcoma",
+     "overall_association_score": 0.09278507574000931
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0000448",
+     "disease_name": "paraganglioma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0002447",
+     "disease_name": "endometrial carcinoma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0002928",
+     "disease_name": "carcinosarcoma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005040",
+     "disease_name": "germ cell tumor",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005611",
+     "disease_name": "bladder transitional cell carcinoma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0006292",
+     "disease_name": "malignant mesothelioma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0015075",
+     "disease_name": "thyroid gland carcinoma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0002715",
+     "disease_name": "uterine cancer",
+     "overall_association_score": 0.0918816583174467
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0012817",
+     "disease_name": "Ewing sarcoma",
+     "overall_association_score": 0.08763148998857262
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0018881",
+     "disease_name": "myelodysplastic syndrome",
+     "overall_association_score": 0.08394493093809273
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0009807",
+     "disease_name": "osteosarcoma",
+     "overall_association_score": 0.08352504715874261
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "EFO_0004251",
+     "disease_name": "myeloproliferative disorder",
+     "overall_association_score": 0.0831554673040579
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005131",
+     "disease_name": "cervical carcinoma",
+     "overall_association_score": 0.0831554673040579
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0006519",
+     "disease_name": "rectal cancer",
+     "overall_association_score": 0.0831554673040579
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005062",
+     "disease_name": "lymphoma",
+     "overall_association_score": 0.07940481579479326
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0004948",
+     "disease_name": "B-cell chronic lymphocytic leukemia",
+     "overall_association_score": 0.07783762383942802
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0019781",
+     "disease_name": "astrocytoma (excluding glioblastoma)",
+     "overall_association_score": 0.07483992057365212
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0004986",
+     "disease_name": "urinary bladder carcinoma",
+     "overall_association_score": 0.07447034071896741
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005059",
+     "disease_name": "leukemia",
+     "overall_association_score": 0.07447034071896741
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0000430",
+     "disease_name": "mature T-cell and NK-cell non-Hodgkin lymphoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0001416",
+     "disease_name": "female reproductive organ cancer",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0002142",
+     "disease_name": "undifferentiated pleomorphic sarcoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0002229",
+     "disease_name": "ovarian epithelial tumor",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0003219",
+     "disease_name": "gastroesophageal junction adenocarcinoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0004643",
+     "disease_name": "myeloid leukemia",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005065",
+     "disease_name": "mesothelioma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005082",
+     "disease_name": "prostate adenocarcinoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005211",
+     "disease_name": "ovarian serous adenocarcinoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0006485",
+     "disease_name": "uterine carcinosarcoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0006486",
+     "disease_name": "uveal melanoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0006804",
+     "disease_name": "inflammatory breast carcinoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0008233",
+     "disease_name": "pheochromocytoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0010108",
+     "disease_name": "testicular germ cell tumor",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0015459",
+     "disease_name": "nasopharyngeal carcinoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0016259",
+     "disease_name": "carcinosarcoma of the corpus uteri",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0016695",
+     "disease_name": "oligodendroglioma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0020563",
+     "disease_name": "dedifferentiated liposarcoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0021092",
+     "disease_name": "fallopian tube neoplasm",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0000402",
+     "disease_name": "small cell carcinoma",
+     "overall_association_score": 0.05543697820270527
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0003869",
+     "disease_name": "childhood brain stem glioma",
+     "overall_association_score": 0.05543697820270527
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005028",
+     "disease_name": "esophageal adenocarcinoma",
+     "overall_association_score": 0.05543697820270527
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005627",
+     "disease_name": "head and neck cancer",
+     "overall_association_score": 0.05543697820270527
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0018876",
+     "disease_name": "mantle cell lymphoma",
+     "overall_association_score": 0.05543697820270527
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0007256",
+     "disease_name": "hepatocellular carcinoma",
+     "overall_association_score": 0.04739846439233514
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0002714",
+     "disease_name": "central nervous system cancer",
+     "overall_association_score": 0.0466594566539436
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005212",
+     "disease_name": "rhabdomyosarcoma",
+     "overall_association_score": 0.04619748183558772
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0006130",
+     "disease_name": "central nervous system neoplasm",
+     "overall_association_score": 0.04619748183558772
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0010643",
+     "disease_name": "acute leukemia",
+     "overall_association_score": 0.04619748183558772
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0044881",
+     "disease_name": "hematopoietic and lymphoid cell neoplasm",
+     "overall_association_score": 0.043887607743808336
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0005072",
+     "disease_name": "neuroblastoma",
+     "overall_association_score": 0.039036872151071635
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "disease_id": "MONDO_0001187",
+     "disease_name": "urinary bladder cancer",
+     "overall_association_score": 0.03751235525049724
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0008170",
+     "disease_name": "ovarian cancer",
+     "overall_association_score": 0.5972395690175182
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0007254",
+     "disease_name": "breast cancer",
+     "overall_association_score": 0.5566117283590115
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0002158",
+     "disease_name": "fallopian tube cancer",
+     "overall_association_score": 0.553761441127597
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005140",
+     "disease_name": "ovarian carcinoma",
+     "overall_association_score": 0.5468358974614448
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0015686",
+     "disease_name": "primary peritoneal carcinoma",
+     "overall_association_score": 0.5242790025434608
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0008315",
+     "disease_name": "prostate cancer",
+     "overall_association_score": 0.5233793010598806
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0021100",
+     "disease_name": "breast neoplasm",
+     "overall_association_score": 0.5075069537919618
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0021068",
+     "disease_name": "ovarian neoplasm",
+     "overall_association_score": 0.503870801327218
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0002087",
+     "disease_name": "peritoneum cancer",
+     "overall_association_score": 0.49813130521218785
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0006206",
+     "disease_name": "fallopian tube carcinoma",
+     "overall_association_score": 0.4863455148087606
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0006901",
+     "disease_name": "peritoneal neoplasm",
+     "overall_association_score": 0.4619748183558772
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005233",
+     "disease_name": "non-small cell lung carcinoma",
+     "overall_association_score": 0.39919944914365796
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0021092",
+     "disease_name": "fallopian tube neoplasm",
+     "overall_association_score": 0.38805884741893687
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0011962",
+     "disease_name": "endometrial cancer",
+     "overall_association_score": 0.38632960689039114
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0004989",
+     "disease_name": "breast carcinoma",
+     "overall_association_score": 0.3857562621147842
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005494",
+     "disease_name": "triple-negative breast carcinoma",
+     "overall_association_score": 0.3817818976767568
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0018364",
+     "disease_name": "malignant epithelial tumor of ovary",
+     "overall_association_score": 0.35511406871068835
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0008433",
+     "disease_name": "small cell lung carcinoma",
+     "overall_association_score": 0.3507658094804199
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0018177",
+     "disease_name": "glioblastoma",
+     "overall_association_score": 0.32865437094297617
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0001056",
+     "disease_name": "gastric cancer",
+     "overall_association_score": 0.3193153535483135
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005105",
+     "disease_name": "melanoma",
+     "overall_association_score": 0.3059852379356925
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005575",
+     "disease_name": "colorectal cancer",
+     "overall_association_score": 0.30263421974348664
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0018078",
+     "disease_name": "soft tissue sarcoma",
+     "overall_association_score": 0.29252245498294144
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0006335",
+     "disease_name": "ovarian endometrioid adenocarcinoma",
+     "overall_association_score": 0.29075668456611453
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0056806",
+     "disease_name": "non-small cell squamous lung carcinoma",
+     "overall_association_score": 0.27718489101352634
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005058",
+     "disease_name": "leiomyosarcoma",
+     "overall_association_score": 0.22111141417219743
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0002928",
+     "disease_name": "carcinosarcoma",
+     "overall_association_score": 0.21905819275728242
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0016262",
+     "disease_name": "leiomyosarcoma of the corpus uteri",
+     "overall_association_score": 0.21148180573624606
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0010150",
+     "disease_name": "head and neck squamous cell carcinoma",
+     "overall_association_score": 0.11831859782247878
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0018874",
+     "disease_name": "acute myeloid leukemia",
+     "overall_association_score": 0.11725468393816162
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0002974",
+     "disease_name": "cervical cancer",
+     "overall_association_score": 0.11523280125351643
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0003060",
+     "disease_name": "biliary tract cancer",
+     "overall_association_score": 0.11232341549252643
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0018908",
+     "disease_name": "non-Hodgkin lymphoma",
+     "overall_association_score": 0.11194629319182774
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0019087",
+     "disease_name": "cholangiocarcinoma",
+     "overall_association_score": 0.11156917089112908
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0021042",
+     "disease_name": "glioma",
+     "overall_association_score": 0.1115025381528223
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005086",
+     "disease_name": "renal cell carcinoma",
+     "overall_association_score": 0.10972415241305812
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0040679",
+     "disease_name": "urothelial carcinoma",
+     "overall_association_score": 0.1085843002591964
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0009693",
+     "disease_name": "plasma cell myeloma",
+     "overall_association_score": 0.10847168734995996
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0002447",
+     "disease_name": "endometrial carcinoma",
+     "overall_association_score": 0.10542265354881117
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005065",
+     "disease_name": "mesothelioma",
+     "overall_association_score": 0.10522759751439426
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0015075",
+     "disease_name": "thyroid gland carcinoma",
+     "overall_association_score": 0.10522759751439426
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0100342",
+     "disease_name": "malignant glioma",
+     "overall_association_score": 0.10407266046850457
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0000548",
+     "disease_name": "ovarian clear cell cancer",
+     "overall_association_score": 0.10291772342261485
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005036",
+     "disease_name": "gastric adenocarcinoma",
+     "overall_association_score": 0.10234282142643865
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005131",
+     "disease_name": "cervical carcinoma",
+     "overall_association_score": 0.10194259156644508
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0012817",
+     "disease_name": "Ewing sarcoma",
+     "overall_association_score": 0.10183119799161273
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0008903",
+     "disease_name": "lung cancer",
+     "overall_association_score": 0.09969159927442967
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0007256",
+     "disease_name": "hepatocellular carcinoma",
+     "overall_association_score": 0.09721589996851897
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005040",
+     "disease_name": "germ cell tumor",
+     "overall_association_score": 0.09650140650100547
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0019496",
+     "disease_name": "neuroendocrine neoplasm",
+     "overall_association_score": 0.09566985182796488
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0000448",
+     "disease_name": "paraganglioma",
+     "overall_association_score": 0.09444818508609046
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0015459",
+     "disease_name": "nasopharyngeal carcinoma",
+     "overall_association_score": 0.09433525790827012
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005611",
+     "disease_name": "bladder transitional cell carcinoma",
+     "overall_association_score": 0.0933189133078872
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005112",
+     "disease_name": "malignant pleural mesothelioma",
+     "overall_association_score": 0.0929493334532025
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0004986",
+     "disease_name": "urinary bladder carcinoma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005211",
+     "disease_name": "ovarian serous adenocarcinoma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0006196",
+     "disease_name": "endometrial serous adenocarcinoma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0006292",
+     "disease_name": "malignant mesothelioma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0006486",
+     "disease_name": "uveal melanoma",
+     "overall_association_score": 0.09239496367117545
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0002715",
+     "disease_name": "uterine cancer",
+     "overall_association_score": 0.0918816583174467
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0018876",
+     "disease_name": "mantle cell lymphoma",
+     "overall_association_score": 0.0918816583174467
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005089",
+     "disease_name": "sarcoma",
+     "overall_association_score": 0.09098337394842138
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0018881",
+     "disease_name": "myelodysplastic syndrome",
+     "overall_association_score": 0.09000107569327483
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005627",
+     "disease_name": "head and neck cancer",
+     "overall_association_score": 0.0888377575698352
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "EFO_0004251",
+     "disease_name": "myeloproliferative disorder",
+     "overall_association_score": 0.08726191013388793
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0009807",
+     "disease_name": "osteosarcoma",
+     "overall_association_score": 0.0856815969413632
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0006519",
+     "disease_name": "rectal cancer",
+     "overall_association_score": 0.08520868871897291
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0024331",
+     "disease_name": "colorectal carcinoma",
+     "overall_association_score": 0.08490091082887716
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005062",
+     "disease_name": "lymphoma",
+     "overall_association_score": 0.0815940631284464
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005059",
+     "disease_name": "leukemia",
+     "overall_association_score": 0.07647479812527819
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005097",
+     "disease_name": "squamous cell lung carcinoma",
+     "overall_association_score": 0.07483992057365212
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0021085",
+     "disease_name": "gastric neoplasm",
+     "overall_association_score": 0.07447034071896741
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0000430",
+     "disease_name": "mature T-cell and NK-cell non-Hodgkin lymphoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0001416",
+     "disease_name": "female reproductive organ cancer",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0002229",
+     "disease_name": "ovarian epithelial tumor",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0003219",
+     "disease_name": "gastroesophageal junction adenocarcinoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0004643",
+     "disease_name": "myeloid leukemia",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0004956",
+     "disease_name": "metastatic prostate carcinoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005082",
+     "disease_name": "prostate adenocarcinoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0005512",
+     "disease_name": "malignant peritoneal mesothelioma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0006485",
+     "disease_name": "uterine carcinosarcoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0006804",
+     "disease_name": "inflammatory breast carcinoma",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0007888",
+     "disease_name": "hereditary leiomyomatosis and renal cell cancer",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0010108",
+     "disease_name": "testicular germ cell tumor",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0016259",
+     "disease_name": "carcinosarcoma of the corpus uteri",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0018352",
+     "disease_name": "squamous cell carcinoma of penis",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0019781",
+     "disease_name": "astrocytoma (excluding glioblastoma)",
+     "overall_association_score": 0.07391597093694036
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "disease_id": "MONDO_0020563",
+     "disease_name": "dedifferentiated liposarcoma",
+     "overall_association_score": 0.07391597093694036
+    }
+   ],
+   "groups": [
+    {
+     "drug_id": "CHEMBL553",
+     "drug_name": "ERLOTINIB",
+     "target_id": "ENSG00000146648",
+     "target_symbol": "EGFR",
+     "other_disease_count": 81
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000143799",
+     "target_symbol": "PARP1",
+     "other_disease_count": 74
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000041880",
+     "target_symbol": "PARP3",
+     "other_disease_count": 91
+    },
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "target_id": "ENSG00000129484",
+     "target_symbol": "PARP2",
+     "other_disease_count": 88
+    }
+   ],
+   "incomplete": {},
+   "limitations": [
+    "A path shows that a drug's target is associated with another disease; it is not a treatment indication and not evidence that the drug works or is approved there.",
+    "Paths are grouped by drug and target; the same disease reached through different targets or drugs appears once per path.",
+    "Stages in index_disease_records are Open Targets records, not approval conclusions; approval needs an explicit source.",
+    "Each target's disease list is truncated to its top associations."
+   ]
+  },
+  "provides": [
+   "cross_indication_paths"
+  ],
+  "total_count": 334,
+  "fetched_count": 334,
+  "truncated": true,
+  "error": null,
+  "elapsed_seconds": 0.00015183445066213608
+ }
+]

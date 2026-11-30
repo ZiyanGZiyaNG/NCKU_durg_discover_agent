@@ -12,12 +12,24 @@ import re
 import time
 from typing import Any
 
-from execution.analysis import rank_rows, filter_rows
+from concurrent.futures import ThreadPoolExecutor
+
+from execution.analysis import (
+    APPROVAL_SCOPES,
+    APPROVED_STATES,
+    approval_state,
+    classify_indication,
+    direction_of_effect,
+    filter_rows,
+    rank_rows,
+)
+from execution.reviewed_labels import labels_for_disease
 from execution.common import (
     _collect_per_target,
     _resolved_for_step,
     _targets_for_step,
     association_rows,
+    association_scope,
     error_result,
 )
 from execution.contracts import StepContext, StepResult
@@ -32,6 +44,13 @@ from query_opentargets import (
     get_disease_targets_datatype_scores,
     get_association_datasource_types,
     get_disease_drug_records,
+    get_drug_indications_by_id,
+    get_evidence_directions,
+    GERMLINE_DATASOURCES,
+    SCOPE_NOTES,
+    datasource_weight,
+    harmonic_contributions,
+    SOMATIC_DATASOURCES,
     get_disease_lineage,
     get_target_classes,
     get_target_safety_liabilities,
@@ -106,12 +125,17 @@ class DiscoverTargetsPerDiseaseAdapter:
                 ctx, self.source, start, "discover_targets_per_disease needs at least one resolved disease"
             )
         top_n = ctx.filters.get("top_n", 10)
+        try:
+            indirect = association_scope(ctx, "indirect") == "indirect"
+        except ValueError as exc:
+            return error_result(ctx, self.source, start, str(exc))
         by_disease: dict[str, dict] = {}
         failed: dict[str, str] = {}
         for disease in diseases:
             try:
                 by_disease[disease["id"]] = discover_disease_targets(
-                    disease.get("name", ""), top_n=top_n, disease_id=disease["id"]
+                    disease.get("name", ""), top_n=top_n, disease_id=disease["id"],
+                    indirect=indirect,
                 )
             except (OpenTargetsError, ValueError) as exc:
                 failed[disease["id"]] = str(exc)
@@ -139,7 +163,9 @@ class DiscoverTargetsPerDiseaseAdapter:
                     entry["disease_ids"].append(disease_id)
             payload = {
                 "targets": list(union.values()),
+                "association_scope": "indirect" if indirect else "direct",
                 "limitations": [
+                    SCOPE_NOTES["indirect" if indirect else "direct"],
                     "Each disease keeps its own scores under by_disease; the merged "
                     "target list has IDs only, because a score belongs to one disease.",
                     f"Only the top {top_n} targets of each disease were fetched.",
@@ -251,6 +277,11 @@ class RetrieveDatasourceScoresAdapter:
                 "target_symbol": pair.get("target_symbol"),
                 "datasource_id": item["datasource_id"],
                 "score": item.get("score"),
+                "weight": datasource_weight(item["datasource_id"]),
+                "weighted_contribution": (
+                    None if item.get("score") is None
+                    else item["score"] * datasource_weight(item["datasource_id"])
+                ),
             }
             for pair in pair_rows
             for item in pair.get("datasource_scores") or []
@@ -268,6 +299,8 @@ class RetrieveDatasourceScoresAdapter:
                     "not record counts, probabilities or clinical confidence.",
                     "A pair with no datasource listed has no score there; that is "
                     "missing evidence, not a score of zero.",
+                    "weight is the Open Targets 26.09 default weight of the datasource "
+                    "in the association score; weighted_contribution = weight x score.",
                 ],
             },
             provides=["datasource_scores"],
@@ -278,9 +311,18 @@ class RetrieveDatasourceScoresAdapter:
 
 
 class RankDatasourceContributionsAdapter:
-    """Order the datasources of each pair by their own score."""
+    """Order the datasources of each pair by their contribution to its score.
+
+    The contribution of a datasource is weight x datasource score, the term
+    it adds to the harmonic sum (question set v1.6, contribution_rule). The
+    plan's metric names (datasource_score, datasource_contribution) both mean
+    this ranking. Raw score and weight stay on every row. Before 2026-11-25
+    this step asked the rows for a datasource_score field they do not carry
+    and failed at execution.
+    """
 
     source = "local_analysis"
+    _CONTRIBUTION_METRICS = {"datasource_score", "datasource_contribution", "score"}
 
     def run(self, ctx: StepContext) -> StepResult:
         start = time.monotonic()
@@ -289,18 +331,24 @@ class RankDatasourceContributionsAdapter:
             return error_result(
                 ctx, self.source, start, "rank_datasource_contributions needs datasource_scores"
             )
-        spec = ctx.ranking or {"primary_metric": "score", "direction": "descending"}
+        spec = ctx.ranking or {"primary_metric": "datasource_contribution", "direction": "descending"}
+        if spec["primary_metric"] not in self._CONTRIBUTION_METRICS:
+            return error_result(
+                ctx, self.source, start,
+                f"rank_datasource_contributions ranks by contribution, not {spec['primary_metric']!r}",
+            )
         grouped: dict[str, list[dict]] = {}
         for row in scores["rows"]:
-            grouped.setdefault(_pair_key(row.get("disease_id"), row["target_id"]), []).append(row)
+            weight = row.get("weight", datasource_weight(row["datasource_id"]))
+            score = row.get("score")
+            grouped.setdefault(_pair_key(row.get("disease_id"), row["target_id"]), []).append({
+                **row,
+                "weight": weight,
+                "weighted_contribution": None if score is None else score * weight,
+            })
         try:
             by_pair = {
-                key: rank_rows(
-                    rows,
-                    spec["primary_metric"],
-                    spec["direction"],
-                    spec.get("secondary_metrics"),
-                )
+                key: rank_rows(rows, "weighted_contribution", spec["direction"], ["score"])
                 for key, rows in grouped.items()
             }
         except ValueError as exc:
@@ -310,7 +358,15 @@ class RankDatasourceContributionsAdapter:
             operation=ctx.operation,
             status="success",
             source=self.source,
-            payload={"by_pair": by_pair, "ranking_spec": spec},
+            payload={
+                "by_pair": by_pair,
+                "ranking_spec": {**spec, "ranked_by": "weighted_contribution"},
+                "limitations": [
+                    "Ranked by weight x datasource score (Open Targets 26.09 default "
+                    "weights: europepmc, expression_atlas, impc 0.2; cancer_biomarkers "
+                    "0.5; others 1). The raw score and weight are on every row.",
+                ],
+            },
             elapsed_seconds=time.monotonic() - start,
         )
 
@@ -697,6 +753,7 @@ class RetrieveClinicalStageAdapter:
                     "drug_id": drug["drug_id"],
                     "drug_name": drug.get("drug_name"),
                     "max_clinical_stage": drug.get("max_clinical_stage"),
+                    "drug_max_clinical_stage": drug.get("drug_max_clinical_stage"),
                 }
                 for drug in record.get("drugs") or []
             ]
@@ -755,9 +812,15 @@ class RetrieveAssociatedDiseasesAdapter:
             return error_result(
                 ctx, self.source, start, "top_n must be an integer between 1 and 100"
             )
+        try:
+            indirect = association_scope(ctx, "direct") == "indirect"
+        except ValueError as exc:
+            return error_result(ctx, self.source, start, str(exc))
         by_target, failed = _collect_per_target(
             targets,
-            lambda target: get_target_associated_diseases(target["id"], top_n=top_n),
+            lambda target: get_target_associated_diseases(
+                target["id"], top_n=top_n, indirect=indirect
+            ),
         )
         errors = "; ".join(f"{tid}: {msg}" for tid, msg in failed.items())
         if not by_target:
@@ -780,7 +843,9 @@ class RetrieveAssociatedDiseasesAdapter:
                     for tid, found in by_target.items()
                 },
                 "failed_targets": failed,
+                "association_scope": "indirect" if indirect else "direct",
                 "limitations": [
+                    SCOPE_NOTES["indirect" if indirect else "direct"],
                     f"Only the top {top_n} diseases of each target were fetched.",
                     "An association score is not a probability and does not imply efficacy.",
                 ],
@@ -854,6 +919,8 @@ class _DatatypeEvidenceAdapter:
     capability = ""
     fields: dict[str, str] = {}  # output field -> Open Targets datatype id
 
+    with_direction = False  # also read direction of effect from evidence rows
+
     def extra_payload(self) -> dict[str, Any]:
         return {}
 
@@ -882,6 +949,15 @@ class _DatatypeEvidenceAdapter:
             )
         except OpenTargetsError as exc:
             return error_result(ctx, self.source, start, str(exc))
+        directions: dict[str, Any] = {}
+        direction_error = None
+        if self.with_direction:
+            try:
+                directions = get_evidence_directions(
+                    found["disease_id"], [target["id"] for target in targets]
+                )
+            except OpenTargetsError as exc:
+                direction_error = str(exc)
         rows = []
         for target in targets:
             record = found["by_target"].get(target["id"]) or {}
@@ -897,6 +973,14 @@ class _DatatypeEvidenceAdapter:
                     **{field: scores.get(datatype) for field, datatype in self.fields.items()},
                 }
             )
+            if self.with_direction:
+                counts = (directions.get("by_target") or {}).get(target["id"]) or {
+                    "germline": {}, "somatic": {}
+                }
+                rows[-1]["direction_counts"] = counts
+                rows[-1]["direction_of_effect"] = (
+                    "unknown" if direction_error else direction_of_effect(counts)
+                )
         with_score = sum(
             any(row[field] is not None for field in self.fields) for row in rows
         )
@@ -908,8 +992,20 @@ class _DatatypeEvidenceAdapter:
             payload={
                 "disease_id": found["disease_id"],
                 **self.extra_payload(),
+                **(
+                    {
+                        "germline_datasources": list(GERMLINE_DATASOURCES),
+                        "somatic_datasources": list(SOMATIC_DATASOURCES),
+                        "direction_rows_fetched": directions.get("fetched_rows"),
+                        "direction_rows_total": directions.get("total_rows"),
+                        "direction_error": direction_error,
+                    }
+                    if self.with_direction
+                    else {}
+                ),
                 "targets": rows,
                 "limitations": [
+                    *(DIRECTION_NOTES if self.with_direction else []),
                     "Scores are Open Targets datatype association scores for this "
                     f"disease ({', '.join(self.fields.values())}); they are not "
                     "probabilities or evidence of efficacy.",
@@ -925,9 +1021,21 @@ class _DatatypeEvidenceAdapter:
         )
 
 
+DIRECTION_NOTES = [
+    "Genetic means germline: the genetic_association datatype (GWAS credible sets, gene "
+    "burden, ClinVar germline, Genomics England, Gene2Phenotype, UniProt, Orphanet, "
+    "ClinGen). Somatic evidence (somatic_mutation) is counted separately.",
+    "direction_of_effect summarises Open Targets' directionOnTarget (LoF/GoF) and "
+    "directionOnTrait (risk/protect) on germline and somatic evidence rows: "
+    "inhibition_consistent (GoF raises risk, or LoF protects), inhibition_inconsistent "
+    "(LoF raises risk: tumour-suppressor-like), mixed, or unknown (no direction recorded).",
+]
+
+
 class RetrieveGeneticEvidenceAdapter(_DatatypeEvidenceAdapter):
     capability = "genetic_evidence"
     fields = {"genetic_evidence_score": GENETIC_DATATYPE}
+    with_direction = True
 
     def extra_payload(self) -> dict[str, Any]:
         return {"datatype_id": GENETIC_DATATYPE}
@@ -935,6 +1043,7 @@ class RetrieveGeneticEvidenceAdapter(_DatatypeEvidenceAdapter):
 
 class RetrieveGeneticAndSomaticEvidenceAdapter(_DatatypeEvidenceAdapter):
     capability = "genetic_somatic_evidence"
+    with_direction = True
     fields = {
         "genetic_evidence_score": GENETIC_DATATYPE,
         "somatic_evidence_score": SOMATIC_DATATYPE,
@@ -1017,6 +1126,9 @@ class FilterSupportedWithoutClinicalDrugAdapter:
                     "A target whose drug retrieval failed is unevaluable, not 'no drug'.",
                     "Genetic evidence is an Open Targets association score, not a "
                     "probability or evidence of efficacy.",
+                    "Genetic means germline (genetic_association); each row keeps its "
+                    "direction_of_effect, and a tumour-suppressor-like target "
+                    "(inhibition_inconsistent) is not a target for an inhibitor.",
                 ],
             },
             provides=["supported_without_clinical_drug"],
@@ -1058,6 +1170,7 @@ class FilterFirstInClassCandidatesAdapter:
         candidates: list[dict] = []
         rejected: list[str] = []
         unevaluable: list[str] = []
+        not_inhibition: list[str] = []
         for row in evidence["targets"]:
             scores = [
                 row[field]
@@ -1073,6 +1186,9 @@ class FilterFirstInClassCandidatesAdapter:
                 continue
             if record["total_drug_count"] > 0:
                 rejected.append(row["target_id"])
+                continue
+            if row.get("direction_of_effect") == "inhibition_inconsistent":
+                not_inhibition.append(row["target_id"])
                 continue
             candidates.append(
                 {
@@ -1103,10 +1219,16 @@ class FilterFirstInClassCandidatesAdapter:
             payload={
                 "targets": kept_rows,
                 "excluded_target_ids": rejected,
+                "not_an_inhibition_opportunity_ids": not_inhibition,
                 "unevaluable_target_ids": unevaluable,
                 "filter_spec": ctx.filters,
                 "evaluated_on": datetime.now(timezone.utc).date().isoformat(),
                 "limitations": [
+                    "A target whose recorded direction of effect is a loss of function "
+                    "raising risk (tumour-suppressor-like) is not an inhibitor opportunity "
+                    "even without a drug; it is listed in "
+                    "not_an_inhibition_opportunity_ids. A target with no recorded direction "
+                    "is kept, with direction_of_effect 'unknown'.",
                     "No known drug means no drug record was found for the target in "
                     "the Open Targets known-drug data on the evaluated_on date; it "
                     "does not prove that no drug exists.",
@@ -1287,6 +1409,13 @@ class _PairEvidenceByTypeAdapter:
                     {"datasource_id": item["datasource_id"], "score": item.get("score")}
                 )
             names = sorted(wanted) if wanted else sorted(set(scores) | set(grouped))
+            # Terms over every datasource of the pair, so a filtered view
+            # still reports each type's share of the full score.
+            terms = harmonic_contributions(row.get("datasource_scores") or [])
+            for members in grouped.values():
+                for member in members:
+                    member["weight"] = datasource_weight(member["datasource_id"])
+                    member["contribution"] = terms.get(member["datasource_id"])
             pairs.append(
                 {
                     "disease_id": row["disease_id"],
@@ -1298,6 +1427,10 @@ class _PairEvidenceByTypeAdapter:
                         {
                             "datatype_id": name,
                             "datatype_score": scores.get(name),
+                            "weighted_contribution": (
+                                sum(m["contribution"] or 0.0 for m in grouped[name])
+                                if grouped.get(name) else None
+                            ),
                             "datasources": grouped.get(name, []),
                         }
                         for name in names
@@ -1348,12 +1481,35 @@ class RetrieveEvidenceByTypeAdapter(_PairEvidenceByTypeAdapter):
 
 
 def _typed_evidence(ctx: StepContext) -> dict[str, Any] | None:
-    data = ctx.board.get("evidence_by_type") or ctx.board.get("datasource_evidence")
-    return data if data and data.get("pairs") else None
+    """The typed evidence to compare: the narrowest evidence_type filter wins.
+
+    retrieve_evidence_by_type carries a fixed filter of every type; a
+    retrieve_datasource_evidence step filtered to the types a question names
+    (CLDN18.2: three types) must not be overridden by it.
+    """
+    found = [
+        data
+        for data in (ctx.board.get("evidence_by_type"), ctx.board.get("datasource_evidence"))
+        if data and data.get("pairs")
+    ]
+    if not found:
+        return None
+    filtered = [data for data in found if data.get("evidence_type_filter")]
+    if filtered:
+        return min(filtered, key=lambda data: len(data["evidence_type_filter"]))
+    return found[0]
 
 
 class CompareEvidenceTypesAdapter:
-    """Rank the evidence types of each pair by their own datatype score."""
+    """Rank the evidence types of each pair by their share of its score.
+
+    「主要來自哪類證據」 is decided by weighted contribution (question set v1.6,
+    main_evidence_rule): the sum of the type's terms in the association
+    score's harmonic sum. That is the default and the datasource_contribution
+    metric; datatype_score (or score) asks for Open Targets' own per-type
+    score instead. Before 2026-11-25 every metric ranked datatype_score, which
+    puts literature first for KRAS-PDAC (europepmc weighs 0.2).
+    """
 
     source = "local_analysis"
     _METRICS = {"datatype_score", "datasource_contribution", "score"}
@@ -1369,37 +1525,49 @@ class CompareEvidenceTypesAdapter:
                 "compare_evidence_types needs datasource_evidence or evidence_by_type",
             )
         direction = "descending"
+        metric = "weighted_contribution"
         if ctx.ranking is not None:
             if ctx.ranking["primary_metric"] not in self._METRICS:
                 return error_result(
                     ctx,
                     self.source,
                     start,
-                    "compare_evidence_types ranks by datatype_score only, "
-                    f"not {ctx.ranking['primary_metric']!r}",
+                    "compare_evidence_types ranks by datasource_contribution or "
+                    f"datatype_score, not {ctx.ranking['primary_metric']!r}",
                 )
             direction = ctx.ranking["direction"]
+            if ctx.ranking["primary_metric"] in {"datatype_score", "score"}:
+                metric = "datatype_score"
         results = []
         for pair in data["pairs"]:
             rows = [
                 {
                     "datatype_id": entry["datatype_id"],
                     "datatype_score": entry["datatype_score"],
+                    "weighted_contribution": entry.get("weighted_contribution"),
                     "datasource_count": len(entry["datasources"]),
                 }
                 for entry in pair["datatypes"]
             ]
-            ranked = rank_rows(rows, "datatype_score", direction) if rows else []
-            scored = [row for row in ranked if row["datatype_score"] is not None]
+            # A pair with no datasource scores has no shares; it falls back to
+            # Open Targets' datatype score and says so in ranked_by.
+            pair_metric = metric
+            if pair_metric == "weighted_contribution" and not any(
+                row["weighted_contribution"] is not None for row in rows
+            ):
+                pair_metric = "datatype_score"
+            ranked = rank_rows(rows, pair_metric, direction) if rows else []
+            scored = [row for row in ranked if row[pair_metric] is not None]
             results.append(
                 {
                     "disease_id": pair["disease_id"],
                     "target_id": pair["target_id"],
                     "target_symbol": pair.get("target_symbol"),
                     "evidence_types": ranked,
+                    "ranked_by": pair_metric,
                     "top_evidence_type": scored[0]["datatype_id"] if scored else None,
                     "top_is_tied": len(scored) > 1
-                    and scored[0]["datatype_score"] == scored[1]["datatype_score"],
+                    and scored[0][pair_metric] == scored[1][pair_metric],
                 }
             )
         return StepResult(
@@ -1411,8 +1579,10 @@ class CompareEvidenceTypesAdapter:
                 "pairs": results,
                 "ranking_spec": ctx.ranking,
                 "limitations": [
-                    "Datatype scores are not shares that add up to a whole; the top "
-                    "type has the strongest score, not a percentage of the evidence.",
+                    "weighted_contribution is the type's share of the association "
+                    "score: the sum of its datasources' weight x score / rank^2 "
+                    "terms (Open Targets 26.09 weights). The shares add up to the "
+                    "score; Open Targets' own datatype_score does not.",
                     "An evidence type with no score is missing, not zero.",
                 ],
             },
@@ -1576,6 +1746,75 @@ def _flag(filters: dict[str, Any], name: str, default: bool) -> bool:
     return value
 
 
+APPROVAL_FILTER = "approved_for_index_disease"
+
+
+def _approval_filter(drugs: list[dict], disease_id: str, add_label_only: bool) -> tuple[list[dict], dict]:
+    """Keep the drugs whose four-state answer for the disease is an approval.
+
+    Each drug's indications are read across the disease's ontology with its
+    reviewed approval scope, then a reviewed label row (product level) decides
+    when there is one. unknown drugs are listed for confirmation, not kept.
+    Raises OpenTargetsError when the lineage is unavailable.
+    """
+    lineage = get_disease_lineage(disease_id)
+    scope = APPROVAL_SCOPES.get(disease_id)
+
+    def judge(drug: dict) -> dict:
+        info = get_drug_indications_by_id(drug["drug_id"])
+        verdict = classify_indication(
+            info["indications"], disease_id, lineage["ancestor_ids"],
+            lineage["descendant_ids"], scope,
+        )
+        state = approval_state(drug["drug_id"], drug.get("drug_name"), disease_id, verdict)
+        return {
+            **drug,
+            "database_status": verdict["status"],
+            "approval_state": state["approval_state"],
+            "state_source": state["state_source"],
+            "conditions": state["conditions"],
+            "database_agrees": state["database_agrees"],
+        }
+
+    judged: list[dict] = []
+    failed: dict[str, str] = {}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [(drug, pool.submit(judge, drug)) for drug in drugs]
+        for drug, future in futures:
+            try:
+                judged.append(future.result())
+            except OpenTargetsError as exc:
+                failed[drug["drug_id"]] = str(exc)
+    kept = [d for d in judged if d["approval_state"] in APPROVED_STATES]
+    listed = {d["drug_id"] for d in drugs}
+    label_only = [
+        {
+            "drug_id": row.drug_id,
+            "drug_name": row.drug_name,
+            "approval_state": row.state,
+            "products": list(row.products),
+            "note": row.note,
+        }
+        for row in labels_for_disease(disease_id)
+        if add_label_only and row.state in APPROVED_STATES and row.drug_id not in listed
+    ]
+    report = {
+        "checked": len(judged),
+        "kept": len(kept),
+        "unknown": [
+            {"drug_id": d["drug_id"], "drug_name": d.get("drug_name"), "database_status": d["database_status"]}
+            for d in judged if d["approval_state"] == "unknown"
+        ],
+        "not_approved": [
+            {"drug_id": d["drug_id"], "drug_name": d.get("drug_name"), "state_source": d["state_source"]}
+            for d in judged if d["approval_state"] == "not_approved"
+        ],
+        "label_only_approved": label_only,
+        "failed": failed,
+    }
+    return kept, report
+
+
 class RetrieveDiseaseDrugsAdapter:
     """Drug records Open Targets holds for the resolved disease(s)."""
 
@@ -1583,9 +1822,10 @@ class RetrieveDiseaseDrugsAdapter:
 
     def run(self, ctx: StepContext) -> StepResult:
         start = time.monotonic()
-        if ctx.filters:
+        unsupported = sorted(set(ctx.filters) - {APPROVAL_FILTER})
+        if unsupported:
             return error_result(
-                ctx, self.source, start, f"unsupported filter(s): {sorted(ctx.filters)}"
+                ctx, self.source, start, f"unsupported filter(s): {unsupported}"
             )
         diseases = _resolved_for_step(ctx, "disease", "resolved_disease")
         if not diseases:
@@ -1617,6 +1857,29 @@ class RetrieveDiseaseDrugsAdapter:
                 ]
             else:
                 found["named_drugs_not_found"] = []
+        approval_notes: list[str] = []
+        if ctx.filters.get(APPROVAL_FILTER):
+            for disease_id, found in by_disease.items():
+                try:
+                    found["drugs"], found["approval_filter"] = _approval_filter(
+                        found["drugs"], disease_id, add_label_only=not named
+                    )
+                except OpenTargetsError as exc:
+                    return error_result(ctx, self.source, start, f"{disease_id}: {exc}")
+                failed.update(found["approval_filter"]["failed"])
+            errors = "; ".join(f"{did}: {msg}" for did, msg in failed.items())
+            approval_notes = [
+                "approved_for_index_disease keeps a drug whose four-state answer is approved "
+                "or approved_with_conditions. A reviewed official label row (product level) "
+                "decides first; otherwise the database status read across the disease's "
+                "ontology and reviewed approval scope. Database approvals need official "
+                "confirmation and are per molecule, not per product.",
+                "approval_filter.unknown lists drugs the sources cannot settle (for example "
+                "an approval only on a term that also covers other diseases); they are not "
+                "kept, and not counted as unapproved.",
+                "approval_filter.label_only_approved lists label-approved drugs missing from "
+                "this database list (the database can lag an approval).",
+            ]
         kept_count = sum(len(found["drugs"]) for found in by_disease.values())
         truncated = fetched < total
         if failed:
@@ -1642,6 +1905,7 @@ class RetrieveDiseaseDrugsAdapter:
                     "is not evidence that it is unused or unapproved.",
                     "A stage is the Open Targets record for this drug and disease, not an "
                     "approval conclusion; approval needs an explicit source.",
+                    *approval_notes,
                 ],
             },
             provides=["disease_drug_evidence"],

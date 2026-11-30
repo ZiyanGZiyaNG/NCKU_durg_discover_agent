@@ -86,3 +86,44 @@ def get_structural_physicochemical_properties(drug_name: str) -> dict | None:
         "first_approval": molecule.get("first_approval"),
         "atc_classifications": molecule.get("atc_classifications"),
     }
+
+
+def get_mechanism_variants(chembl_ids: list[str]) -> dict[str, list[dict]]:
+    """ChEMBL mechanism rows per molecule, with the variant each one names.
+
+    Open Targets drops ChEMBL's variant_sequence, so a G12C-specific inhibitor
+    and a pan-RAS one look alike there. Each row keeps the mutation (or None),
+    the target's type and its UniProt accessions (a protein family lists all).
+    Raises requests.RequestException when ChEMBL cannot be reached.
+    """
+    ids = sorted(set(chembl_ids))
+    if not ids:
+        return {}
+    rows = _get(
+        "mechanism.json",
+        {"molecule_chembl_id__in": ",".join(ids), "limit": 1000},
+    ).get("mechanisms", [])
+    targets: dict[str, dict] = {}
+    for target_id in sorted({row["target_chembl_id"] for row in rows if row.get("target_chembl_id")}):
+        record = _get(f"target/{target_id}.json")
+        targets[target_id] = {
+            "target_type": record.get("target_type"),
+            "target_name": record.get("pref_name"),
+            "accessions": [
+                c["accession"] for c in record.get("target_components") or [] if c.get("accession")
+            ],
+        }
+    by_molecule: dict[str, list[dict]] = {chembl_id: [] for chembl_id in ids}
+    for row in rows:
+        target = targets.get(row.get("target_chembl_id") or "", {})
+        by_molecule.setdefault(row["molecule_chembl_id"], []).append(
+            {
+                "mechanism_of_action": row.get("mechanism_of_action"),
+                "mutation": (row.get("variant_sequence") or {}).get("mutation"),
+                "target_chembl_id": row.get("target_chembl_id"),
+                "target_type": target.get("target_type"),
+                "target_name": target.get("target_name"),
+                "accessions": target.get("accessions", []),
+            }
+        )
+    return by_molecule

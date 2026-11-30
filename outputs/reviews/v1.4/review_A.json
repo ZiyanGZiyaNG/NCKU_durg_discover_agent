@@ -1,0 +1,199 @@
+{
+ "reviewer": "A",
+ "cases": [
+  {
+   "case_id": "pdac_known_targets",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a",
+   "notes": "A single disease-to-target hop. The safeguards are exactly what discover_targets carries. No order, filter or aggregation is asked for."
+  },
+  {
+   "case_id": "kras_associated_diseases",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a (no change). Two items are flagged, not changed, because neither is a fact fix. First, the check on 胰臟癌 needs that disease resolved, yet resolve_disease and resolve_disease->compare_disease_rank are not required (the table-built plan has both). Second, missing_not_negative is not required, although compare_disease_rank says a disease outside the fetched window must read 'not in fetched list'.",
+   "notes": "The ranking (overall_association_score) and the disease_relative_rank check follow 「是不是關聯最強的」. Using direct scores is a planner rule, so it is correctly left off the sheet."
+  },
+  {
+   "case_id": "kras_variant_drugs",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a",
+   "notes": "The variant scope (the target_variant filter and group_by_variant) and the mechanism attribute match 「G12C／G12D … 各自的作用機制」. The planner writes a variant entity as 'KRAS G12D', so the mention the changelog calls 'minor' can be produced and needs no change."
+  },
+  {
+   "case_id": "olaparib_targets_indications",
+   "verdict": "needs_change",
+   "changes": [
+    {
+     "field": "required_operations",
+     "new_value": ["resolve_drug", "resolve_disease", "retrieve_drug_targets", "retrieve_approved_indications", "check_indication"],
+     "severity": "defect",
+     "why": "「胰臟癌是其中之一嗎」 checks a named disease. The decided reading 胰臟癌 = PDAC, and the APPROVAL_SCOPES match by disease ID, both come from resolving 胰臟癌. As written, the sheet passes a plan that never resolves the disease it checks. The table-built plan already has resolve_disease_2 feeding check_indication.",
+     "confidence": "medium"
+    },
+    {
+     "field": "required_dependencies",
+     "new_value": [["resolve_drug", "retrieve_drug_targets"], ["resolve_drug", "retrieve_approved_indications"], ["retrieve_approved_indications", "check_indication"], ["resolve_disease", "check_indication"]],
+     "severity": "defect",
+     "why": "This goes with the added operation. check_indication compares against entity_refs, which must be the resolved disease. Checked: an independently written table assembles a plan with this direct edge, and that plan passes the changed sheet.",
+     "confidence": "medium"
+    }
+   ],
+   "holdout_ok": "n/a",
+   "notes": "Everything else is right: the approval_status filter for 「核准了哪些適應症」, and the four approval safeguards that check_indication carries."
+  },
+  {
+   "case_id": "pdac_drug_repurposing",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a (no change). Flagged, not changed: the required dependencies omit discover_targets->join_disease_target_drug, although the join requires disease_target_association directly and the assembler emits that edge. missing_not_negative is also not required. Neither is a fact or definition fix.",
+   "notes": "The disease-target-drug join, the existing_drug filter and association_does_not_imply_efficacy fit 「可能…有效；依據是標的與 PDAC 的關聯」, and no order is asked for. 「現有藥物」 has no owner definition; existing_drug currently means any target-drug record. The owner may want to say whether it means approved drugs."
+  },
+  {
+   "case_id": "pdac_drugs_other_cancers",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a",
+   "notes": "The approved_for_index_disease, cancer_only and exclude_index_disease filters, and the disease-drug-target-disease join, follow 「已核准用於…其他癌別」, and the approval safeguards come with the filter. erlotinib and olaparib are named in the question, so requiring them as entities (resolve_disease_and_drugs) is acceptable. missing_not_negative is optional: the retrieval steps always carry it."
+  },
+  {
+   "case_id": "pdac_nsclc_shared_targets",
+   "verdict": "needs_change",
+   "changes": [
+    {
+     "field": "required_operations",
+     "new_value": ["resolve_diseases", "discover_targets_per_disease", "intersect_targets"],
+     "severity": "defect",
+     "why": "「共享哪些標的」 asks only for the members of the intersection. It asks for no comparison of association scores. compare_association_evidence is attached automatically through intersect_targets' path role ('then'), not by the question, and intersect_targets already keeps each disease's evidence. The current sheet fails a correct intersect-only plan: checked, that plan misses compare_association_evidence, report_scores_per_disease and the intersect->compare edge. Table-built plans still contain the step, which is harmless.",
+     "confidence": "medium"
+    },
+    {
+     "field": "required_dependencies",
+     "new_value": [["resolve_diseases", "discover_targets_per_disease"], ["discover_targets_per_disease", "intersect_targets"]],
+     "severity": "defect",
+     "why": "This drops the intersect_targets->compare_association_evidence edge along with the step.",
+     "confidence": "medium"
+    },
+    {
+     "field": "required_aggregation",
+     "new_value": ["target_set_intersection"],
+     "severity": "defect",
+     "why": "report_scores_per_disease comes only from compare_association_evidence.",
+     "confidence": "medium"
+    },
+    {
+     "field": "required_safeguards",
+     "new_value": ["missing_not_negative", "provenance_pagination_truncation"],
+     "severity": "nit",
+     "why": "score_not_comparable_without_context goes with the comparison step. missing_not_negative is the safeguard an intersection of truncated per-disease lists actually needs: a target absent from one fetched list is not 'not shared'. discover_targets_per_disease already carries it.",
+     "confidence": "medium"
+    }
+   ],
+   "holdout_ok": "n/a",
+   "notes": "This applies the owner's question-decides rule, which removed unasked rankings, to an unasked comparison. If the owner treats per-disease score reporting as part of any intersection answer, keep the old sheet but still add missing_not_negative."
+  },
+  {
+   "case_id": "cldn182_pdac_evidence_types",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a",
+   "notes": "「主要來自哪類證據」 is an order, so datasource_contribution is right. The evidence_type filter follows the three types the question names. retrieve_datasource_evidence is required correctly: the datasource_contribution metric needs datasource_evidence (_METRIC_REQUIREMENTS), so the assembler adds it even when evidence_by_type is present. The open point that clinical evidence is left out stays with the owner."
+  },
+  {
+   "case_id": "kras_pdac_datasource_contribution",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a",
+   "notes": "The exact pair answers 「association score 是多少」, and datasource scores ranked by datasource_score answer 「哪個資料來源貢獻最大」. Every required item is carried by the required steps."
+  },
+  {
+   "case_id": "pdac_genetic_supported_without_clinical_drug",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a",
+   "notes": "The sheet matches definitions.genetic_and_clinical_rule: germline genetic evidence, then target drugs, then clinical stage, then the filter with no_drug_claim_source_bounded_and_dated. association_score_not_probability is not strictly needed, since the question uses no score, but discover_targets always carries it, so it is harmless."
+  },
+  {
+   "case_id": "pdac_score_tractability_filter",
+   "verdict": "needs_change",
+   "changes": [
+    {
+     "field": "required_safeguards",
+     "new_value": ["association_score_not_probability", "tractability_not_efficacy", "missing_not_negative", "provenance_pagination_truncation"],
+     "severity": "nit",
+     "why": "The empty answer (the PDAC maximum is 0.529, below 0.7) is the expected result. The changelog says the question tests missing_not_negative, yet the sheet does not require it. The retrieval steps already carry it.",
+     "confidence": "high"
+    },
+    {
+     "field": "required_dependencies",
+     "new_value": [["resolve_disease", "discover_targets"], ["discover_targets", "retrieve_tractability"], ["discover_targets", "filter_targets"], ["retrieve_tractability", "filter_targets"]],
+     "severity": "nit",
+     "why": "The sheet requires the tractability->filter edge because the small_molecule_pocket filter needs tractability_evidence. The > 0.7 score filter needs disease_target_association in the same way (FILTER_RULES), and the assembler wires discover_targets->filter_targets directly. Adding the edge keeps the two filters symmetric.",
+     "confidence": "medium"
+    }
+   ],
+   "holdout_ok": "n/a",
+   "notes": "The filter names and the absence of a ranking are right. Checked: a plan assembled from an independently written table passes the changed sheet."
+  },
+  {
+   "case_id": "pdac_phase2_not_approved",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a (no change)",
+   "notes": "The sheet matches definitions.phase2_rule: retrieve_clinical_stage plus approved indications feed the filter, which carries the trial_phase, approval, official-confirmation and formulation safeguards. The question asks no order and states no filter."
+  },
+  {
+   "case_id": "pdac_first_in_class_opportunity",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a",
+   "notes": "The ≥ 0.5 max_genetic_somatic_score filter, no-drug candidates, and tractability reported through rank_opportunities (kept by decision) all follow the question. rank_opportunities still adds a max_genetic_somatic_score ranking, which is not required, and that is right. The direction rule cannot be required until a contract carries a safeguard name for it."
+  },
+  {
+   "case_id": "compare_kras_cldn182_pdac",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a",
+   "notes": "Exact pairs, evidence by type, then normalize and compare_targets, grouped by target and evidence type, fit 「證據類型分布有何不同」, and no order is asked for. The evidence_type filter is kept by decision; the path role of retrieve_evidence_by_type always supplies it."
+  },
+  {
+   "case_id": "pdac_clinical_mechanism_distribution",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a",
+   "notes": "The content fits the question and both definitions: active ClinicalTrials.gov trials, then interventions, then mechanism and modality, then one category per drug, then distribution, then an order for 「佔多數」. It stays unscored until clinicaltrials_gov, category_count, mechanism_category_distribution, define_mechanism_denominator and combination_therapy_multi_label_policy are added to contracts. When that happens, also expose a trial_status filter (the executors already accept 'trial_status') for the active-status rule. Consider renaming combination_therapy_multi_label_policy so it does not suggest that one drug gets several labels, against one_category_per_drug."
+  },
+  {
+   "case_id": "kinase_drug_coverage_pdac_vs_lung",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a (no change)",
+   "notes": "The sheet matches definitions.related_targets: a numerator and denominator over all associated targets, then rates, then a comparison under the same-denominator and drug-coverage safeguards. The 'kinase 家族' context entity can be produced (slot role 'context'). missing_not_negative and provenance cover the partial answer that the executor's top-10 limit forces."
+  },
+  {
+   "case_id": "shp2_fak_safety_expression",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a (no change; flagged only). expression_by_tissue is not an accepted metric. The reviewed names normal_tissue_expression and tissue_expression exist, but renaming alone would let a rank_targets step pass that ranks SHP2 against FAK instead of ranking tissues. Keep the question unscored until a tissue-level ranking exists, then reuse a reviewed metric name or register expression_by_tissue in _METRIC_REQUIREMENTS.",
+   "notes": "The context entities 'KRAS pathway' (mechanism) and '正常組織' (tissue) can be produced through slot role 'context'. retrieve_trial_terminations belongs here: trials stopped for safety are known safety risk of inhibiting these targets. All safeguards are carried by the required steps."
+  },
+  {
+   "case_id": "pdac_withdrawn_terminated_drugs",
+   "verdict": "correct",
+   "changes": [],
+   "holdout_ok": "n/a",
+   "notes": "The content fits definitions.withdrawal_termination_rule, except for 「撤回」, which no operation can read yet; the definition already says so. Beyond the names the mechanical check lists, the sheet requires termination_reason_required and separate_fact_interpretation. Only retrieve_trial_terminations and integrate_safety_and_expression carry those, and neither is on this sheet. The vocabulary extension must attach them (and absence_of_results_not_failure) to retrieve_trial_status_and_stop_reasons or classify_termination_reasons, or else replace the trial step with retrieve_trial_terminations, which already carries termination_reason_required and reads why_stopped for each target's drugs in any indication."
+  }
+ ],
+ "cross_cutting": [
+  "Checks on a named disease (check_indication in olaparib_targets_indications, compare_disease_rank in kras_associated_diseases) do not require that disease's resolve step. The decision 胰臟癌 = PDAC and the ID-based APPROVAL_SCOPES only apply through resolution. Fixed for olaparib (dev); flagged for kras_associated_diseases (holdout).",
+  "Follow-ups that a path role attaches automatically ('then': intersect_targets -> compare_association_evidence; retrieve_safety_evidence -> retrieve_trial_terminations) should enter an answer sheet only if the question asks for them. Shared targets: removed. SHP2/FAK: kept, because stopped trials are known safety risk.",
+  "missing_not_negative is required unevenly. It is missing from kras_associated_diseases, pdac_drug_repurposing, pdac_drugs_other_cancers, pdac_nsclc_shared_targets, pdac_score_tractability_filter and kras_pdac_datasource_contribution. Every retrieval step carries it, so table-built plans score the same either way. Suggested rule: require it wherever an absence is part of the answer (an empty filter result, a rank position, an intersection, an approval).",
+  "Dependencies from FILTER_RULES 'requires' should be required symmetrically. pdac_score_tractability_filter required the tractability->filter edge but not the association->filter edge; fixed.",
+  "Vocabulary extension for the unscored questions: each sheet's safeguards must be carried by that sheet's own operations, not just by some operation. In pdac_withdrawn_terminated_drugs, termination_reason_required and separate_fact_interpretation are carried only by operations outside the sheet. The executors already accept a 'trial_status' filter, but no contract lists it in supported_filters; both the 'clinical development' rule and the TERMINATED/SUSPENDED rule need it.",
+  "Scorer, not answer sheet: entity matching is a two-way substring match with no aliases. A plan mention 'KRAS' satisfies both 'KRAS G12C' and 'KRAS G12D', while a plan that names the disease 'PDAC' or 'pancreatic ductal adenocarcinoma' fails a sheet that requires '胰臟癌', even where the question writes both (pdac_known_targets).",
+  "Verification (read-only): I wrote my own slot tables without reading expected_slots and assembled them with assemble_plan. They pass all 15 scored sheets, both as they stand and with the changes proposed here. shp2_fak_safety_expression fails only on expression_by_tissue. An intersect-only plan fails the current shared-targets sheet and passes the proposed one."
+ ]
+}

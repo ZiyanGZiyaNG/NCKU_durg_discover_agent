@@ -1,0 +1,73 @@
+{
+ "reviewer": "C",
+ "cases": [
+  {"case_id": "pdac_known_targets", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Single-hop list with no order, so no ranking is needed. Entities, operations, source and the four safeguards all match the question."},
+  {"case_id": "kras_associated_diseases", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "The question asks for evidence strength and whether PDAC is the strongest, so ranking by overall_association_score and disease_relative_rank are both needed. Dependencies chain correctly."},
+  {"case_id": "kras_variant_drugs", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Variant resolution, target_variant filter, variant-specificity safeguard and per-variant grouping all match the question. Mechanism step is required by the question."},
+  {"case_id": "olaparib_targets_indications", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Targets, approved indications and the PDAC check are each captured, with approval and formulation safeguards per the owner's rules. No ranking is asked."},
+  {"case_id": "pdac_drug_repurposing", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Existing_drug filter, join aggregation and efficacy safeguard match the question. Flag only (internal_holdout, no fact or definition reason): join_disease_target_drug also takes disease-target association directly from discover_targets, but the sheet has no discover_targets to join edge."},
+  {"case_id": "pdac_drugs_other_cancers", "verdict": "needs_change",
+   "changes": [
+    {"field": "required_dependencies", "new_value": [["resolve_disease_and_drugs","retrieve_disease_drugs"],["retrieve_disease_drugs","retrieve_drug_targets"],["retrieve_drug_targets","retrieve_target_cancers"],["retrieve_target_cancers","join_cross_indication_paths"],["retrieve_disease_drugs","join_cross_indication_paths"]], "severity": "nit", "why": "join_cross_indication_paths requires disease_drug_evidence, which only retrieve_disease_drugs provides; the sheet relies on a transitive path instead of a direct input edge.", "confidence": "low"}
+   ],
+   "holdout_ok": "n/a",
+   "notes": "Otherwise correct: approved_for_index_disease, cancer_only and exclude_index_disease match the question wording. Only the nit above applies."},
+  {"case_id": "pdac_nsclc_shared_targets", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Intersection, per-disease scores and no ordering all match the question. discover_targets_per_disease currently caps at 10 targets per disease (executor gap), so the intersection can be incomplete; this is not an answer-sheet defect."},
+  {"case_id": "cldn182_pdac_evidence_types", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Evidence-type decomposition, datasource_contribution ranking for 主要来源, the evidence_type filter and the gene-level isoform rule all match the question and owner decisions."},
+  {"case_id": "kras_pdac_datasource_contribution", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Exact-pair score, datasource ranking by datasource_score and the score-not-probability and score-not-record-count safeguards match the question. No change."},
+  {"case_id": "pdac_genetic_supported_without_clinical_drug", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Germline-only genetic retrieval, retrieve_clinical_stage as the 'entered clinic' test and the bounded no-drug claim match the owner definitions. Operations and dependencies are complete."},
+  {"case_id": "pdac_score_tractability_filter", "verdict": "needs_change",
+   "changes": [
+    {"field": "required_dependencies", "new_value": [["resolve_disease","discover_targets"],["discover_targets","retrieve_tractability"],["retrieve_tractability","filter_targets"],["discover_targets","filter_targets"]], "severity": "nit", "why": "filter_targets applies overall_association_score, which only discover_targets provides; the sheet relies on a transitive path through retrieve_tractability.", "confidence": "low"}
+   ],
+   "holdout_ok": "n/a",
+   "notes": "Threshold 0.7 and small_molecule_pocket filter match the question, and no order is asked. Only the nit above; a missing_not_negative safeguard is arguably relevant to 'known pocket' but is not required."},
+  {"case_id": "pdac_phase2_not_approved", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Clinical stage ≥ 2 and approval-in-PDAC checks, the trial-phase-is-not-approval rule and the product-level approval safeguards all match the owner definitions. Both input edges into the filter are present."},
+  {"case_id": "pdac_first_in_class_opportunity", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Germline or somatic max score with the ≥0.5 threshold written in the question, no-drug claim, tractability reporting with no ranking, and all filter and join edges all match. The owner's direction-of-effect rule has no producible safeguard, so it cannot be required (changelog decision); see cross_cutting."},
+  {"case_id": "compare_kras_cldn182_pdac", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "Same-disease comparison, same-denominator and gene-level safeguards and per-target evidence-type grouping match the question. The evidence_type filter is kept by owner decision."},
+  {"case_id": "pdac_clinical_mechanism_distribution", "verdict": "needs_change",
+   "changes": [
+    {"field": "required_ranking", "new_value": ["drug_count"], "severity": "defect", "why": "category_count is not an accepted ranking metric, so no plan can pass. drug_count is accepted and matches the owner's one-category-per-drug unit (drug count per mechanism category).", "confidence": "medium"},
+    {"field": "required_safeguards", "new_value": ["same_comparison_denominator", "missing_not_negative", "provenance_pagination_truncation"], "severity": "defect", "why": "define_mechanism_denominator is carried by no operation. same_comparison_denominator is the closest producible denominator safeguard for a share-of-majority answer. combination_therapy_multi_label_policy is also carried by no operation and is dropped here only so the sheet is passable; the owner must either extend the vocabulary (add a contract name) or accept the gap.", "confidence": "low"}
+   ],
+   "holdout_ok": "n/a",
+   "notes": "Operation chain and the 'majority' ranking intent are right. Not scored; still blocked by aggregation key mechanism_category_distribution (no operation produces it), clinicaltrials_gov (no operation declares it), and the status filter for active trials (no producible filter). See cross_cutting."},
+  {"case_id": "kinase_drug_coverage_pdac_vs_lung", "verdict": "correct", "changes": [], "holdout_ok": "n/a",
+   "notes": "No threshold and no top-N, matching the owner's related-target rule. Kinase classification, coverage denominators and same-denominator and define-coverage safeguards all match. Flag only (internal_holdout): define_coverage_denominators also needs target_family_classification directly from classify_kinase_targets, and the breadth difference between the two disease nodes has no producible safeguard."},
+  {"case_id": "shp2_fak_safety_expression", "verdict": "needs_change",
+   "changes": [
+    {"field": "required_ranking", "new_value": ["normal_tissue_expression"], "severity": "defect", "why": "expression_by_tissue is not an accepted ranking metric. The owner's expression rule is the GTEx median TPM ranking per tissue, which is the normal_tissue_expression attribute (tissue_expression is an accepted equivalent). The question asks which normal tissues are high, so the order is needed.", "confidence": "medium"}
+   ],
+   "holdout_ok": "Changed for a name fix to match the owner's expression_metric definition (GTEx median TPM per tissue); the old name is unproducible, so it does not change the question's meaning.",
+   "notes": "Safety, termination, expression and integration steps and the separate-fact and expression-not-toxicity safeguards match the question. Not scored. 'KRAS pathway' as a required mechanism entity is a context entity that no operation resolves (the changelog defers it); owner to decide whether to keep it."},
+  {"case_id": "pdac_withdrawn_terminated_drugs", "verdict": "needs_change",
+   "changes": [
+    {"field": "required_safeguards", "new_value": ["termination_reason_required", "missing_not_negative", "separate_fact_interpretation", "provenance_pagination_truncation"], "severity": "defect", "why": "absence_of_results_not_failure is carried by no operation, so the sheet cannot pass. missing_not_negative already covers the absence-is-not-failure rule.", "confidence": "high"}
+   ],
+   "holdout_ok": "n/a",
+   "notes": "Not scored. Still blocked: group_by_drug_program_and_reason is produced by no operation, clinicaltrials_gov is declared by no operation, and the withdrawal check has no operation (the answer must state that withdrawal was not checked, per owner)."}
+ ],
+ "cross_cutting": [
+  "Unproducible names in unscored sheets. pdac_clinical_mechanism_distribution uses combination_therapy_multi_label_policy, define_mechanism_denominator, mechanism_category_distribution and category_count. pdac_withdrawn_terminated_drugs uses absence_of_results_not_failure and group_by_drug_program_and_reason. shp2_fak_safety_expression uses expression_by_tissue. Each needs either a contract or accepted-name change before those questions can be scored.",
+  "clinicaltrials_gov is required in two sheets (pdac_clinical_mechanism_distribution, pdac_withdrawn_terminated_drugs) but no operation declares it. retrieve_clinical_trials, retrieve_trial_status_and_stop_reasons, retrieve_interventions, retrieve_negative_publications, retrieve_mechanisms_and_modalities also declare none despite reading external sources (known table defect). Fix the operation default_sources, not the sheets.",
+  "Direction-of-effect rule (owner definitions in pdac_genetic_supported_without_clinical_drug and pdac_first_in_class_opportunity: tumour-suppressor-like targets are not inhibitor opportunities) has no producible safeguard name. Per the changelog decision it stays out of the sheets; the executor cannot enforce it yet.",
+  "Withdrawal rule (owner: drug withdrawal is not read by any operation) cannot be required; the answer must say it was not checked.",
+  "discover_targets_per_disease caps at 10 targets per disease (executor gap). This affects pdac_nsclc_shared_targets (intersection can be incomplete) and kinase_drug_coverage_pdac_vs_lung (must be labelled partial with fetched/total). Answers should disclose truncation; the sheets already carry provenance_pagination_truncation.",
+  "Input-edge pattern. Several sheets list a transitive chain where an operation takes an input from a non-adjacent operation (pdac_drug_repurposing and pdac_score_tractability_filter via discover_targets; pdac_drugs_other_cancers via retrieve_disease_drugs; kinase_drug_coverage via classify_kinase_targets). Decide a rule: either require direct input edges everywhere or none. Only development sheets were changed (pdac_drugs_other_cancers, pdac_score_tractability_filter); holdout sheets were flagged only.",
+  "Breadth difference between PDAC (narrow) and lung cancer (broad) nodes in kinase_drug_coverage_pdac_vs_lung needs a comparability note; no producible safeguard expresses it (score_not_comparable_without_context is score-specific). Holdout, so flagged only.",
+  "The owner's mechanism rule is named 'one category per drug' but its combination safeguard is named 'multi-label policy'. The name should match the rule once the vocabulary is extended.",
+  "Case 14 keeps an evidence_type filter although the question names no evidence types; this is an owner decision (kept), noted only for transparency."
+ ]
+}

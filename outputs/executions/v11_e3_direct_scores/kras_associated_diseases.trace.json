@@ -1,0 +1,1295 @@
+[
+ {
+  "step_id": "resolve_target_1",
+  "operation": "resolve_target",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "target_1": {
+    "id": "ENSG00000133703",
+    "name": "KRas proto-oncogene, GTPase",
+    "symbol": "KRAS"
+   }
+  },
+  "provides": [
+   "resolved_target"
+  ],
+  "total_count": 1,
+  "fetched_count": 1,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.5101066241040826
+ },
+ {
+  "step_id": "resolve_disease_2",
+  "operation": "resolve_disease",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "disease_1": {
+    "id": "MONDO_0005184",
+    "name": "pancreatic ductal adenocarcinoma",
+    "symbol": ""
+   }
+  },
+  "provides": [
+   "resolved_disease"
+  ],
+  "total_count": 1,
+  "fetched_count": 1,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.39203883334994316
+ },
+ {
+  "step_id": "retrieve_associated_diseases_3",
+  "operation": "retrieve_associated_diseases",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "pairs": [
+    {
+     "rank": 1,
+     "disease_id": "MONDO_0018997",
+     "disease_name": "Noonan syndrome",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.8335591484827443,
+     "datasource_scores": [
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.9549947196932794
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.9299593821573373
+      },
+      {
+       "datasource_id": "reactome",
+       "score": 0.9190679877429972
+      },
+      {
+       "datasource_id": "clingen",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "gene2phenotype",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "orphanet",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "impc",
+       "score": 0.42259118864826517
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.19633236322670516
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0004995",
+       "name": "cardiovascular disorder"
+      },
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "MONDO_0005570",
+       "name": "hematologic disorder"
+      },
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "MONDO_0005046",
+       "name": "immune system disorder"
+      },
+      {
+       "id": "OTAR_0000006",
+       "name": "musculoskeletal or connective tissue disease"
+      },
+      {
+       "id": "EFO_0000651",
+       "name": "phenotype"
+      }
+     ]
+    },
+    {
+     "rank": 2,
+     "disease_id": "MONDO_0012371",
+     "disease_name": "Noonan syndrome 3",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.8290038425650849,
+     "datasource_scores": [
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.9607983220922475
+      },
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.9421515329208274
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.9307717925090118
+      },
+      {
+       "datasource_id": "gene2phenotype",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "impc",
+       "score": 0.2732648935264237
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.015198269940290528
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0004995",
+       "name": "cardiovascular disorder"
+      },
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "MONDO_0005570",
+       "name": "hematologic disorder"
+      },
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "MONDO_0005046",
+       "name": "immune system disorder"
+      },
+      {
+       "id": "OTAR_0000006",
+       "name": "musculoskeletal or connective tissue disease"
+      },
+      {
+       "id": "EFO_0000651",
+       "name": "phenotype"
+      }
+     ]
+    },
+    {
+     "rank": 3,
+     "disease_id": "MONDO_0014112",
+     "disease_name": "cardiofaciocutaneous syndrome 2",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.821627026139221,
+     "datasource_scores": [
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.9631730517704179
+      },
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.9066612367713315
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.8942652143279446
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "gene2phenotype",
+       "score": 0.607930797611621
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "MONDO_0004995",
+       "name": "cardiovascular disorder"
+      },
+      {
+       "id": "OTAR_0000006",
+       "name": "musculoskeletal or connective tissue disease"
+      }
+     ]
+    },
+    {
+     "rank": 4,
+     "disease_id": "MONDO_0015280",
+     "disease_name": "cardiofaciocutaneous syndrome",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.8161301963446139,
+     "datasource_scores": [
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.9729913772431035
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.8841186680575515
+      },
+      {
+       "datasource_id": "gene2phenotype",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "orphanet",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "clingen",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "reactome",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "impc",
+       "score": 0.2517441432909723
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.2162849791594918
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "MONDO_0004995",
+       "name": "cardiovascular disorder"
+      },
+      {
+       "id": "OTAR_0000006",
+       "name": "musculoskeletal or connective tissue disease"
+      }
+     ]
+    },
+    {
+     "rank": 5,
+     "disease_id": "MONDO_0005233",
+     "disease_name": "non-small cell lung carcinoma",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.803525472671903,
+     "datasource_scores": [
+      {
+       "datasource_id": "clinical_precedence",
+       "score": 0.9460943622076069
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.8859382908903863
+      },
+      {
+       "datasource_id": "intogen",
+       "score": 0.7599134970145264
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "crispr",
+       "score": 0.4276633052470233
+      },
+      {
+       "datasource_id": "cancer_biomarkers",
+       "score": 0.7599134970145264
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.9966745153123064
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "OTAR_0000010",
+       "name": "respiratory or thoracic disease"
+      },
+      {
+       "id": "MONDO_0045024",
+       "name": "cancer or benign tumor"
+      },
+      {
+       "id": "EFO_0000651",
+       "name": "phenotype"
+      }
+     ]
+    },
+    {
+     "rank": 6,
+     "disease_id": "MONDO_0001056",
+     "disease_name": "gastric cancer",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.7683114771742507,
+     "datasource_scores": [
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.9190679877429972
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.804888561125478
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.6839221473130737
+      },
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.9395379354697054
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "EFO_0010282",
+       "name": "gastrointestinal disease"
+      },
+      {
+       "id": "MONDO_0045024",
+       "name": "cancer or benign tumor"
+      }
+     ]
+    },
+    {
+     "rank": 7,
+     "disease_id": "MONDO_0018874",
+     "disease_name": "acute myeloid leukemia",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.7492674354205383,
+     "datasource_scores": [
+      {
+       "datasource_id": "intogen",
+       "score": 0.8521404811030221
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.8512677472479004
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.6839221473130737
+      },
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.4559480982087158
+      },
+      {
+       "datasource_id": "crispr",
+       "score": 0.41217709933325475
+      },
+      {
+       "datasource_id": "cancer_biomarkers",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.8814449086369363
+      },
+      {
+       "datasource_id": "impc",
+       "score": 0.6117468344555025
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0005570",
+       "name": "hematologic disorder"
+      },
+      {
+       "id": "MONDO_0005046",
+       "name": "immune system disorder"
+      },
+      {
+       "id": "MONDO_0045024",
+       "name": "cancer or benign tumor"
+      },
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "OTAR_0000006",
+       "name": "musculoskeletal or connective tissue disease"
+      }
+     ]
+    },
+    {
+     "rank": 8,
+     "disease_id": "MONDO_0008097",
+     "disease_name": "linear nevus sebaceous syndrome",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.7420993354060742,
+     "datasource_scores": [
+      {
+       "datasource_id": "eva",
+       "score": 0.8622769503196387
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.7933496908831654
+      },
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.7599134970145264
+      },
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.4559480982087158
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.16408117733541944
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0005071",
+       "name": "nervous system disorder"
+      },
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "EFO_0000651",
+       "name": "phenotype"
+      },
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "MONDO_0045024",
+       "name": "cancer or benign tumor"
+      },
+      {
+       "id": "MONDO_0024458",
+       "name": "disorder of visual system"
+      }
+     ]
+    },
+    {
+     "rank": 9,
+     "disease_id": "MONDO_0010854",
+     "disease_name": "Toriello-Lacassie-Droste syndrome",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.7397670716208318,
+     "datasource_scores": [
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.8897742701710087
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.8055426153087393
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.7789113344398895
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.1449196665459445
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      }
+     ]
+    },
+    {
+     "rank": 10,
+     "disease_id": "MONDO_0005061",
+     "disease_name": "lung adenocarcinoma",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.7029978547925759,
+     "datasource_scores": [
+      {
+       "datasource_id": "intogen",
+       "score": 0.9066612367713315
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.547137717850459
+      },
+      {
+       "datasource_id": "cancer_biomarkers",
+       "score": 0.9285669064556789
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.9904198205006515
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0045024",
+       "name": "cancer or benign tumor"
+      },
+      {
+       "id": "OTAR_0000010",
+       "name": "respiratory or thoracic disease"
+      },
+      {
+       "id": "EFO_0000651",
+       "name": "phenotype"
+      }
+     ]
+    }
+   ],
+   "by_target": {
+    "ENSG00000133703": {
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "requested_disease_count": 10,
+     "returned_disease_count": 10,
+     "total_associated_disease_count": 2262,
+     "association_scope": "direct"
+    }
+   },
+   "failed_targets": {},
+   "association_scope": "direct",
+   "limitations": [
+    "Scores are direct: only evidence filed on the disease itself counts.",
+    "Only the top 10 diseases of each target were fetched.",
+    "An association score is not a probability and does not imply efficacy."
+   ]
+  },
+  "provides": [
+   "disease_target_association"
+  ],
+  "total_count": 2262,
+  "fetched_count": 10,
+  "truncated": true,
+  "error": null,
+  "elapsed_seconds": 0.44929533265531063
+ },
+ {
+  "step_id": "rank_diseases_4",
+  "operation": "rank_diseases",
+  "status": "partial_truncated",
+  "source": "local_analysis",
+  "payload": {
+   "diseases": [
+    {
+     "rank": 1,
+     "disease_id": "MONDO_0018997",
+     "disease_name": "Noonan syndrome",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.8335591484827443,
+     "datasource_scores": [
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.9549947196932794
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.9299593821573373
+      },
+      {
+       "datasource_id": "reactome",
+       "score": 0.9190679877429972
+      },
+      {
+       "datasource_id": "clingen",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "gene2phenotype",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "orphanet",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "impc",
+       "score": 0.42259118864826517
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.19633236322670516
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0004995",
+       "name": "cardiovascular disorder"
+      },
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "MONDO_0005570",
+       "name": "hematologic disorder"
+      },
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "MONDO_0005046",
+       "name": "immune system disorder"
+      },
+      {
+       "id": "OTAR_0000006",
+       "name": "musculoskeletal or connective tissue disease"
+      },
+      {
+       "id": "EFO_0000651",
+       "name": "phenotype"
+      }
+     ],
+     "ranked_position": 1
+    },
+    {
+     "rank": 2,
+     "disease_id": "MONDO_0012371",
+     "disease_name": "Noonan syndrome 3",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.8290038425650849,
+     "datasource_scores": [
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.9607983220922475
+      },
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.9421515329208274
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.9307717925090118
+      },
+      {
+       "datasource_id": "gene2phenotype",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "impc",
+       "score": 0.2732648935264237
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.015198269940290528
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0004995",
+       "name": "cardiovascular disorder"
+      },
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "MONDO_0005570",
+       "name": "hematologic disorder"
+      },
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "MONDO_0005046",
+       "name": "immune system disorder"
+      },
+      {
+       "id": "OTAR_0000006",
+       "name": "musculoskeletal or connective tissue disease"
+      },
+      {
+       "id": "EFO_0000651",
+       "name": "phenotype"
+      }
+     ],
+     "ranked_position": 2
+    },
+    {
+     "rank": 3,
+     "disease_id": "MONDO_0014112",
+     "disease_name": "cardiofaciocutaneous syndrome 2",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.821627026139221,
+     "datasource_scores": [
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.9631730517704179
+      },
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.9066612367713315
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.8942652143279446
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "gene2phenotype",
+       "score": 0.607930797611621
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "MONDO_0004995",
+       "name": "cardiovascular disorder"
+      },
+      {
+       "id": "OTAR_0000006",
+       "name": "musculoskeletal or connective tissue disease"
+      }
+     ],
+     "ranked_position": 3
+    },
+    {
+     "rank": 4,
+     "disease_id": "MONDO_0015280",
+     "disease_name": "cardiofaciocutaneous syndrome",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.8161301963446139,
+     "datasource_scores": [
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.9729913772431035
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.8841186680575515
+      },
+      {
+       "datasource_id": "gene2phenotype",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "orphanet",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "clingen",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "reactome",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "impc",
+       "score": 0.2517441432909723
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.2162849791594918
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "MONDO_0004995",
+       "name": "cardiovascular disorder"
+      },
+      {
+       "id": "OTAR_0000006",
+       "name": "musculoskeletal or connective tissue disease"
+      }
+     ],
+     "ranked_position": 4
+    },
+    {
+     "rank": 5,
+     "disease_id": "MONDO_0005233",
+     "disease_name": "non-small cell lung carcinoma",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.803525472671903,
+     "datasource_scores": [
+      {
+       "datasource_id": "clinical_precedence",
+       "score": 0.9460943622076069
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.8859382908903863
+      },
+      {
+       "datasource_id": "intogen",
+       "score": 0.7599134970145264
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "crispr",
+       "score": 0.4276633052470233
+      },
+      {
+       "datasource_id": "cancer_biomarkers",
+       "score": 0.7599134970145264
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.9966745153123064
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "OTAR_0000010",
+       "name": "respiratory or thoracic disease"
+      },
+      {
+       "id": "MONDO_0045024",
+       "name": "cancer or benign tumor"
+      },
+      {
+       "id": "EFO_0000651",
+       "name": "phenotype"
+      }
+     ],
+     "ranked_position": 5
+    },
+    {
+     "rank": 6,
+     "disease_id": "MONDO_0001056",
+     "disease_name": "gastric cancer",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.7683114771742507,
+     "datasource_scores": [
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.9190679877429972
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.804888561125478
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.6839221473130737
+      },
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.9395379354697054
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "EFO_0010282",
+       "name": "gastrointestinal disease"
+      },
+      {
+       "id": "MONDO_0045024",
+       "name": "cancer or benign tumor"
+      }
+     ],
+     "ranked_position": 6
+    },
+    {
+     "rank": 7,
+     "disease_id": "MONDO_0018874",
+     "disease_name": "acute myeloid leukemia",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.7492674354205383,
+     "datasource_scores": [
+      {
+       "datasource_id": "intogen",
+       "score": 0.8521404811030221
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.8512677472479004
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.6839221473130737
+      },
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.4559480982087158
+      },
+      {
+       "datasource_id": "crispr",
+       "score": 0.41217709933325475
+      },
+      {
+       "datasource_id": "cancer_biomarkers",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.8814449086369363
+      },
+      {
+       "datasource_id": "impc",
+       "score": 0.6117468344555025
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0005570",
+       "name": "hematologic disorder"
+      },
+      {
+       "id": "MONDO_0005046",
+       "name": "immune system disorder"
+      },
+      {
+       "id": "MONDO_0045024",
+       "name": "cancer or benign tumor"
+      },
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "OTAR_0000006",
+       "name": "musculoskeletal or connective tissue disease"
+      }
+     ],
+     "ranked_position": 7
+    },
+    {
+     "rank": 8,
+     "disease_id": "MONDO_0008097",
+     "disease_name": "linear nevus sebaceous syndrome",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.7420993354060742,
+     "datasource_scores": [
+      {
+       "datasource_id": "eva",
+       "score": 0.8622769503196387
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.7933496908831654
+      },
+      {
+       "datasource_id": "genomics_england",
+       "score": 0.7599134970145264
+      },
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.4559480982087158
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.16408117733541944
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0005071",
+       "name": "nervous system disorder"
+      },
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      },
+      {
+       "id": "EFO_0000651",
+       "name": "phenotype"
+      },
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "MONDO_0045024",
+       "name": "cancer or benign tumor"
+      },
+      {
+       "id": "MONDO_0024458",
+       "name": "disorder of visual system"
+      }
+     ],
+     "ranked_position": 8
+    },
+    {
+     "rank": 9,
+     "disease_id": "MONDO_0010854",
+     "disease_name": "Toriello-Lacassie-Droste syndrome",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.7397670716208318,
+     "datasource_scores": [
+      {
+       "datasource_id": "uniprot_variants",
+       "score": 0.8897742701710087
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0.8055426153087393
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.7789113344398895
+      },
+      {
+       "datasource_id": "uniprot_literature",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.1449196665459445
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0002051",
+       "name": "integumentary system disorder"
+      },
+      {
+       "id": "OTAR_0000018",
+       "name": "genetic, familial or congenital disease"
+      }
+     ],
+     "ranked_position": 9
+    },
+    {
+     "rank": 10,
+     "disease_id": "MONDO_0005061",
+     "disease_name": "lung adenocarcinoma",
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.7029978547925759,
+     "datasource_scores": [
+      {
+       "datasource_id": "intogen",
+       "score": 0.9066612367713315
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "eva_somatic",
+       "score": 0.547137717850459
+      },
+      {
+       "datasource_id": "cancer_biomarkers",
+       "score": 0.9285669064556789
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.9904198205006515
+      }
+     ],
+     "therapeutic_areas": [
+      {
+       "id": "MONDO_0045024",
+       "name": "cancer or benign tumor"
+      },
+      {
+       "id": "OTAR_0000010",
+       "name": "respiratory or thoracic disease"
+      },
+      {
+       "id": "EFO_0000651",
+       "name": "phenotype"
+      }
+     ],
+     "ranked_position": 10
+    }
+   ],
+   "ranking_spec": {
+    "primary_metric": "overall_association_score",
+    "direction": "descending",
+    "secondary_metrics": []
+   },
+   "limitations": [
+    "Only the disease-target pairs retrieved by earlier steps are ranked.",
+    "An association score is not a probability and does not imply efficacy.",
+    "Computed from truncated upstream data (retrieve_associated_diseases_3); counts cover only the records that were fetched."
+   ]
+  },
+  "provides": [
+   "disease_ranking"
+  ],
+  "total_count": 10,
+  "fetched_count": 10,
+  "truncated": true,
+  "error": null,
+  "elapsed_seconds": 5.9584155678749084e-05
+ },
+ {
+  "step_id": "compare_disease_rank_5",
+  "operation": "compare_disease_rank",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "disease_id": "MONDO_0005184",
+   "disease_name": "pancreatic ductal adenocarcinoma",
+   "found_in_ranking": false,
+   "ranked_position": null,
+   "overall_association_score": null,
+   "ranked_disease_count": 10,
+   "top_disease_id": "MONDO_0018997",
+   "top_disease_name": "Noonan syndrome",
+   "is_top": false,
+   "limitations": [
+    "The position is within the 10 diseases fetched, not among all associated diseases.",
+    "Only an exact disease ID match counts; related or broader disease terms are not merged.",
+    "The disease is not in the fetched ranking; this is not evidence of no association."
+   ]
+  },
+  "provides": [
+   "disease_rank_comparison"
+  ],
+  "total_count": null,
+  "fetched_count": null,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 2.237502485513687e-05
+ }
+]

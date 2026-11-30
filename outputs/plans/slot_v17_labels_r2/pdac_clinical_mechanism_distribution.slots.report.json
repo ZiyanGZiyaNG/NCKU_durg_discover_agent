@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "胰臟癌臨床開發中的藥物，哪一種機制類別佔多數？標靶小分子、抗體類（單株抗體、ADC、雙特異性抗體）、細胞療法（CAR-T）、免疫檢查點抑制劑，還是化療組合？",
+  "acceptance_case_id": "pdac_clinical_mechanism_distribution",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 8.160460791550577,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [{\"on_type\": \"mechanism\", \"metric\": \"drug_count\", \"direction\": \"descending\"}], \"checks\": [], \"evidence\": [], \"classify\": [{\"on_type\": \"drug\", \"rule\": \"mechanism_category\"}], \"count\": [{\"on_type\": \"drug\", \"by\": \"mechanism_categories\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [
+          {
+            "on_type": "mechanism",
+            "metric": "drug_count",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [],
+        "classify": [
+          {
+            "on_type": "drug",
+            "rule": "mechanism_category"
+          }
+        ],
+        "count": [
+          {
+            "on_type": "drug",
+            "by": "mechanism_categories"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [
+        "ranking: mechanism rows do not carry drug_count; it comes from an earlier hop, so the path must be joined (combine join_path)"
+      ],
+      "normalizations": [],
+      "input_tokens": 3272,
+      "output_tokens": 1178,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 8.259269999340177,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"]}], \"combine\": [{\"kind\": \"join_path\", \"paths\": [0]}], \"filters\": [], \"ranking\": [{\"on_type\": \"mechanism\", \"metric\": \"drug_count\", \"direction\": \"descending\"}], \"checks\": [], \"evidence\": [], \"classify\": [{\"on_type\": \"drug\", \"rule\": \"mechanism_category\"}], \"count\": [{\"on_type\": \"drug\", \"by\": \"mechanism_categories\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [
+          {
+            "kind": "join_path",
+            "paths": [
+              0
+            ]
+          }
+        ],
+        "filters": [],
+        "ranking": [
+          {
+            "on_type": "mechanism",
+            "metric": "drug_count",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [],
+        "classify": [
+          {
+            "on_type": "drug",
+            "rule": "mechanism_category"
+          }
+        ],
+        "count": [
+          {
+            "on_type": "drug",
+            "by": "mechanism_categories"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [
+        "combine: no operation joins disease -> drug",
+        "ranking: mechanism rows do not carry drug_count; it comes from an earlier hop, so the path must be joined (combine join_path)"
+      ],
+      "normalizations": [],
+      "input_tokens": 3508,
+      "output_tokens": 1025,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 3,
+      "duration_seconds": 7.980149374343455,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [{\"on_type\": \"mechanism\", \"metric\": \"drug_count\", \"direction\": \"descending\"}], \"checks\": [], \"evidence\": [], \"classify\": [{\"on_type\": \"drug\", \"rule\": \"mechanism_category\"}], \"count\": [{\"on_type\": \"drug\", \"by\": \"mechanism_categories\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [
+          {
+            "on_type": "mechanism",
+            "metric": "drug_count",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [],
+        "classify": [
+          {
+            "on_type": "drug",
+            "rule": "mechanism_category"
+          }
+        ],
+        "count": [
+          {
+            "on_type": "drug",
+            "by": "mechanism_categories"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [
+        "ranking: mechanism rows do not carry drug_count; it comes from an earlier hop, so the path must be joined (combine join_path)"
+      ],
+      "normalizations": [],
+      "input_tokens": 3532,
+      "output_tokens": 1178,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    }
+  ],
+  "slots": null,
+  "entity_lookups": [],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "no valid slot table"
+  ],
+  "total_duration_seconds": 24.405423750169575,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-26T17:19:24.000864Z"
+}

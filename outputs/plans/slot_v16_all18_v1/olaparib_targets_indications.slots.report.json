@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "Olaparib 的標的是什麼？目前核准了哪些適應症？胰臟癌是其中之一嗎？",
+  "acceptance_case_id": "olaparib_targets_indications",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 9.929356624372303,
+      "raw_response": "{\"entities\": [{\"mention\": \"Olaparib\", \"type\": \"drug\", \"english_name\": \"olaparib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"Olaparib\", \"types\": [\"drug\", \"target\"]}, {\"start\": \"Olaparib\", \"types\": [\"drug\", \"disease\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [{\"kind\": \"approved_indication\", \"entity\": \"胰臟癌\"}], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "Olaparib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "olaparib",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "Olaparib",
+            "types": [
+              "drug",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          },
+          {
+            "start": "Olaparib",
+            "types": [
+              "drug",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [
+          {
+            "kind": "approved_indication",
+            "entity": "胰臟癌"
+          }
+        ],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2355,
+      "output_tokens": 1236,
+      "entity_lookups": [
+        {
+          "mention": "Olaparib",
+          "entity_type": "drug",
+          "status": "verified",
+          "tried": [
+            "olaparib"
+          ],
+          "entity_id": "CHEMBL521686",
+          "canonical_name": "OLAPARIB",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "scope_note": null
+        },
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "胰臟癌"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+        }
+      ],
+      "lookup_seconds": 0.4446900002658367,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "Olaparib",
+        "type": "drug",
+        "variants": [],
+        "aliases": [],
+        "english_name": "olaparib",
+        "role": "named"
+      },
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic carcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "Olaparib",
+        "types": [
+          "drug",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      },
+      {
+        "start": "Olaparib",
+        "types": [
+          "drug",
+          "disease"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [
+      {
+        "kind": "approved_indication",
+        "entity": "胰臟癌"
+      }
+    ],
+    "evidence": [],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "Olaparib",
+      "entity_type": "drug",
+      "status": "verified",
+      "tried": [
+        "olaparib"
+      ],
+      "entity_id": "CHEMBL521686",
+      "canonical_name": "OLAPARIB",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "scope_note": null
+    },
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "胰臟癌"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [
+    "胰臟癌: 胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "9b44c380-500d-47f7-9ade-03d8078d0080",
+    "original_question": "Olaparib 的標的是什麼？目前核准了哪些適應症？胰臟癌是其中之一嗎？",
+    "research_objective": "沿 「Olaparib」drug → target、「Olaparib」drug → disease 規劃查詢；核對「胰臟癌」的 approved_indication。",
+    "entities": [
+      {
+        "entity_ref": "drug_1",
+        "entity_type": "drug",
+        "mention": "Olaparib",
+        "entity_id": "CHEMBL521686",
+        "canonical_name": "OLAPARIB",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005184",
+        "canonical_name": "pancreatic ductal adenocarcinoma",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_drug_1",
+        "operation": "resolve_drug",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「Olaparib」。將藥物 mention 解析為候選標準實體，保留鹽型、品牌或成分歧義。",
+        "depends_on": [],
+        "entity_refs": [
+          "drug_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_drug_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_drug"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "resolve_disease_2",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。 範圍：胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_drug_targets_3",
+        "operation": "retrieve_drug_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得藥物的作用標的。輸入已解析藥物，取得其已知作用標的與 mechanism evidence。",
+        "depends_on": [
+          "resolve_drug_1"
+        ],
+        "entity_refs": [
+          "drug_1"
+        ],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "target_drug_evidence_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "target_drug_evidence"
+        ],
+        "inputs": {
+          "resolve_drug_1": {
+            "step_id": "resolve_drug_1",
+            "output": "resolved_drug_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_approved_indications_4",
+        "operation": "retrieve_approved_indications",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得藥物的核准適應症。取得資料庫記錄的核准適應症；正式核准結論仍需官方來源確認。",
+        "depends_on": [
+          "resolve_drug_1"
+        ],
+        "entity_refs": [
+          "drug_1"
+        ],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "approval_evidence_4"
+        ],
+        "filters": {
+          "approval_status": "approved"
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "approval_evidence"
+        ],
+        "inputs": {
+          "resolve_drug_1": {
+            "step_id": "resolve_drug_1",
+            "output": "resolved_drug_1"
+          }
+        }
+      },
+      {
+        "step_id": "check_indication_5",
+        "operation": "check_indication",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "核對「胰臟癌」：指名的疾病是否在藥物的核准適應症中。對比已取得的核准適應症與 entity_refs 指定的疾病;在已查來源找不到只能標為『未確認』，不得視為『未核准』。",
+        "depends_on": [
+          "retrieve_approved_indications_4",
+          "resolve_disease_2"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [],
+        "outputs": [
+          "indication_check_5"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "approval_requires_explicit_source",
+          "database_approval_requires_official_confirmation",
+          "formulation_specific_approval",
+          "missing_not_negative"
+        ],
+        "provides": [
+          "indication_check"
+        ],
+        "inputs": {
+          "retrieve_approved_indications_4": {
+            "step_id": "retrieve_approved_indications_4",
+            "output": "approval_evidence_4"
+          },
+          "resolve_disease_2": {
+            "step_id": "resolve_disease_2",
+            "output": "resolved_disease_2"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_drug_targets: 輸入已解析藥物，取得其已知作用標的與 mechanism evidence。",
+      "retrieve_approved_indications: 取得資料庫記錄的核准適應症；正式核准結論仍需官方來源確認。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "approval_requires_explicit_source",
+      "database_approval_requires_official_confirmation",
+      "formulation_specific_approval",
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": [
+        "evidence_directed"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-23T17:31:41.229907Z"
+  },
+  "plan_step_count": 5,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "olaparib_targets_indications",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "check_indication",
+      "resolve_disease",
+      "resolve_drug",
+      "retrieve_approved_indications",
+      "retrieve_drug_targets"
+    ],
+    "actual_operations": [
+      "check_indication",
+      "resolve_disease",
+      "resolve_drug",
+      "retrieve_approved_indications",
+      "retrieve_drug_targets"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 10.375763249583542,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-23T17:31:41.230458Z"
+}

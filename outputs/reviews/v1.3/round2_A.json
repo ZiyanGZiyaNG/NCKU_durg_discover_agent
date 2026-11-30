@@ -1,0 +1,47 @@
+{
+ "reviewer": "A",
+ "round": 2,
+ "positions": {
+  "D1": {
+   "position": "Replace retrieve_clinical_trials with retrieve_clinical_stage in required_operations and both dependencies; sources -> [open_targets, chembl]; filters -> []. This is a legitimate definition fix for a holdout question.",
+   "changed_mind": false,
+   "why": "Four reasons. (1) The 2026-11-22 Phase 2 definition (rule 7) names ChEMBL's highest stage as the source. (2) filter_phase2_not_approved_for_disease requires clinical_stage_evidence by contract, and its executor errors without retrieve_clinical_stage and never reads trial records. So the answer sheet asked for a step the decided definition does not use; the change does not follow system output. (3) D's version keeps the trial step, so the label plan still fails: missing capability retrieve_clinical_trials and two dependencies. (4) It cannot be fixed on the label side: the slot table cannot express retrieve_clinical_trials, and adding it would contradict the definition. Log it in the CHANGELOG as a holdout change that raises the score."
+  },
+  "D2": {
+   "position": "Agree with B and C. Drop retrieve_negative_publications and europe_pmc. New sheet: operations [resolve_disease, discover_targets, retrieve_target_drugs, retrieve_trial_status_and_stop_reasons, classify_termination_reasons, aggregate_failed_programs]; sources [open_targets, clinicaltrials_gov, chembl]; required_ranking []; required_filters []. Keep the 撤回 definition as a separate point (D5 iii).",
+   "changed_mind": true,
+   "why": "I kept Europe PMC to catch programme terminations stated only in papers. But the operation does not do that: its adapter finds papers where a target or drug co-occurs with negative-outcome terms. A paper reporting a failure is not a record of withdrawal or termination (the CHANGELOG says a missed endpoint is not a termination). The question asks for records. Re-simulated with the revised vocabulary (D3): the B/C sheet and the label {胰臟癌; disease->target->drug; failed_programs} pass rubric, rules and compile. Two executor caveats the owner should know. (a) The ClinicalTrials.gov adapter queries only named or resolved drugs and adds the disease condition, so as built it would not query the target's drugs in other indications. (b) Open Targets' own clinical reports (retrieve_trial_terminations, with why_stopped, for any indication) fit the question's path better (rule 6). That is an owner choice, and I don't propose it as an edit."
+  },
+  "D3": {
+   "position": "Do (a) now and (b) as the follow-up. Mark pdac_clinical_mechanism_distribution and pdac_withdrawn_terminated_drugs scored=false with a reason, and keep shp2_fak_safety_expression unscored. The JSON is then correct now; report 15/18 scored and why. Then extend the vocabulary, write the labels, and restore scoring after human review. My design holds after the fixes below. Re-verified in memory: both proposed labels pass rubric, operation rules and compile.",
+   "changed_mind": false,
+   "why": "(a) is a data-only change and is honest: today no plan can pass both the rules and these sheets. (b) is a code change that needs review, so it must not block a correct set. Flaws in my round-1 design: (1) I gave the generic retrievals requires_all, which wrongly forbids their other uses. Corrected: retrieve_clinical_trials requires_any [resolved_disease, resolved_drug, resolved_target]; retrieve_trial_status_and_stop_reasons requires_any [target_drug_evidence, resolved_drug]; classify_termination_reasons requires_any [trial_status_evidence, trial_termination_evidence] (no Europe PMC input after D2). (2) The mechanism label needs validate_slots to accept a named entity used only by an analysis chain. B's alternative, a disease->drug path, adds an unrelated drug-list step (two drug populations); C's adds a new kind of field. I still prefer the relaxation, but it is a real semantic change. (3) The executor lags any label. The ClinicalTrials.gov adapter ignores drugs taken from target_drug_evidence and has a query cap. retrieve_trial_status_and_stop_reasons returns provides=[]. classify_mechanism_categories still runs keyword rules v1, not mechanism_priority_v1. (4) For SHP2/FAK, an attribute-default ranking puts a tissue ranking on every expression step, so a label cannot say whether the question asked for an order. That is harmless, because the adapter always ranks tissues by median, but C's tissue row type is semantically cleaner and larger. On the others' designs: C's mechanism design leaves rank_mechanism_categories unlabelled, contradicting the required rank step and category_count. C's withdrawn design drops classify_termination_reasons, which the question needs (因安全性或療效). B's ordered-chain field duplicates what requires/provides plus the planner's existing prerequisite step (ensure) already do."
+  },
+  "D4": {
+   "i": {
+    "position": "Keep retrieve_tractability and rank_opportunities; no change.",
+    "changed_mind": true,
+    "why": "In round 1 I flagged this as over-asking. On reflection, 'first-in-class 的機會' asks for opportunities, not just untreated targets. rank_opportunities only attaches low-tractability warnings and filters nothing. The v1.1 decision kept it, and required_ranking is already [], so no unasked order is scored."
+   },
+   "ii": {
+    "position": "Do not add it to required_safeguards now; record it in definitions (my round-1 evidence_rule.direction). Make it required only after a safeguard name exists in the operation contract, e.g. direction_of_effect_checked on filter_first_in_class_candidates, and on filter_supported_without_clinical_drug too.",
+    "changed_mind": false,
+    "why": "No operation contract carries such a safeguard name, so requiring it now would make the sheet impossible to pass (the same logic as rule 8 for filters). The executor already applies it (not_an_inhibition_opportunity_ids), so a one-line contract addition would make it carriable."
+   }
+  },
+  "D5": {
+   "i": {
+    "needed_for_json_correct": "Not for the plan requirements, which are unchanged. It is needed before the question is scored again, because define_mechanism_denominator has nothing to check against.",
+    "proposed_wording": "臨床開發中的藥物：查詢日在 ClinicalTrials.gov 登錄、條件屬胰臟癌（PDAC 範圍）的介入性試驗，狀態為 NOT_YET_RECRUITING／RECRUITING／ENROLLING_BY_INVITATION／ACTIVE_NOT_RECRUITING；只計 experimental arm 的研究藥物，placebo 與 active comparator／標準照護 arm 不計；與對照組共用的背景化療不計；同一藥物跨試驗只計一次（unit = drug，依 mechanism_priority_v1 一藥一類）。"
+   },
+   "ii": {
+    "needed_for_json_correct": "Not for the plan requirements. It is needed for a reproducible standard answer: the executor takes the top 10 targets per disease, so the rate depends on fetch size. Holdout question, so record it in definitions only; do not change the text.",
+    "proposed_wording": "相關標的：Open Targets 26.09 中與該疾病節點（胰臟癌 → PDAC MONDO_0005184；肺癌 → MONDO_0008903）有任何關聯的全部標的（來源預設分數範圍，不設門檻、不取前 N）；kinase 依家族註記判定；被藥物覆蓋 = 至少一個任何臨床階段的已知藥物（Open Targets／ChEMBL）。取不全時答案標為 partial 並列 fetched／total。兩疾病節點寬窄不同（PDAC 窄、肺癌寬），比較時須註明。"
+   },
+   "iii": {
+    "needed_for_json_correct": "Yes. The question asks about drugs '被撤回'. Neither half captures a market withdrawal, and ClinicalTrials.gov's WITHDRAWN status (a trial stopped before enrolment) is a different fact, so the requirement is ambiguous until defined.",
+    "proposed_wording": "撤回：藥物撤市（ChEMBL withdrawn 標記／drug warning 的撤市紀錄與毒性類別）；目前沒有 operation 讀取，補 operation 前答案須說明未查。ClinicalTrials.gov 的 WITHDRAWN（收案前撤回的試驗）不是藥物撤回，只另列。終止開發：試驗狀態 TERMINATED 或 SUSPENDED 且有記錄的 why_stopped，藥物在任何適應症都算；沒有終止試驗的計畫層級停止不在已查來源範圍，錯過終點不等於終止。原因依 why_stopped 原文分類，沒有原因不推定。"
+   }
+  }
+ }
+}

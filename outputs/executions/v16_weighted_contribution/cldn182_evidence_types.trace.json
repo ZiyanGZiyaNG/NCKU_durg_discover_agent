@@ -1,0 +1,303 @@
+[
+  {
+    "step_id": "resolve_disease_target_1",
+    "operation": "resolve_disease_target",
+    "status": "success",
+    "source": "open_targets",
+    "payload": {
+      "target_1": {
+        "id": "ENSG00000066405",
+        "name": "claudin 18",
+        "symbol": "CLDN18",
+        "entity_type": "target"
+      },
+      "disease_1": {
+        "id": "MONDO_0005184",
+        "name": "pancreatic ductal adenocarcinoma",
+        "symbol": "",
+        "entity_type": "disease"
+      }
+    },
+    "provides": [
+      "resolved_disease",
+      "resolved_target"
+    ],
+    "total_count": 2,
+    "fetched_count": 2,
+    "truncated": false,
+    "error": null,
+    "elapsed_seconds": 1.2159372502937913
+  },
+  {
+    "step_id": "retrieve_exact_pair_2",
+    "operation": "retrieve_exact_pair",
+    "status": "success",
+    "source": "open_targets",
+    "payload": {
+      "disease_query": "pancreatic ductal adenocarcinoma",
+      "target_query": "CLDN18",
+      "disease_id": "MONDO_0005184",
+      "disease_name": "pancreatic ductal adenocarcinoma",
+      "target_id": "ENSG00000066405",
+      "target_symbol": "CLDN18",
+      "target_name": "claudin 18",
+      "overall_association_score": 0.05257753868688425,
+      "datasource_scores": [
+        {
+          "datasource_id": "europepmc",
+          "score": 0.41687664460758567
+        },
+        {
+          "datasource_id": "expression_atlas",
+          "score": 0.062214596856243594
+        }
+      ],
+      "datasource_evidence": [],
+      "rank_within_fetched_targets": null,
+      "fetched_target_count": 1,
+      "limitations": [
+        "The verified disease ID and target ID were queried as an exact pair.",
+        "Datasource scores are Open Targets association scores, not clinical confidence scores."
+      ]
+    },
+    "provides": [
+      "disease_target_association"
+    ],
+    "total_count": null,
+    "fetched_count": null,
+    "truncated": false,
+    "error": null,
+    "elapsed_seconds": 0.4157569156959653
+  },
+  {
+    "step_id": "retrieve_evidence_by_type_3",
+    "operation": "retrieve_evidence_by_type",
+    "status": "success",
+    "source": "open_targets",
+    "payload": {
+      "pairs": [
+        {
+          "disease_id": "MONDO_0005184",
+          "disease_name": "pancreatic ductal adenocarcinoma",
+          "target_id": "ENSG00000066405",
+          "target_symbol": "CLDN18",
+          "overall_association_score": 0.05257753868688425,
+          "datatypes": [
+            {
+              "datatype_id": "affected_pathway",
+              "datatype_score": null,
+              "weighted_contribution": null,
+              "datasources": []
+            },
+            {
+              "datatype_id": "animal_model",
+              "datatype_score": null,
+              "weighted_contribution": null,
+              "datasources": []
+            },
+            {
+              "datatype_id": "clinical",
+              "datatype_score": null,
+              "weighted_contribution": null,
+              "datasources": []
+            },
+            {
+              "datatype_id": "genetic_association",
+              "datatype_score": null,
+              "weighted_contribution": null,
+              "datasources": []
+            },
+            {
+              "datatype_id": "genetic_literature",
+              "datatype_score": null,
+              "weighted_contribution": null,
+              "datasources": []
+            },
+            {
+              "datatype_id": "literature",
+              "datatype_score": 0.41687664460758567,
+              "weighted_contribution": 0.05068612207738412,
+              "datasources": [
+                {
+                  "datasource_id": "europepmc",
+                  "score": 0.41687664460758567,
+                  "weight": 0.2,
+                  "contribution": 0.05068612207738412
+                }
+              ]
+            },
+            {
+              "datatype_id": "rna_expression",
+              "datatype_score": 0.062214596856243594,
+              "weighted_contribution": 0.0018910969779916402,
+              "datasources": [
+                {
+                  "datasource_id": "expression_atlas",
+                  "score": 0.062214596856243594,
+                  "weight": 0.2,
+                  "contribution": 0.0018910969779916402
+                }
+              ]
+            },
+            {
+              "datatype_id": "somatic_mutation",
+              "datatype_score": null,
+              "weighted_contribution": null,
+              "datasources": []
+            }
+          ]
+        }
+      ],
+      "evidence_type_filter": [
+        "affected_pathway",
+        "animal_model",
+        "clinical",
+        "genetic_association",
+        "genetic_literature",
+        "literature",
+        "rna_expression",
+        "somatic_mutation"
+      ],
+      "limitations": [
+        "Scores are Open Targets association scores per datatype and datasource; they are not probabilities, and evidence record counts are not scores.",
+        "Raw evidence records are not downloaded in this step; only the clinical_precedence records fetched by the exact-pair step exist.",
+        "A datatype with no score is missing in this source, not zero."
+      ]
+    },
+    "provides": [
+      "evidence_by_type"
+    ],
+    "total_count": 1,
+    "fetched_count": 1,
+    "truncated": false,
+    "error": null,
+    "elapsed_seconds": 0.8127697501331568
+  },
+  {
+    "step_id": "retrieve_datasource_evidence_4",
+    "operation": "retrieve_datasource_evidence",
+    "status": "success",
+    "source": "open_targets",
+    "payload": {
+      "pairs": [
+        {
+          "disease_id": "MONDO_0005184",
+          "disease_name": "pancreatic ductal adenocarcinoma",
+          "target_id": "ENSG00000066405",
+          "target_symbol": "CLDN18",
+          "overall_association_score": 0.05257753868688425,
+          "datatypes": [
+            {
+              "datatype_id": "literature",
+              "datatype_score": 0.41687664460758567,
+              "weighted_contribution": 0.05068612207738412,
+              "datasources": [
+                {
+                  "datasource_id": "europepmc",
+                  "score": 0.41687664460758567,
+                  "weight": 0.2,
+                  "contribution": 0.05068612207738412
+                }
+              ]
+            },
+            {
+              "datatype_id": "rna_expression",
+              "datatype_score": 0.062214596856243594,
+              "weighted_contribution": 0.0018910969779916402,
+              "datasources": [
+                {
+                  "datasource_id": "expression_atlas",
+                  "score": 0.062214596856243594,
+                  "weight": 0.2,
+                  "contribution": 0.0018910969779916402
+                }
+              ]
+            },
+            {
+              "datatype_id": "somatic_mutation",
+              "datatype_score": null,
+              "weighted_contribution": null,
+              "datasources": []
+            }
+          ]
+        }
+      ],
+      "evidence_type_filter": [
+        "literature",
+        "rna_expression",
+        "somatic_mutation"
+      ],
+      "limitations": [
+        "Scores are Open Targets association scores per datatype and datasource; they are not probabilities, and evidence record counts are not scores.",
+        "Raw evidence records are not downloaded in this step; only the clinical_precedence records fetched by the exact-pair step exist.",
+        "A datatype with no score is missing in this source, not zero."
+      ]
+    },
+    "provides": [
+      "datasource_evidence"
+    ],
+    "total_count": 1,
+    "fetched_count": 1,
+    "truncated": false,
+    "error": null,
+    "elapsed_seconds": 0.7814723746851087
+  },
+  {
+    "step_id": "compare_evidence_types_5",
+    "operation": "compare_evidence_types",
+    "status": "success",
+    "source": "local_analysis",
+    "payload": {
+      "pairs": [
+        {
+          "disease_id": "MONDO_0005184",
+          "target_id": "ENSG00000066405",
+          "target_symbol": "CLDN18",
+          "evidence_types": [
+            {
+              "datatype_id": "literature",
+              "datatype_score": 0.41687664460758567,
+              "weighted_contribution": 0.05068612207738412,
+              "datasource_count": 1,
+              "ranked_position": 1
+            },
+            {
+              "datatype_id": "rna_expression",
+              "datatype_score": 0.062214596856243594,
+              "weighted_contribution": 0.0018910969779916402,
+              "datasource_count": 1,
+              "ranked_position": 2
+            },
+            {
+              "datatype_id": "somatic_mutation",
+              "datatype_score": null,
+              "weighted_contribution": null,
+              "datasource_count": 0,
+              "ranked_position": 3
+            }
+          ],
+          "ranked_by": "weighted_contribution",
+          "top_evidence_type": "literature",
+          "top_is_tied": false
+        }
+      ],
+      "ranking_spec": {
+        "primary_metric": "datasource_contribution",
+        "direction": "descending",
+        "secondary_metrics": []
+      },
+      "limitations": [
+        "weighted_contribution is the type's share of the association score: the sum of its datasources' weight x score / rank^2 terms (Open Targets 26.09 weights). The shares add up to the score; Open Targets' own datatype_score does not.",
+        "An evidence type with no score is missing, not zero."
+      ]
+    },
+    "provides": [
+      "evidence_type_comparison"
+    ],
+    "total_count": 1,
+    "fetched_count": 1,
+    "truncated": false,
+    "error": null,
+    "elapsed_seconds": 5.6916847825050354e-05
+  }
+]

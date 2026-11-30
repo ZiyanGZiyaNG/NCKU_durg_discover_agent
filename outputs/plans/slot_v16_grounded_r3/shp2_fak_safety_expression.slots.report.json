@@ -1,0 +1,484 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "抑制 SHP2 或 FAK 這類 KRAS pathway 上游／旁路標的，有什麼已知的安全風險？它們在哪些正常組織高表現？",
+  "acceptance_case_id": "shp2_fak_safety_expression",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 20.590064084157348,
+      "raw_response": "{\"entities\": [{\"mention\": \"SHP2\", \"type\": \"target\", \"english_name\": \"PTPN11\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"FAK\", \"type\": \"target\", \"english_name\": \"PTK2\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"KRAS pathway\", \"type\": \"mechanism\", \"role\": \"context\"}], \"paths\": [], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"safety_risk\", \"of_type\": \"target\"}, {\"attribute\": \"normal_tissue_expression\", \"of_type\": \"target\"}], \"analyses\": [{\"name\": \"integrate_safety_and_expression\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "SHP2",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "PTPN11",
+            "role": "named"
+          },
+          {
+            "mention": "FAK",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "PTK2",
+            "role": "named"
+          },
+          {
+            "mention": "KRAS pathway",
+            "type": "mechanism",
+            "variants": [],
+            "aliases": [],
+            "english_name": "",
+            "role": "context"
+          }
+        ],
+        "paths": [],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "safety_risk",
+            "of_type": "target"
+          },
+          {
+            "attribute": "normal_tissue_expression",
+            "of_type": "target"
+          }
+        ],
+        "analyses": [
+          {
+            "name": "integrate_safety_and_expression"
+          }
+        ]
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2481,
+      "output_tokens": 1186,
+      "entity_lookups": [
+        {
+          "mention": "SHP2",
+          "entity_type": "target",
+          "status": "verified",
+          "tried": [
+            "PTPN11"
+          ],
+          "entity_id": "ENSG00000179295",
+          "canonical_name": "PTPN11",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "scope_note": null
+        },
+        {
+          "mention": "FAK",
+          "entity_type": "target",
+          "status": "verified",
+          "tried": [
+            "PTK2"
+          ],
+          "entity_id": "ENSG00000169398",
+          "canonical_name": "PTK2",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "scope_note": null
+        }
+      ],
+      "lookup_seconds": 0.49905999936163425,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "SHP2",
+        "type": "target",
+        "variants": [],
+        "aliases": [],
+        "english_name": "PTPN11",
+        "role": "named"
+      },
+      {
+        "mention": "FAK",
+        "type": "target",
+        "variants": [],
+        "aliases": [],
+        "english_name": "PTK2",
+        "role": "named"
+      },
+      {
+        "mention": "KRAS pathway",
+        "type": "mechanism",
+        "variants": [],
+        "aliases": [],
+        "english_name": "",
+        "role": "context"
+      }
+    ],
+    "paths": [],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [
+      {
+        "attribute": "safety_risk",
+        "of_type": "target"
+      },
+      {
+        "attribute": "normal_tissue_expression",
+        "of_type": "target"
+      }
+    ],
+    "analyses": [
+      {
+        "name": "integrate_safety_and_expression"
+      }
+    ]
+  },
+  "entity_lookups": [
+    {
+      "mention": "SHP2",
+      "entity_type": "target",
+      "status": "verified",
+      "tried": [
+        "PTPN11"
+      ],
+      "entity_id": "ENSG00000179295",
+      "canonical_name": "PTPN11",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "scope_note": null
+    },
+    {
+      "mention": "FAK",
+      "entity_type": "target",
+      "status": "verified",
+      "tried": [
+        "PTK2"
+      ],
+      "entity_id": "ENSG00000169398",
+      "canonical_name": "PTK2",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "scope_note": null
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "0caf2c10-be7e-4872-a95a-e8ae3f9f7ef4",
+    "original_question": "抑制 SHP2 或 FAK 這類 KRAS pathway 上游／旁路標的，有什麼已知的安全風險？它們在哪些正常組織高表現？",
+    "research_objective": "沿  規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "target_1",
+        "entity_type": "target",
+        "mention": "SHP2",
+        "entity_id": "ENSG00000179295",
+        "canonical_name": "PTPN11",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "target_2",
+        "entity_type": "target",
+        "mention": "FAK",
+        "entity_id": "ENSG00000169398",
+        "canonical_name": "PTK2",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "mechanism_1",
+        "entity_type": "mechanism",
+        "mention": "KRAS pathway",
+        "entity_id": null,
+        "canonical_name": null,
+        "resolution_status": "unresolved"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_targets_1",
+        "operation": "resolve_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "分別解析「SHP2」「FAK」。分別解析多個 target mention，不合併不同蛋白或基因。",
+        "depends_on": [],
+        "entity_refs": [
+          "target_1",
+          "target_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_target_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_target"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_safety_evidence_2",
+        "operation": "retrieve_safety_evidence",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得標的已知的安全性風險（含已終止試驗及其理由）。取得 target 或藥物的已知安全性證據與來源，不以機制推測代替事實。",
+        "depends_on": [
+          "resolve_targets_1"
+        ],
+        "entity_refs": [
+          "target_1",
+          "target_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "safety_evidence_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "safety_evidence"
+        ],
+        "inputs": {
+          "resolve_targets_1": {
+            "step_id": "resolve_targets_1",
+            "output": "resolved_target_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_trial_terminations_3",
+        "operation": "retrieve_trial_terminations",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得已終止試驗及原始終止理由，不自行推測原因。",
+        "depends_on": [
+          "resolve_targets_1"
+        ],
+        "entity_refs": [
+          "target_1",
+          "target_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "trial_termination_evidence_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation",
+          "termination_reason_required"
+        ],
+        "provides": [
+          "trial_termination_evidence"
+        ],
+        "inputs": {
+          "resolve_targets_1": {
+            "step_id": "resolve_targets_1",
+            "output": "resolved_target_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_normal_tissue_expression_4",
+        "operation": "retrieve_normal_tissue_expression",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得標的在正常組織的表現量。取得 target 在正常組織的表現資料；高表現不直接等於毒性。",
+        "depends_on": [
+          "resolve_targets_1"
+        ],
+        "entity_refs": [
+          "target_1",
+          "target_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "normal_tissue_expression_4"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "expression_not_toxicity",
+          "missing_not_negative",
+          "provenance_pagination_truncation",
+          "specialized_expression_source_confirmation_required"
+        ],
+        "provides": [
+          "normal_tissue_expression"
+        ],
+        "inputs": {
+          "resolve_targets_1": {
+            "step_id": "resolve_targets_1",
+            "output": "resolved_target_1"
+          }
+        }
+      },
+      {
+        "step_id": "integrate_safety_and_expression_5",
+        "operation": "integrate_safety_and_expression",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "把標的的安全性風險、終止試驗與正常組織表現並列整合（事實與推論分開）。並列整合安全性、終止與正常組織表現，保持事實與風險推論分離。",
+        "depends_on": [
+          "retrieve_safety_evidence_2",
+          "retrieve_trial_terminations_3",
+          "retrieve_normal_tissue_expression_4"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "safety_expression_integration_5"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "group_by_target_risk_and_tissue": {
+            "within_steps": [
+              "retrieve_safety_evidence_2",
+              "retrieve_trial_terminations_3",
+              "retrieve_normal_tissue_expression_4"
+            ]
+          }
+        },
+        "safeguards": [
+          "separate_fact_interpretation"
+        ],
+        "provides": [
+          "safety_expression_integration"
+        ],
+        "inputs": {
+          "retrieve_safety_evidence_2": {
+            "step_id": "retrieve_safety_evidence_2",
+            "output": "safety_evidence_2"
+          },
+          "retrieve_trial_terminations_3": {
+            "step_id": "retrieve_trial_terminations_3",
+            "output": "trial_termination_evidence_3"
+          },
+          "retrieve_normal_tissue_expression_4": {
+            "step_id": "retrieve_normal_tissue_expression_4",
+            "output": "normal_tissue_expression_4"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_safety_evidence: 取得 target 或藥物的已知安全性證據與來源，不以機制推測代替事實。",
+      "retrieve_trial_terminations: 取得已終止試驗及原始終止理由，不自行推測原因。",
+      "retrieve_normal_tissue_expression: 取得 target 在正常組織的表現資料；高表現不直接等於毒性。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "expression_not_toxicity",
+      "missing_not_negative",
+      "provenance_pagination_truncation",
+      "separate_fact_interpretation",
+      "specialized_expression_source_confirmation_required",
+      "termination_reason_required"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": [
+        "evidence_directed"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-25T13:29:08.991709Z"
+  },
+  "plan_step_count": 5,
+  "slot_acceptance": {
+    "passed": false,
+    "missing": [
+      "entity '正常組織' tissue [] (context)"
+    ],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "shp2_fak_safety_expression",
+    "passed": false,
+    "missing_entities": [
+      "tissue:正常組織"
+    ],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [
+      "expression_by_tissue"
+    ],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "integrate_safety_and_expression",
+      "resolve_targets",
+      "retrieve_normal_tissue_expression",
+      "retrieve_safety_evidence",
+      "retrieve_trial_terminations"
+    ],
+    "actual_operations": [
+      "integrate_safety_and_expression",
+      "resolve_targets",
+      "retrieve_normal_tissue_expression",
+      "retrieve_safety_evidence",
+      "retrieve_trial_terminations"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [
+    "slot table does not match the question set labels",
+    "assembled plan failed the plan rubric"
+  ],
+  "total_duration_seconds": 21.09105341695249,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-25T13:29:08.992774Z"
+}

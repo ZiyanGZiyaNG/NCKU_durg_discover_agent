@@ -81,7 +81,7 @@ def test_representative_manifest_produces_the_expected_tool_calls():
             "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）", "disease", None
         ),
         call.discover_disease_targets(
-            "pancreatic carcinoma", top_n=10, disease_id="EFO_1"
+            "pancreatic carcinoma", top_n=10, disease_id="EFO_1", indirect=True
         ),
         call.get_target_drug_evidence_by_ids("T1", "EFO_1"),
         call.get_target_drug_evidence_by_ids("T2", "EFO_1"),

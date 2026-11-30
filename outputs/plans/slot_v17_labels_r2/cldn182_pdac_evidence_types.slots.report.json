@@ -1,0 +1,624 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "CLDN18.2 與胰臟癌的關聯，主要來自哪類證據？體細胞突變、表現量資料還是文獻？",
+  "acceptance_case_id": "cldn182_pdac_evidence_types",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 9.259735000319779,
+      "raw_response": "{\"entities\": [{\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [\"CLDN18.2\"], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"CLDN18.2\", \"types\": [\"target\", \"disease\"], \"end\": \"胰臟癌\"}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"classify\": [], \"count\": [], \"analyses\": [{\"name\": \"compare_evidence_types\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "CLDN18.2",
+            "type": "target",
+            "variants": [
+              "CLDN18.2"
+            ],
+            "aliases": [],
+            "english_name": "CLDN18",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "CLDN18.2",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": "胰臟癌"
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "classify": [],
+        "count": [],
+        "analyses": [
+          {
+            "name": "compare_evidence_types"
+          }
+        ]
+      },
+      "errors": [
+        "filters: the question names the evidence types ['literature', 'rna_expression', 'somatic_mutation']; add an evidence_type filter on association rows with exactly those"
+      ],
+      "normalizations": [],
+      "input_tokens": 3231,
+      "output_tokens": 1186,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 4.043129208497703,
+      "raw_response": "{\"entities\": [{\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [\"CLDN18.2\"], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"CLDN18.2\", \"types\": [\"target\", \"disease\"], \"end\": \"胰臟癌\"}], \"combine\": [], \"filters\": [{\"name\": \"evidence_type\", \"on_type\": \"association\", \"value\": [\"literature\", \"rna_expression\", \"somatic_mutation\"]}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"classify\": [], \"count\": [], \"analyses\": [{\"name\": \"compare_evidence_types\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "CLDN18.2",
+            "type": "target",
+            "variants": [
+              "CLDN18.2"
+            ],
+            "aliases": [],
+            "english_name": "CLDN18",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "CLDN18.2",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": "胰臟癌"
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "evidence_type",
+            "on_type": "association",
+            "value": [
+              "literature",
+              "rna_expression",
+              "somatic_mutation"
+            ]
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "classify": [],
+        "count": [],
+        "analyses": [
+          {
+            "name": "compare_evidence_types"
+          }
+        ]
+      },
+      "errors": [
+        "plan: 實體 target_1 不具問題根據：mention 無法在原始問題中找到。 只保留問題中明示的實體；資料集合放在 outputs，後續僅以 depends_on 傳遞。 (target_1 = 'CLDN18.2 CLDN18.2': write the mention exactly as the question does)"
+      ],
+      "normalizations": [],
+      "input_tokens": 3480,
+      "output_tokens": 540,
+      "entity_lookups": [
+        {
+          "mention": "CLDN18.2",
+          "entity_type": "target",
+          "status": "verified",
+          "tried": [
+            "CLDN18"
+          ],
+          "entity_id": "ENSG00000066405",
+          "canonical_name": "CLDN18",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "name"
+        },
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "ambiguous",
+          "tried": [
+            "pancreatic cancer"
+          ],
+          "entity_id": null,
+          "canonical_name": null,
+          "other_type": null,
+          "candidates": [
+            {
+              "id": "MONDO_0021040",
+              "name": "pancreatic neoplasm"
+            },
+            {
+              "id": "MONDO_0009831",
+              "name": "malignant pancreatic neoplasm"
+            }
+          ],
+          "source": "open_targets_search",
+          "matched_on": null
+        }
+      ],
+      "lookup_seconds": 0.8018278749659657,
+      "lookup_error": null
+    },
+    {
+      "attempt": 3,
+      "duration_seconds": 9.450810166075826,
+      "raw_response": "{\"entities\": [{\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"CLDN18.2\", \"types\": [\"target\", \"disease\"], \"end\": \"胰臟癌\"}], \"combine\": [], \"filters\": [{\"name\": \"evidence_type\", \"on_type\": \"association\", \"value\": [\"literature\", \"rna_expression\", \"somatic_mutation\"]}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"classify\": [], \"count\": [], \"analyses\": [{\"name\": \"compare_evidence_types\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "CLDN18.2",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "CLDN18",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "CLDN18.2",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": "胰臟癌"
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "evidence_type",
+            "on_type": "association",
+            "value": [
+              "literature",
+              "rna_expression",
+              "somatic_mutation"
+            ]
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "classify": [],
+        "count": [],
+        "analyses": [
+          {
+            "name": "compare_evidence_types"
+          }
+        ]
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 3569,
+      "output_tokens": 1215,
+      "entity_lookups": [
+        {
+          "mention": "CLDN18.2",
+          "entity_type": "target",
+          "status": "verified",
+          "tried": [
+            "CLDN18"
+          ],
+          "entity_id": "ENSG00000066405",
+          "canonical_name": "CLDN18",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "name"
+        },
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "ambiguous",
+          "tried": [
+            "pancreatic cancer"
+          ],
+          "entity_id": null,
+          "canonical_name": null,
+          "other_type": null,
+          "candidates": [
+            {
+              "id": "MONDO_0021040",
+              "name": "pancreatic neoplasm"
+            },
+            {
+              "id": "MONDO_0009831",
+              "name": "malignant pancreatic neoplasm"
+            }
+          ],
+          "source": "open_targets_search",
+          "matched_on": null
+        }
+      ],
+      "lookup_seconds": 0.9414137089625001,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "CLDN18.2",
+        "type": "target",
+        "variants": [],
+        "aliases": [],
+        "english_name": "CLDN18",
+        "role": "named"
+      },
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic cancer",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "CLDN18.2",
+        "types": [
+          "target",
+          "disease"
+        ],
+        "via": [],
+        "end": "胰臟癌"
+      }
+    ],
+    "combine": [],
+    "filters": [
+      {
+        "name": "evidence_type",
+        "on_type": "association",
+        "value": [
+          "literature",
+          "rna_expression",
+          "somatic_mutation"
+        ]
+      }
+    ],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "classify": [],
+    "count": [],
+    "analyses": [
+      {
+        "name": "compare_evidence_types"
+      }
+    ]
+  },
+  "entity_lookups": [
+    {
+      "mention": "CLDN18.2",
+      "entity_type": "target",
+      "status": "verified",
+      "tried": [
+        "CLDN18"
+      ],
+      "entity_id": "ENSG00000066405",
+      "canonical_name": "CLDN18",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "name"
+    },
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "ambiguous",
+      "tried": [
+        "pancreatic cancer"
+      ],
+      "entity_id": null,
+      "canonical_name": null,
+      "other_type": null,
+      "candidates": [
+        {
+          "id": "MONDO_0021040",
+          "name": "pancreatic neoplasm"
+        },
+        {
+          "id": "MONDO_0009831",
+          "name": "malignant pancreatic neoplasm"
+        }
+      ],
+      "source": "open_targets_search",
+      "matched_on": null
+    }
+  ],
+  "lookup_warnings": [
+    "entities: '胰臟癌' left unresolved: several Open Targets diseases are named 'pancreatic cancer': pancreatic neoplasm (MONDO_0021040), malignant pancreatic neoplasm (MONDO_0009831)"
+  ],
+  "assembly_notes": [
+    "compare_evidence_types needs datasource_evidence; added retrieve_datasource_evidence_3 from the table",
+    "CLDN18.2: resolved at gene level CLDN18 (isoform_resolved_to_gene_level)"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "526d412c-0e49-4940-840c-8ad158e17f62",
+    "original_question": "CLDN18.2 與胰臟癌的關聯，主要來自哪類證據？體細胞突變、表現量資料還是文獻？",
+    "research_objective": "沿 「CLDN18.2」target → disease 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "target_1",
+        "entity_type": "target",
+        "mention": "CLDN18.2",
+        "entity_id": "ENSG00000066405",
+        "canonical_name": "CLDN18",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": null,
+        "canonical_name": null,
+        "resolution_status": "unresolved"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_target_1",
+        "operation": "resolve_disease_target",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "分別解析「CLDN18.2」「胰臟癌」。分別解析一個疾病與一個標的，供 exact-pair 查詢使用。 「CLDN18.2」是 CLDN18 的異構體；Open Targets 以基因為單位，結果是 CLDN18 整個基因的證據，分不出異構體。",
+        "depends_on": [],
+        "entity_refs": [
+          "target_1",
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "isoform_resolved_to_gene_level"
+        ],
+        "provides": [
+          "resolved_disease",
+          "resolved_target"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_exact_pair_2",
+        "operation": "retrieve_exact_pair",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得指名標的與指名疾病之間的那一條關聯。以已解析 disease ID 與 target ID 直接查詢單一關聯，不用排名窗口代替。",
+        "depends_on": [
+          "resolve_disease_target_1"
+        ],
+        "entity_refs": [
+          "target_1",
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association"
+        ],
+        "inputs": {
+          "resolve_disease_target_1": {
+            "step_id": "resolve_disease_target_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_datasource_evidence_3",
+        "operation": "retrieve_datasource_evidence",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "關聯在各資料來源的原始證據與證據類型。取得 exact pair 的 datasource-level 原始證據與證據類型。",
+        "depends_on": [
+          "retrieve_exact_pair_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "datasource_evidence_3"
+        ],
+        "filters": {
+          "evidence_type": {
+            "in": [
+              "literature",
+              "rna_expression",
+              "somatic_mutation"
+            ]
+          }
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "datasource_score_not_record_count",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "datasource_evidence"
+        ],
+        "inputs": {
+          "retrieve_exact_pair_2": {
+            "step_id": "retrieve_exact_pair_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "compare_evidence_types_4",
+        "operation": "compare_evidence_types",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "一條關聯主要來自哪一類證據（依證據類型的貢獻排序）。比較不同證據類型的分布或貢獻，不把紀錄數直接當 datasource score。",
+        "depends_on": [
+          "retrieve_datasource_evidence_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "evidence_type_comparison_4"
+        ],
+        "filters": {},
+        "ranking": {
+          "primary_metric": "datasource_contribution",
+          "direction": "descending",
+          "secondary_metrics": []
+        },
+        "aggregation": {
+          "group_by_evidence_type": {
+            "within_steps": [
+              "retrieve_datasource_evidence_3"
+            ]
+          }
+        },
+        "safeguards": [
+          "datasource_score_not_record_count"
+        ],
+        "provides": [
+          "evidence_type_comparison"
+        ],
+        "inputs": {
+          "retrieve_datasource_evidence_3": {
+            "step_id": "retrieve_datasource_evidence_3",
+            "output": "datasource_evidence_3"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_exact_pair: 以已解析 disease ID 與 target ID 直接查詢單一關聯，不用排名窗口代替。",
+      "retrieve_datasource_evidence: 取得 exact pair 的 datasource-level 原始證據與證據類型。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "datasource_score_not_record_count",
+      "isoform_resolved_to_gene_level",
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": []
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-26T17:17:42.554685Z"
+  },
+  "plan_step_count": 4,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "cldn182_pdac_evidence_types",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "compare_evidence_types",
+      "resolve_disease_target",
+      "retrieve_datasource_evidence",
+      "retrieve_exact_pair"
+    ],
+    "actual_operations": [
+      "compare_evidence_types",
+      "resolve_disease_target",
+      "retrieve_datasource_evidence",
+      "retrieve_exact_pair"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 24.504344708286226,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-26T17:17:42.555640Z"
+}

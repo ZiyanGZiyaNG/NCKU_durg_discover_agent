@@ -1,0 +1,121 @@
+{
+ "reviewer": "D",
+ "cases": [
+  {
+   "case_id": "cldn182_pdac_evidence_types",
+   "diagnosis": "The answer sheet requires europe_pmc as a separate source, but Open Targets already aggregates Europe PMC literature (datasource europepmc); the question asks which evidence type (somatic mutation / expression / literature) drives the CLDN18.2–PDAC association, which Open Targets covers. The label plan correctly uses only open_targets, so the answer sheet over-asks (rule 6).",
+   "wrong_side": ["answer_sheet"],
+   "edits": [
+     {"field": "required_sources", "new_value": ["open_targets"], "why": "Open Targets already aggregates Europe PMC literature; a separate europe_pmc source is over-asking (rule 6)."}
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a",
+   "verified": "not run",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_genetic_supported_without_clinical_drug",
+   "diagnosis": "The answer sheet requires clinicaltrials_gov as a source and filters \"genetic_evidence\"/\"clinical_stage\", but Open Targets aggregates ChEMBL clinical records/drug stages (rule 6) and neither filter name is carried by any plan step or in FILTER_RULES (rule 8); the no-clinical-drug filtering is internal to filter_supported_without_clinical_drug. The label plan correctly uses open_targets/chembl with no such filters.",
+   "wrong_side": ["answer_sheet"],
+   "edits": [
+     {"field": "required_sources", "new_value": ["open_targets", "chembl"], "why": "ChEMBL clinical records are in Open Targets; clinicaltrials_gov is a separate source not required (rule 6)."},
+     {"field": "required_filters", "new_value": [], "why": "genetic_evidence and clinical_stage are not valid filter names (rule 8); filtering is internal to filter_supported_without_clinical_drug."}
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a",
+   "verified": "not run",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_phase2_not_approved",
+   "diagnosis": "The answer sheet requires clinicaltrials_gov and filters \"minimum_phase\"/\"exclude_pdac_approval\", but Open Targets aggregates ChEMBL clinical records/drug stages (rule 6) and neither filter name is valid (rule 8); phase and approval filtering is internal to filter_phase2_not_approved_for_disease. The label plan correctly uses open_targets/chembl with retrieve_clinical_stage and retrieve_approved_indications.",
+   "wrong_side": ["answer_sheet"],
+   "edits": [
+     {"field": "required_sources", "new_value": ["open_targets", "chembl"], "why": "ChEMBL clinical records are in Open Targets; clinicaltrials_gov is a separate source not required (rule 6)."},
+     {"field": "required_filters", "new_value": [], "why": "minimum_phase and exclude_pdac_approval are not valid filter names (rule 8); filtering is internal to filter_phase2_not_approved_for_disease."}
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "Fact/definition fix: Open Targets aggregates ChEMBL clinical records/drug stages (rule 6), so clinicaltrials_gov is a separate source the question does not require; minimum_phase and exclude_pdac_approval are not filter names any plan step can carry (rule 8) — phase and approval filtering is internal to filter_phase2_not_approved_for_disease. No question text or standard answer changed.",
+   "verified": "not run",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_first_in_class_opportunity",
+   "diagnosis": "The question uses \"強遺傳／體細胞突變證據\" (strong genetic/somatic evidence) but states no numeric threshold, violating rule 5; the answer sheet then names invalid filters \"strong_genetic_or_somatic_evidence\" and \"no_known_drug\" (rule 8), so the label cannot assemble because filter_first_in_class_candidates needs a stated max_genetic_somatic_score.",
+   "wrong_side": ["question_text", "answer_sheet"],
+   "edits": [
+     {"field": "question", "new_value": "幫我找 first-in-class 的機會：與 PDAC 有遺傳或體細胞突變證據（分數 ≥ 0.5）、但目前沒有任何藥物作用在上面的標的。", "why": "Rule 5 requires a numeric threshold in the question; \"強\" is undefined. 0.5 matches the FILTER_MEANINGS example for max_genetic_somatic_score."},
+     {"field": "required_filters", "new_value": ["max_genetic_somatic_score"], "why": "strong_genetic_or_somatic_evidence and no_known_drug are not valid filter names (rule 8); max_genetic_somatic_score is supported by filter_first_in_class_candidates, and no-known-drug is internal to that operation."},
+     {"field": "expected_slots.filters", "new_value": [{"name": "max_genetic_somatic_score", "on_type": "target", "value": {"gte": 0.5}}], "why": "The stated threshold must be carried in the small table so filter_first_in_class_candidates can assemble."}
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a",
+   "verified": "not run",
+   "confidence": "medium"
+  },
+  {
+   "case_id": "compare_kras_cldn182_pdac",
+   "diagnosis": "The answer sheet requires europe_pmc as a separate source, but Open Targets already aggregates Europe PMC literature; the question asks about evidence-type distribution for KRAS and CLDN18.2 against PDAC, which Open Targets covers. The label plan correctly uses only open_targets, so the answer sheet over-asks (rule 6).",
+   "wrong_side": ["answer_sheet"],
+   "edits": [
+     {"field": "required_sources", "new_value": ["open_targets"], "why": "Open Targets already aggregates Europe PMC literature; a separate europe_pmc source is over-asking (rule 6)."}
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a",
+   "verified": "not run",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_clinical_mechanism_distribution",
+   "diagnosis": "The question is scored but has no expected_slots. Its chain (retrieve_clinical_trials, retrieve_interventions, retrieve_mechanisms_and_modalities, classify_mechanism_categories, aggregate_category_distribution, rank_mechanism_categories) has role=NONE in the slot vocabulary, so no label can be assembled and the answer sheet can never pass (rule 4).",
+   "wrong_side": ["answer_sheet", "vocabulary"],
+   "edits": [
+     {"field": "scored", "new_value": false, "why": "No label can be assembled because the chain's operations have role=NONE; the question stays out of scores until the vocabulary is extended or a label is provided (rule 4)."},
+     {"field": "not_scored_reason", "new_value": "expected_slots cannot be assembled: retrieve_clinical_trials, retrieve_interventions, retrieve_mechanisms_and_modalities, classify_mechanism_categories, aggregate_category_distribution and rank_mechanism_categories have role=NONE in the slot vocabulary, so the clinical-trial chain cannot be expressed as a small table; the question stays out of scores until the planner vocabulary is extended or a label is provided."}
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a",
+   "verified": "not run",
+   "confidence": "medium"
+  },
+  {
+   "case_id": "kinase_drug_coverage_pdac_vs_lung",
+   "diagnosis": "The answer sheet requires filter \"target_family_kinase\", but that name is not carried by any plan step or in FILTER_RULES (rule 8); kinase membership is determined internally by classify_kinase_targets. The label plan correctly has no such filter.",
+   "wrong_side": ["answer_sheet"],
+   "edits": [
+     {"field": "required_filters", "new_value": [], "why": "target_family_kinase is not a valid filter name (rule 8); kinase classification is internal to classify_kinase_targets."}
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "Definition fix: target_family_kinase is not a filter name any plan step can carry (rule 8); kinase membership is determined internally by classify_kinase_targets, so required_filters must be empty. No question text or standard answer changed.",
+   "verified": "not run",
+   "confidence": "high"
+  },
+  {
+   "case_id": "shp2_fak_safety_expression",
+   "diagnosis": "The answer sheet requires europe_pmc and clinicaltrials_gov as separate sources and filters \"safety_evidence\"/\"normal_tissue\", but Open Targets aggregates Europe PMC literature and ChEMBL clinical records (rule 6) and neither filter name is valid (rule 8). The question remains not scored because the expression_by_tissue ranking has no label (changelog v1.2).",
+   "wrong_side": ["answer_sheet"],
+   "edits": [
+     {"field": "required_sources", "new_value": ["open_targets"], "why": "Open Targets aggregates Europe PMC literature and ChEMBL clinical records; europe_pmc and clinicaltrials_gov are separate sources not required (rule 6)."},
+     {"field": "required_filters", "new_value": [], "why": "safety_evidence and normal_tissue are not valid filter names (rule 8); safety and expression retrieval are done by their own operations."}
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "Fact/definition fix: Open Targets aggregates Europe PMC literature and ChEMBL clinical records (rule 6), so europe_pmc and clinicaltrials_gov are separate sources the question does not require; safety_evidence and normal_tissue are not filter names any plan step can carry (rule 8). The question remains not scored (expression_by_tissue ranking has no label). No question text or standard answer changed.",
+   "verified": "not run",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_withdrawn_terminated_drugs",
+   "diagnosis": "The question is scored but has no expected_slots. Its chain (retrieve_trial_status_and_stop_reasons, retrieve_negative_publications, classify_termination_reasons, aggregate_failed_programs) has role=NONE in the slot vocabulary, so no label can be assembled (rule 4).",
+   "wrong_side": ["answer_sheet", "vocabulary"],
+   "edits": [
+     {"field": "scored", "new_value": false, "why": "No label can be assembled because the chain's operations have role=NONE; the question stays out of scores until the vocabulary is extended or a label is provided (rule 4)."},
+     {"field": "not_scored_reason", "new_value": "expected_slots cannot be assembled: retrieve_trial_status_and_stop_reasons, retrieve_negative_publications, classify_termination_reasons and aggregate_failed_programs have role=NONE in the slot vocabulary, so the trial-termination chain cannot be expressed as a small table; the question stays out of scores until the planner vocabulary is extended or a label is provided."}
+   ],
+   "vocabulary_change": "none",
+   "holdout_ok": "n/a",
+   "verified": "not run",
+   "confidence": "medium"
+  }
+ ],
+ "other_problems": ["After marking pdac_clinical_mechanism_distribution and pdac_withdrawn_terminated_drugs not scored (alongside the already-unscored shp2_fak_safety_expression), 15 of 18 questions are scored; the changelog's \"17 questions are scored\" (v1.2 model run) no longer matches, and any results paper must state how many questions were excluded and why."]
+}

@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "有哪些現有藥物可能對胰臟癌有效？依據是它們的標的與 PDAC 的關聯。",
+  "acceptance_case_id": "pdac_drug_repurposing",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 18.744268749840558,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic ductal adenocarcinoma\", \"variants\": [], \"aliases\": [\"PDAC\"], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\", \"drug\"]}], \"combine\": [], \"filters\": [{\"name\": \"approved_for_index_disease\", \"on_type\": \"drug\", \"value\": true}], \"ranking\": [{\"on_type\": \"drug\", \"metric\": \"association_score\", \"direction\": \"descending\"}], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_of_action\", \"of_type\": \"drug\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [
+              "PDAC"
+            ],
+            "english_name": "pancreatic ductal adenocarcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "approved_for_index_disease",
+            "on_type": "drug",
+            "value": true
+          }
+        ],
+        "ranking": [
+          {
+            "on_type": "drug",
+            "metric": "overall_association_score",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_of_action",
+            "of_type": "drug"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [
+        "ranking: drug rows do not carry overall_association_score; it comes from an earlier hop, so the path must be joined (combine join_path)"
+      ],
+      "normalizations": [
+        "ranking: association_score -> overall_association_score"
+      ],
+      "input_tokens": 2355,
+      "output_tokens": 1183,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 17.614891500212252,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic ductal adenocarcinoma\", \"variants\": [], \"aliases\": [\"PDAC\"], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\", \"drug\"]}], \"combine\": [{\"kind\": \"join_path\", \"paths\": [0]}], \"filters\": [{\"name\": \"approved_for_index_disease\", \"on_type\": \"drug\", \"value\": true}], \"ranking\": [{\"on_type\": \"drug\", \"metric\": \"association_score\", \"direction\": \"descending\"}], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_of_action\", \"of_type\": \"drug\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [
+              "PDAC"
+            ],
+            "english_name": "pancreatic ductal adenocarcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [
+          {
+            "kind": "join_path",
+            "paths": [
+              0
+            ]
+          }
+        ],
+        "filters": [
+          {
+            "name": "approved_for_index_disease",
+            "on_type": "drug",
+            "value": true
+          }
+        ],
+        "ranking": [
+          {
+            "on_type": "drug",
+            "metric": "overall_association_score",
+            "direction": "descending"
+          }
+        ],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_of_action",
+            "of_type": "drug"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [
+        "ranking: association_score -> overall_association_score"
+      ],
+      "input_tokens": 2598,
+      "output_tokens": 1197,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "胰臟癌"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+        }
+      ],
+      "lookup_seconds": 0.0004808334633708,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [
+          "PDAC"
+        ],
+        "english_name": "pancreatic ductal adenocarcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "target",
+          "drug"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [
+      {
+        "kind": "join_path",
+        "paths": [
+          0
+        ]
+      }
+    ],
+    "filters": [
+      {
+        "name": "approved_for_index_disease",
+        "on_type": "drug",
+        "value": true
+      }
+    ],
+    "ranking": [
+      {
+        "on_type": "drug",
+        "metric": "overall_association_score",
+        "direction": "descending"
+      }
+    ],
+    "checks": [],
+    "evidence": [
+      {
+        "attribute": "mechanism_of_action",
+        "of_type": "drug"
+      }
+    ],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "胰臟癌"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": {
+    "passed": false,
+    "missing": [],
+    "unexpected": [
+      "evidence mechanism_of_action drug",
+      "filter approved_for_index_disease drug True",
+      "ranking drug overall_association_score descending"
+    ]
+  },
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "filters: no step on the paths supports approved_for_index_disease"
+  ],
+  "total_duration_seconds": 36.36227137502283,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-24T17:36:30.353925Z"
+}

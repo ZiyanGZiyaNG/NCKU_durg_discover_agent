@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "胰臟癌臨床開發中的藥物，哪一種機制類別佔多數？標靶小分子、抗體類（單株抗體、ADC、雙特異性抗體）、細胞療法（CAR-T）、免疫檢查點抑制劑，還是化療組合？",
+  "acceptance_case_id": "pdac_clinical_mechanism_distribution",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 43.42243795841932,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_of_action\", \"of_type\": \"drug\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_of_action",
+            "of_type": "drug"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2347,
+      "output_tokens": 6302,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "胰臟癌"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內",
+          "isoform_of": null
+        }
+      ],
+      "lookup_seconds": 0.0003282083198428154,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic cancer",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "drug"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [
+      {
+        "attribute": "mechanism_of_action",
+        "of_type": "drug"
+      }
+    ],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "胰臟癌"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內",
+      "isoform_of": null
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [
+    "胰臟癌: 胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "acf1b6f0-39e4-4899-98c7-255b96f011ed",
+    "original_question": "胰臟癌臨床開發中的藥物，哪一種機制類別佔多數？標靶小分子、抗體類（單株抗體、ADC、雙特異性抗體）、細胞療法（CAR-T）、免疫檢查點抑制劑，還是化療組合？",
+    "research_objective": "沿 「胰臟癌」disease → drug 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005184",
+        "canonical_name": "pancreatic ductal adenocarcinoma",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_1",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。 範圍：胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_disease_drugs_2",
+        "operation": "retrieve_disease_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得用於該疾病的藥物。取得與疾病用途相關的藥物紀錄，並區分核准、試驗與關聯。",
+        "depends_on": [
+          "resolve_disease_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "disease_drug_evidence_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "approval_requires_explicit_source",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_drug_evidence"
+        ],
+        "inputs": {
+          "resolve_disease_1": {
+            "step_id": "resolve_disease_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_mechanisms_3",
+        "operation": "retrieve_mechanisms",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得藥物的作用機制。取得藥物-target 作用機制；不推論疾病療效或核准。",
+        "depends_on": [
+          "retrieve_disease_drugs_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "retrieve_mechanisms_result_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [],
+        "inputs": {
+          "retrieve_disease_drugs_2": {
+            "step_id": "retrieve_disease_drugs_2",
+            "output": "disease_drug_evidence_2"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_disease_drugs: 取得與疾病用途相關的藥物紀錄，並區分核准、試驗與關聯。",
+      "retrieve_mechanisms: 取得藥物-target 作用機制；不推論疾病療效或核准。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "approval_requires_explicit_source",
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": [
+        "evidence_directed"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-22T07:49:32.050774Z"
+  },
+  "plan_step_count": 3,
+  "slot_acceptance": null,
+  "plan_acceptance": {
+    "case_id": "pdac_clinical_mechanism_distribution",
+    "passed": false,
+    "missing_entities": [],
+    "missing_capabilities": [
+      "retrieve_clinical_trials",
+      "retrieve_interventions",
+      "retrieve_mechanisms_and_modalities",
+      "classify_mechanism_categories",
+      "aggregate_category_distribution",
+      "rank_mechanism_categories"
+    ],
+    "missing_operations": [
+      "retrieve_clinical_trials",
+      "retrieve_interventions",
+      "retrieve_mechanisms_and_modalities",
+      "classify_mechanism_categories",
+      "aggregate_category_distribution",
+      "rank_mechanism_categories"
+    ],
+    "missing_dependencies": [
+      "resolve_disease->retrieve_clinical_trials",
+      "retrieve_clinical_trials->retrieve_interventions",
+      "retrieve_interventions->retrieve_mechanisms_and_modalities",
+      "retrieve_mechanisms_and_modalities->classify_mechanism_categories",
+      "classify_mechanism_categories->aggregate_category_distribution",
+      "aggregate_category_distribution->rank_mechanism_categories"
+    ],
+    "missing_sources": [
+      "clinicaltrials_gov"
+    ],
+    "missing_safeguards": [
+      "combination_therapy_multi_label_policy",
+      "define_mechanism_denominator"
+    ],
+    "missing_filters": [
+      "clinical_development",
+      "pdac_trials"
+    ],
+    "missing_ranking": [
+      "category_count"
+    ],
+    "missing_aggregation": [
+      "mechanism_category_distribution"
+    ],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "resolve_disease"
+    ],
+    "actual_operations": [
+      "resolve_disease",
+      "retrieve_disease_drugs",
+      "retrieve_mechanisms"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [
+    "assembled plan failed the plan rubric"
+  ],
+  "total_duration_seconds": 43.42377383261919,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-22T07:49:32.051223Z"
+}

@@ -1,0 +1,62 @@
+{
+ "reviewer": "E",
+ "findings": [
+  {
+   "case_id": "pdac_clinical_mechanism_distribution",
+   "field": "not_scored_reason",
+   "severity": "nit",
+   "problem": "The reason is stale in two respects: definitions.clinical_development now defines 「臨床開發中」 as active trials, and restoration is still conditioned on human review even though human sign-off is waived and the owner declined the vocabulary extension in v1.5.",
+   "fix": {
+    "field": "not_scored_reason",
+    "new_value": "維持不計分：題目需要的臨床試驗→介入措施→機制與劑型→分類→分布→排序鏈（retrieve_clinical_trials、retrieve_interventions、retrieve_mechanisms_and_modalities、classify_mechanism_categories、aggregate_category_distribution、rank_mechanism_categories）在 operation table 沒有路徑角色，小表無法表達，所以沒有 expected_slots；executor 的分類仍是 mechanism_category_rules_v1。「臨床開發中」的範圍已由 definitions.clinical_development 定義為 active trials。負責人已決定本輪不擴充 planner 詞彙。"
+   },
+   "holdout_ok": "n/a",
+   "evidence": "Compared the reason with definitions.clinical_development, the operation catalog and the v1.5 decision. The active-trial scope is defined; the missing path roles and old executor rule remain accurate blockers.",
+   "confidence": "high"
+  },
+  {
+   "case_id": "shp2_fak_safety_expression",
+   "field": "not_scored_reason",
+   "severity": "nit",
+   "problem": "The reason still says that restoration requires human review. That prerequisite is stale; the current blocker is the missing tissue-level ranking vocabulary and corresponding label ranking, with the owner having declined the vocabulary extension.",
+   "fix": {
+    "field": "not_scored_reason",
+    "new_value": "維持不計分：答案表要求 expression_by_tissue 的組織層級排序，但小表沒有對應的排序欄位，現有 expected_slots 缺少此 ranking。表現量指標已定（HPA 組織特異性分類＋GTEx median TPM，見 definitions）。負責人已決定本輪不擴充 planner 詞彙。"
+   },
+   "holdout_ok": "Metadata-only correction of the unscored reason; the holdout question text, definitions and answer sheet are unchanged.",
+   "evidence": "The label check shows only missing_ranking: expression_by_tissue, and definitions.expression_metric already specifies the expression metric. The human-review condition conflicts with this round's acceptance rule.",
+   "confidence": "high"
+  },
+  {
+   "case_id": "pdac_withdrawn_terminated_drugs",
+   "field": "not_scored_reason",
+   "severity": "nit",
+   "problem": "The stated operation and label gaps are accurate, but the reason still conditions restoration on human review. That is stale after human sign-off was waived and the owner declined the vocabulary extension in v1.5.",
+   "fix": {
+    "field": "not_scored_reason",
+    "new_value": "維持不計分：題目需要的試驗狀態與終止原因→原因分類→依藥物計畫彙整鏈（retrieve_trial_status_and_stop_reasons、classify_termination_reasons、aggregate_failed_programs）在 operation table 沒有路徑角色，小表無法表達，所以沒有 expected_slots；「撤回」指藥物撤市，目前沒有 operation 讀取。負責人已決定本輪不擴充 planner 詞彙。"
+   },
+   "holdout_ok": "n/a",
+   "evidence": "Checked the reason against the operation catalog, the confirmed withdrawal/termination definition and the v1.5 decision. Only the stale restoration condition needs removal.",
+   "confidence": "high"
+  }
+ ],
+ "cases_ok": [
+  "pdac_known_targets",
+  "kras_associated_diseases",
+  "kras_variant_drugs",
+  "olaparib_targets_indications",
+  "pdac_drug_repurposing",
+  "pdac_drugs_other_cancers",
+  "pdac_nsclc_shared_targets",
+  "cldn182_pdac_evidence_types",
+  "kras_pdac_datasource_contribution",
+  "pdac_genetic_supported_without_clinical_drug",
+  "pdac_score_tractability_filter",
+  "pdac_phase2_not_approved",
+  "pdac_first_in_class_opportunity",
+  "compare_kras_cldn182_pdac",
+  "kinase_drug_coverage_pdac_vs_lung"
+ ],
+ "notes": "No defect-level findings. Top-level metadata is consistent; the three findings concern only stale unscored-reason text."
+}

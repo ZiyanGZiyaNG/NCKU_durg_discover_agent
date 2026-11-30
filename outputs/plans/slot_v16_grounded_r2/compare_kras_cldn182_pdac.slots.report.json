@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "比較 KRAS 和 CLDN18.2 在胰臟癌上的證據概況——一個是驅動突變、一個是表面抗原，證據類型分布有何不同？",
+  "acceptance_case_id": "compare_kras_cldn182_pdac",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 11.023080667480826,
+      "raw_response": "{\"entities\": [{\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [\"18.2\"], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"], \"end\": \"KRAS\"}, {\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"], \"end\": \"CLDN18.2\"}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"evidence_by_type\", \"of_type\": \"target\"}], \"analyses\": [{\"name\": \"compare_targets\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          },
+          {
+            "mention": "CLDN",
+            "type": "target",
+            "variants": [
+              "18.2"
+            ],
+            "aliases": [],
+            "english_name": "CLDN18",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": "KRAS"
+          },
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": "CLDN18.2"
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "evidence_by_type",
+            "of_type": "target"
+          }
+        ],
+        "analyses": [
+          {
+            "name": "compare_targets"
+          }
+        ]
+      },
+      "errors": [
+        "paths: no operation reads the edge disease -> target",
+        "paths: no operation reads the edge disease -> target",
+        "evidence: 'evidence_by_type' is not available for target"
+      ],
+      "normalizations": [
+        "entities: 'CLDN18.2' -> gene 'CLDN' with variants ['18.2']"
+      ],
+      "input_tokens": 2487,
+      "output_tokens": 1255,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 10.858633166179061,
+      "raw_response": "{\"entities\": [{\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [\"18.2\"], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"KRAS\", \"types\": [\"target\", \"disease\"], \"end\": \"胰臟癌\"}, {\"start\": \"CLDN18.2\", \"types\": [\"target\", \"disease\"], \"end\": \"胰臟癌\"}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"evidence_by_type\", \"of_type\": \"association\"}], \"analyses\": [{\"name\": \"compare_targets\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          },
+          {
+            "mention": "CLDN",
+            "type": "target",
+            "variants": [
+              "18.2"
+            ],
+            "aliases": [],
+            "english_name": "CLDN18",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "KRAS",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": "胰臟癌"
+          },
+          {
+            "start": "CLDN",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": "胰臟癌"
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "evidence_by_type",
+            "of_type": "association"
+          }
+        ],
+        "analyses": [
+          {
+            "name": "compare_targets"
+          }
+        ]
+      },
+      "errors": [
+        "paths: 'CLDN' has variants and cannot be merged with other entities"
+      ],
+      "normalizations": [
+        "entities: 'CLDN18.2' -> gene 'CLDN' with variants ['18.2']"
+      ],
+      "input_tokens": 2808,
+      "output_tokens": 1256,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 3,
+      "duration_seconds": 11.550940291024745,
+      "raw_response": "{\"entities\": [{\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [\"18.2\"], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"KRAS\", \"types\": [\"target\", \"disease\"], \"end\": \"胰臟癌\"}, {\"start\": \"CLDN18.2\", \"types\": [\"target\", \"disease\"], \"end\": \"胰臟癌\"}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"evidence_by_type\", \"of_type\": \"association\"}], \"analyses\": [{\"name\": \"compare_targets\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          },
+          {
+            "mention": "CLDN",
+            "type": "target",
+            "variants": [
+              "18.2"
+            ],
+            "aliases": [],
+            "english_name": "CLDN18",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "KRAS",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": "胰臟癌"
+          },
+          {
+            "start": "CLDN",
+            "types": [
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": "胰臟癌"
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "evidence_by_type",
+            "of_type": "association"
+          }
+        ],
+        "analyses": [
+          {
+            "name": "compare_targets"
+          }
+        ]
+      },
+      "errors": [
+        "paths: 'CLDN' has variants and cannot be merged with other entities"
+      ],
+      "normalizations": [
+        "entities: 'CLDN18.2' -> gene 'CLDN' with variants ['18.2']"
+      ],
+      "input_tokens": 2787,
+      "output_tokens": 1256,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    }
+  ],
+  "slots": null,
+  "entity_lookups": [],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "no valid slot table"
+  ],
+  "total_duration_seconds": 33.437210166826844,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-25T13:24:29.386503Z"
+}

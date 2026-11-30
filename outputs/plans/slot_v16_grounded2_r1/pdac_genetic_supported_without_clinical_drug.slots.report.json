@@ -1,0 +1,425 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "胰臟癌有沒有 genetic evidence 支持、但還沒有藥物進入臨床的標的？",
+  "acceptance_case_id": "pdac_genetic_supported_without_clinical_drug",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 8.39436904154718,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": [{\"name\": \"supported_without_clinical_drug\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": [
+          {
+            "name": "supported_without_clinical_drug"
+          }
+        ]
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2467,
+      "output_tokens": 1119,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "胰臟癌"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+        }
+      ],
+      "lookup_seconds": 0.00038854219019412994,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic carcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "analyses": [
+      {
+        "name": "supported_without_clinical_drug"
+      }
+    ]
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "胰臟癌"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": "胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [
+    "filter_supported_without_clinical_drug needs genetic_evidence; added retrieve_genetic_evidence_3 from the table",
+    "retrieve_clinical_stage needs target_drug_evidence; added retrieve_target_drugs_4 from the table",
+    "filter_supported_without_clinical_drug needs clinical_stage_evidence; added retrieve_clinical_stage_5 from the table",
+    "胰臟癌: 胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "2619d095-a504-40bd-abee-8654b8badb77",
+    "original_question": "胰臟癌有沒有 genetic evidence 支持、但還沒有藥物進入臨床的標的？",
+    "research_objective": "沿 「胰臟癌」disease → target 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005184",
+        "canonical_name": "pancreatic ductal adenocarcinoma",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_1",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。 範圍：胰臟癌一律對到 PDAC（約 90–95% 的胰臟癌是腺癌），其他胰臟癌不在範圍內。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "discover_targets_2",
+        "operation": "discover_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得與疾病相關聯的標的。輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+        "depends_on": [
+          "resolve_disease_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association",
+          "target_candidates"
+        ],
+        "inputs": {
+          "resolve_disease_1": {
+            "step_id": "resolve_disease_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_genetic_evidence_3",
+        "operation": "retrieve_genetic_evidence",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得 disease-target genetic evidence；不包含未指定的其他證據類型。",
+        "depends_on": [
+          "discover_targets_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "genetic_evidence_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "genetic_evidence"
+        ],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_target_drugs_4",
+        "operation": "retrieve_target_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "作用在標的上的已知藥物。輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+        "depends_on": [
+          "discover_targets_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "target_drug_evidence_4"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "target_drug_evidence"
+        ],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_clinical_stage_5",
+        "operation": "retrieve_clinical_stage",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得 target-drug 或 drug program 的臨床開發階段；phase 不等於核准。",
+        "depends_on": [
+          "retrieve_target_drugs_4"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "clinical_stage_evidence_5"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "clinical_stage_evidence"
+        ],
+        "inputs": {
+          "retrieve_target_drugs_4": {
+            "step_id": "retrieve_target_drugs_4",
+            "output": "target_drug_evidence_4"
+          }
+        }
+      },
+      {
+        "step_id": "filter_supported_without_clinical_drug_6",
+        "operation": "filter_supported_without_clinical_drug",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "有 genetic evidence、但在已查來源沒有藥物進入臨床的標的。保留有指定證據且在已查來源與日期未發現臨床藥物的標的。",
+        "depends_on": [
+          "retrieve_genetic_evidence_3",
+          "retrieve_clinical_stage_5"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "supported_without_clinical_drug_6"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "target_evidence_drug_join": {
+            "within_steps": [
+              "retrieve_genetic_evidence_3",
+              "retrieve_clinical_stage_5"
+            ]
+          }
+        },
+        "safeguards": [
+          "no_drug_claim_source_bounded_and_dated"
+        ],
+        "provides": [
+          "supported_without_clinical_drug"
+        ],
+        "inputs": {
+          "retrieve_genetic_evidence_3": {
+            "step_id": "retrieve_genetic_evidence_3",
+            "output": "genetic_evidence_3"
+          },
+          "retrieve_clinical_stage_5": {
+            "step_id": "retrieve_clinical_stage_5",
+            "output": "clinical_stage_evidence_5"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "discover_targets: 輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+      "retrieve_genetic_evidence: 取得 disease-target genetic evidence；不包含未指定的其他證據類型。",
+      "retrieve_target_drugs: 輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+      "retrieve_clinical_stage: 取得 target-drug 或 drug program 的臨床開發階段；phase 不等於核准。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "missing_not_negative",
+      "no_drug_claim_source_bounded_and_dated",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": []
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-25T13:34:11.075474Z"
+  },
+  "plan_step_count": 6,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "pdac_genetic_supported_without_clinical_drug",
+    "passed": true,
+    "missing_entities": [],
+    "missing_capabilities": [],
+    "missing_operations": [],
+    "missing_dependencies": [],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [],
+    "missing_ranking": [],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "discover_targets",
+      "filter_supported_without_clinical_drug",
+      "resolve_disease",
+      "retrieve_clinical_stage",
+      "retrieve_genetic_evidence",
+      "retrieve_target_drugs"
+    ],
+    "actual_operations": [
+      "discover_targets",
+      "filter_supported_without_clinical_drug",
+      "resolve_disease",
+      "retrieve_clinical_stage",
+      "retrieve_genetic_evidence",
+      "retrieve_target_drugs"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 8.397316374816,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-25T13:34:11.077017Z"
+}

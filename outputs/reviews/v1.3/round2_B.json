@@ -1,0 +1,30 @@
+{
+ "reviewer": "B",
+ "round": 2,
+ "positions": {
+  "D1": {
+   "position": "Replace retrieve_clinical_trials with retrieve_clinical_stage (both dependencies), sources [open_targets, chembl], filters []. This is a legitimate definition fix: the decided Phase 2 definition reads ChEMBL's highest stage, and the filter contract requires clinical_stage_evidence, not trial evidence. D's version leaves an operation no plan needs and still fails. Verified by running the check: passes.",
+   "changed_mind": false,
+   "why": "The holdout change is justified by a definition and the operation contract, not by system output; question and label stay untouched."
+  },
+  "D2": {
+   "position": "Keep my edit: drop retrieve_negative_publications and europe_pmc; required_ranking [] and required_filters []. Adopt A's separate definition of 撤回 (market withdrawal via ChEMBL withdrawn flag/drug warnings, not ClinicalTrials.gov WITHDRAWN status) as a definition proposal, since the question's 「撤回」 is genuinely ambiguous. A's point that termination is sometimes documented only in publications is a fact but not a plan requirement: the question asks for records, and a source that states termination is enough via trial stop reasons and drug warnings. If the owner wants literature kept, it is a question-text change.",
+   "changed_mind": false,
+   "why": "Rule 6 (Open Targets/ChEMBL/registry cover records) and the changelog note that a missed endpoint is not a termination; medium confidence, A's keep is defensible."
+  },
+  "D3": {
+   "position": "Recommend (a) now (scored=false with reason on the two label-less questions, shp2 already so), then (b) after owner review. A's design is broadly sound (follow_up/analysis roles plus chaining contracts). Flaws to check: giving retrieve_clinical_trials requires_all [resolved_disease] and new provides changes the operation rules for other cases and for model plans that already use these operations (e.g. pdac_phase2_not_approved, shp2), so rerun all 18 label plans after any contract change; and a rank-over-tissue slot needs a separate metric entry (expression_by_tissue is not a reviewed metric). Also note scored=true with no label is currently inconsistent.",
+   "changed_mind": false,
+   "why": "Contract edits have blast radius beyond the three questions; marking unscored is correct, cheap and reversible."
+  },
+  "D4": {
+   "i": "Strictly, the question asks for neither tractability nor an order, so under 'the question decides' both retrieve_tractability and rank_opportunities should go. But the label's only way to name this analysis is first_in_class_opportunities (rank_opportunities, which requires tractability_evidence); filter_first_in_class_candidates is follow_up-only. Keep as decided in v1.1 and flag it to the owner; removal needs a vocabulary change making filter_first_in_class_candidates nameable.",
+   "ii": "Not required in the answer sheet: the question does not mention direction of effect and the changelog lists it as a future filter/safeguard needing executor support. Add it only after the owner decides it and a safeguard name exists."
+  },
+  "D5": {
+   "i": "Not needed for the JSON to be correct, needed before the executor can be graded. Proposed wording: 臨床開發中 = 在 ClinicalTrials.gov 狀態為 RECRUITING／ACTIVE_NOT_RECRUITING／ENROLLING_BY_INVITATION／NOT_YET_RECRUITING 的 PDAC 試驗，查詢日期寫入結果；組合療法每個藥各自歸類；安慰劑與標準照護組不計為待分類藥物。",
+   "ii": "Not needed for correctness of the set; the plan requirement is the same. Wording if wanted: 胰臟癌相關標的 = Open Targets 對 PDAC 回傳的前 N 個關聯標的，N 由答案註明；比較兩疾病時用同一個 N。",
+   "iii": "Needed if the question is ever labelled. Wording: 撤回 = 藥物撤市（ChEMBL withdrawn 標記／drug warning）；ClinicalTrials.gov WITHDRAWN 為收案前撤回的試驗，只能另列；終止 = 試驗狀態 TERMINATED 或 SUSPENDED 且有記錄原因，錯過終點不等於終止。"
+  }
+ }
+}

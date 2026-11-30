@@ -93,6 +93,7 @@ class StratifiedRow(_Record):
     tractability_evidence: Literal["available", "missing"]
     tractable_bucket_count: int | None
     tractable_modalities: list[str] | None
+    small_molecule_pocket: bool | None = None
     target_translation_layer: Literal[
         "translational_support", "disease_association_only", "undetermined"
     ]
@@ -119,6 +120,7 @@ class FilteredTargets(_Record):
     filter_spec: dict[str, Any]
     excluded_target_ids: list[str]
     unevaluable_target_ids: list[str]
+    threshold_report: list[dict[str, Any]] = []
 
 
 class IndicationRow(_Record):
@@ -153,7 +155,17 @@ class IndicationCheckRow(_Record):
     status: str
     exact_stage: str | None = None
     broader_approvals: list[BroaderApproval]
+    narrower_approvals: list[BroaderApproval] = []
+    mixed_approvals: list[BroaderApproval] = []
+    generic_approvals: list[BroaderApproval] = []
     indications_truncated: bool
+    # Four-state answer (analysis.approval_state); status above is the database's.
+    approval_state: Literal["approved", "approved_with_conditions", "not_approved", "unknown"] = "unknown"
+    state_source: Literal["official_label", "database"] = "database"
+    conditions: list[str] = []
+    formulation: str | None = None
+    label: dict[str, Any] | None = None
+    database_agrees: bool | None = None
 
 
 class IndicationChecks(_Record):
@@ -209,6 +221,8 @@ class DatasourceScoreRow(_Record):
     target_id: str
     datasource_id: str
     score: float | None = None
+    weight: float | None = None
+    weighted_contribution: float | None = None
 
 
 class DatasourceScores(_Record):
@@ -220,6 +234,9 @@ class DatasourceScores(_Record):
 class RankedDatasource(_Record):
     datasource_id: str
     ranked_position: int
+    score: float | None = None
+    weight: float | None = None
+    weighted_contribution: float | None = None
 
 
 class DatasourceContributionRanking(_Record):
@@ -875,8 +892,13 @@ class PhaseFilterRecord(BaseModel):
     drug_id: str
     drug_name: str | None = None
     max_clinical_stage: str | None = None
+    stage_basis: str = "target_drug_row"
     stage_rank: int
     approval_checked: bool
+    approval_status: str | None = None
+    approval_state: str = "unknown"
+    state_source: str = "database"
+    approval_terms: list[dict[str, str]] = []
 
 
 class PhaseFilterExclusion(BaseModel):
@@ -884,12 +906,18 @@ class PhaseFilterExclusion(BaseModel):
     drug_id: str | None = None
     max_clinical_stage: str | None = None
     reason: str
+    approval_status: str | None = None
+    state_source: str | None = None
+    conditions: list[str] = []
+    approval_terms: list[dict[str, str]] = []
 
 
 class PhaseFilterResult(BaseModel):
     disease_id: str | None = None
     disease_name: str | None = None
     min_stage_rank: int
+    phase_definition: str = ""
+    phase_1_2_only_count: int = 0
     records: list[PhaseFilterRecord]
     kept_target_ids: list[str]
     excluded: list[PhaseFilterExclusion]

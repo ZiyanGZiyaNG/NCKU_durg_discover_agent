@@ -45,11 +45,12 @@ def _ctx(operation, board, entities=None):
 def _ancestors(monkeypatch):
     monkeypatch.setattr(
         adapters,
-        "get_disease_ancestors",
+        "get_disease_lineage",
         lambda efo_id: {
             "disease_id": efo_id,
             "disease_name": "",
             "ancestor_ids": ["MONDO_0021040", "MONDO_0009831"],
+            "descendant_ids": [],
         },
     )
 
@@ -95,7 +96,9 @@ def test_check_reports_broader_term_approval_separately(monkeypatch):
     result = CheckIndicationAdapter().run(_ctx("check_indication", board))
     assert result.status == "success"
     row = result.payload["checks"][0]
-    assert row["status"] == "approved_on_broader_term"
+    # "pancreatic neoplasm" also covers neuroendocrine tumours: a mixed term.
+    assert row["status"] == "approved_on_mixed_term"
+    assert row["mixed_approvals"][0]["disease_id"] == "MONDO_0021040"
     assert row["exact_stage"] == "PHASE_2"
     assert result.provides == ["indication_check"]
     OUTPUT_MODELS["check_indication"].model_validate(result.payload)
@@ -105,7 +108,7 @@ def test_check_fails_loudly_when_ancestors_are_unavailable(monkeypatch):
     def broken(efo_id):
         raise OpenTargetsError("down")
 
-    monkeypatch.setattr(adapters, "get_disease_ancestors", broken)
+    monkeypatch.setattr(adapters, "get_disease_lineage", broken)
     board = {
         "approval_evidence": _evidence(),
         "resolved_disease": {"disease_1": {"id": PDAC, "name": "", "symbol": ""}},

@@ -1,0 +1,184 @@
+[
+ {
+  "step_id": "resolve_disease_target_1",
+  "operation": "resolve_disease_target",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "target_1": {
+    "id": "ENSG00000066405",
+    "name": "claudin 18",
+    "symbol": "CLDN18",
+    "entity_type": "target"
+   },
+   "disease_1": {
+    "id": "MONDO_0005184",
+    "name": "pancreatic ductal adenocarcinoma",
+    "symbol": "",
+    "entity_type": "disease"
+   }
+  },
+  "provides": [
+   "resolved_disease",
+   "resolved_target"
+  ],
+  "total_count": 2,
+  "fetched_count": 2,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.8229264169931412
+ },
+ {
+  "step_id": "retrieve_exact_pair_2",
+  "operation": "retrieve_exact_pair",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "disease_query": "pancreatic ductal adenocarcinoma",
+   "target_query": "CLDN18",
+   "disease_id": "MONDO_0005184",
+   "disease_name": "pancreatic ductal adenocarcinoma",
+   "target_id": "ENSG00000066405",
+   "target_symbol": "CLDN18",
+   "target_name": "claudin 18",
+   "overall_association_score": 0.05257753868688425,
+   "datasource_scores": [
+    {
+     "datasource_id": "europepmc",
+     "score": 0.41687664460758567
+    },
+    {
+     "datasource_id": "expression_atlas",
+     "score": 0.062214596856243594
+    }
+   ],
+   "datasource_evidence": [],
+   "rank_within_fetched_targets": null,
+   "fetched_target_count": 1,
+   "limitations": [
+    "The verified disease ID and target ID were queried as an exact pair.",
+    "Datasource scores are Open Targets association scores, not clinical confidence scores."
+   ]
+  },
+  "provides": [
+   "disease_target_association"
+  ],
+  "total_count": null,
+  "fetched_count": null,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.47504674922674894
+ },
+ {
+  "step_id": "retrieve_datasource_evidence_3",
+  "operation": "retrieve_datasource_evidence",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "pairs": [
+    {
+     "disease_id": "MONDO_0005184",
+     "disease_name": "pancreatic ductal adenocarcinoma",
+     "target_id": "ENSG00000066405",
+     "target_symbol": "CLDN18",
+     "overall_association_score": 0.05257753868688425,
+     "datatypes": [
+      {
+       "datatype_id": "literature",
+       "datatype_score": 0.41687664460758567,
+       "datasources": []
+      },
+      {
+       "datatype_id": "rna_expression",
+       "datatype_score": 0.062214596856243594,
+       "datasources": []
+      },
+      {
+       "datatype_id": "unknown",
+       "datatype_score": null,
+       "datasources": [
+        {
+         "datasource_id": "europepmc",
+         "score": 0.41687664460758567
+        },
+        {
+         "datasource_id": "expression_atlas",
+         "score": 0.062214596856243594
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "evidence_type_filter": null,
+   "limitations": [
+    "Scores are Open Targets association scores per datatype and datasource; they are not probabilities, and evidence record counts are not scores.",
+    "Raw evidence records are not downloaded in this step; only the clinical_precedence records fetched by the exact-pair step exist.",
+    "A datatype with no score is missing in this source, not zero.",
+    "Datasources with no datatype in the metadata are grouped as 'unknown': ['europepmc', 'expression_atlas']."
+   ]
+  },
+  "provides": [
+   "datasource_evidence"
+  ],
+  "total_count": 1,
+  "fetched_count": 1,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.833412291482091
+ },
+ {
+  "step_id": "compare_evidence_types_4",
+  "operation": "compare_evidence_types",
+  "status": "success",
+  "source": "local_analysis",
+  "payload": {
+   "pairs": [
+    {
+     "disease_id": "MONDO_0005184",
+     "target_id": "ENSG00000066405",
+     "target_symbol": "CLDN18",
+     "evidence_types": [
+      {
+       "datatype_id": "literature",
+       "datatype_score": 0.41687664460758567,
+       "datasource_count": 0,
+       "ranked_position": 1
+      },
+      {
+       "datatype_id": "rna_expression",
+       "datatype_score": 0.062214596856243594,
+       "datasource_count": 0,
+       "ranked_position": 2
+      },
+      {
+       "datatype_id": "unknown",
+       "datatype_score": null,
+       "datasource_count": 2,
+       "ranked_position": 3
+      }
+     ],
+     "top_evidence_type": "literature",
+     "top_is_tied": false
+    }
+   ],
+   "ranking_spec": {
+    "primary_metric": "datasource_contribution",
+    "direction": "descending",
+    "secondary_metrics": []
+   },
+   "limitations": [
+    "Datatype scores are not shares that add up to a whole; the top type has the strongest score, not a percentage of the evidence.",
+    "An evidence type with no score is missing, not zero."
+   ]
+  },
+  "provides": [
+   "evidence_type_comparison"
+  ],
+  "total_count": 1,
+  "fetched_count": 1,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 3.5999342799186707e-05
+ }
+]

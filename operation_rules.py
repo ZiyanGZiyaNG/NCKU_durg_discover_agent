@@ -125,6 +125,8 @@ _METRIC_REQUIREMENTS: dict[str, str] = {
     "datasource_contribution": "datasource_evidence",
     # Larger of a target's genetic and somatic datatype scores (first-in-class).
     "max_genetic_somatic_score": "genetic_somatic_evidence",
+    # Categories of a finished distribution (rank_mechanism_categories).
+    "category_count": "category_distribution",
     "drug_count": "target_drug_evidence",
     "known_drug_count": "target_drug_evidence",
     "tractability_score": "tractability_evidence",

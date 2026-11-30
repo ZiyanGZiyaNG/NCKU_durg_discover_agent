@@ -1,0 +1,512 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "acceptance_set_version": "1.6",
+  "acceptance_data_snapshot": {
+    "query_date": "2026-11-23",
+    "open_targets_data_release": "26.09",
+    "open_targets_api_version": "26.9.0",
+    "chembl_version": "37",
+    "note": "Release the set's facts were reviewed against; rechecked live on 2026-11-24. The Open Targets API does not report its ChEMBL version; the 26.09 release notes list ChEMBL 37. Since 26.03, Open Targets' clinical records (Drugs and Clinical Candidates, drug.maximumClinicalStage, the clinical datatype) come from its clinical-reports pipeline (ClinicalTrials.gov via AACT, ChEMBL curated indications, TTD, EMA, PMDA, FDA), not from ChEMBL alone. The set stores plan requirements, not retrieved answers."
+  },
+  "not_scored": {
+    "pdac_clinical_mechanism_distribution": "標準答案未補齊：題目需要的臨床試驗→介入措施→機制與劑型→分類→分布→排序鏈（retrieve_clinical_trials、retrieve_interventions、retrieve_mechanisms_and_modalities、classify_mechanism_categories、aggregate_category_distribution、rank_mechanism_categories）在 operation table 沒有路徑角色，小表無法表達，所以沒有 expected_slots；專案負責人決定暫不擴充 planner 詞彙。「臨床開發中」與分類規則已在 definitions 定案，但 executor 的分類仍是 mechanism_category_rules_v1。答案表裡的 define_mechanism_denominator、combination_therapy_multi_label_policy 目前也沒有 operation 帶，要隨詞彙一起補上。補上詞彙、寫好小表後恢復計分。",
+    "shp2_fak_safety_expression": "標準答案未補齊：答案表要的 expression_by_tissue（依組織）排序，小表還沒有對應的排序欄位；專案負責人決定暫不擴充 planner 詞彙。表現量指標已定（HPA 組織特異性分類＋GTEx median TPM，見 definitions），補進小表後恢復計分。",
+    "pdac_withdrawn_terminated_drugs": "標準答案未補齊：題目需要的試驗狀態與終止原因→原因分類→依藥物計畫彙整鏈（retrieve_trial_status_and_stop_reasons、classify_termination_reasons、aggregate_failed_programs）在 operation table 沒有路徑角色，小表無法表達，所以沒有 expected_slots；「撤回」指藥物撤市，目前沒有 operation 讀取；答案表裡的 absence_of_results_not_failure 目前也沒有 operation 帶；專案負責人決定暫不擴充 planner 詞彙。補上詞彙與 operation、寫好小表後恢復計分。"
+  },
+  "started_at": "2026-11-25T13:52:29.204403+00:00",
+  "evidence_collection_started": false,
+  "runs": [
+    {
+      "case_id": "pdac_known_targets",
+      "evaluation_set": "development",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 14.36,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 1,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 2,
+      "operations": [
+        "resolve_disease",
+        "discover_targets"
+      ]
+    },
+    {
+      "case_id": "kras_associated_diseases",
+      "evaluation_set": "internal_holdout",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 23.26,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 2,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 5,
+      "operations": [
+        "resolve_target",
+        "resolve_disease",
+        "retrieve_associated_diseases",
+        "rank_diseases",
+        "compare_disease_rank"
+      ]
+    },
+    {
+      "case_id": "kras_variant_drugs",
+      "evaluation_set": "development",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 14.85,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 1,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 3,
+      "operations": [
+        "resolve_target_variants",
+        "retrieve_target_drugs",
+        "retrieve_mechanisms"
+      ]
+    },
+    {
+      "case_id": "olaparib_targets_indications",
+      "evaluation_set": "development",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 20.32,
+      "model_calls": 2,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 2,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 5,
+      "operations": [
+        "resolve_drug",
+        "resolve_disease",
+        "retrieve_drug_targets",
+        "retrieve_approved_indications",
+        "check_indication"
+      ]
+    },
+    {
+      "case_id": "pdac_drug_repurposing",
+      "evaluation_set": "internal_holdout",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 28.92,
+      "model_calls": 2,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 1,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 4,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_target_drugs",
+        "join_disease_target_drug"
+      ]
+    },
+    {
+      "case_id": "pdac_drugs_other_cancers",
+      "evaluation_set": "development",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 11.68,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 3,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 5,
+      "operations": [
+        "resolve_disease_and_drugs",
+        "retrieve_disease_drugs",
+        "retrieve_drug_targets",
+        "retrieve_target_cancers",
+        "join_cross_indication_paths"
+      ]
+    },
+    {
+      "case_id": "pdac_nsclc_shared_targets",
+      "evaluation_set": "development",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 14.12,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 2,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 4,
+      "operations": [
+        "resolve_diseases",
+        "discover_targets_per_disease",
+        "intersect_targets",
+        "compare_association_evidence"
+      ]
+    },
+    {
+      "case_id": "cldn182_pdac_evidence_types",
+      "evaluation_set": "development",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "failed",
+      "seconds": 24.88,
+      "model_calls": 2,
+      "slot_labels_match": false,
+      "slot_missing": [],
+      "slot_unexpected": [
+        "evidence evidence_by_type association"
+      ],
+      "entities_verified": 2,
+      "lookup_warnings": [],
+      "errors": [
+        "slot table does not match the question set labels"
+      ],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 5,
+      "operations": [
+        "resolve_disease_target",
+        "retrieve_exact_pair",
+        "retrieve_evidence_by_type",
+        "retrieve_datasource_evidence",
+        "compare_evidence_types"
+      ]
+    },
+    {
+      "case_id": "kras_pdac_datasource_contribution",
+      "evaluation_set": "internal_holdout",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 14.09,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 2,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 4,
+      "operations": [
+        "resolve_disease_target",
+        "retrieve_exact_pair",
+        "retrieve_datasource_scores",
+        "rank_datasource_contributions"
+      ]
+    },
+    {
+      "case_id": "pdac_genetic_supported_without_clinical_drug",
+      "evaluation_set": "development",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 8.43,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 1,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 6,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_genetic_evidence",
+        "retrieve_target_drugs",
+        "retrieve_clinical_stage",
+        "filter_supported_without_clinical_drug"
+      ]
+    },
+    {
+      "case_id": "pdac_score_tractability_filter",
+      "evaluation_set": "development",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 10.85,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 1,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 4,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_tractability",
+        "filter_targets"
+      ]
+    },
+    {
+      "case_id": "pdac_phase2_not_approved",
+      "evaluation_set": "internal_holdout",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "failed",
+      "seconds": 9.0,
+      "model_calls": 1,
+      "slot_labels_match": false,
+      "slot_missing": [
+        "path '胰臟癌' disease->target->drug"
+      ],
+      "slot_unexpected": [
+        "path '胰臟癌' disease->target"
+      ],
+      "entities_verified": 1,
+      "lookup_warnings": [],
+      "errors": [
+        "slot table does not match the question set labels"
+      ],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 6,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_target_drugs",
+        "retrieve_clinical_stage",
+        "retrieve_approved_indications",
+        "filter_phase2_not_approved_for_disease"
+      ]
+    },
+    {
+      "case_id": "pdac_first_in_class_opportunity",
+      "evaluation_set": "development",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "failed",
+      "seconds": 11.37,
+      "model_calls": 1,
+      "slot_labels_match": false,
+      "slot_missing": [],
+      "slot_unexpected": [
+        "evidence tractability target"
+      ],
+      "entities_verified": 1,
+      "lookup_warnings": [],
+      "errors": [
+        "slot table does not match the question set labels"
+      ],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 7,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_tractability",
+        "retrieve_genetic_and_somatic_evidence",
+        "retrieve_target_drugs",
+        "filter_first_in_class_candidates",
+        "rank_opportunities"
+      ]
+    },
+    {
+      "case_id": "compare_kras_cldn182_pdac",
+      "evaluation_set": "development",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "failed",
+      "seconds": 18.99,
+      "model_calls": 2,
+      "slot_labels_match": false,
+      "slot_missing": [],
+      "slot_unexpected": [
+        "evidence evidence_by_type association"
+      ],
+      "entities_verified": 3,
+      "lookup_warnings": [],
+      "errors": [
+        "slot table does not match the question set labels"
+      ],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 5,
+      "operations": [
+        "resolve_disease_targets",
+        "retrieve_exact_pairs",
+        "retrieve_evidence_by_type",
+        "normalize_comparison_dimensions",
+        "compare_targets"
+      ]
+    },
+    {
+      "case_id": "pdac_clinical_mechanism_distribution",
+      "evaluation_set": "development",
+      "scored": false,
+      "planner": "plan-query-slots",
+      "status": "failed",
+      "seconds": 13.3,
+      "model_calls": 1,
+      "slot_labels_match": null,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 1,
+      "lookup_warnings": [],
+      "errors": [
+        "assembled plan failed the plan rubric"
+      ],
+      "plan_rubric": false,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 3,
+      "operations": [
+        "resolve_disease",
+        "retrieve_disease_drugs",
+        "retrieve_mechanisms"
+      ]
+    },
+    {
+      "case_id": "kinase_drug_coverage_pdac_vs_lung",
+      "evaluation_set": "internal_holdout",
+      "scored": true,
+      "planner": "plan-query-slots",
+      "status": "passed",
+      "seconds": 11.58,
+      "model_calls": 1,
+      "slot_labels_match": true,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 2,
+      "lookup_warnings": [],
+      "errors": [],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 7,
+      "operations": [
+        "resolve_diseases",
+        "discover_targets_per_disease",
+        "classify_kinase_targets",
+        "retrieve_target_drugs",
+        "define_coverage_denominators",
+        "calculate_coverage_rates",
+        "compare_disease_rates"
+      ]
+    },
+    {
+      "case_id": "shp2_fak_safety_expression",
+      "evaluation_set": "internal_holdout",
+      "scored": false,
+      "planner": "plan-query-slots",
+      "status": "failed",
+      "seconds": 17.88,
+      "model_calls": 1,
+      "slot_labels_match": false,
+      "slot_missing": [
+        "analysis integrate_safety_and_expression",
+        "entity '正常組織' tissue [] (context)"
+      ],
+      "slot_unexpected": [],
+      "entities_verified": 2,
+      "lookup_warnings": [],
+      "errors": [
+        "slot table does not match the question set labels",
+        "assembled plan failed the plan rubric"
+      ],
+      "plan_rubric": false,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 4,
+      "operations": [
+        "resolve_targets",
+        "retrieve_safety_evidence",
+        "retrieve_trial_terminations",
+        "retrieve_normal_tissue_expression"
+      ]
+    },
+    {
+      "case_id": "pdac_withdrawn_terminated_drugs",
+      "evaluation_set": "development",
+      "scored": false,
+      "planner": "plan-query-slots",
+      "status": "failed",
+      "seconds": 13.38,
+      "model_calls": 2,
+      "slot_labels_match": null,
+      "slot_missing": [],
+      "slot_unexpected": [],
+      "entities_verified": 1,
+      "lookup_warnings": [],
+      "errors": [
+        "assembled plan failed the plan rubric"
+      ],
+      "plan_rubric": false,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 6,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_target_drugs",
+        "retrieve_safety_evidence",
+        "retrieve_trial_terminations",
+        "join_disease_target_drug"
+      ]
+    }
+  ],
+  "finished_at": "2026-11-25T13:57:10.942447+00:00"
+}

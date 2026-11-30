@@ -1,0 +1,656 @@
+[
+ {
+  "step_id": "resolve_drug_1",
+  "operation": "resolve_drug",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "drug_1": {
+    "id": "CHEMBL521686",
+    "name": "OLAPARIB",
+    "symbol": ""
+   }
+  },
+  "provides": [
+   "resolved_drug"
+  ],
+  "total_count": 1,
+  "fetched_count": 1,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.5025878325104713
+ },
+ {
+  "step_id": "resolve_disease_2",
+  "operation": "resolve_disease",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "disease_1": {
+    "id": "MONDO_0005184",
+    "name": "pancreatic ductal adenocarcinoma",
+    "symbol": ""
+   }
+  },
+  "provides": [
+   "resolved_disease"
+  ],
+  "total_count": 1,
+  "fetched_count": 1,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.5160556249320507
+ },
+ {
+  "step_id": "retrieve_drug_targets_3",
+  "operation": "retrieve_drug_targets",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "by_drug": {
+    "CHEMBL521686": {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "drug_type": "Small molecule",
+     "mechanism_count": 1,
+     "mechanisms": [
+      {
+       "action_type": "INHIBITOR",
+       "mechanism_of_action": "PARP 1, 2 and 3 inhibitor",
+       "target_ids": [
+        "ENSG00000143799",
+        "ENSG00000041880",
+        "ENSG00000129484"
+       ]
+      }
+     ],
+     "targets": [
+      {
+       "target_id": "ENSG00000143799",
+       "target_symbol": "PARP1",
+       "target_name": "poly(ADP-ribose) polymerase 1"
+      },
+      {
+       "target_id": "ENSG00000041880",
+       "target_symbol": "PARP3",
+       "target_name": "poly(ADP-ribose) polymerase family member 3"
+      },
+      {
+       "target_id": "ENSG00000129484",
+       "target_symbol": "PARP2",
+       "target_name": "poly(ADP-ribose) polymerase 2"
+      }
+     ],
+     "limitations": [
+      "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+     ]
+    }
+   },
+   "failed_drugs": {}
+  },
+  "provides": [
+   "target_drug_evidence"
+  ],
+  "total_count": 3,
+  "fetched_count": 3,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.5329652912914753
+ },
+ {
+  "step_id": "retrieve_approved_indications_4",
+  "operation": "retrieve_approved_indications",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "by_drug": {
+    "CHEMBL521686": {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "child_molecules": [],
+     "total_indication_count": 90,
+     "fetched_indication_count": 90,
+     "indications": [
+      {
+       "disease_id": "MONDO_0000430",
+       "disease_name": "mature T-cell and NK-cell non-Hodgkin lymphoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0016259",
+       "disease_name": "carcinosarcoma of the corpus uteri",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0002158",
+       "disease_name": "fallopian tube cancer",
+       "max_clinical_stage": "APPROVAL"
+      },
+      {
+       "disease_id": "MONDO_0015075",
+       "disease_name": "thyroid gland carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0003219",
+       "disease_name": "gastroesophageal junction adenocarcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0008170",
+       "disease_name": "ovarian cancer",
+       "max_clinical_stage": "APPROVAL"
+      },
+      {
+       "disease_id": "MONDO_0004986",
+       "disease_name": "urinary bladder carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0015924",
+       "disease_name": "pulmonary arterial hypertension",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "disease_id": "MONDO_0020563",
+       "disease_name": "dedifferentiated liposarcoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0002087",
+       "disease_name": "peritoneum cancer",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0018078",
+       "disease_name": "soft tissue sarcoma",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0021100",
+       "disease_name": "breast neoplasm",
+       "max_clinical_stage": "APPROVAL"
+      },
+      {
+       "disease_id": "MONDO_0005595",
+       "disease_name": "laryngeal squamous cell carcinoma",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "disease_id": "MONDO_0100342",
+       "disease_name": "malignant glioma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0005211",
+       "disease_name": "ovarian serous adenocarcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0003060",
+       "disease_name": "biliary tract cancer",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0005082",
+       "disease_name": "prostate adenocarcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0021042",
+       "disease_name": "glioma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0005212",
+       "disease_name": "rhabdomyosarcoma",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "disease_id": "MONDO_0021092",
+       "disease_name": "fallopian tube neoplasm",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0006485",
+       "disease_name": "uterine carcinosarcoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0000448",
+       "disease_name": "paraganglioma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0006804",
+       "disease_name": "inflammatory breast carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0006486",
+       "disease_name": "uveal melanoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0015459",
+       "disease_name": "nasopharyngeal carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0011962",
+       "disease_name": "endometrial cancer",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0005140",
+       "disease_name": "ovarian carcinoma",
+       "max_clinical_stage": "APPROVAL"
+      },
+      {
+       "disease_id": "MONDO_0006335",
+       "disease_name": "ovarian endometrioid adenocarcinoma",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0040679",
+       "disease_name": "urothelial carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0004970",
+       "disease_name": "adenocarcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0002142",
+       "disease_name": "undifferentiated pleomorphic sarcoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0018874",
+       "disease_name": "acute myeloid leukemia",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0004948",
+       "disease_name": "B-cell chronic lymphocytic leukemia",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "disease_id": "MONDO_0016695",
+       "disease_name": "oligodendroglioma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0019781",
+       "disease_name": "astrocytoma (excluding glioblastoma)",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0044704",
+       "disease_name": "oropharynx squamous cell carcinoma",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "disease_id": "MONDO_0005233",
+       "disease_name": "non-small cell lung carcinoma",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0018908",
+       "disease_name": "non-Hodgkin lymphoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0002229",
+       "disease_name": "ovarian epithelial tumor",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0005192",
+       "disease_name": "exocrine pancreatic carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0005184",
+       "disease_name": "pancreatic ductal adenocarcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0005062",
+       "disease_name": "lymphoma",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "disease_id": "MONDO_0002447",
+       "disease_name": "endometrial carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0008233",
+       "disease_name": "pheochromocytoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0008433",
+       "disease_name": "small cell lung carcinoma",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0005575",
+       "disease_name": "colorectal cancer",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0018881",
+       "disease_name": "myelodysplastic syndrome",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0006346",
+       "disease_name": "pancreatic acinar cell carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0008903",
+       "disease_name": "lung cancer",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0021054",
+       "disease_name": "bone sarcoma",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "disease_id": "MONDO_0005086",
+       "disease_name": "renal cell carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0018364",
+       "disease_name": "malignant epithelial tumor of ovary",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0005058",
+       "disease_name": "leiomyosarcoma",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "disease_id": "MONDO_0021040",
+       "disease_name": "pancreatic neoplasm",
+       "max_clinical_stage": "APPROVAL"
+      },
+      {
+       "disease_id": "MONDO_0008315",
+       "disease_name": "prostate cancer",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0005040",
+       "disease_name": "germ cell tumor",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0007254",
+       "disease_name": "breast cancer",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0004992",
+       "disease_name": "cancer",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0005036",
+       "disease_name": "gastric adenocarcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0001056",
+       "disease_name": "gastric cancer",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0009807",
+       "disease_name": "osteosarcoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0019496",
+       "disease_name": "neuroendocrine neoplasm",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0009693",
+       "disease_name": "plasma cell myeloma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0044881",
+       "disease_name": "hematopoietic and lymphoid cell neoplasm",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "disease_id": "MONDO_0004643",
+       "disease_name": "myeloid leukemia",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0001187",
+       "disease_name": "urinary bladder cancer",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "disease_id": "MONDO_0019087",
+       "disease_name": "cholangiocarcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0005131",
+       "disease_name": "cervical carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0006292",
+       "disease_name": "malignant mesothelioma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0002928",
+       "disease_name": "carcinosarcoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0015686",
+       "disease_name": "primary peritoneal carcinoma",
+       "max_clinical_stage": "APPROVAL"
+      },
+      {
+       "disease_id": "MONDO_0005494",
+       "disease_name": "triple-negative breast carcinoma",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0007959",
+       "disease_name": "medulloblastoma",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "disease_id": "MONDO_0006206",
+       "disease_name": "fallopian tube carcinoma",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0005072",
+       "disease_name": "neuroblastoma",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "disease_id": "MONDO_0005611",
+       "disease_name": "bladder transitional cell carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0001416",
+       "disease_name": "female reproductive organ cancer",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0002974",
+       "disease_name": "cervical cancer",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0002715",
+       "disease_name": "uterine cancer",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0009831",
+       "disease_name": "malignant pancreatic neoplasm",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0005070",
+       "disease_name": "neoplasm",
+       "max_clinical_stage": "APPROVAL"
+      },
+      {
+       "disease_id": "MONDO_0005105",
+       "disease_name": "melanoma",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "disease_id": "MONDO_0018177",
+       "disease_name": "glioblastoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0010150",
+       "disease_name": "head and neck squamous cell carcinoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0021068",
+       "disease_name": "ovarian neoplasm",
+       "max_clinical_stage": "APPROVAL"
+      },
+      {
+       "disease_id": "MONDO_0016262",
+       "disease_name": "leiomyosarcoma of the corpus uteri",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "disease_id": "MONDO_0012817",
+       "disease_name": "Ewing sarcoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0006512",
+       "disease_name": "estrogen-receptor positive breast cancer",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "disease_id": "MONDO_0005089",
+       "disease_name": "sarcoma",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "disease_id": "MONDO_0006047",
+       "disease_name": "pancreatic adenocarcinoma",
+       "max_clinical_stage": "PHASE_2"
+      }
+     ],
+     "limitations": [
+      "Stages are Open Targets database records, not an official approval conclusion.",
+      "Salt forms (child molecules) are merged into the parent drug; a row's via_molecule names the salt its stage came from.",
+      "ChEMBL records approvals per molecule, not per product: a formulation-specific approval (nab-paclitaxel, liposomal irinotecan) can appear on the plain molecule."
+     ]
+    }
+   },
+   "failed_drugs": {}
+  },
+  "provides": [
+   "approval_evidence"
+  ],
+  "total_count": 90,
+  "fetched_count": 90,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.4956352077424526
+ },
+ {
+  "step_id": "check_indication_5",
+  "operation": "check_indication",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "disease_id": "MONDO_0005184",
+   "disease_name": "pancreatic ductal adenocarcinoma",
+   "checks": [
+    {
+     "drug_id": "CHEMBL521686",
+     "drug_name": "OLAPARIB",
+     "disease_id": "MONDO_0005184",
+     "disease_name": "pancreatic ductal adenocarcinoma",
+     "status": "approved_on_mixed_term",
+     "exact_stage": "PHASE_2",
+     "broader_approvals": [],
+     "narrower_approvals": [],
+     "mixed_approvals": [
+      {
+       "disease_id": "MONDO_0021040",
+       "disease_name": "pancreatic neoplasm"
+      }
+     ],
+     "generic_approvals": [
+      {
+       "disease_id": "MONDO_0005070",
+       "disease_name": "neoplasm"
+      }
+     ],
+     "approval_state": "approved_with_conditions",
+     "state_source": "official_label",
+     "conditions": [
+      "biomarker: deleterious or suspected deleterious germline BRCA mutation (gBRCAm)"
+     ],
+     "formulation": null,
+     "label": {
+      "products": [
+       "LYNPARZA"
+      ],
+      "label_scope": "first-line maintenance, metastatic, no progression on >=16 weeks of first-line platinum-based chemotherapy",
+      "label_text": "for the maintenance treatment of adult patients with deleterious or suspected deleterious gBRCAm metastatic pancreatic adenocarcinoma whose disease has not progressed on at least 16 weeks of a first-line platinum-based chemotherapy regimen.",
+      "set_id": "741ff3e3-dc1a-45a6-84e5-2481b27131aa",
+      "effective_time": "20250710",
+      "source": "openFDA drug label (api.fda.gov), queried 2026-11-23",
+      "note": ""
+     },
+     "database_agrees": null,
+     "indications_truncated": false
+    }
+   ],
+   "unchecked_drugs": {},
+   "limitations": [
+    "Stages are Open Targets database records, not an official approval conclusion.",
+    "approved_on_broader_term means approval is recorded on a broader disease term (ChEMBL often records label approvals there); the matched terms are listed, and the label decides whether the specific disease is covered.",
+    "approved_on_narrower_term means approval is recorded on a narrower subtype only.",
+    "approved_on_mixed_term means approval is recorded on a broader term that also covers other diseases with their own approvals (e.g. 'pancreatic neoplasm' includes neuroendocrine tumours); confirm with the official label.",
+    "generic_approvals are approvals on broader terms outside the disease's reviewed approval scope (e.g. 'neoplasm'); they do not count as approval for this disease.",
+    "Approvals are recorded per molecule, not per product: a formulation-specific approval (nab-paclitaxel, liposomal irinotecan) can appear on the plain molecule.",
+    "not_found_in_source means unconfirmed in this source, not 'not approved'.",
+    "approval_state is the four-state answer (approved, approved_with_conditions, not_approved, unknown). With state_source 'official_label' it comes from a reviewed label row matched at product level (biomarker and formulation limits are in conditions); with 'database' it is mapped from status and still needs official confirmation.",
+    "database_agrees compares the database status with the label; False marks a database that lags or over-reads the label."
+   ]
+  },
+  "provides": [
+   "indication_check"
+  ],
+  "total_count": 1,
+  "fetched_count": 1,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.5506486659869552
+ }
+]

@@ -1,0 +1,354 @@
+{
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "started_at": "2026-11-19T15:15:04.231294+00:00",
+  "evidence_collection_started": false,
+  "runs": [
+    {
+      "case_id": "pdac_drugs_other_cancers",
+      "evaluation_set": "development",
+      "planner": "plan-query",
+      "status": "passed",
+      "seconds": 221.14,
+      "model_calls": 2,
+      "attempts": 2,
+      "first_attempt_passed": false,
+      "errors": [
+        "plan failed hidden semantic acceptance"
+      ],
+      "plan_rubric": true,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 6,
+      "operations": [
+        "resolve_disease_and_drugs",
+        "retrieve_disease_drugs",
+        "retrieve_drug_targets",
+        "retrieve_drug_targets",
+        "retrieve_target_cancers",
+        "join_cross_indication_paths"
+      ]
+    },
+    {
+      "case_id": "cldn182_pdac_evidence_types",
+      "evaluation_set": "development",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 306.41,
+      "model_calls": 4,
+      "attempts": 4,
+      "first_attempt_passed": false,
+      "errors": [
+        "plan failed general operation rules",
+        "plan failed hidden semantic acceptance",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:retrieve_evidence_by_type"
+      ],
+      "plan_rubric": false,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 7,
+      "operations": [
+        "resolve_disease",
+        "resolve_target",
+        "resolve_disease_target",
+        "retrieve_exact_pair",
+        "retrieve_evidence_by_type",
+        "retrieve_datasource_evidence",
+        "compare_evidence_types"
+      ]
+    },
+    {
+      "case_id": "kras_pdac_datasource_contribution",
+      "evaluation_set": "internal_holdout",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 242.38,
+      "model_calls": 3,
+      "attempts": 3,
+      "first_attempt_passed": false,
+      "errors": [
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:rank_datasource_contributions_1",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:rank_datasource_contributions_1",
+        "repeated_repair_failure: the same invalid repair was rejected twice"
+      ],
+      "plan_rubric": false,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 5,
+      "operations": [
+        "resolve_disease",
+        "resolve_target",
+        "retrieve_exact_pair",
+        "retrieve_datasource_scores",
+        "rank_datasource_contributions"
+      ]
+    },
+    {
+      "case_id": "pdac_genetic_supported_without_clinical_drug",
+      "evaluation_set": "development",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 338.94,
+      "model_calls": 4,
+      "attempts": 4,
+      "first_attempt_passed": false,
+      "errors": [
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:rank_candidates_1",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:filter_supported_without_clinical_drug_1",
+        "repeated_repair_failure: the same invalid repair was rejected twice"
+      ],
+      "plan_rubric": false,
+      "operation_rules": false,
+      "compiles": true,
+      "steps": 7,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_genetic_evidence",
+        "retrieve_target_drugs",
+        "retrieve_clinical_stage",
+        "filter_supported_without_clinical_drug",
+        "rank_candidates"
+      ]
+    },
+    {
+      "case_id": "pdac_score_tractability_filter",
+      "evaluation_set": "development",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 127.99,
+      "model_calls": 4,
+      "attempts": 4,
+      "first_attempt_passed": false,
+      "errors": [
+        "plan failed general operation rules",
+        "plan failed hidden semantic acceptance",
+        "plan failed general operation rules"
+      ],
+      "plan_rubric": true,
+      "operation_rules": false,
+      "compiles": false,
+      "steps": 5,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_tractability",
+        "filter_targets",
+        "rank_targets"
+      ]
+    },
+    {
+      "case_id": "pdac_phase2_not_approved",
+      "evaluation_set": "internal_holdout",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 278.83,
+      "model_calls": 4,
+      "attempts": 4,
+      "first_attempt_passed": false,
+      "errors": [
+        "plan failed general operation rules",
+        "plan failed hidden semantic acceptance",
+        "plan failed general operation rules"
+      ],
+      "plan_rubric": false,
+      "operation_rules": false,
+      "compiles": false,
+      "steps": 10,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_target_drugs",
+        "retrieve_tractability",
+        "retrieve_clinical_stage",
+        "retrieve_approved_indications",
+        "retrieve_clinical_trials",
+        "filter_phase2_not_approved_for_disease",
+        "stratify_target_evidence_layers",
+        "rank_targets"
+      ]
+    },
+    {
+      "case_id": "pdac_first_in_class_opportunity",
+      "evaluation_set": "development",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 227.11,
+      "model_calls": 4,
+      "attempts": 4,
+      "first_attempt_passed": false,
+      "errors": [
+        "local patch rejected because it did not improve the repair base",
+        "plan failed hidden semantic acceptance",
+        "plan failed general operation rules"
+      ],
+      "plan_rubric": false,
+      "operation_rules": false,
+      "compiles": false,
+      "steps": 8,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_genetic_and_somatic_evidence",
+        "retrieve_target_drugs",
+        "filter_first_in_class_candidates",
+        "retrieve_tractability",
+        "stratify_target_evidence_layers",
+        "rank_opportunities"
+      ]
+    },
+    {
+      "case_id": "compare_kras_cldn182_pdac",
+      "evaluation_set": "development",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 657.96,
+      "model_calls": 4,
+      "attempts": 4,
+      "first_attempt_passed": false,
+      "errors": [
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:retrieve_evidence_by_type_pdac_targets",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:retrieve_evidence_by_type_pdac_targets",
+        "repeated_repair_failure: the same invalid repair was rejected twice"
+      ],
+      "plan_rubric": false,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 10,
+      "operations": [
+        "resolve_disease",
+        "resolve_target",
+        "resolve_target",
+        "resolve_disease_targets",
+        "retrieve_exact_pairs",
+        "retrieve_evidence_by_type",
+        "normalize_comparison_dimensions",
+        "compare_targets",
+        "compare_evidence_types",
+        "aggregate_category_distribution"
+      ]
+    },
+    {
+      "case_id": "pdac_clinical_mechanism_distribution",
+      "evaluation_set": "development",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 139.66,
+      "model_calls": 4,
+      "attempts": 4,
+      "first_attempt_passed": false,
+      "errors": [
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:retrieve_pancreatic_cancer_trials",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:retrieve_pancreatic_cancer_trials",
+        "repeated_repair_failure: the same invalid repair was rejected twice"
+      ],
+      "plan_rubric": false,
+      "operation_rules": false,
+      "compiles": true,
+      "steps": 7,
+      "operations": [
+        "resolve_disease",
+        "retrieve_clinical_trials",
+        "retrieve_interventions",
+        "retrieve_mechanisms_and_modalities",
+        "classify_mechanism_categories",
+        "aggregate_category_distribution",
+        "rank_mechanism_categories"
+      ]
+    },
+    {
+      "case_id": "kinase_drug_coverage_pdac_vs_lung",
+      "evaluation_set": "internal_holdout",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 450.34,
+      "model_calls": 4,
+      "attempts": 4,
+      "first_attempt_passed": false,
+      "errors": [
+        "plan failed hidden semantic acceptance",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:classify_kinase_targets_lung, upsert_steps:classify_kinase_targets_pancreatic",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:retrieve_target_drugs_lung, upsert_steps:retrieve_target_drugs_pancreatic"
+      ],
+      "plan_rubric": false,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 15,
+      "operations": [
+        "resolve_disease",
+        "resolve_disease",
+        "discover_targets",
+        "discover_targets",
+        "resolve_diseases",
+        "discover_targets_per_disease",
+        "classify_kinase_targets",
+        "classify_kinase_targets",
+        "retrieve_target_drugs",
+        "retrieve_target_drugs",
+        "define_coverage_denominators",
+        "define_coverage_denominators",
+        "calculate_coverage_rates",
+        "calculate_coverage_rates",
+        "compare_disease_rates"
+      ]
+    },
+    {
+      "case_id": "shp2_fak_safety_expression",
+      "evaluation_set": "internal_holdout",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 155.28,
+      "model_calls": 4,
+      "attempts": 4,
+      "first_attempt_passed": false,
+      "errors": [
+        "plan failed hidden semantic acceptance",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:retrieve_normal_tissue_expression, upsert_steps:retrieve_safety_evidence",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:integrate_safety_and_expression"
+      ],
+      "plan_rubric": false,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 7,
+      "operations": [
+        "resolve_target",
+        "resolve_target",
+        "resolve_targets",
+        "retrieve_safety_evidence",
+        "retrieve_normal_tissue_expression",
+        "retrieve_trial_terminations",
+        "integrate_safety_and_expression"
+      ]
+    },
+    {
+      "case_id": "pdac_withdrawn_terminated_drugs",
+      "evaluation_set": "development",
+      "planner": "plan-query",
+      "status": "failed",
+      "seconds": 194.5,
+      "model_calls": 4,
+      "attempts": 4,
+      "first_attempt_passed": false,
+      "errors": [
+        "plan failed hidden semantic acceptance",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:retrieve_trial_terminations_1",
+        "ValueError: patch attempted edits outside the authorized repair scope: upsert_steps:retrieve_trial_status_and_stop_reasons_1"
+      ],
+      "plan_rubric": false,
+      "operation_rules": true,
+      "compiles": true,
+      "steps": 9,
+      "operations": [
+        "resolve_disease",
+        "discover_targets",
+        "retrieve_target_drugs",
+        "retrieve_trial_terminations",
+        "retrieve_safety_evidence",
+        "retrieve_trial_status_and_stop_reasons",
+        "retrieve_negative_publications",
+        "classify_termination_reasons",
+        "aggregate_failed_programs"
+      ]
+    }
+  ],
+  "finished_at": "2026-11-19T16:10:45.312250+00:00"
+}

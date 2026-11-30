@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "已核准用於治療胰臟癌的 erlotinib 和 olaparib，它們的標的還牽涉哪些其他癌別？",
+  "acceptance_case_id": "pdac_drugs_other_cancers",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 12.188700624741614,
+      "raw_response": "{\"entities\": [{\"mention\": \"erlotinib\", \"type\": \"drug\", \"english_name\": \"erlotinib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"olaparib\", \"type\": \"drug\", \"english_name\": \"olaparib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"erlotinib\", \"types\": [\"drug\", \"target\", \"disease\"]}, {\"start\": \"olaparib\", \"types\": [\"drug\", \"target\", \"disease\"]}], \"combine\": [], \"filters\": [{\"name\": \"approved_for_index_disease\", \"on_type\": \"drug\", \"value\": true}, {\"name\": \"cancer_only\", \"on_type\": \"disease\", \"value\": true}, {\"name\": \"exclude_index_disease\", \"on_type\": \"disease\", \"value\": true}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "erlotinib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "erlotinib",
+            "role": "named"
+          },
+          {
+            "mention": "olaparib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "olaparib",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "erlotinib",
+            "types": [
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          },
+          {
+            "start": "olaparib",
+            "types": [
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "approved_for_index_disease",
+            "on_type": "drug",
+            "value": true
+          },
+          {
+            "name": "cancer_only",
+            "on_type": "disease",
+            "value": true
+          },
+          {
+            "name": "exclude_index_disease",
+            "on_type": "disease",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [
+        "paths: ['erlotinib', 'olaparib'] all walk drug -> target -> disease; only a single hop can keep several entities apart in one step; if they are the middle of a path from another named entity, start the path at that entity and list them in via",
+        "filters: no path reaches 'drug' rows to filter (a path's start entity is not one of its rows)",
+        "entities: '胰臟癌' is not used by any path or check"
+      ],
+      "normalizations": [],
+      "input_tokens": 2474,
+      "output_tokens": 1278,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 11.188188709318638,
+      "raw_response": "{\"entities\": [{\"mention\": \"erlotinib\", \"type\": \"drug\", \"english_name\": \"erlotinib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"olaparib\", \"type\": \"drug\", \"english_name\": \"olaparib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"], \"via\": [\"erlotinib\", \"olaparib\"]}], \"combine\": [], \"filters\": [{\"name\": \"cancer_only\", \"on_type\": \"disease\", \"value\": true}, {\"name\": \"exclude_index_disease\", \"on_type\": \"disease\", \"value\": true}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "erlotinib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "erlotinib",
+            "role": "named"
+          },
+          {
+            "mention": "olaparib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "olaparib",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [
+              "erlotinib",
+              "olaparib"
+            ],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "cancer_only",
+            "on_type": "disease",
+            "value": true
+          },
+          {
+            "name": "exclude_index_disease",
+            "on_type": "disease",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [
+        "paths: via 'erlotinib' is a drug, not a middle node of the path",
+        "paths: via 'olaparib' is a drug, not a middle node of the path",
+        "filters: no path reaches 'disease' rows to filter (a path's start entity is not one of its rows)",
+        "filters: no path reaches 'disease' rows to filter (a path's start entity is not one of its rows)",
+        "filters: the question says 已核准用於; add approved_for_index_disease on drug rows"
+      ],
+      "normalizations": [],
+      "input_tokens": 2884,
+      "output_tokens": 1245,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 3,
+      "duration_seconds": 8.640536334365606,
+      "raw_response": "{\"entities\": [{\"mention\": \"erlotinib\", \"type\": \"drug\", \"english_name\": \"erlotinib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"olaparib\", \"type\": \"drug\", \"english_name\": \"olaparib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"erlotinib\", \"types\": [\"drug\", \"target\", \"disease\"]}, {\"start\": \"olaparib\", \"types\": [\"drug\", \"target\", \"disease\"]}], \"combine\": [], \"filters\": [{\"name\": \"approved_for_index_disease\", \"on_type\": \"drug\", \"value\": true}, {\"name\": \"cancer_only\", \"on_type\": \"disease\", \"value\": true}, {\"name\": \"exclude_index_disease\", \"on_type\": \"disease\", \"value\": true}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "erlotinib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "erlotinib",
+            "role": "named"
+          },
+          {
+            "mention": "olaparib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "olaparib",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "erlotinib",
+            "types": [
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          },
+          {
+            "start": "olaparib",
+            "types": [
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "approved_for_index_disease",
+            "on_type": "drug",
+            "value": true
+          },
+          {
+            "name": "cancer_only",
+            "on_type": "disease",
+            "value": true
+          },
+          {
+            "name": "exclude_index_disease",
+            "on_type": "disease",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [
+        "paths: ['erlotinib', 'olaparib'] all walk drug -> target -> disease; only a single hop can keep several entities apart in one step; if they are the middle of a path from another named entity, start the path at that entity and list them in via",
+        "filters: no path reaches 'drug' rows to filter (a path's start entity is not one of its rows)",
+        "entities: '胰臟癌' is not used by any path or check"
+      ],
+      "normalizations": [],
+      "input_tokens": 2864,
+      "output_tokens": 1278,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    }
+  ],
+  "slots": null,
+  "entity_lookups": [],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "no valid slot table"
+  ],
+  "total_duration_seconds": 32.02230779174715,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-25T13:26:48.675106Z"
+}

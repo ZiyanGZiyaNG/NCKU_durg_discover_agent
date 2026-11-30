@@ -1,0 +1,409 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "胰臟癌臨床開發中的藥物，哪一種機制類別佔多數？標靶小分子、免疫療法（CAR-T／ADC）還是化療組合？",
+  "acceptance_case_id": "pdac_clinical_mechanism_distribution",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 64.46085933409631,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_of_action\", \"of_type\": \"drug\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_of_action",
+            "of_type": "drug"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [
+        "entities: Open Targets has no disease named 'pancreatic carcinoma' for '胰臟癌'; closest diseases: exocrine pancreatic carcinoma (MONDO_0005192), familial pancreatic carcinoma (MONDO_0015278), undifferentiated pancreatic carcinoma with osteoclast-like giant cells (MONDO_0006479), pancreatic acinar cell carcinoma (MONDO_0006346), pancreatic exocrine neoplasm (MONDO_0021076). Write the exact Open Targets name in english_name if one of these is meant"
+      ],
+      "normalizations": [],
+      "input_tokens": 2284,
+      "output_tokens": 7334,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "not_found",
+          "tried": [
+            "pancreatic carcinoma"
+          ],
+          "entity_id": null,
+          "canonical_name": null,
+          "other_type": null,
+          "candidates": [
+            {
+              "id": "MONDO_0005192",
+              "name": "exocrine pancreatic carcinoma"
+            },
+            {
+              "id": "MONDO_0015278",
+              "name": "familial pancreatic carcinoma"
+            },
+            {
+              "id": "MONDO_0006479",
+              "name": "undifferentiated pancreatic carcinoma with osteoclast-like giant cells"
+            },
+            {
+              "id": "MONDO_0006346",
+              "name": "pancreatic acinar cell carcinoma"
+            },
+            {
+              "id": "MONDO_0021076",
+              "name": "pancreatic exocrine neoplasm"
+            }
+          ]
+        }
+      ],
+      "lookup_seconds": 1.5406228741630912,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 6.201298415660858,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"exocrine pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_of_action\", \"of_type\": \"drug\"}], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "exocrine pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_of_action",
+            "of_type": "drug"
+          }
+        ],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2574,
+      "output_tokens": 321,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "exocrine pancreatic carcinoma"
+          ],
+          "entity_id": "MONDO_0005192",
+          "canonical_name": "exocrine pancreatic carcinoma",
+          "other_type": null,
+          "candidates": []
+        }
+      ],
+      "lookup_seconds": 0.4843052076175809,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "exocrine pancreatic carcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "drug"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [
+      {
+        "attribute": "mechanism_of_action",
+        "of_type": "drug"
+      }
+    ],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "exocrine pancreatic carcinoma"
+      ],
+      "entity_id": "MONDO_0005192",
+      "canonical_name": "exocrine pancreatic carcinoma",
+      "other_type": null,
+      "candidates": []
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "58881af1-0fa3-45a4-bf42-0ecc2c21b963",
+    "original_question": "胰臟癌臨床開發中的藥物，哪一種機制類別佔多數？標靶小分子、免疫療法（CAR-T／ADC）還是化療組合？",
+    "research_objective": "沿 「胰臟癌」disease → drug 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": "MONDO_0005192",
+        "canonical_name": "exocrine pancreatic carcinoma",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_1",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_disease_drugs_2",
+        "operation": "retrieve_disease_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得用於該疾病的藥物。取得與疾病用途相關的藥物紀錄，並區分核准、試驗與關聯。",
+        "depends_on": [
+          "resolve_disease_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "disease_drug_evidence_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "approval_requires_explicit_source",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_drug_evidence"
+        ],
+        "inputs": {
+          "resolve_disease_1": {
+            "step_id": "resolve_disease_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_mechanisms_3",
+        "operation": "retrieve_mechanisms",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得藥物的作用機制。取得藥物-target 作用機制；不推論疾病療效或核准。",
+        "depends_on": [
+          "retrieve_disease_drugs_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "retrieve_mechanisms_result_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [],
+        "inputs": {
+          "retrieve_disease_drugs_2": {
+            "step_id": "retrieve_disease_drugs_2",
+            "output": "disease_drug_evidence_2"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_disease_drugs: 取得與疾病用途相關的藥物紀錄，並區分核准、試驗與關聯。",
+      "retrieve_mechanisms: 取得藥物-target 作用機制；不推論疾病療效或核准。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "approval_requires_explicit_source",
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": [
+        "evidence_directed"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-20T14:02:16.674984Z"
+  },
+  "plan_step_count": 3,
+  "slot_acceptance": null,
+  "plan_acceptance": {
+    "case_id": "pdac_clinical_mechanism_distribution",
+    "passed": false,
+    "missing_entities": [],
+    "missing_capabilities": [
+      "retrieve_clinical_trials",
+      "retrieve_interventions",
+      "retrieve_mechanisms_and_modalities",
+      "classify_mechanism_categories",
+      "aggregate_category_distribution",
+      "rank_mechanism_categories"
+    ],
+    "missing_operations": [
+      "retrieve_clinical_trials",
+      "retrieve_interventions",
+      "retrieve_mechanisms_and_modalities",
+      "classify_mechanism_categories",
+      "aggregate_category_distribution",
+      "rank_mechanism_categories"
+    ],
+    "missing_dependencies": [
+      "resolve_disease->retrieve_clinical_trials",
+      "retrieve_clinical_trials->retrieve_interventions",
+      "retrieve_interventions->retrieve_mechanisms_and_modalities",
+      "retrieve_mechanisms_and_modalities->classify_mechanism_categories",
+      "classify_mechanism_categories->aggregate_category_distribution",
+      "aggregate_category_distribution->rank_mechanism_categories"
+    ],
+    "missing_sources": [
+      "clinicaltrials_gov"
+    ],
+    "missing_safeguards": [
+      "combination_therapy_multi_label_policy",
+      "define_mechanism_denominator"
+    ],
+    "missing_filters": [
+      "clinical_development",
+      "pdac_trials"
+    ],
+    "missing_ranking": [
+      "category_count"
+    ],
+    "missing_aggregation": [
+      "mechanism_category_distribution"
+    ],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "resolve_disease"
+    ],
+    "actual_operations": [
+      "resolve_disease",
+      "retrieve_disease_drugs",
+      "retrieve_mechanisms"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [
+    "assembled plan failed the plan rubric"
+  ],
+  "total_duration_seconds": 72.68939862493426,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-20T14:02:16.675570Z"
+}

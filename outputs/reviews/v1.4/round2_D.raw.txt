@@ -1,0 +1,33 @@
+{
+ "reviewer": "D",
+ "round": 2,
+ "positions": {
+   "P1": {
+     "position": "needs_change — agree with A: add resolve_disease to required_operations and the edge resolve_disease -> check_indication (defect).",
+     "changed_mind": true,
+     "why": "胰臟癌 = PDAC is a definitional rule (rule 6) and the ID-based approval scope applies only after resolution. check_indication must compare the resolved disease ID against the approved indications, so resolve_disease -> check_indication is required. A plan that never resolves 胰臟癌 cannot apply that scope, so the current sheet lets a wrong plan pass. B's 'scoring still works' does not resolve the name-to-ID mapping."
+   },
+   "P2": {
+     "position": "needs_change — agree with A: drop compare_association_evidence, its edge, report_scores_per_disease and score_not_comparable_without_context; add missing_not_negative.",
+     "changed_mind": true,
+     "why": "The question asks only for intersection members, not score comparison (rule 1: no over-asking). A verified a correct intersect-only plan fails the current sheet. missing_not_negative is the real safeguard (absent from one truncated per-disease list is not 'not shared'). B's consistency appeal to the label chain is overridden by the question-decides rule."
+   },
+   "P3": {
+     "rule": "A's rule: require missing_not_negative wherever an absence is part of the answer (empty filter result, rank position, intersection, approval); otherwise require only safeguards the question's claims depend on. Do not blanket-list every carried safeguard (over-asks, rule 1), and drop score/efficacy safeguards where the question makes no such claim (B's valid point).",
+     "sheets_that_change": ["kras_associated_diseases", "pdac_nsclc_shared_targets", "pdac_score_tractability_filter", "pdac_drugs_other_cancers", "pdac_drug_repurposing", "kras_pdac_datasource_contribution", "pdac_genetic_supported_without_clinical_drug"],
+     "changed_mind": true,
+     "why": "D's list-all over-asks; B's remove-unneeded can under-ask. A's rule ties safeguards to the question. Add missing_not_negative to the six sheets where absence is part of the answer; remove unneeded score/efficacy safeguards (e.g. association_score_not_probability in pdac_genetic_supported_without_clinical_drug, where no score is used)."
+   },
+   "P4": {
+     "rule": "Every contract input as a direct edge: a required multi-input step must have a direct dependency edge from each operation producing an input it consumes.",
+     "holdouts": "flag",
+     "changed_mind": true,
+     "why": "A's symmetry rule and 'main chain only' under-ask: a multi-input step missing a required input edge lets a wrong plan pass (defect, rule 7). The direct-edge rule is correct. For the two named holdout edges (discover_targets -> join_disease_target_drug; classify_kinase_targets -> define_coverage_denominators), prefer flagging per rule 2, though they are operation-contract facts and may be changed with fact-based justification."
+   },
+   "P5": {
+     "position": "correct — agree with A: do not rename expression_by_tissue; keep the sheet unscored until a tissue-level ranking exists.",
+     "changed_mind": true,
+     "why": "The question asks for an order (which tissues are high), so a ranking is conceptually required (rule 6), but no producible tissue-ranking metric exists. Renaming to normal_tissue_expression (B/C) would let a rank_targets step ranking SHP2 vs FAK pass, answering the wrong question (wrong plan passes). Keeping expression_by_tissue and staying unscored avoids both problems; extend the vocabulary first."
+   }
+ }
+}

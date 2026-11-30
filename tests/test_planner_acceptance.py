@@ -368,3 +368,13 @@ def test_unknown_operation_is_reported_without_erasing_valid_capabilities():
 
     assert result.passed
     assert result.unrecognized_operations == ["compare_single_cell_coexpression"]
+
+
+def test_a_question_left_out_of_scores_needs_a_reason():
+    import pytest
+    from planner_acceptance import PlannerAcceptanceCase, load_acceptance_cases
+
+    case = load_acceptance_cases("tests/fixtures/planner_acceptance_cases.json")[0].model_dump()
+    case["scored"] = False
+    with pytest.raises(ValueError, match="needs a reason"):
+        PlannerAcceptanceCase.model_validate(case)

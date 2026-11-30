@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "幫我找 first-in-class 的機會：與 PDAC 有強遺傳／體細胞突變證據、但目前沒有任何藥物作用在上面的標的。",
+  "acceptance_case_id": "pdac_first_in_class_opportunity",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 21.786722750402987,
+      "raw_response": "{\"entities\": [{\"mention\": \"PDAC\", \"type\": \"disease\", \"english_name\": \"pancreatic ductal adenocarcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"PDAC\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [{\"name\": \"evidence_type\", \"on_type\": \"association\", \"value\": [\"genetic_association\", \"somatic_mutation\"]}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": [{\"name\": \"first_in_class_opportunities\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "PDAC",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic ductal adenocarcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "PDAC",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "evidence_type",
+            "on_type": "association",
+            "value": [
+              "genetic_association",
+              "somatic_mutation"
+            ]
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": [
+          {
+            "name": "first_in_class_opportunities"
+          }
+        ]
+      },
+      "errors": [
+        "filters: no path reaches 'association' rows to filter"
+      ],
+      "normalizations": [],
+      "input_tokens": 2309,
+      "output_tokens": 3461,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 3.553176582790911,
+      "raw_response": "{\"entities\": [{\"mention\": \"PDAC\", \"type\": \"disease\", \"english_name\": \"pancreatic ductal adenocarcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"PDAC\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": [{\"name\": \"first_in_class_opportunities\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "PDAC",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic ductal adenocarcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "PDAC",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": [
+          {
+            "name": "first_in_class_opportunities"
+          }
+        ]
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2495,
+      "output_tokens": 622,
+      "entity_lookups": [
+        {
+          "mention": "PDAC",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "PDAC"
+          ],
+          "entity_id": "MONDO_0005184",
+          "canonical_name": "pancreatic ductal adenocarcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "reviewed_name",
+          "scope_note": null,
+          "isoform_of": null
+        }
+      ],
+      "lookup_seconds": 0.0004880409687757492,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "PDAC",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic ductal adenocarcinoma",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "PDAC",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "analyses": [
+      {
+        "name": "first_in_class_opportunities"
+      }
+    ]
+  },
+  "entity_lookups": [
+    {
+      "mention": "PDAC",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "PDAC"
+      ],
+      "entity_id": "MONDO_0005184",
+      "canonical_name": "pancreatic ductal adenocarcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "reviewed_name",
+      "scope_note": null,
+      "isoform_of": null
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "analyses: filter_first_in_class_candidates needs a stated max_genetic_somatic_score threshold; the question gives none and the project has not defined one"
+  ],
+  "total_duration_seconds": 25.34247404243797,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-22T07:48:09.007144Z"
+}

@@ -1,0 +1,69 @@
+[
+  {
+    "case_id": "pdac_known_targets",
+    "evaluation_set": "development",
+    "question": "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）目前有哪些已知的治療標的？",
+    "research_intent": "分層呈現 PDAC 疾病相關標的，以及已有藥物或具可成藥性證據的標的，同時保留關聯證據與限制。",
+    "required_entities": [
+      {
+        "entity_type": "disease",
+        "mention": "胰臟癌"
+      }
+    ],
+    "required_operations": [
+      "resolve_disease",
+      "discover_targets",
+      "retrieve_target_drugs",
+      "retrieve_tractability",
+      "stratify_target_evidence_layers",
+      "rank_targets"
+    ],
+    "required_dependencies": [
+      [
+        "resolve_disease",
+        "discover_targets"
+      ],
+      [
+        "discover_targets",
+        "retrieve_target_drugs"
+      ],
+      [
+        "discover_targets",
+        "retrieve_tractability"
+      ],
+      [
+        "retrieve_target_drugs",
+        "stratify_target_evidence_layers"
+      ],
+      [
+        "retrieve_tractability",
+        "stratify_target_evidence_layers"
+      ],
+      [
+        "stratify_target_evidence_layers",
+        "rank_targets"
+      ]
+    ],
+    "required_sources": [
+      "open_targets",
+      "chembl"
+    ],
+    "required_safeguards": [
+      "association_score_not_probability",
+      "association_does_not_imply_efficacy",
+      "tractability_not_efficacy",
+      "provenance_pagination_truncation"
+    ],
+    "required_filters": [],
+    "required_ranking": [
+      "overall_association_score"
+    ],
+    "required_aggregation": [
+      "target_translation_layer"
+    ],
+    "allowed_characteristics": [
+      "single_hop",
+      "filter_and_rank"
+    ]
+  }
+]

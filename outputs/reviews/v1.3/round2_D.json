@@ -1,0 +1,51 @@
+{
+ "reviewer": "D",
+ "round": 2,
+ "positions": {
+  "D1": {
+   "position": "Agree with A, B, C: replace retrieve_clinical_trials by retrieve_clinical_stage in required_operations and both dependencies; required_sources [open_targets,chembl]; required_filters [].",
+   "changed_mind": true,
+   "why": "The decided Phase 2 definition (rule 7) = drug's highest ChEMBL stage in any indication >= Phase 2, read by retrieve_clinical_stage; filter_phase2_not_approved_for_disease requires clinical_stage_evidence. ClinicalTrials.gov trials are not part of the definition, so keeping retrieve_clinical_trials was wrong. For a holdout this is a definition fix (rule 2/7), not a change to match system output."
+  },
+  "D2": {
+   "position": "Agree with B, C: drop retrieve_negative_publications and europe_pmc; required_ranking []; required_filters []; sources should not add europe_pmc (open_targets/clinicaltrials_gov/chembl as B,C propose).",
+   "changed_mind": false,
+   "why": "The question asks for withdrawal/termination records, not literature (rule 1). retrieve_negative_publications/europe_pmc are over-asking. A's point that terminations appear in publications does not make literature a required record source; explicit sourcing for program termination is a definitions matter, not a reason to require europe_pmc."
+  },
+  "D3": {
+   "position": "Recommend option (a) now: mark pdac_clinical_mechanism_distribution, pdac_withdrawn_terminated_drugs and the shp2_fak_safety_expression ranking scored=false with a clear not_scored_reason; the JSON is correct and read-only verifiable immediately. Option (b) is a follow-up needing code changes and human review; do not restore scoring yet. A's design is not sound as-is: (1) it needs multiple unverified code changes (contracts/requires_all/provides, _METRIC_REQUIREMENTS, validate_slots, default_sources) - not the smallest addition and not read-only checkable; (2) it assumes assemble_plan can copy an attribute default_metric into a ranking step and that the executor already ranks expression_by_tissue, but C reports rank_* accepts only target/disease/drug and the metric is not built/reviewed; (3) for the withdrawn question A still pulls in retrieve_negative_publications (against D2) and no operation exists to read market withdrawal (ChEMBL withdrawn flag/drug warnings), so even extended, 撤回 as market withdrawal cannot be answered.",
+   "changed_mind": false,
+   "why": "Option (a) follows rule 4 and holdout caution: the set is correct now without unverifiable code changes. Option (b) cannot be verified or finalized here."
+  },
+  "D4": {
+   "i": {
+    "position": "No. Remove retrieve_tractability (and its dependency edge); do not require tractability. The question asks only for high-evidence, no-drug first-in-class targets, not druggability. Rule 1 (question decides) overrides the v1.1 retention; tractability is not a protected rule-7 decision. Keep rank_opportunities/first_in_class_opportunities only as the analysis if it ranks by evidence score without needing tractability.",
+    "changed_mind": false,
+    "why": "Adding an unasked tractability step is over-asking under rule 1."
+   },
+   "ii": {
+    "position": "Yes. Add the direction-of-effect safeguard: tumour-suppressor-like targets (directionOnTarget/directionOnTrait inconsistent with inhibition) are not inhibitor first-in-class opportunities even with no drug. This is a decided meaning (A's definitions, 2026-11-22) and belongs in required_safeguards/definitions.",
+    "changed_mind": false,
+    "why": "Without it the label could wrongly offer tumour suppressors as inhibitor opportunities, contradicting the question's drug-opportunity intent."
+   }
+  },
+  "D5": {
+   "i": {
+    "position": "Not needed for the current scored=false JSON to be correct (the not_scored_reason already justifies exclusion), but required before a label is written or scoring restored. Wording: 臨床開發中 = PDAC-linked trials active as of the query date (status in {recruiting, active_not_recruiting, enrolling_by_invitation}, Phase >= 1); combination arms count only when the investigational arm modulates the PDAC-related target (approved backbone chemo does not change target assignment); placebo/standard-of-care arms are not counted as the target's drug arm. Owner to confirm statuses/date.",
+    "changed_mind": false,
+    "why": "The mechanism question is unscored pending vocabulary; the definition blocks label-writing, not current JSON correctness."
+   },
+   "ii": {
+    "position": "Yes, needed (holdout, definition reason, no text change). The kinase coverage denominator depends on the PDAC-related target population; the executor's top-10-per-disease behavior must be pinned. Wording: 胰臟癌相關標的 = targets associated with PDAC used as the coverage denominator; per the executor, discover_targets_per_disease top_n=10, so PDAC uses its top 10 associated targets and 肺癌 its top 10; document this top-10 dependency in definitions.",
+    "changed_mind": false,
+    "why": "Without it the PDAC vs lung coverage comparison is non-reproducible; a definition fix for a holdout."
+   },
+   "iii": {
+    "position": "Not needed for the current scored=false JSON to be correct (the reason states 撤回 is undefined), but required to write a label or restore scoring. Wording (adopt A's proposal, owner to confirm): 撤回 = market withdrawal (ChEMBL withdrawn flag / drug-warning withdrawal records), distinct from ClinicalTrials.gov WITHDRAWN (a pre-enrolment stopped trial, listed separately); 終止 = trial status TERMINATED/SUSPENDED with a recorded why_stopped; program-level termination needs an explicit source stating termination (a missed endpoint is not termination); safety/efficacy classified from why_stopped verbatim, unrecorded reasons marked 未記錄 not presumed; scope = any indication, not limited to PDAC trials.",
+    "changed_mind": false,
+    "why": "The withdrawn question is unscored pending the definition and vocabulary; the definition blocks labeling, not current correctness."
+   }
+  }
+ },
+ "note": "The model's reply ended one closing brace short; repaired when saving. Raw text: round2_D.raw.txt."
+}

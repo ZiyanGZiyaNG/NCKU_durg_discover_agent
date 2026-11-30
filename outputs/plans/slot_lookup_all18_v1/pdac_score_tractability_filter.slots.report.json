@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "列出與胰臟癌關聯分數 > 0.7、且具有已知小分子結合口袋（tractability）的標的。",
+  "acceptance_case_id": "pdac_score_tractability_filter",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 7.731679208576679,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [{\"name\": \"overall_association_score\", \"on_type\": \"association\", \"value\": {\"gt\": 0.7}}, {\"name\": \"small_molecule_tractable\", \"on_type\": \"target\", \"value\": true}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "overall_association_score",
+            "on_type": "association",
+            "value": {
+              "gt": 0.7
+            }
+          },
+          {
+            "name": "small_molecule_tractable",
+            "on_type": "target",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [
+        "filters: no path reaches 'association' rows to filter",
+        "filters: association rows have no filter step"
+      ],
+      "normalizations": [],
+      "input_tokens": 2266,
+      "output_tokens": 1219,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 25.447211124934256,
+      "raw_response": "{\"entities\": [{\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [{\"name\": \"overall_association_score\", \"on_type\": \"target\", \"value\": {\"gt\": 0.7}}, {\"name\": \"small_molecule_tractable\", \"on_type\": \"target\", \"value\": true}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "overall_association_score",
+            "on_type": "target",
+            "value": {
+              "gt": 0.7
+            }
+          },
+          {
+            "name": "small_molecule_tractable",
+            "on_type": "target",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2477,
+      "output_tokens": 3035,
+      "entity_lookups": [
+        {
+          "mention": "胰臟癌",
+          "entity_type": "disease",
+          "status": "not_found",
+          "tried": [
+            "pancreatic cancer"
+          ],
+          "entity_id": null,
+          "canonical_name": null,
+          "other_type": null,
+          "candidates": [
+            {
+              "id": "MONDO_0021040",
+              "name": "pancreatic neoplasm"
+            },
+            {
+              "id": "MONDO_0005192",
+              "name": "exocrine pancreatic carcinoma"
+            },
+            {
+              "id": "MONDO_0009831",
+              "name": "malignant pancreatic neoplasm"
+            },
+            {
+              "id": "MONDO_0013685",
+              "name": "pancreatic cancer, susceptibility to, 4"
+            },
+            {
+              "id": "MONDO_0015278",
+              "name": "familial pancreatic carcinoma"
+            }
+          ]
+        }
+      ],
+      "lookup_seconds": 5.162302166223526,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "胰臟癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "pancreatic cancer",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "胰臟癌",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [
+      {
+        "name": "overall_association_score",
+        "on_type": "target",
+        "value": {
+          "gt": 0.7
+        }
+      },
+      {
+        "name": "small_molecule_tractable",
+        "on_type": "target",
+        "value": true
+      }
+    ],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "胰臟癌",
+      "entity_type": "disease",
+      "status": "not_found",
+      "tried": [
+        "pancreatic cancer"
+      ],
+      "entity_id": null,
+      "canonical_name": null,
+      "other_type": null,
+      "candidates": [
+        {
+          "id": "MONDO_0021040",
+          "name": "pancreatic neoplasm"
+        },
+        {
+          "id": "MONDO_0005192",
+          "name": "exocrine pancreatic carcinoma"
+        },
+        {
+          "id": "MONDO_0009831",
+          "name": "malignant pancreatic neoplasm"
+        },
+        {
+          "id": "MONDO_0013685",
+          "name": "pancreatic cancer, susceptibility to, 4"
+        },
+        {
+          "id": "MONDO_0015278",
+          "name": "familial pancreatic carcinoma"
+        }
+      ]
+    }
+  ],
+  "lookup_warnings": [
+    "entities: Open Targets has no disease named 'pancreatic cancer' for '胰臟癌'; closest diseases: pancreatic neoplasm (MONDO_0021040), exocrine pancreatic carcinoma (MONDO_0005192), malignant pancreatic neoplasm (MONDO_0009831), pancreatic cancer, susceptibility to, 4 (MONDO_0013685), familial pancreatic carcinoma (MONDO_0015278). Write the exact Open Targets name in english_name if one of these is meant"
+  ],
+  "assembly_notes": [
+    "filter_targets needs tractability_evidence; added retrieve_tractability_3 from the table"
+  ],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "7b06a60b-7cac-4b4f-9eb2-b9f2dee6c569",
+    "original_question": "列出與胰臟癌關聯分數 > 0.7、且具有已知小分子結合口袋（tractability）的標的。",
+    "research_objective": "沿 「胰臟癌」disease → target 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "胰臟癌",
+        "entity_id": null,
+        "canonical_name": null,
+        "resolution_status": "unresolved"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_1",
+        "operation": "resolve_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "discover_targets_2",
+        "operation": "discover_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得與疾病相關聯的標的。輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+        "depends_on": [
+          "resolve_disease_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association",
+          "target_candidates"
+        ],
+        "inputs": {
+          "resolve_disease_1": {
+            "step_id": "resolve_disease_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_tractability_3",
+        "operation": "retrieve_tractability",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "標的的可成藥性（tractability）。輸入已解析 target，取得可成藥性與小分子 tractability 證據；不表示已有藥物或療效。",
+        "depends_on": [
+          "discover_targets_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "tractability_evidence_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation",
+          "tractability_not_efficacy"
+        ],
+        "provides": [
+          "tractability_evidence"
+        ],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "filter_targets_4",
+        "operation": "filter_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "依題目條件篩選target。依 Plan 明列的可執行條件篩選標的；不得以含糊的『足夠證據』代替門檻。",
+        "depends_on": [
+          "discover_targets_2",
+          "retrieve_tractability_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "filter_targets_result_4"
+        ],
+        "filters": {
+          "overall_association_score": {
+            "gt": 0.7
+          },
+          "tractable_modalities": {
+            "contains": "SM"
+          }
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [],
+        "inputs": {
+          "discover_targets_2": {
+            "step_id": "discover_targets_2",
+            "output": "disease_target_association_2"
+          },
+          "retrieve_tractability_3": {
+            "step_id": "retrieve_tractability_3",
+            "output": "tractability_evidence_3"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "discover_targets: 輸入已解析疾病，取得 disease-associated targets；僅表示疾病關聯，不等同治療有效或可成藥。",
+      "retrieve_tractability: 輸入已解析 target，取得可成藥性與小分子 tractability 證據；不表示已有藥物或療效。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "missing_not_negative",
+      "provenance_pagination_truncation",
+      "tractability_not_efficacy"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": []
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-11-20T13:56:16.681280Z"
+  },
+  "plan_step_count": 4,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": {
+    "case_id": "pdac_score_tractability_filter",
+    "passed": false,
+    "missing_entities": [],
+    "missing_capabilities": [
+      "rank_targets"
+    ],
+    "missing_operations": [
+      "rank_targets"
+    ],
+    "missing_dependencies": [
+      "filter_targets->rank_targets"
+    ],
+    "missing_sources": [],
+    "missing_safeguards": [],
+    "missing_filters": [
+      "overall_association_score_gt",
+      "small_molecule_tractability"
+    ],
+    "missing_ranking": [
+      "overall_association_score"
+    ],
+    "missing_aggregation": [],
+    "forbidden_findings": [],
+    "optional_capabilities_present": [],
+    "accepted_capabilities": [
+      "discover_targets",
+      "filter_targets",
+      "resolve_disease",
+      "retrieve_tractability"
+    ],
+    "actual_operations": [
+      "discover_targets",
+      "filter_targets",
+      "resolve_disease",
+      "retrieve_tractability"
+    ],
+    "unrecognized_operations": [],
+    "proposed_operations": []
+  },
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [
+    "assembled plan failed the plan rubric"
+  ],
+  "total_duration_seconds": 38.34421666711569,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-20T13:56:16.681894Z"
+}

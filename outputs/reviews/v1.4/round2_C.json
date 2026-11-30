@@ -1,0 +1,39 @@
+{
+ "reviewer": "C",
+ "round": 2,
+ "positions": {
+  "P1": {
+   "position": "Add resolve_disease to required_operations and the edge resolve_disease -> check_indication (olaparib_targets_indications, development).",
+   "changed_mind": true,
+   "why": "The check compares approved indications against a named disease (胰臟癌). Without resolving it to a standard disease entity, the match is name-based and can pass a plan that never normalises the disease. Medium confidence, since the executor may tolerate name matching."
+  },
+  "P2": {
+   "position": "Drop compare_association_evidence, its edge, report_scores_per_disease and score_not_comparable_without_context; add missing_not_negative. New operations: [resolve_diseases, discover_targets_per_disease, intersect_targets]. New dependencies: [[resolve_diseases, discover_targets_per_disease], [discover_targets_per_disease, intersect_targets]]. New safeguards: [missing_not_negative, provenance_pagination_truncation]. New aggregation: [target_set_intersection].",
+   "changed_mind": true,
+   "why": "The question asks only which targets are shared, so a per-disease score comparison is over-asking under rule 1. intersect_targets already keeps each disease's evidence. An absence from one truncated list is part of the answer, so missing_not_negative applies. Medium confidence."
+  },
+  "P3": {
+   "rule": "Safeguards that the question's claims depend on, plus missing_not_negative wherever an absence (empty filter result, intersection, rank position, approval check, no-drug claim) is part of the answer. Do not require every safeguard a contract carries: that is over-asking under rule 1, and a plan can omit a safeguard its claims do not use.",
+   "sheets_that_change": [
+    "pdac_nsclc_shared_targets (add missing_not_negative; see P2)",
+    "pdac_score_tractability_filter (add missing_not_negative: a target without a recorded pocket is not a no-pocket target)",
+    "pdac_genetic_supported_without_clinical_drug (drop association_score_not_probability; the question asks about presence of evidence, not a score)"
+   ],
+   "holdouts_flag_only": [
+    "kras_associated_diseases (rank position absence: add missing_not_negative)"
+   ],
+   "changed_mind": true,
+   "why": "D's rule would add many unrelated safeguards and over-ask. B's rule is right in direction, but A's absence clause is needed so that intersection and filter sheets do not pass plans that treat absence as negative. Confidence medium for the first two sheets and low for the genetic one."
+  },
+  "P4": {
+   "position": "Require a direct edge from every producer that a multi-input step consumes, where that producer is a required operation. Apply it to development sheets only. Holdouts are flagged, not changed.",
+   "changed_mind": true,
+   "why": "A plan that wires the chain naturally will include these inputs, so the requirement costs little, and it prevents plans that feed a join or filter through a non-adjacent step from being scored by the chain alone. A's symmetry rule would keep the inconsistency we are trying to remove. Development changes: pdac_drugs_other_cancers (add retrieve_disease_drugs -> join_cross_indication_paths) and pdac_score_tractability_filter (add discover_targets -> filter_targets). Holdout flags: pdac_drug_repurposing (discover_targets -> join_disease_target_drug) and kinase_drug_coverage_pdac_vs_lung (classify_kinase_targets -> define_coverage_denominators)."
+  },
+  "P5": {
+   "position": "Do not rename expression_by_tissue. Keep the name and leave shp2_fak_safety_expression unscored until a tissue-level ranking metric exists. Drop my earlier rename to normal_tissue_expression.",
+   "changed_mind": true,
+   "why": "A ranking with normal_tissue_expression is checked by metric name only, so a plan that ranks targets by that metric would pass. That plan does not answer which tissues are high for each target, and it is exactly the wrong-pass risk the sheet must avoid. D's drop would lose the ordering the owner's expression definition asks for. High confidence on the no-rename position."
+  }
+ }
+}

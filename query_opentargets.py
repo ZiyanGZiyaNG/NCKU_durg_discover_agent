@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from functools import lru_cache
 from typing import Any
@@ -36,11 +37,11 @@ query TargetIdentity($ensemblId: String!) {
 """
 
 DISEASE_TARGET_ASSOCIATION_QUERY = """
-query DiseaseAssociatedTargets($efoId: String!, $pageSize: Int!) {
+query DiseaseAssociatedTargets($efoId: String!, $pageSize: Int!, $indirect: Boolean) {
   disease(efoId: $efoId) {
     id
     name
-    associatedTargets(page: {index: 0, size: $pageSize}) {
+    associatedTargets(enableIndirect: $indirect, page: {index: 0, size: $pageSize}) {
       count
       rows {
         target { id approvedSymbol approvedName }
@@ -118,12 +119,12 @@ query Tractability($ensemblId: String!) {
 
 
 TARGET_ASSOCIATED_DISEASES_QUERY = """
-query TargetAssociatedDiseases($ensemblId: String!, $pageSize: Int!) {
+query TargetAssociatedDiseases($ensemblId: String!, $pageSize: Int!, $indirect: Boolean) {
     target(ensemblId: $ensemblId) {
         id
         approvedSymbol
         approvedName
-        associatedDiseases(page: {index: 0, size: $pageSize}) {
+        associatedDiseases(enableIndirect: $indirect, page: {index: 0, size: $pageSize}) {
             count
             rows {
                 disease { id name therapeuticAreas { id name } }
@@ -144,6 +145,14 @@ query DrugIndications($chemblId: String!) {
     indications {
       count
       rows { maxClinicalStage disease { id name } }
+    }
+    childMolecules {
+      id
+      name
+      indications {
+        count
+        rows { maxClinicalStage disease { id name } }
+      }
     }
   }
 }
@@ -419,12 +428,87 @@ def _normalized_entity_name(value: str) -> str:
     return "".join(character for character in value if character.isalnum())
 
 
-def search_entity_candidates(name: str, entity: str, limit: int = 5) -> list[dict[str, str]]:
+# Exact synonyms of search hits, one query per entity type. Diseases keep only
+# ontology exact synonyms (not broad or related ones); targets keep symbol and
+# name synonyms; drugs keep synonyms and trade names.
+CANDIDATE_SYNONYM_QUERIES = {
+    "disease": """
+query DiseaseSynonyms($ids: [String!]!) {
+  diseases(efoIds: $ids) { id synonyms { relation terms } }
+}
+""",
+    "target": """
+query TargetSynonyms($ids: [String!]!) {
+  targets(ensemblIds: $ids) { id approvedName symbolSynonyms { label } nameSynonyms { label } }
+}
+""",
+    "drug": """
+query DrugSynonyms($ids: [String!]!) {
+  drugs(chemblIds: $ids) { id synonyms { label } tradeNames { label } }
+}
+""",
+}
+
+
+def candidate_synonyms(entity: str, ids: list[str]) -> dict[str, list[str]]:
+    """Exact synonyms of the given Open Targets records, by ID."""
+    if not ids:
+        return {}
+    data = _graphql(CANDIDATE_SYNONYM_QUERIES[entity], {"ids": ids})
+    records = data.get({"disease": "diseases", "target": "targets", "drug": "drugs"}[entity]) or []
+    found: dict[str, list[str]] = {}
+    for record in records:
+        if entity == "disease":
+            terms = [
+                term
+                for group in record.get("synonyms") or []
+                if group.get("relation") == "hasExactSynonym"
+                for term in group.get("terms") or []
+            ]
+        elif entity == "target":
+            terms = [record.get("approvedName") or ""] + [
+                item["label"]
+                for key in ("symbolSynonyms", "nameSynonyms")
+                for item in record.get(key) or []
+            ]
+        else:
+            terms = [
+                item["label"] for key in ("synonyms", "tradeNames") for item in record.get(key) or []
+            ]
+        found[record["id"]] = list(dict.fromkeys(term for term in terms if term))
+    return found
+
+
+def search_entity_candidates(name: str, entity: str, limit: int = 5) -> list[dict]:
+    """Search hits for a name, best first: {"id", "name"}, plus "synonyms" (the
+    hits' exact synonyms) when no hit carries the name itself."""
     if entity not in {"disease", "target", "drug"}:
         raise ValueError("entity must be 'disease', 'target' or 'drug'")
     data = _graphql(SEARCH_QUERY, {"queryString": name, "entityNames": [entity]})
     hits = (data.get("search") or {}).get("hits") or []
-    return [{"id": hit["id"], "name": hit["name"]} for hit in hits[:limit]]
+    found = [{"id": hit["id"], "name": hit["name"]} for hit in hits[:limit]]
+    key = _normalized_entity_name(name)
+    if found and not any(_normalized_entity_name(hit["name"]) == key for hit in found):
+        synonyms = candidate_synonyms(entity, [hit["id"] for hit in found])
+        for hit in found:
+            hit["synonyms"] = synonyms.get(hit["id"], [])
+    return found
+
+
+def exact_name_matches(candidates: list[dict], name: str) -> list[dict]:
+    """Hits whose name is the searched name; if none, hits that list it as an
+    exact synonym. One rule for every disease, target and drug: a name is
+    taken only when exactly one hit matches (the caller checks), so a near
+    hit or a shared synonym is never guessed."""
+    key = _normalized_entity_name(name)
+    by_name = [hit for hit in candidates if _normalized_entity_name(hit["name"]) == key]
+    if by_name:
+        return by_name
+    return [
+        hit
+        for hit in candidates
+        if key in {_normalized_entity_name(term) for term in hit.get("synonyms") or []}
+    ]
 
 
 def resolve_entity(
@@ -453,17 +537,14 @@ def resolve_entity(
             "symbol": record.get("approvedSymbol") or "",
         }
     candidates = search_entity_candidates(name, entity)
-    normalized_query = _normalized_entity_name(name)
-    exact = [
-        candidate
-        for candidate in candidates
-        if _normalized_entity_name(candidate["name"]) == normalized_query
-    ]
+    exact = exact_name_matches(candidates, name)
+    brief = [{"id": hit["id"], "name": hit["name"]} for hit in candidates]
     if len(exact) != 1:
         if not candidates:
             raise EntityNotFoundError(f"{entity.title()} not found: {name}")
-        raise EntityResolutionError(name, entity, candidates)
-    return {**exact[0], "symbol": name if entity == "target" else ""}
+        raise EntityResolutionError(name, entity, brief)
+    hit = {"id": exact[0]["id"], "name": exact[0]["name"]}
+    return {**hit, "symbol": hit["name"] if entity == "target" else ""}
 
 
 def mention_variants(mention: str) -> list[str]:
@@ -535,8 +616,22 @@ def get_disease_associated_targets(
     return (disease.get("associatedTargets") or {}).get("rows") or []
 
 
+# Open Targets' defaults differ by direction (checked on 26.09): a disease's
+# target list is indirect (evidence on its subtypes is propagated up), a
+# target's disease list is direct. The scope is passed and reported explicitly.
+SCOPE_NOTES = {
+    "indirect": "Scores are indirect: evidence filed on the disease's subtypes counts toward "
+    "it. Suitable for lists; rankings and comparisons use direct scores.",
+    "direct": "Scores are direct: only evidence filed on the disease itself counts.",
+}
+
+
+def _scope(indirect: bool) -> str:
+    return "indirect" if indirect else "direct"
+
+
 def discover_disease_targets(
-    disease_name: str, top_n: int = 10, disease_id: str | None = None
+    disease_name: str, top_n: int = 10, disease_id: str | None = None, indirect: bool = True
 ) -> dict[str, Any]:
     """Resolve a disease and return its top targets by Open Targets score."""
     if not 1 <= top_n <= 100:
@@ -550,7 +645,7 @@ def discover_disease_targets(
         raise OpenTargetsError(f"Disease not found: {disease_name}")
     data = _graphql(
         DISEASE_TARGET_ASSOCIATION_QUERY,
-        {"efoId": disease_hit["id"], "pageSize": top_n},
+        {"efoId": disease_hit["id"], "pageSize": top_n, "indirect": indirect},
     )
     disease = data.get("disease")
     if not disease:
@@ -588,8 +683,10 @@ def discover_disease_targets(
         "requested_target_count": top_n,
         "returned_target_count": len(targets),
         "total_associated_target_count": total,
+        "association_scope": _scope(indirect),
         "targets": targets,
         "limitations": [
+            SCOPE_NOTES[_scope(indirect)],
             f"Only the top {top_n} targets were selected for v1 discovery.",
             "No underlying evidence records were downloaded in discovery mode.",
             "The project has not yet defined its own target-selection score or threshold.",
@@ -715,6 +812,8 @@ def get_target_drug_evidence_by_ids(ensembl_id: str, efo_id: str) -> dict[str, A
             "drug_name": drug["name"],
             "drug_type": drug.get("drugType"),
             "max_clinical_stage": row.get("maxClinicalStage"),
+            # The drug's highest stage in any indication, not just this row's.
+            "drug_max_clinical_stage": drug.get("maximumClinicalStage"),
             "mechanisms_of_action": [
                 item["mechanismOfAction"]
                 for item in (drug.get("mechanismsOfAction") or {}).get("rows", [])
@@ -774,13 +873,15 @@ def get_target_tractability_by_id(ensembl_id: str) -> dict[str, Any]:
 
 
 
-def get_target_associated_diseases(ensembl_id: str, top_n: int = 10) -> dict[str, Any]:
+def get_target_associated_diseases(
+    ensembl_id: str, top_n: int = 10, indirect: bool = False
+) -> dict[str, Any]:
     """Return the top diseases associated with one target, by Open Targets score."""
     if not 1 <= top_n <= 100:
         raise ValueError("top_n must be between 1 and 100")
     data = _graphql(
         TARGET_ASSOCIATED_DISEASES_QUERY,
-        {"ensemblId": ensembl_id, "pageSize": top_n},
+        {"ensemblId": ensembl_id, "pageSize": top_n, "indirect": indirect},
     )
     target = data.get("target")
     if not target:
@@ -821,8 +922,133 @@ def get_target_associated_diseases(ensembl_id: str, top_n: int = 10) -> dict[str
         "requested_disease_count": top_n,
         "returned_disease_count": len(diseases),
         "total_associated_disease_count": int(association.get("count") or len(diseases)),
+        "association_scope": _scope(indirect),
         "diseases": diseases,
     }
+
+
+# Datasources per datatype in Open Targets 26.09 (from association
+# datasource scores; associationDatasources is empty in this release).
+GERMLINE_DATASOURCES = (
+    "gwas_credible_sets", "gene_burden", "eva", "genomics_england", "gene2phenotype",
+    "uniprot_literature", "uniprot_variants", "orphanet", "clingen",
+)
+# cancer_biomarkers scores under affected_pathway in 26.09 (evidence rows,
+# checked 2026-11-25), so it is not a somatic-mutation source.
+SOMATIC_DATASOURCES = ("cancer_gene_census", "intogen", "eva_somatic")
+
+# Datasource -> evidence datatype in 26.09. associationDatasources returns an
+# empty list in this release, so the mapping is read from evidence rows: for
+# each datasource seen in the association scores of 13 targets, one evidence
+# row with that datasourceId gave its datatypeId (2026-11-25). Every
+# datasource had exactly one datatype.
+ASSOCIATION_DATASOURCE_TYPES_2609: dict[str, str] = {
+    "cancer_biomarkers": "affected_pathway",
+    "cancer_gene_census": "somatic_mutation",
+    "clingen": "genetic_literature",
+    "clinical_precedence": "clinical",
+    "crispr": "affected_pathway",
+    "crispr_screen": "affected_pathway",
+    "europepmc": "literature",
+    "eva": "genetic_association",
+    "eva_somatic": "somatic_mutation",
+    "expression_atlas": "rna_expression",
+    "gene2phenotype": "genetic_literature",
+    "gene_burden": "genetic_association",
+    "genomics_england": "genetic_literature",
+    "gwas_credible_sets": "genetic_association",
+    "impc": "animal_model",
+    "intogen": "somatic_mutation",
+    "orphanet": "genetic_association",
+    "reactome": "affected_pathway",
+    "uniprot_literature": "genetic_literature",
+    "uniprot_variants": "genetic_association",
+}
+
+# Default datasource weights in the association score (harmonic sum of
+# weight x datasource score, p = 2). Every datasource not listed weighs 1.
+# Source: platform-api conf/application.conf (ot.clickhouse.harmonic.datasources,
+# dataRelease 26.09) and the platform docs' weight table. Checked 2026-11-25:
+# with these weights the harmonic sum reproduces the API score exactly for 110
+# associations of BRAF, KRAS, TP53 and EGFR that carry impc or
+# cancer_biomarkers. Weighting only europepmc and expression_atlas was off by
+# up to 0.29.
+ASSOCIATION_DATASOURCE_WEIGHTS: dict[str, float] = {
+    "europepmc": 0.2,
+    "expression_atlas": 0.2,
+    "impc": 0.2,
+    "cancer_biomarkers": 0.5,
+    "ot_crispr_validation": 0.5,
+    "ot_crispr": 0.5,
+    "encore": 0.5,
+}
+
+
+def datasource_weight(datasource_id: str) -> float:
+    return ASSOCIATION_DATASOURCE_WEIGHTS.get(datasource_id, 1.0)
+
+
+_HARMONIC_NORMALISER = math.pi ** 2 / 6  # sum of 1 / i^2, p = 2
+
+
+def harmonic_contributions(datasource_scores: list[dict]) -> dict[str, float]:
+    """Each datasource's term in the association score.
+
+    The score is sum_i (weight x score)_i / i^2 over the terms in descending
+    order, divided by pi^2 / 6. The terms add up to the score, so a group of
+    datasources (one evidence type) contributes the sum of its terms. Ranking
+    datasources by their term is the same as ranking by weight x score.
+    """
+    terms = sorted(
+        (
+            (item["datasource_id"], (item.get("score") or 0.0) * datasource_weight(item["datasource_id"]))
+            for item in datasource_scores
+            if item.get("score") is not None
+        ),
+        key=lambda pair: pair[1],
+        reverse=True,
+    )
+    return {
+        datasource_id: term / position ** 2 / _HARMONIC_NORMALISER
+        for position, (datasource_id, term) in enumerate(terms, start=1)
+    }
+
+EVIDENCE_DIRECTION_QUERY = """
+query EvidenceDirection($efoId: String!, $ensemblIds: [String!]!, $datasourceIds: [String!]) {
+  disease(efoId: $efoId) {
+    evidences(ensemblIds: $ensemblIds, datasourceIds: $datasourceIds,
+              enableIndirect: true, size: 3000) {
+      count
+      rows { target { id } datasourceId directionOnTarget directionOnTrait }
+    }
+  }
+}
+"""
+
+
+def get_evidence_directions(efo_id: str, ensembl_ids: list[str]) -> dict[str, Any]:
+    """Direction of effect per target: counts of (origin, on target, on trait).
+
+    Origins are germline (genetic_association sources) and somatic
+    (somatic_mutation sources); directions are Open Targets' directionOnTarget
+    (LoF, GoF) and directionOnTrait (risk, protect), None when unrecorded.
+    """
+    by_target: dict[str, dict[str, Any]] = {tid: {"germline": {}, "somatic": {}} for tid in ensembl_ids}
+    fetched = total = 0
+    for origin, sources in (("germline", GERMLINE_DATASOURCES), ("somatic", SOMATIC_DATASOURCES)):
+        data = _graphql(
+            EVIDENCE_DIRECTION_QUERY,
+            {"efoId": efo_id, "ensemblIds": ensembl_ids, "datasourceIds": list(sources)},
+        )
+        block = (data.get("disease") or {}).get("evidences") or {}
+        rows = block.get("rows") or []
+        total += int(block.get("count") or len(rows))
+        fetched += len(rows)
+        for row in rows:
+            key = f"{row.get('directionOnTarget') or 'unrecorded'}/{row.get('directionOnTrait') or 'unrecorded'}"
+            counts = by_target.setdefault(row["target"]["id"], {"germline": {}, "somatic": {}})[origin]
+            counts[key] = counts.get(key, 0) + 1
+    return {"disease_id": efo_id, "by_target": by_target, "fetched_rows": fetched, "total_rows": total}
 
 
 def get_disease_targets_datatype_scores(
@@ -868,40 +1094,87 @@ query AssociationDatasources {
 
 
 def get_association_datasource_types() -> dict[str, str]:
-    """Datasource id -> evidence datatype id, from Open Targets metadata."""
+    """Datasource id -> evidence datatype id.
+
+    From Open Targets metadata when it lists any; 26.09 returns an empty list,
+    and then the checked 26.09 mapping is used. Without it every datasource was
+    "unknown", and evidence types had no datasources to weigh.
+    """
     data = _graphql(ASSOCIATION_DATASOURCES_QUERY, {})
-    return {
+    listed = {
         item["datasource"]: item["datatype"]
         for item in (data.get("associationDatasources") or [])
     }
+    return listed or dict(ASSOCIATION_DATASOURCE_TYPES_2609)
 
 
+
+
+def _stage_order(stage: str | None) -> int:
+    """Order clinical stages: APPROVAL > PREAPPROVAL > PHASE_3 > PHASE_2_3 > PHASE_2 > PHASE_1_2 ..."""
+    text = str(stage or "").upper()
+    if text.startswith("APPROV"):
+        return 100
+    if text.startswith("PREAPPROV"):
+        return 90
+    numbers = [int(n) for n in re.findall(r"\d+", text)]
+    if not numbers:
+        return 0
+    return max(numbers) * 10 + (1 if len(numbers) == 1 else 0)
 
 
 def get_drug_indications_by_id(chembl_id: str) -> dict[str, Any]:
+    """A drug's indications, with those of its salt forms (child molecules).
+
+    ChEMBL can record an approval on a salt rather than the parent: gemcitabine's
+    pancreatic approval sits on GEMCITABINE HYDROCHLORIDE. One row is kept per
+    disease, at its highest stage; via_molecule names the child it came from.
+    """
     data = _graphql(DRUG_INDICATIONS_QUERY, {"chemblId": chembl_id})
     drug = data.get("drug")
     if not drug:
         raise OpenTargetsError(f"Drug record unavailable: {chembl_id}")
-    block = drug.get("indications") or {}
-    rows = block.get("rows") or []
+    molecules = [(None, drug)] + [
+        ({"id": child["id"], "name": child.get("name") or ""}, child)
+        for child in drug.get("childMolecules") or []
+    ]
+    best: dict[str, dict[str, Any]] = {}
+    total = fetched = 0
+    for via, molecule in molecules:
+        block = molecule.get("indications") or {}
+        rows = block.get("rows") or []
+        total += int(block.get("count") or len(rows))
+        fetched += len(rows)
+        for row in rows:
+            if not row.get("disease"):
+                continue
+            candidate = {
+                "disease_id": row["disease"]["id"],
+                "disease_name": row["disease"]["name"],
+                "max_clinical_stage": row.get("maxClinicalStage"),
+            }
+            if via is not None:
+                candidate["via_molecule"] = via
+            current = best.get(candidate["disease_id"])
+            if current is None or _stage_order(candidate["max_clinical_stage"]) > _stage_order(
+                current["max_clinical_stage"]
+            ):
+                best[candidate["disease_id"]] = candidate
     return {
         "drug_id": drug["id"],
         "drug_name": drug.get("name") or "",
-        "total_indication_count": int(block.get("count") or len(rows)),
-        "fetched_indication_count": len(rows),
-        "indications": [
-            {
-                "disease_id": row["disease"]["id"],
-                "disease_name": row["disease"]["name"],
-                "max_clinical_stage": row.get("maxClinicalStage")
-            }
-            for row in rows
-            if row.get("disease")
-        ],
+        "child_molecules": [via for via, _ in molecules if via is not None],
+        "total_indication_count": total,
+        "fetched_indication_count": fetched,
+        "indications": list(best.values()),
         "limitations": [
             "Stages are Open Targets database records, "
-            "not an official approval conclusion."
+            "not an official approval conclusion.",
+            "Salt forms (child molecules) are merged into the parent drug; a "
+            "row's via_molecule names the salt its stage came from.",
+            "ChEMBL records approvals per molecule, not per product: a "
+            "formulation-specific approval (nab-paclitaxel, liposomal "
+            "irinotecan) can appear on the plain molecule.",
         ],
     }
 

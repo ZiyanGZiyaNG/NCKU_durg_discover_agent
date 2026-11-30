@@ -18,7 +18,7 @@ class FakeAgent:
 
 
 def _case():
-    cases = load_acceptance_cases("tests/fixtures/planner_acceptance_cases.json")
+    cases = load_acceptance_cases("tests/fixtures/layered_targets_test_case.json")
     return next(case for case in cases if case.case_id == "pdac_known_targets")
 
 

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "比較 KRAS 和 CLDN18.2 在胰臟癌上的證據概況——一個是驅動突變、一個是表面抗原，證據類型分布有何不同？",
+  "acceptance_case_id": "compare_kras_cldn182_pdac",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 8.573435625061393,
+      "raw_response": "{\"entities\": [{\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"], \"end\": \"KRAS\"}, {\"start\": \"胰臟癌\", \"types\": [\"disease\", \"target\"], \"end\": \"CLDN18.2\"}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"evidence_by_type\", \"of_type\": \"target\"}], \"classify\": [], \"count\": [], \"analyses\": [{\"name\": \"compare_targets\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          },
+          {
+            "mention": "CLDN18.2",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "CLDN18",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": "KRAS"
+          },
+          {
+            "start": "胰臟癌",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": "CLDN18.2"
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "evidence_by_type",
+            "of_type": "target"
+          }
+        ],
+        "classify": [],
+        "count": [],
+        "analyses": [
+          {
+            "name": "compare_targets"
+          }
+        ]
+      },
+      "errors": [
+        "paths: no operation reads the edge disease -> target",
+        "paths: no operation reads the edge disease -> target",
+        "evidence: 'evidence_by_type' is not available for target"
+      ],
+      "normalizations": [],
+      "input_tokens": 3239,
+      "output_tokens": 1259,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 12.717626292258501,
+      "raw_response": "{\"entities\": [{\"mention\": \"KRAS\", \"type\": \"target\", \"english_name\": \"KRAS\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"CLDN18.2\", \"type\": \"target\", \"english_name\": \"CLDN18\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"胰臟癌\", \"type\": \"disease\", \"english_name\": \"pancreatic carcinoma\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"evidence_by_type\", \"of_type\": \"association\"}], \"classify\": [], \"count\": [], \"analyses\": [{\"name\": \"compare_targets\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "KRAS",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "KRAS",
+            "role": "named"
+          },
+          {
+            "mention": "CLDN18.2",
+            "type": "target",
+            "variants": [],
+            "aliases": [],
+            "english_name": "CLDN18",
+            "role": "named"
+          },
+          {
+            "mention": "胰臟癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "pancreatic carcinoma",
+            "role": "named"
+          }
+        ],
+        "paths": [],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "evidence_by_type",
+            "of_type": "association"
+          }
+        ],
+        "classify": [],
+        "count": [],
+        "analyses": [
+          {
+            "name": "compare_targets"
+          }
+        ]
+      },
+      "errors": [
+        "evidence: no path or named entity yields 'association' rows",
+        "entities: 'KRAS' is not used by any path or check",
+        "entities: 'CLDN18.2' is not used by any path or check",
+        "entities: '胰臟癌' is not used by any path or check"
+      ],
+      "normalizations": [],
+      "input_tokens": 3564,
+      "output_tokens": 1199,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 3,
+      "duration_seconds": 8.706641374155879,
+      "raw_response": "{\"entities\": [], \"paths\": [], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"classify\": [], \"count\": [], \"analyses\": [{\"name\": \"compare_targets\"}]}",
+      "slots": null,
+      "errors": [
+        "1 validation error for QuerySlots\nentities\n  List should have at least 1 item after validation, not 0 [type=too_short, input_value=[], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/too_short"
+      ],
+      "normalizations": [],
+      "input_tokens": 3536,
+      "output_tokens": 1056,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    }
+  ],
+  "slots": null,
+  "entity_lookups": [],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "no valid slot table"
+  ],
+  "total_duration_seconds": 30.003269291482866,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-26T17:24:36.754178Z"
+}

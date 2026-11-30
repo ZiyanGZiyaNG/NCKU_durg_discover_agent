@@ -835,7 +835,7 @@ def test_repeated_identical_out_of_scope_patch_stops_early():
     case = next(
         item
         for item in load_acceptance_cases(
-            "tests/fixtures/planner_acceptance_cases.json"
+            "tests/fixtures/layered_targets_test_case.json"
         )
         if item.case_id == "pdac_known_targets"
     )
@@ -998,7 +998,7 @@ def test_equal_quality_patch_does_not_replace_the_better_repair_base():
 
 
 def test_local_patch_can_add_hidden_acceptance_missing_operations():
-    case = load_acceptance_cases("tests/fixtures/planner_acceptance_cases.json")[0]
+    case = load_acceptance_cases("tests/fixtures/layered_targets_test_case.json")[0]
     complete = _valid_payload(case.question)
     incomplete = _valid_payload(case.question)
     incomplete["plan_steps"] = incomplete["plan_steps"][:1]

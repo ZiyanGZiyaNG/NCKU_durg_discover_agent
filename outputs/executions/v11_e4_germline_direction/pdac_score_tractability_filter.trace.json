@@ -1,0 +1,1876 @@
+[
+ {
+  "step_id": "resolve_disease_1",
+  "operation": "resolve_disease",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "disease_1": {
+    "id": "MONDO_0005184",
+    "name": "pancreatic ductal adenocarcinoma",
+    "symbol": ""
+   }
+  },
+  "provides": [
+   "resolved_disease"
+  ],
+  "total_count": 1,
+  "fetched_count": 1,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.388284333050251
+ },
+ {
+  "step_id": "discover_targets_2",
+  "operation": "discover_targets",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "disease_query": "pancreatic ductal adenocarcinoma",
+   "disease_id": "MONDO_0005184",
+   "disease_name": "pancreatic ductal adenocarcinoma",
+   "requested_target_count": 10,
+   "returned_target_count": 10,
+   "total_associated_target_count": 7656,
+   "association_scope": "indirect",
+   "targets": [
+    {
+     "rank": 1,
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "target_name": "KRas proto-oncogene, GTPase",
+     "overall_association_score": 0.5291977040592586,
+     "datasource_scores": [
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.8105743968154947
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.9956692555735973
+      },
+      {
+       "datasource_id": "clinical_precedence",
+       "score": 0.09118961964174316
+      },
+      {
+       "datasource_id": "eva",
+       "score": 0
+      }
+     ]
+    },
+    {
+     "rank": 2,
+     "target_id": "ENSG00000141510",
+     "target_symbol": "TP53",
+     "target_name": "tumor protein p53",
+     "overall_association_score": 0.49944194194971064,
+     "datasource_scores": [
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.7725787219647684
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.9793069673341094
+      }
+     ]
+    },
+    {
+     "rank": 3,
+     "target_id": "ENSG00000147889",
+     "target_symbol": "CDKN2A",
+     "target_name": "cyclin dependent kinase inhibitor 2A",
+     "overall_association_score": 0.49599448524186573,
+     "datasource_scores": [
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.7725787219647684
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.8658908771676316
+      }
+     ]
+    },
+    {
+     "rank": 4,
+     "target_id": "ENSG00000177084",
+     "target_symbol": "POLE",
+     "target_name": "DNA polymerase epsilon, catalytic subunit",
+     "overall_association_score": 0.4868680592918723,
+     "datasource_scores": [
+      {
+       "datasource_id": "clinical_precedence",
+       "score": 0.6845584062550764
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.4559480982087158
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.10420007966937042
+      }
+     ]
+    },
+    {
+     "rank": 5,
+     "target_id": "ENSG00000062822",
+     "target_symbol": "POLD1",
+     "target_name": "DNA polymerase delta 1, catalytic subunit",
+     "overall_association_score": 0.48593032024807303,
+     "datasource_scores": [
+      {
+       "datasource_id": "clinical_precedence",
+       "score": 0.6845584062550764
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.4559480982087158
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.034787151196664985
+      }
+     ]
+    },
+    {
+     "rank": 6,
+     "target_id": "ENSG00000198900",
+     "target_symbol": "TOP1",
+     "target_name": "DNA topoisomerase I",
+     "overall_association_score": 0.4618463053159949,
+     "datasource_scores": [
+      {
+       "datasource_id": "clinical_precedence",
+       "score": 0.6811104627746973
+      },
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.3039653988058105
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.11701306557736535
+      }
+     ]
+    },
+    {
+     "rank": 7,
+     "target_id": "ENSG00000141646",
+     "target_symbol": "SMAD4",
+     "target_name": "SMAD family member 4",
+     "overall_association_score": 0.44565744688506587,
+     "datasource_scores": [
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.6839221473130737
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.9830102532119261
+      }
+     ]
+    },
+    {
+     "rank": 8,
+     "target_id": "ENSG00000115170",
+     "target_symbol": "ACVR1",
+     "target_name": "activin A receptor type 1",
+     "overall_association_score": 0.44390531781927567,
+     "datasource_scores": [
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.607930797611621
+      },
+      {
+       "datasource_id": "clinical_precedence",
+       "score": 0.44074982826842524
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.49681455738149705
+      },
+      {
+       "datasource_id": "expression_atlas",
+       "score": 0.08255700231565813
+      }
+     ]
+    },
+    {
+     "rank": 9,
+     "target_id": "ENSG00000140937",
+     "target_symbol": "CDH11",
+     "target_name": "cadherin 11",
+     "overall_association_score": 0.43912921188656784,
+     "datasource_scores": [
+      {
+       "datasource_id": "cancer_gene_census",
+       "score": 0.6839221473130737
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.6719449976023085
+      },
+      {
+       "datasource_id": "expression_atlas",
+       "score": 0.21666653626878174
+      }
+     ]
+    },
+    {
+     "rank": 10,
+     "target_id": "ENSG00000167553",
+     "target_symbol": "TUBA1C",
+     "target_name": "tubulin alpha 1c",
+     "overall_association_score": 0.4335269722906423,
+     "datasource_scores": [
+      {
+       "datasource_id": "clinical_precedence",
+       "score": 0.68012737789958
+      },
+      {
+       "datasource_id": "europepmc",
+       "score": 0.6339420535660379
+      },
+      {
+       "datasource_id": "expression_atlas",
+       "score": 0.05825114066353325
+      }
+     ]
+    }
+   ],
+   "limitations": [
+    "Scores are indirect: evidence filed on the disease's subtypes counts toward it. Suitable for lists; rankings and comparisons use direct scores.",
+    "Only the top 10 targets were selected for v1 discovery.",
+    "No underlying evidence records were downloaded in discovery mode.",
+    "The project has not yet defined its own target-selection score or threshold."
+   ]
+  },
+  "provides": [
+   "disease_target_association",
+   "target_candidates"
+  ],
+  "total_count": 7656,
+  "fetched_count": 10,
+  "truncated": true,
+  "error": null,
+  "elapsed_seconds": 0.9188623335212469
+ },
+ {
+  "step_id": "retrieve_tractability_3",
+  "operation": "retrieve_tractability",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "by_target": {
+    "ENSG00000133703": {
+     "target_id": "ENSG00000133703",
+     "target_symbol": "KRAS",
+     "assessment_count": 28,
+     "assessments": [
+      {
+       "modality": "SM",
+       "label": "Approved Drug",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Structure with Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Med-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Druggable Family",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc high conf",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC high conf",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt SigP or TMHMM",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Human Protein Atlas loc",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Literature",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "UniProt Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Database Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Half-life Data",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Small Molecule Binder",
+       "value": true
+      },
+      {
+       "modality": "OC",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Phase 1 Clinical",
+       "value": false
+      }
+     ],
+     "limitations": [
+      "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+     ]
+    },
+    "ENSG00000141510": {
+     "target_id": "ENSG00000141510",
+     "target_symbol": "TP53",
+     "assessment_count": 28,
+     "assessments": [
+      {
+       "modality": "SM",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Advanced Clinical",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Structure with Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Med-Quality Pocket",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "Druggable Family",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt SigP or TMHMM",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Human Protein Atlas loc",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Literature",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "UniProt Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Database Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Half-life Data",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Small Molecule Binder",
+       "value": true
+      },
+      {
+       "modality": "OC",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Advanced Clinical",
+       "value": true
+      },
+      {
+       "modality": "OC",
+       "label": "Phase 1 Clinical",
+       "value": false
+      }
+     ],
+     "limitations": [
+      "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+     ]
+    },
+    "ENSG00000147889": {
+     "target_id": "ENSG00000147889",
+     "target_symbol": "CDKN2A",
+     "assessment_count": 28,
+     "assessments": [
+      {
+       "modality": "SM",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Structure with Ligand",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Ligand",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Med-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Druggable Family",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt SigP or TMHMM",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Human Protein Atlas loc",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Literature",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "UniProt Ubiquitination",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Database Ubiquitination",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Half-life Data",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Small Molecule Binder",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Phase 1 Clinical",
+       "value": false
+      }
+     ],
+     "limitations": [
+      "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+     ]
+    },
+    "ENSG00000177084": {
+     "target_id": "ENSG00000177084",
+     "target_symbol": "POLE",
+     "assessment_count": 28,
+     "assessments": [
+      {
+       "modality": "SM",
+       "label": "Approved Drug",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Structure with Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Ligand",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Med-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Druggable Family",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC high conf",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt SigP or TMHMM",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Human Protein Atlas loc",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Literature",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "UniProt Ubiquitination",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Database Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Half-life Data",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Small Molecule Binder",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Phase 1 Clinical",
+       "value": false
+      }
+     ],
+     "limitations": [
+      "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+     ]
+    },
+    "ENSG00000062822": {
+     "target_id": "ENSG00000062822",
+     "target_symbol": "POLD1",
+     "assessment_count": 28,
+     "assessments": [
+      {
+       "modality": "SM",
+       "label": "Approved Drug",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Structure with Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Ligand",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Med-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Druggable Family",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt SigP or TMHMM",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Human Protein Atlas loc",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Literature",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "UniProt Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Database Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Half-life Data",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Small Molecule Binder",
+       "value": true
+      },
+      {
+       "modality": "OC",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Phase 1 Clinical",
+       "value": false
+      }
+     ],
+     "limitations": [
+      "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+     ]
+    },
+    "ENSG00000198900": {
+     "target_id": "ENSG00000198900",
+     "target_symbol": "TOP1",
+     "assessment_count": 28,
+     "assessments": [
+      {
+       "modality": "SM",
+       "label": "Approved Drug",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Structure with Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Pocket",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "Med-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Druggable Family",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt SigP or TMHMM",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Human Protein Atlas loc",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Literature",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "UniProt Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Database Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Half-life Data",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Small Molecule Binder",
+       "value": true
+      },
+      {
+       "modality": "OC",
+       "label": "Approved Drug",
+       "value": true
+      },
+      {
+       "modality": "OC",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Phase 1 Clinical",
+       "value": false
+      }
+     ],
+     "limitations": [
+      "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+     ]
+    },
+    "ENSG00000141646": {
+     "target_id": "ENSG00000141646",
+     "target_symbol": "SMAD4",
+     "assessment_count": 28,
+     "assessments": [
+      {
+       "modality": "SM",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Structure with Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Ligand",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Pocket",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "Med-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Druggable Family",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt SigP or TMHMM",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Human Protein Atlas loc",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Literature",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "UniProt Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Database Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Half-life Data",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Small Molecule Binder",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Phase 1 Clinical",
+       "value": false
+      }
+     ],
+     "limitations": [
+      "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+     ]
+    },
+    "ENSG00000115170": {
+     "target_id": "ENSG00000115170",
+     "target_symbol": "ACVR1",
+     "assessment_count": 28,
+     "assessments": [
+      {
+       "modality": "SM",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Structure with Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Pocket",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "Med-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Druggable Family",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC high conf",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt SigP or TMHMM",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Human Protein Atlas loc",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Literature",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "UniProt Ubiquitination",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Database Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Half-life Data",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Small Molecule Binder",
+       "value": true
+      },
+      {
+       "modality": "OC",
+       "label": "Approved Drug",
+       "value": true
+      },
+      {
+       "modality": "OC",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Phase 1 Clinical",
+       "value": false
+      }
+     ],
+     "limitations": [
+      "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+     ]
+    },
+    "ENSG00000140937": {
+     "target_id": "ENSG00000140937",
+     "target_symbol": "CDH11",
+     "assessment_count": 28,
+     "assessments": [
+      {
+       "modality": "SM",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Structure with Ligand",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Ligand",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Med-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Druggable Family",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC high conf",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc med conf",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt SigP or TMHMM",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Human Protein Atlas loc",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Literature",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "UniProt Ubiquitination",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Database Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Half-life Data",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Small Molecule Binder",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Phase 1 Clinical",
+       "value": false
+      }
+     ],
+     "limitations": [
+      "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+     ]
+    },
+    "ENSG00000167553": {
+     "target_id": "ENSG00000167553",
+     "target_symbol": "TUBA1C",
+     "assessment_count": 28,
+     "assessments": [
+      {
+       "modality": "SM",
+       "label": "Approved Drug",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Structure with Ligand",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Ligand",
+       "value": true
+      },
+      {
+       "modality": "SM",
+       "label": "High-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Med-Quality Pocket",
+       "value": false
+      },
+      {
+       "modality": "SM",
+       "label": "Druggable Family",
+       "value": true
+      },
+      {
+       "modality": "AB",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC high conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt loc med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "UniProt SigP or TMHMM",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "GO CC med conf",
+       "value": false
+      },
+      {
+       "modality": "AB",
+       "label": "Human Protein Atlas loc",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Approved Drug",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Phase 1 Clinical",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Literature",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "UniProt Ubiquitination",
+       "value": false
+      },
+      {
+       "modality": "PR",
+       "label": "Database Ubiquitination",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Half-life Data",
+       "value": true
+      },
+      {
+       "modality": "PR",
+       "label": "Small Molecule Binder",
+       "value": true
+      },
+      {
+       "modality": "OC",
+       "label": "Approved Drug",
+       "value": true
+      },
+      {
+       "modality": "OC",
+       "label": "Advanced Clinical",
+       "value": false
+      },
+      {
+       "modality": "OC",
+       "label": "Phase 1 Clinical",
+       "value": false
+      }
+     ],
+     "limitations": [
+      "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+     ]
+    }
+   },
+   "failed_targets": {}
+  },
+  "provides": [
+   "tractability_evidence"
+  ],
+  "total_count": 280,
+  "fetched_count": 280,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 4.405217291787267
+ },
+ {
+  "step_id": "filter_targets_4",
+  "operation": "filter_targets",
+  "status": "no_records",
+  "source": "local_analysis",
+  "payload": {
+   "disease_query": "pancreatic ductal adenocarcinoma",
+   "disease_id": "MONDO_0005184",
+   "disease_name": "pancreatic ductal adenocarcinoma",
+   "requested_target_count": 10,
+   "returned_target_count": 10,
+   "total_associated_target_count": 7656,
+   "association_scope": "indirect",
+   "targets": [],
+   "limitations": [
+    "Scores are indirect: evidence filed on the disease's subtypes counts toward it. Suitable for lists; rankings and comparisons use direct scores.",
+    "Only the top 10 targets were selected for v1 discovery.",
+    "No underlying evidence records were downloaded in discovery mode.",
+    "The project has not yet defined its own target-selection score or threshold."
+   ],
+   "filter_spec": {
+    "overall_association_score": {
+     "gt": 0.7
+    },
+    "small_molecule_pocket": {
+     "eq": true
+    }
+   },
+   "excluded_target_ids": [
+    "ENSG00000133703",
+    "ENSG00000141510",
+    "ENSG00000147889",
+    "ENSG00000177084",
+    "ENSG00000062822",
+    "ENSG00000198900",
+    "ENSG00000141646",
+    "ENSG00000115170",
+    "ENSG00000140937",
+    "ENSG00000167553"
+   ],
+   "unevaluable_target_ids": [],
+   "threshold_report": [
+    {
+     "field": "overall_association_score",
+     "condition": {
+      "gt": 0.7
+     },
+     "association_scope": "indirect",
+     "rows_scanned": 10,
+     "rows_with_value": 10,
+     "rows_passing": 0,
+     "observed_max": 0.5291977040592586,
+     "observed_min": 0.4335269722906423,
+     "nearest_not_passing": [
+      {
+       "target_id": "ENSG00000133703",
+       "target_symbol": "KRAS",
+       "overall_association_score": 0.5291977040592586
+      },
+      {
+       "target_id": "ENSG00000141510",
+       "target_symbol": "TP53",
+       "overall_association_score": 0.49944194194971064
+      },
+      {
+       "target_id": "ENSG00000147889",
+       "target_symbol": "CDKN2A",
+       "overall_association_score": 0.49599448524186573
+      },
+      {
+       "target_id": "ENSG00000177084",
+       "target_symbol": "POLE",
+       "overall_association_score": 0.4868680592918723
+      },
+      {
+       "target_id": "ENSG00000062822",
+       "target_symbol": "POLD1",
+       "overall_association_score": 0.48593032024807303
+      }
+     ],
+     "source_rows_fetched": 10,
+     "source_rows_total": 7656,
+     "source_complete": false,
+     "threshold_covered_by_fetch": true
+    }
+   ]
+  },
+  "provides": [
+   "target_candidates"
+  ],
+  "total_count": 10,
+  "fetched_count": 0,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.00039445795118808746
+ }
+]

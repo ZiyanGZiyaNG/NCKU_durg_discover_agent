@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "幫我找 first-in-class 的機會：與 PDAC 有強遺傳／體細胞突變證據、但目前沒有任何藥物作用在上面的標的。",
+  "acceptance_case_id": "pdac_first_in_class_opportunity",
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 44.94887279253453,
+      "raw_response": "{\"entities\": [{\"mention\": \"PDAC\", \"type\": \"disease\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"PDAC\", \"types\": [\"disease\", \"target\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"analyses\": [{\"name\": \"first_in_class_opportunities\"}]}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "PDAC",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "PDAC",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "analyses": [
+          {
+            "name": "first_in_class_opportunities"
+          }
+        ]
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 2191,
+      "output_tokens": 6288
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "PDAC",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "PDAC",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "analyses": [
+      {
+        "name": "first_in_class_opportunities"
+      }
+    ]
+  },
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": {
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+  },
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "analyses: filter_first_in_class_candidates needs a stated max_genetic_somatic_score threshold; the question gives none and the project has not defined one"
+  ],
+  "total_duration_seconds": 44.94946616701782,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-11-19T15:12:53.964038Z"
+}

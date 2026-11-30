@@ -1,0 +1,1509 @@
+[
+ {
+  "step_id": "resolve_disease_1",
+  "operation": "resolve_disease",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "disease_1": {
+    "id": "MONDO_0005184",
+    "name": "pancreatic ductal adenocarcinoma",
+    "symbol": ""
+   }
+  },
+  "provides": [
+   "resolved_disease"
+  ],
+  "total_count": 1,
+  "fetched_count": 1,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.46477399952709675
+ },
+ {
+  "step_id": "retrieve_disease_drugs_2",
+  "operation": "retrieve_disease_drugs",
+  "status": "success",
+  "source": "open_targets",
+  "payload": {
+   "by_disease": {
+    "MONDO_0005184": {
+     "disease_id": "MONDO_0005184",
+     "disease_name": "pancreatic ductal adenocarcinoma",
+     "total_drug_count": 240,
+     "fetched_drug_count": 240,
+     "drugs": [
+      {
+       "drug_id": "CHEMBL4297828",
+       "drug_name": "ADEBRELIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL3989976",
+       "drug_name": "PEGVORHYALURONIDASE ALFA",
+       "drug_type": "Enzyme",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL525610",
+       "drug_name": "TERIPARATIDE",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3701238",
+       "drug_name": "FUTIBATINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4297480",
+       "drug_name": "SX-682",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL189963",
+       "drug_name": "PALBOCICLIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4297190",
+       "drug_name": "SURUFATINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4650299",
+       "drug_name": "HEPARIN",
+       "drug_type": "Oligosaccharide",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL2108074",
+       "drug_name": "PANCRELIPASE",
+       "drug_type": "Enzyme",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL3260567",
+       "drug_name": "VACTOSERTIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL196",
+       "drug_name": "ASCORBIC ACID",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL4297829",
+       "drug_name": "SINTILIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL3186534",
+       "drug_name": "RIVOCERANIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4297715",
+       "drug_name": "CAMRELIZUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL5314570",
+       "drug_name": "CATEQUENTINIB HYDROCHLORIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL1201834",
+       "drug_name": "CANAKINUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL5095392",
+       "drug_name": "YH-003",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3137320",
+       "drug_name": "TALAZOPARIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL2103875",
+       "drug_name": "TRAMETINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL483158",
+       "drug_name": "ALISERTIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL5095039",
+       "drug_name": "GALLIUM GA 68 GOZETOTIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1852688",
+       "drug_name": "INFIGRATINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL4525128",
+       "drug_name": "S1?",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL2364611",
+       "drug_name": "GALUNISERTIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4650280",
+       "drug_name": "ASN007",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL6068265",
+       "drug_name": "MAVROSTOBART",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL25202",
+       "drug_name": "TAMIBAROTENE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL2108359",
+       "drug_name": "NIMOTUZUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1200796",
+       "drug_name": "CYCLOPHOSPHAMIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4297877",
+       "drug_name": "BALSTILIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1679",
+       "drug_name": "LEUCOVORIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL1200622",
+       "drug_name": "PARICALCITOL",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3301587",
+       "drug_name": "DURVALUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL181932",
+       "drug_name": "OTERACIL",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4297545",
+       "drug_name": "LUTETIUM OXODOTREOTIDE LU-177",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4650502",
+       "drug_name": "PONSEGROMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "drug_id": "CHEMBL3264002",
+       "drug_name": "AVUTOMETINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL4594363",
+       "drug_name": "IRGD",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL5315003",
+       "drug_name": "VIDUTOLIMOD",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL428647",
+       "drug_name": "PACLITAXEL",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL5095425",
+       "drug_name": "LUTETIUM LU177 EDOTREOTIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL64391",
+       "drug_name": "ITRACONAZOLE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL6068457",
+       "drug_name": "NELITOLIMOD",
+       "drug_type": "Oligonucleotide",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL5090754",
+       "drug_name": "SY-5609",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1789941",
+       "drug_name": "RUXOLITINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4297627",
+       "drug_name": "SELITRECTINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL5314913",
+       "drug_name": "D3S-001",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1201577",
+       "drug_name": "CETUXIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL27759",
+       "drug_name": "ENTINOSTAT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL11359",
+       "drug_name": "CISPLATIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL4471306",
+       "drug_name": "QUEMLICLUSTAT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL4297615",
+       "drug_name": "PARSACLISIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL5314431",
+       "drug_name": "ZAMAPORVINT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3301570",
+       "drug_name": "NECUPARANIB",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL3813873",
+       "drug_name": "PEXIDARTINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL80386",
+       "drug_name": "IVOSPEMIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "drug_id": "CHEMBL4594284",
+       "drug_name": "PADELIPORFIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1129",
+       "drug_name": "TRIFLURIDINE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4650387",
+       "drug_name": "CDX-301",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1232993",
+       "drug_name": "GADOLINIUM",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL2103830",
+       "drug_name": "FOSTAMATINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1422",
+       "drug_name": "SITAGLIPTIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL2108658",
+       "drug_name": "TREMELIMUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3545262",
+       "drug_name": "SACITUZUMAB GOVITECAN",
+       "drug_type": "Antibody drug conjugate",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL20883",
+       "drug_name": "TEGAFUR",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "drug_id": "CHEMBL64130",
+       "drug_name": "NAPABUCASIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL3990016",
+       "drug_name": "OLECLUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL225072",
+       "drug_name": "PEMETREXED",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL4650483",
+       "drug_name": "ERFONRILIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL4594406",
+       "drug_name": "LUTETIUM LU-177 VIPIVOTIDE TETRAXETAN",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL3644252",
+       "drug_name": "ARRY-382",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL888",
+       "drug_name": "GEMCITABINE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL3137343",
+       "drug_name": "PEMBROLIZUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1615281",
+       "drug_name": "SLC-0111",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL4740383",
+       "drug_name": "ETRUMADENANT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1282",
+       "drug_name": "IMIQUIMOD",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL2109134",
+       "drug_name": "MOLGRAMOSTIM",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL5314381",
+       "drug_name": "IRINOTECAN SUCROSOFATE",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL3989514",
+       "drug_name": "IRINOTECAN HYDROCHLORIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL473417",
+       "drug_name": "VISMODEGIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1637",
+       "drug_name": "GEMCITABINE HYDROCHLORIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4650376",
+       "drug_name": "AUTOGENE CEVUMERAN",
+       "drug_type": "Oligonucleotide",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1289601",
+       "drug_name": "LENVATINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4078100",
+       "drug_name": "AZD-5153",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL3833373",
+       "drug_name": "AVELUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4297888",
+       "drug_name": "SOTIGALIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1663",
+       "drug_name": "PERFLUTREN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL3707227",
+       "drug_name": "ATEZOLIZUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL1330596",
+       "drug_name": "RACEMETYROSINE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "drug_id": "CHEMBL4650285",
+       "drug_name": "TEMUTERKIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4068611",
+       "drug_name": "RELACORILANT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL487253",
+       "drug_name": "BENDAMUSTINE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL3545252",
+       "drug_name": "DOCETAXEL",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3186849",
+       "drug_name": "CPI 613",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL2158051",
+       "drug_name": "XEVINAPANT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL553",
+       "drug_name": "ERLOTINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL4297181",
+       "drug_name": "SAMOTOLISIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1173055",
+       "drug_name": "RUCAPARIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4297729",
+       "drug_name": "COSIBELIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL16",
+       "drug_name": "PHENYTOIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "drug_id": "CHEMBL4802129",
+       "drug_name": "BALIXAFORTIDE",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4298050",
+       "drug_name": "TIRAGOLUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1201670",
+       "drug_name": "SARGRAMOSTIM",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1201138",
+       "drug_name": "LEUCOVORIN CALCIUM",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL38",
+       "drug_name": "TRETINOIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4594550",
+       "drug_name": "SERPLULIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL3137331",
+       "drug_name": "DEFACTINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL6068181",
+       "drug_name": "TELISOTUZUMAB ADIZUTECAN",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "drug_id": "CHEMBL1201139",
+       "drug_name": "MEGESTROL ACETATE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "UNKNOWN"
+      },
+      {
+       "drug_id": "CHEMBL109",
+       "drug_name": "VALPROIC ACID",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1173655",
+       "drug_name": "AFATINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL6068451",
+       "drug_name": "IVONESCIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL3989990",
+       "drug_name": "ISTIRATUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL521686",
+       "drug_name": "OLAPARIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL2029422",
+       "drug_name": "PF-4136309",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL5315010",
+       "drug_name": "FALBIKITUG",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL6068591",
+       "drug_name": "SOTEVTAMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1201827",
+       "drug_name": "PANITUMUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL4297840",
+       "drug_name": "TISLELIZUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL5095365",
+       "drug_name": "NIDANILIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL4585668",
+       "drug_name": "BELZUTIFAN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL5314427",
+       "drug_name": "VOCIPROTAFIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1730601",
+       "drug_name": "GIMERACIL",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1743007",
+       "drug_name": "DARATUMUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3707348",
+       "drug_name": "ACALABRUTINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3581647",
+       "drug_name": "BIRABRESIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL343448",
+       "drug_name": "ROMIDEPSIN",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL2109384",
+       "drug_name": "DEMCIZUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4297489",
+       "drug_name": "ZABADINOSTAT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL3392776",
+       "drug_name": "C-188-9",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4802161",
+       "drug_name": "DALPICICLIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL5314698",
+       "drug_name": "PERENOSTOBART",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4297721",
+       "drug_name": "CDX-1140",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL53463",
+       "drug_name": "DOXORUBICIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL3301610",
+       "drug_name": "ABEMACICLIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1351",
+       "drug_name": "CARBOPLATIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1568",
+       "drug_name": "FLUDARABINE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1091644",
+       "drug_name": "LINSITINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1201129",
+       "drug_name": "DECITABINE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3622820",
+       "drug_name": "ITACITINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL848",
+       "drug_name": "LENALIDOMIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1201585",
+       "drug_name": "TRASTUZUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL5483015",
+       "drug_name": "ARSENIC TRIOXIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1489",
+       "drug_name": "AZACITIDINE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL4298057",
+       "drug_name": "NISEVOKITUG",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL5314551",
+       "drug_name": "ADAKITUG",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1773",
+       "drug_name": "CAPECITABINE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL5095250",
+       "drug_name": "LY-2880070",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL506871",
+       "drug_name": "VELIPARIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "drug_id": "CHEMBL4297856",
+       "drug_name": "ZIMBERELIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1201583",
+       "drug_name": "BEVACIZUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL5095030",
+       "drug_name": "MOTIXAFORTIDE",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL2135460",
+       "drug_name": "TERLIPRESSIN",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL191",
+       "drug_name": "LOSARTAN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "EARLY_PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4298211",
+       "drug_name": "PEGCETACOPLAN",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL5095278",
+       "drug_name": "LORIGERLIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL498485",
+       "drug_name": "ICARITIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4650435",
+       "drug_name": "BOTENSILIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4594419",
+       "drug_name": "BMS-813160",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL4298037",
+       "drug_name": "RETIFANLIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL5095033",
+       "drug_name": "IBCASERTIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL185",
+       "drug_name": "FLUOROURACIL",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL5314936",
+       "drug_name": "LUTETIUM LU 177 ZADAVOTIDE GURAXETAN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4297777",
+       "drug_name": "LMB-100",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1201568",
+       "drug_name": "PEGFILGRASTIM",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL2107862",
+       "drug_name": "RINTATOLIMOD",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL2216870",
+       "drug_name": "IDELALISIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1614701",
+       "drug_name": "SELUMETINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL2107881",
+       "drug_name": "REGRAMOSTIM",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1201438",
+       "drug_name": "ALDESLEUKIN",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4650356",
+       "drug_name": "FAPI GA-68",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL481",
+       "drug_name": "IRINOTECAN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL429910",
+       "drug_name": "DAPAGLIFLOZIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4594350",
+       "drug_name": "ADAGRASIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL416",
+       "drug_name": "METHOXSALEN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "drug_id": "CHEMBL8",
+       "drug_name": "CIPROFLOXACIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1237022",
+       "drug_name": "TOCILIZUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL6068256",
+       "drug_name": "INTISMERAN AUTOGENE",
+       "drug_type": "Oligonucleotide",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4594456",
+       "drug_name": "CADONILIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL2107818",
+       "drug_name": "ALDOXORUBICIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL65375",
+       "drug_name": "TIPIRACIL HYDROCHLORIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1358",
+       "drug_name": "FULVESTRANT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL27",
+       "drug_name": "PROPRANOLOL",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL6068330",
+       "drug_name": "NOGAPENDEKIN ALFA INBAKICEPT",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1743085",
+       "drug_name": "URELUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL5095331",
+       "drug_name": "IFINATAMAB DERUXTECAN",
+       "drug_type": "Antibody drug conjugate",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL5314455",
+       "drug_name": "BRIGIMADLIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1064",
+       "drug_name": "SIMVASTATIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1770916",
+       "drug_name": "NIROGACESTAT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4298090",
+       "drug_name": "SIMLUKAFUSP ALFA",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1078178",
+       "drug_name": "MOMELOTINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL4297870",
+       "drug_name": "MITAZALIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3657311",
+       "drug_name": "IFEBEMTINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL593429",
+       "drug_name": "ALLANTOIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL6068173",
+       "drug_name": "SETIDEGRASIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4297831",
+       "drug_name": "SPARTALIZUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4298114",
+       "drug_name": "SYM-021",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL2095208",
+       "drug_name": "COBICISTAT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL384200",
+       "drug_name": "RGI-7000",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL4802177",
+       "drug_name": "ORIC-101",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4297843",
+       "drug_name": "TORIPALIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL3187723",
+       "drug_name": "BINIMETINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1201124",
+       "drug_name": "KETOROLAC TROMETHAMINE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "EARLY_PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL413",
+       "drug_name": "SIROLIMUS",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "drug_id": "CHEMBL1743013",
+       "drug_name": "ENSITUXIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL6068300",
+       "drug_name": "SPEVATAMIG",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1535",
+       "drug_name": "HYDROXYCHLOROQUINE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4285417",
+       "drug_name": "CERALASERTIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1908361",
+       "drug_name": "LEVOLEUCOVORIN CALCIUM",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4802172",
+       "drug_name": "EZABENLIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4783351",
+       "drug_name": "EMAVUSERTIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL5315026",
+       "drug_name": "CERTEPETIDE",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1201570",
+       "drug_name": "ANAKINRA",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1789844",
+       "drug_name": "IPILIMUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL5761940",
+       "drug_name": "BBP-398",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL5095220",
+       "drug_name": "SARUPARIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "EARLY_PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL2108727",
+       "drug_name": "TALIMOGENE LAHERPAREPVEC",
+       "drug_type": "Gene",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1796998",
+       "drug_name": "SULFUR HEXAFLUORIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL2146883",
+       "drug_name": "COBIMETINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL3704901",
+       "drug_name": "ZUNSEMETINIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL2109477",
+       "drug_name": "SELICRELUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL5095284",
+       "drug_name": "ODETIGLUCAN",
+       "drug_type": "Oligosaccharide",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1908377",
+       "drug_name": "PYRVINIUM PAMOATE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL4298191",
+       "drug_name": "SASANLIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1232801",
+       "drug_name": "FOLINIC ACID",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2_3"
+      },
+      {
+       "drug_id": "CHEMBL515",
+       "drug_name": "CHLORAMBUCIL",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL4297723",
+       "drug_name": "CEMIPLIMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL3989992",
+       "drug_name": "PEGILODECAKIN",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL316561",
+       "drug_name": "PROGLUMIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL2108738",
+       "drug_name": "NIVOLUMAB",
+       "drug_type": "Antibody",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL1431",
+       "drug_name": "METFORMIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL5095036",
+       "drug_name": "AZENOSERTIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "EARLY_PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL105",
+       "drug_name": "MITOMYCIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL414804",
+       "drug_name": "OXALIPLATIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_3"
+      },
+      {
+       "drug_id": "CHEMBL2178422",
+       "drug_name": "RIMEGEPANT",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1751",
+       "drug_name": "DIGOXIN",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1073",
+       "drug_name": "GLIPIZIDE",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      },
+      {
+       "drug_id": "CHEMBL2109323",
+       "drug_name": "IMC-CS4",
+       "drug_type": "Unknown",
+       "max_clinical_stage": "EARLY_PHASE_1"
+      },
+      {
+       "drug_id": "CHEMBL1201567",
+       "drug_name": "FILGRASTIM",
+       "drug_type": "Protein",
+       "max_clinical_stage": "PHASE_1_2"
+      },
+      {
+       "drug_id": "CHEMBL1738758",
+       "drug_name": "ONVANSERTIB",
+       "drug_type": "Small molecule",
+       "max_clinical_stage": "PHASE_2"
+      }
+     ],
+     "named_drugs_not_found": []
+    }
+   },
+   "failed_diseases": {},
+   "limitations": [
+    "Only records filed under the exact disease id are listed; a drug recorded under a broader or narrower disease term does not appear.",
+    "A named drug with no record here is not found in this source; that is not evidence that it is unused or unapproved.",
+    "A stage is the Open Targets record for this drug and disease, not an approval conclusion; approval needs an explicit source."
+   ]
+  },
+  "provides": [
+   "disease_drug_evidence"
+  ],
+  "total_count": 240,
+  "fetched_count": 240,
+  "truncated": false,
+  "error": null,
+  "elapsed_seconds": 0.5185864577069879
+ },
+ {
+  "step_id": "retrieve_mechanisms_3",
+  "operation": "retrieve_mechanisms",
+  "status": "error",
+  "source": "open_targets",
+  "payload": null,
+  "provides": [],
+  "total_count": null,
+  "fetched_count": null,
+  "truncated": false,
+  "error": "retrieve_mechanisms needs a resolved drug or target_drug_evidence from an earlier step",
+  "elapsed_seconds": 1.2709759175777435e-05
+ }
+]
