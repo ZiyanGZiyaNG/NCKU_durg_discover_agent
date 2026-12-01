@@ -1950,3 +1950,18 @@ rule runs (`slot_v17_namerule_r1`–`r3`):
 - Slower: the prompt is longer (9.3k characters). Run 3 was the slowest of
   any recent run; NIM speed varies, so part of it may be NIM.
 - The question set is unchanged (v1.7); the two trial questions stay unscored.
+
+### P1 closed (2026-12-01)
+
+P1 (slow, unstable Plans with wrong dependencies) is closed. The completion
+criteria, the measured values and the known limits are in
+`docs/CURRENT_PROBLEMS_AND_SOLUTIONS.md`, problem 4.
+- Measured on `slot_v17_labels_r1`–`r3`, the runs recorded for the code in
+  `8b4dea6`: 18 questions in 299 / 262 / 386 s against 3,871 s for
+  `plan-query`; longest question 45.6 s; no timeouts; no missing dependencies
+  in the 45 scored plans; 43 of 45 correct, 1 silently wrong.
+- The thresholds record the level reached in these runs. A later change to
+  the slot planner meets them on three runs before it is kept.
+- Carried forward, not P1: reading errors that still run (phase 2, quality);
+  the 胰臟癌 lookup policy (research team); the trial-intervention executor
+  gap (problem 1).

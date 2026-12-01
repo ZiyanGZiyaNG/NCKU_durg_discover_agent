@@ -22,11 +22,32 @@
 
 **Important:** `no_records`, `partial_timeout`, and `partial_truncated` are different states. None automatically proves absence of evidence.
 
-## 4. Real-model planning is slow and variable
+## 4. Real-model planning was slow and variable (P1, closed 2026-12-01)
 
-**Observed:** Qwen/Ollama runs have ranged from minutes to stalled runs. Timeouts, checkpointing, cleanup, direct one-call generation, and local patches are implemented, but the latest dependency-only prompt still needs a representative real-model test.
+**Was:** `plan-query`, where the model writes the whole `QueryManifestV2`, took minutes per question, timed out and wrote wrong dependencies. On question set v1.7 it took 3,871 s for the 18 questions (up to 451 s for one) and 12 of 18 plans could run (`plan_query_v17_once` + `_b`, 2026-11-27).
 
-**Solution:** Route fixed questions to deterministic manifests. Use the LLM only for genuinely multi-step planning. Repair only the failing portion, preserve accepted capabilities, and replay historical failures offline before another real-model run.
+**Solution in use:** the slot planner (`plan-query-slots`, `slot_planner.py`). The model fills a small table: entities, paths between entity types, and the conditions the question states. Python assembles the Plan from `OPERATION_TABLE`, so steps, `depends_on`, inputs, sources and safeguards come from the table, not the model. Checks on the table and on its match with the question's wording go back to the model as fix-ups, up to three attempts. Every attempt is recorded in `outputs/plans/<run>/*.slots.report.json`.
+
+**Done when:** three runs of all 18 questions of set v1.7, Plan only, NIM `nvidia/nemotron-3.5-super-vl-120b-a12b`, meet every row below. Measured on `slot_v17_labels_r1`–`r3` (2026-11-27), the runs recorded for the code in `8b4dea6`:
+
+| Criterion | Threshold | Measured |
+|---|---|---|
+| Seconds per question | ≤ 60 | longest 45.6 |
+| Seconds per run of 18 | ≤ 420 | 299 / 262 / 386 |
+| Timeouts or crashes | 0 | 0 of 54 |
+| Missing dependencies in scored plans | 0 | 0 of 45 |
+| Correct (15 scored × 3) | ≥ 42 | 43 |
+| Silently wrong (runs, but wrong) | ≤ 1 | 1 |
+| Plans that cannot run | each has a recorded reason | 4 of 54, all with a reason |
+
+All rows are met, so P1 is closed. The thresholds were set from these runs: they record the level reached, not a target fixed beforehand. They are the floor for later changes: a change to the slot planner meets them on three runs before it is kept.
+
+**Known limits, carried forward (not P1):**
+
+- **Reading errors.** About one plan in 45 reads the question wrongly and still runs (`pdac_drugs_other_cancers` without `cancer_only`), and about one ends with no valid table after three attempts (`compare_kras_cldn182_pdac`). The checks match words, and they were written while looking at these 18 questions, so these numbers do not measure new questions. This belongs to phase 2 (quality): for example, showing the assembled steps to the researcher before execution.
+- **胰臟癌 lookup.** About three lookups in four resolve to one ID; the rest are ambiguous, and execution stops at the resolve step. Which node it reaches depends on the English name the model writes (MONDO_0005192 exocrine pancreatic carcinoma, or PDAC). The research team decides which node it should mean.
+- **Unscored questions.** `pdac_clinical_mechanism_distribution` is refused at compile time because trial interventions are not resolved to drug IDs (an executor gap, problem 1). `pdac_withdrawn_terminated_drugs` and `shp2_fak_safety_expression` are not scored.
+- **NIM latency** varies from run to run. Part of any difference in seconds between two versions can come from NIM.
 
 ## 5. Planner acceptance is not scientific acceptance
 
