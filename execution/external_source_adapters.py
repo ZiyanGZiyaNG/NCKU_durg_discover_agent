@@ -9,6 +9,12 @@ from execution.contracts import StepContext, StepResult
 from execution.more_adapters import _filter_values
 from query_clinicaltrials import search_trials
 from query_europepmc import search_negative_literature
+from query_opentargets import (
+    OpenTargetsError,
+    _normalized_entity_name,
+    exact_name_matches,
+    search_entity_candidates,
+)
 from source_http import SourceError
 
 MAX_QUERIES = 20
@@ -270,6 +276,10 @@ class RetrieveNegativePublicationsAdapter:
 
 
 COMBINATION_TYPES = {"DRUG", "BIOLOGICAL", "COMBINATION_PRODUCT"}
+# Intervention types looked up as drugs, and how many distinct names one step
+# looks up (most-used first); the rest are listed as not searched.
+DRUG_INTERVENTION_TYPES = {"DRUG", "BIOLOGICAL"}
+MAX_INTERVENTION_LOOKUPS = 100
 COMPARATOR_ARM_TYPES = {
     "ACTIVE_COMPARATOR",
     "PLACEBO_COMPARATOR",
@@ -325,8 +335,68 @@ def _combination_arms(trial: dict) -> list[str] | None:
     return sorted(label for label, n in counts.items() if n >= 2)
 
 
+def _resolve_intervention_drugs(rows: list[dict]) -> dict:
+    """Drug IDs for the trials' drug and biological interventions.
+
+    The one name rule used everywhere else: an Open Targets drug search hit
+    whose name, or else exact synonym, is the intervention name, taken only
+    when exactly one drug matches. A regimen ("FOLFIRINOX"), a dose written
+    into the name or a placebo stays unresolved and is listed, never guessed.
+    Names are looked up most-used first, up to MAX_INTERVENTION_LOOKUPS.
+    """
+    trials_by_key: dict[str, set[str]] = {}
+    spelled: dict[str, str] = {}
+    for row in rows:
+        for item in row["interventions"]:
+            name = (item.get("name") or "").strip()
+            key = _normalized_entity_name(name)
+            if not key or item.get("type") not in DRUG_INTERVENTION_TYPES:
+                continue
+            spelled.setdefault(key, name)
+            trials_by_key.setdefault(key, set()).add(row["nct_id"])
+    order = sorted(trials_by_key, key=lambda k: (-len(trials_by_key[k]), spelled[k]))
+    searched, not_searched = order[:MAX_INTERVENTION_LOOKUPS], order[MAX_INTERVENTION_LOOKUPS:]
+
+    drugs: dict[str, dict] = {}
+    trials_by_drug: dict[str, set[str]] = {}
+    unresolved: list[str] = []
+    failed: dict[str, str] = {}
+    for key in searched:
+        name = spelled[key]
+        try:
+            matches = exact_name_matches(search_entity_candidates(name, "drug"), name)
+        except OpenTargetsError as exc:
+            failed[name] = str(exc)
+            continue
+        if len({hit["id"] for hit in matches}) != 1:
+            unresolved.append(name)
+            continue
+        hit = matches[0]
+        drug = drugs.setdefault(
+            hit["id"], {"id": hit["id"], "name": hit["name"], "intervention_names": []}
+        )
+        drug["intervention_names"].append(name)
+        trials_by_drug.setdefault(hit["id"], set()).update(trials_by_key[key])
+    for drug_id, drug in drugs.items():
+        drug["trial_count"] = len(trials_by_drug[drug_id])
+    return {
+        "drugs": sorted(drugs.values(), key=lambda d: (-d["trial_count"], d["name"])),
+        "drug_lookup": {
+            "rule": "Open Targets drug search; exactly one hit whose name or exact "
+            "synonym is the intervention name",
+            "intervention_names": len(order),
+            "searched": len(searched),
+            "resolved": sum(len(d["intervention_names"]) for d in drugs.values()),
+            "unresolved": unresolved,
+            "not_searched": [spelled[key] for key in not_searched],
+            "failed": failed,
+        },
+    }
+
+
 class RetrieveInterventionsAdapter:
-    """Interventions, combinations and arm roles extracted from retrieved trial records."""
+    """Interventions, combinations and arm roles extracted from retrieved trial
+    records, and the drugs they name, resolved to drug IDs."""
 
     source = "clinicaltrials_gov"
 
@@ -371,9 +441,13 @@ class RetrieveInterventionsAdapter:
                         entry["query_labels"].append(label)
 
         rows = list(trials.values())
+        resolution = _resolve_intervention_drugs(rows)
+        lookup = resolution["drug_lookup"]
         if not rows:
             status = "no_records"
-        elif truncated:
+        elif lookup["failed"]:
+            status = "partial_error"
+        elif truncated or lookup["not_searched"]:
             status = "partial_truncated"
         else:
             status = "success"
@@ -387,16 +461,24 @@ class RetrieveInterventionsAdapter:
                 "trial_count": len(rows),
                 "trials": rows,
                 "truncated": truncated,
+                **resolution,
                 "limitations": [
                     "Interventions come from the retrieved ClinicalTrials.gov records only; "
                     "trials that were truncated or not retrieved are not covered.",
                     "role is derived from the recorded arm group types; it is "
                     "'unspecified' when the record links no arm. is_combination is null "
                     "when no arm information is recorded.",
+                    "drugs lists the drug and biological interventions whose name "
+                    "resolves to exactly one Open Targets drug; names listed in "
+                    "drug_lookup.unresolved (regimens, doses in the name, placebo) or "
+                    "not_searched are not among them, so later steps cover resolved "
+                    "drugs only.",
                 ],
             },
+            provides=["intervention_evidence"],
             total_count=len(rows),
             fetched_count=len(rows),
-            truncated=truncated,
+            truncated=truncated or bool(lookup["not_searched"]),
+            error="; ".join(f"{name}: {msg}" for name, msg in lookup["failed"].items()) or None,
             elapsed_seconds=time.monotonic() - start,
         )

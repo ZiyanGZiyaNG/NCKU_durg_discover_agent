@@ -1115,7 +1115,6 @@ def test_a_plan_the_operation_rules_refuse_gets_a_fix_up():
 
 # ------------------------------------- every operation has a place in the table
 
-from execution.compiler import PlanRefusedError
 from slot_planner import validate_slots
 
 TRIAL_OPERATIONS = {
@@ -1160,7 +1159,7 @@ def test_stopped_trials_are_built_from_general_tools():
     assert evaluate_operation_rules(plan).passed and compile_plan(plan)
 
 
-def test_a_mechanism_distribution_builds_but_trial_drugs_have_no_ids_yet():
+def test_a_mechanism_distribution_builds_and_compiles():
     case = _cases()["pdac_clinical_mechanism_distribution"]
     slots = QuerySlots.model_validate({
         "entities": [{"mention": "胰臟癌", "type": "disease"}],
@@ -1180,10 +1179,15 @@ def test_a_mechanism_distribution_builds_but_trial_drugs_have_no_ids_yet():
     ]
     count = next(s for s in plan.plan_steps if s.operation == "aggregate_category_distribution")
     assert count.aggregation["category_distribution"]["metrics"] == ["mechanism_categories"]
-    # Trial interventions carry drug names, not IDs, so the executor refuses
-    # the mechanism step until those names are resolved (2026-11-27).
-    with pytest.raises(PlanRefusedError, match="retrieve_mechanisms_and_modalities"):
-        compile_plan(plan)
+    # Refused on 2026-11-27: trial interventions carried drug names only. Since
+    # 2026-12-02 retrieve_interventions resolves them to drug IDs
+    # (intervention_evidence), which the mechanism step accepts.
+    mechanisms = next(
+        s for s in plan.plan_steps if s.operation == "retrieve_mechanisms_and_modalities"
+    )
+    interventions = next(s for s in plan.plan_steps if s.operation == "retrieve_interventions")
+    assert interventions.step_id in mechanisms.depends_on
+    assert compile_plan(plan)
 
 
 def test_labelled_questions_never_walk_through_clinical_trials():

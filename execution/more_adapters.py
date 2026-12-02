@@ -657,8 +657,9 @@ class RankCandidatesAdapter:
 
 
 class RetrieveMechanismsAdapter:
-    """Mechanisms of action for the resolved drugs, or for the drugs found
-    for the targets in an earlier step."""
+    """Mechanisms of action for the resolved drugs, for the drugs found for
+    the targets in an earlier step, or for the drugs resolved from trial
+    interventions (most-used first)."""
 
     source = "open_targets"
     default_max_drugs = 50
@@ -677,7 +678,10 @@ class RetrieveMechanismsAdapter:
                 drugs.setdefault(
                     drug["drug_id"], {"id": drug["drug_id"], "name": drug.get("drug_name", "")}
                 )
-        return list(drugs.values())
+        if drugs:
+            return list(drugs.values())
+        interventions = (ctx.board.get("intervention_evidence") or {}).get("drugs") or []
+        return [{"id": drug["id"], "name": drug.get("name") or ""} for drug in interventions]
 
     @staticmethod
     def _variant_payload(ctx: StepContext) -> dict[str, Any]:
@@ -694,7 +698,8 @@ class RetrieveMechanismsAdapter:
                 ctx,
                 self.source,
                 start,
-                f"{ctx.operation} needs a resolved drug or target_drug_evidence from an earlier step",
+                f"{ctx.operation} needs a resolved drug, target_drug_evidence or drugs resolved "
+                "from trial interventions in an earlier step",
             )
         limit = ctx.filters.get("max_drugs", self.default_max_drugs)
         skipped = drugs[limit:]

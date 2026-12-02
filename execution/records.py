@@ -810,10 +810,19 @@ class InterventionTrial(BaseModel):
     query_labels: list[str]
 
 
+class InterventionDrug(BaseModel):
+    id: str
+    name: str | None = None
+    intervention_names: list[str]
+    trial_count: int
+
+
 class InterventionEvidence(BaseModel):
     trial_count: int
     trials: list[InterventionTrial]
     truncated: bool
+    drugs: list[InterventionDrug] = []
+    drug_lookup: dict[str, Any] | None = None
     limitations: list[str]
 
 

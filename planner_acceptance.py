@@ -390,11 +390,12 @@ _OPERATION_CONTRACTS: dict[str, dict] = {
     "retrieve_tractability": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["tractability_evidence"], "required_safeguards": ["tractability_not_efficacy"]},
     "retrieve_approved_indications": {"requires_any": ["resolved_drug", "target_drug_evidence"], "provides": ["approval_evidence"], "supported_filters": ["approval_status"]},
     "retrieve_clinical_trials": {"requires_any": ["resolved_disease", "resolved_target", "resolved_drug"], "provides": ["clinical_trial_evidence"]},
-    "retrieve_interventions": {"requires_all": ["clinical_trial_evidence"]},
-    # Mechanisms need drug IDs: a resolved drug or the target-drug records.
-    # Trial interventions carry drug names only, so a trial's drugs cannot
-    # reach this step yet (executor gap, 2026-11-27).
-    "retrieve_mechanisms_and_modalities": {"requires_any": ["resolved_drug", "target_drug_evidence"], "provides": ["mechanism_evidence"]},
+    # The trials' drug and biological interventions, with drug IDs where the
+    # name resolves to exactly one drug (2026-12-02).
+    "retrieve_interventions": {"requires_all": ["clinical_trial_evidence"], "provides": ["intervention_evidence"]},
+    # Mechanisms need drug IDs: a resolved drug, the target-drug records, or
+    # the drugs resolved from trial interventions.
+    "retrieve_mechanisms_and_modalities": {"requires_any": ["resolved_drug", "target_drug_evidence", "intervention_evidence"], "provides": ["mechanism_evidence"]},
     "retrieve_trial_status_and_stop_reasons": {"requires_any": ["resolved_disease", "resolved_target", "resolved_drug"], "provides": ["trial_status_evidence"], "required_safeguards": ["termination_reason_required"]},
     "classify_mechanism_categories": {"requires_all": ["mechanism_evidence"], "provides": ["mechanism_classification"]},
     "classify_termination_reasons": {"requires_any": ["trial_termination_evidence", "trial_status_evidence", "clinical_trial_evidence"], "provides": ["termination_classification"], "required_safeguards": ["termination_reason_required"]},

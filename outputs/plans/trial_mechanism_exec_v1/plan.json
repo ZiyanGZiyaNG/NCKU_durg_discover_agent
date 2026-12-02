@@ -1,0 +1,233 @@
+{
+  "schema_version": "2.0",
+  "manifest_id": "5fb4845d-8f63-4c32-afed-a9f6d5aff8df",
+  "original_question": "胰臟癌臨床開發中的藥物，哪一種機制類別佔多數？標靶小分子、抗體類（單株抗體、ADC、雙特異性抗體）、細胞療法（CAR-T）、免疫檢查點抑制劑，還是化療組合？",
+  "research_objective": "沿 「胰臟癌」disease → clinical_trial → drug 規劃查詢。",
+  "entities": [
+    {
+      "entity_ref": "disease_1",
+      "entity_type": "disease",
+      "mention": "胰臟癌",
+      "entity_id": "MONDO_0005192",
+      "canonical_name": "exocrine pancreatic carcinoma",
+      "resolution_status": "verified"
+    }
+  ],
+  "plan_steps": [
+    {
+      "step_id": "resolve_disease_1",
+      "operation": "resolve_disease",
+      "operation_status": "approved",
+      "proposed_operation_name": null,
+      "proposal_reason": null,
+      "description": "解析「胰臟癌」。將一個疾病 mention 解析為候選標準實體；Plan 階段不得自行宣稱 ID 已驗證。",
+      "depends_on": [],
+      "entity_refs": [
+        "disease_1"
+      ],
+      "sources": [
+        "open_targets"
+      ],
+      "outputs": [
+        "resolved_disease_1"
+      ],
+      "filters": {},
+      "ranking": null,
+      "aggregation": null,
+      "safeguards": [],
+      "provides": [
+        "resolved_disease"
+      ],
+      "inputs": {}
+    },
+    {
+      "step_id": "retrieve_clinical_trials_2",
+      "operation": "retrieve_clinical_trials",
+      "operation_status": "approved",
+      "proposed_operation_name": null,
+      "proposal_reason": null,
+      "description": "取得疾病登錄的臨床試驗紀錄（ClinicalTrials.gov）。依疾病、藥物或標的條件取得臨床試驗與狀態、日期及來源。",
+      "depends_on": [
+        "resolve_disease_1"
+      ],
+      "entity_refs": [
+        "disease_1"
+      ],
+      "sources": [],
+      "outputs": [
+        "clinical_trial_evidence_2"
+      ],
+      "filters": {},
+      "ranking": null,
+      "aggregation": null,
+      "safeguards": [
+        "missing_not_negative",
+        "provenance_pagination_truncation"
+      ],
+      "provides": [
+        "clinical_trial_evidence"
+      ],
+      "inputs": {
+        "resolve_disease_1": {
+          "step_id": "resolve_disease_1",
+          "output": "resolved_disease_1"
+        }
+      }
+    },
+    {
+      "step_id": "retrieve_interventions_3",
+      "operation": "retrieve_interventions",
+      "operation_status": "approved",
+      "proposed_operation_name": null,
+      "proposal_reason": null,
+      "description": "取得臨床試驗使用的藥物（介入措施與組合）。從已取得臨床試驗抽取介入措施、組合與角色。",
+      "depends_on": [
+        "retrieve_clinical_trials_2"
+      ],
+      "entity_refs": [],
+      "sources": [],
+      "outputs": [
+        "retrieve_interventions_result_3"
+      ],
+      "filters": {},
+      "ranking": null,
+      "aggregation": null,
+      "safeguards": [
+        "missing_not_negative",
+        "provenance_pagination_truncation"
+      ],
+      "provides": [],
+      "inputs": {
+        "retrieve_clinical_trials_2": {
+          "step_id": "retrieve_clinical_trials_2",
+          "output": "clinical_trial_evidence_2"
+        }
+      }
+    },
+    {
+      "step_id": "retrieve_mechanisms_and_modalities_4",
+      "operation": "retrieve_mechanisms_and_modalities",
+      "operation_status": "approved",
+      "proposed_operation_name": null,
+      "proposal_reason": null,
+      "description": "取得藥物的作用機制與劑型（小分子、抗體、細胞）。取得介入措施的 mechanism 與 modality，供一致分類使用。",
+      "depends_on": [
+        "retrieve_interventions_3"
+      ],
+      "entity_refs": [],
+      "sources": [],
+      "outputs": [
+        "mechanism_evidence_4"
+      ],
+      "filters": {},
+      "ranking": null,
+      "aggregation": null,
+      "safeguards": [
+        "missing_not_negative",
+        "provenance_pagination_truncation"
+      ],
+      "provides": [
+        "mechanism_evidence"
+      ],
+      "inputs": {
+        "retrieve_interventions_3": {
+          "step_id": "retrieve_interventions_3",
+          "output": "retrieve_interventions_result_3"
+        }
+      }
+    },
+    {
+      "step_id": "classify_mechanism_categories_5",
+      "operation": "classify_mechanism_categories",
+      "operation_status": "approved",
+      "proposed_operation_name": null,
+      "proposal_reason": null,
+      "description": "依機轉規則把藥物分類。依預先定義規則將藥物機制或 modality 分類，組合療法須遵守多標籤政策。",
+      "depends_on": [
+        "retrieve_interventions_3",
+        "retrieve_mechanisms_and_modalities_4"
+      ],
+      "entity_refs": [],
+      "sources": [],
+      "outputs": [
+        "mechanism_classification_5"
+      ],
+      "filters": {},
+      "ranking": null,
+      "aggregation": null,
+      "safeguards": [],
+      "provides": [
+        "mechanism_classification"
+      ],
+      "inputs": {
+        "retrieve_interventions_3": {
+          "step_id": "retrieve_interventions_3",
+          "output": "retrieve_interventions_result_3"
+        },
+        "retrieve_mechanisms_and_modalities_4": {
+          "step_id": "retrieve_mechanisms_and_modalities_4",
+          "output": "mechanism_evidence_4"
+        }
+      }
+    },
+    {
+      "step_id": "aggregate_category_distribution_6",
+      "operation": "aggregate_category_distribution",
+      "operation_status": "approved",
+      "proposed_operation_name": null,
+      "proposal_reason": null,
+      "description": "依 mechanism_categories 依分類計算藥物的數量與比例。輸入已分類紀錄，計算各類別數量或比例；不用來建立證據層級。",
+      "depends_on": [
+        "classify_mechanism_categories_5"
+      ],
+      "entity_refs": [],
+      "sources": [],
+      "outputs": [
+        "category_distribution_6"
+      ],
+      "filters": {},
+      "ranking": null,
+      "aggregation": {
+        "category_distribution": {
+          "metrics": [
+            "mechanism_categories"
+          ],
+          "within_steps": [
+            "classify_mechanism_categories_5"
+          ]
+        }
+      },
+      "safeguards": [],
+      "provides": [
+        "category_distribution"
+      ],
+      "inputs": {
+        "classify_mechanism_categories_5": {
+          "step_id": "classify_mechanism_categories_5",
+          "output": "mechanism_classification_5"
+        }
+      }
+    }
+  ],
+  "evidence_requirements": [
+    "retrieve_clinical_trials: 依疾病、藥物或標的條件取得臨床試驗與狀態、日期及來源。",
+    "retrieve_interventions: 從已取得臨床試驗抽取介入措施、組合與角色。",
+    "retrieve_mechanisms_and_modalities: 取得介入措施的 mechanism 與 modality，供一致分類使用。"
+  ],
+  "completion_criteria": [
+    "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+    "保留每筆紀錄的來源、分頁與截斷資訊。"
+  ],
+  "global_safeguards": [
+    "missing_not_negative",
+    "provenance_pagination_truncation"
+  ],
+  "characteristics": {
+    "primary": "multi_hop",
+    "secondary": [
+      "evidence_directed"
+    ]
+  },
+  "created_before_retrieval": true,
+  "generated_at": "2026-11-26T17:14:36.921276Z"
+}
