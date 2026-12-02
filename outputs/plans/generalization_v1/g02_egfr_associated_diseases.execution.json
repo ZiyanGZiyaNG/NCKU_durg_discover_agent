@@ -1,0 +1,1085 @@
+{
+  "id": "g02_egfr_associated_diseases",
+  "seconds": 4.9,
+  "refused_or_crashed": null,
+  "steps": [
+    {
+      "step_id": "resolve_target_1",
+      "operation": "resolve_target",
+      "status": "success",
+      "total_count": 1,
+      "fetched_count": 1,
+      "error": null
+    },
+    {
+      "step_id": "resolve_disease_2",
+      "operation": "resolve_disease",
+      "status": "success",
+      "total_count": 1,
+      "fetched_count": 1,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_associated_diseases_3",
+      "operation": "retrieve_associated_diseases",
+      "status": "success",
+      "total_count": 5860,
+      "fetched_count": 10,
+      "error": null
+    },
+    {
+      "step_id": "rank_diseases_4",
+      "operation": "rank_diseases",
+      "status": "partial_truncated",
+      "total_count": 10,
+      "fetched_count": 10,
+      "error": null
+    },
+    {
+      "step_id": "compare_disease_rank_5",
+      "operation": "compare_disease_rank",
+      "status": "success",
+      "total_count": null,
+      "fetched_count": null,
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "step_id": "resolve_target_1",
+      "operation": "resolve_target",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "target_1": {
+          "id": "ENSG00000146648",
+          "name": "epidermal growth factor receptor",
+          "symbol": "EGFR"
+        }
+      },
+      "provides": [
+        "resolved_target"
+      ],
+      "total_count": 1,
+      "fetched_count": 1,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 1.999050541780889
+    },
+    {
+      "step_id": "resolve_disease_2",
+      "operation": "resolve_disease",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_1": {
+          "id": "MONDO_0005233",
+          "name": "non-small cell lung carcinoma",
+          "symbol": ""
+        }
+      },
+      "provides": [
+        "resolved_disease"
+      ],
+      "total_count": 1,
+      "fetched_count": 1,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 1.7570854583755136
+    },
+    {
+      "step_id": "retrieve_associated_diseases_3",
+      "operation": "retrieve_associated_diseases",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "pairs": [
+          {
+            "rank": 1,
+            "disease_id": "MONDO_0005233",
+            "disease_name": "non-small cell lung carcinoma",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.8503239816603523,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9959475193895682
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.8815115083135944
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.7312960877541032
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.6991204172533643
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "clingen",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.9631730517704179
+              },
+              {
+                "datasource_id": "crispr",
+                "score": 0.25229128100882275
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9996584498625893
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "OTAR_0000010",
+                "name": "respiratory or thoracic disease"
+              },
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              },
+              {
+                "id": "EFO_0000651",
+                "name": "phenotype"
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "disease_id": "MONDO_0005061",
+            "disease_name": "lung adenocarcinoma",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.7744562914488016,
+            "datasource_scores": [
+              {
+                "datasource_id": "intogen",
+                "score": 0.89979747617232
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.8517681792807411
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.7193847771737517
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.6619148537826977
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.8274613634158176
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9974441131848238
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              },
+              {
+                "id": "OTAR_0000010",
+                "name": "respiratory or thoracic disease"
+              },
+              {
+                "id": "EFO_0000651",
+                "name": "phenotype"
+              }
+            ]
+          },
+          {
+            "rank": 3,
+            "disease_id": "MONDO_0004992",
+            "disease_name": "cancer",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.7369034892013269,
+            "datasource_scores": [
+              {
+                "datasource_id": "reactome",
+                "score": 0.9919541334408821
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.792415739687779
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9941497202576182
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ]
+          },
+          {
+            "rank": 4,
+            "disease_id": "MONDO_0010150",
+            "disease_name": "head and neck squamous cell carcinoma",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.7252247339566977,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.8752196118202344
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.8159951130941984
+              },
+              {
+                "datasource_id": "reactome",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.4559480982087158
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9932382377810538
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ]
+          },
+          {
+            "rank": 5,
+            "disease_id": "MONDO_0008903",
+            "disease_name": "lung cancer",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.7173442514015181,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.8358353632185213
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.7944534880727478
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.6991204172533643
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "gene2phenotype",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.996324305053686
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "OTAR_0000010",
+                "name": "respiratory or thoracic disease"
+              },
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              },
+              {
+                "id": "EFO_0000651",
+                "name": "phenotype"
+              }
+            ]
+          },
+          {
+            "rank": 6,
+            "disease_id": "MONDO_0007254",
+            "disease_name": "breast cancer",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.6827418446468533,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.961184292561563
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.5591881447479016
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9934723345307166
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "OTAR_0000017",
+                "name": "reproductive system or breast disease"
+              },
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ]
+          },
+          {
+            "rank": 7,
+            "disease_id": "MONDO_0005008",
+            "disease_name": "colorectal adenocarcinoma",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.6754513550151908,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.8626432232014668
+              },
+              {
+                "datasource_id": "reactome",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.9285669064556789
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.4559480982087158
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.3731293880118311
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.25763134715588315
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "EFO_0010282",
+                "name": "gastrointestinal disease"
+              },
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ]
+          },
+          {
+            "rank": 8,
+            "disease_id": "MONDO_0018177",
+            "disease_name": "glioblastoma",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.664960901578177,
+            "datasource_scores": [
+              {
+                "datasource_id": "intogen",
+                "score": 0.8571354637442761
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.6306736117890006
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.40196623151036964
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.2279740491043579
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9967110614944438
+              },
+              {
+                "datasource_id": "expression_atlas",
+                "score": 0.16888491508015668
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0005071",
+                "name": "nervous system disorder"
+              },
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ]
+          },
+          {
+            "rank": 9,
+            "disease_id": "MONDO_0005070",
+            "disease_name": "neoplasm",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.651167827659101,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9718490895781292
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.30825744790200854
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9993680888701864
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ]
+          },
+          {
+            "rank": 10,
+            "disease_id": "MONDO_0014481",
+            "disease_name": "inflammatory skin and bowel disease, neonatal, 2",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.6421270511949738,
+            "datasource_scores": [
+              {
+                "datasource_id": "eva",
+                "score": 0.8304541615440458
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.4563892702111493
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.04897220314093614
+              },
+              {
+                "datasource_id": "gene2phenotype",
+                "score": 0.006079307976116211
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0005046",
+                "name": "immune system disorder"
+              },
+              {
+                "id": "MONDO_0002051",
+                "name": "integumentary system disorder"
+              },
+              {
+                "id": "OTAR_0000018",
+                "name": "genetic, familial or congenital disease"
+              },
+              {
+                "id": "OTAR_0000006",
+                "name": "musculoskeletal or connective tissue disease"
+              },
+              {
+                "id": "EFO_0010282",
+                "name": "gastrointestinal disease"
+              }
+            ]
+          }
+        ],
+        "by_target": {
+          "ENSG00000146648": {
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "requested_disease_count": 10,
+            "returned_disease_count": 10,
+            "total_associated_disease_count": 5860,
+            "association_scope": "direct"
+          }
+        },
+        "failed_targets": {},
+        "association_scope": "direct",
+        "limitations": [
+          "Scores are direct: only evidence filed on the disease itself counts.",
+          "Only the top 10 diseases of each target were fetched.",
+          "An association score is not a probability and does not imply efficacy."
+        ]
+      },
+      "provides": [
+        "disease_target_association"
+      ],
+      "total_count": 5860,
+      "fetched_count": 10,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 1.1902485424652696
+    },
+    {
+      "step_id": "rank_diseases_4",
+      "operation": "rank_diseases",
+      "status": "partial_truncated",
+      "source": "local_analysis",
+      "payload": {
+        "diseases": [
+          {
+            "rank": 1,
+            "disease_id": "MONDO_0005233",
+            "disease_name": "non-small cell lung carcinoma",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.8503239816603523,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9959475193895682
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.8815115083135944
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.7312960877541032
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.6991204172533643
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "clingen",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.9631730517704179
+              },
+              {
+                "datasource_id": "crispr",
+                "score": 0.25229128100882275
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9996584498625893
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "OTAR_0000010",
+                "name": "respiratory or thoracic disease"
+              },
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              },
+              {
+                "id": "EFO_0000651",
+                "name": "phenotype"
+              }
+            ],
+            "ranked_position": 1
+          },
+          {
+            "rank": 2,
+            "disease_id": "MONDO_0005061",
+            "disease_name": "lung adenocarcinoma",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.7744562914488016,
+            "datasource_scores": [
+              {
+                "datasource_id": "intogen",
+                "score": 0.89979747617232
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.8517681792807411
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.7193847771737517
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.6619148537826977
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.8274613634158176
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9974441131848238
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              },
+              {
+                "id": "OTAR_0000010",
+                "name": "respiratory or thoracic disease"
+              },
+              {
+                "id": "EFO_0000651",
+                "name": "phenotype"
+              }
+            ],
+            "ranked_position": 2
+          },
+          {
+            "rank": 3,
+            "disease_id": "MONDO_0004992",
+            "disease_name": "cancer",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.7369034892013269,
+            "datasource_scores": [
+              {
+                "datasource_id": "reactome",
+                "score": 0.9919541334408821
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.792415739687779
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9941497202576182
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ],
+            "ranked_position": 3
+          },
+          {
+            "rank": 4,
+            "disease_id": "MONDO_0010150",
+            "disease_name": "head and neck squamous cell carcinoma",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.7252247339566977,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.8752196118202344
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.8159951130941984
+              },
+              {
+                "datasource_id": "reactome",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.4559480982087158
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9932382377810538
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ],
+            "ranked_position": 4
+          },
+          {
+            "rank": 5,
+            "disease_id": "MONDO_0008903",
+            "disease_name": "lung cancer",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.7173442514015181,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.8358353632185213
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.7944534880727478
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.6991204172533643
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "gene2phenotype",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.996324305053686
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "OTAR_0000010",
+                "name": "respiratory or thoracic disease"
+              },
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              },
+              {
+                "id": "EFO_0000651",
+                "name": "phenotype"
+              }
+            ],
+            "ranked_position": 5
+          },
+          {
+            "rank": 6,
+            "disease_id": "MONDO_0007254",
+            "disease_name": "breast cancer",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.6827418446468533,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.961184292561563
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.5591881447479016
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9934723345307166
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "OTAR_0000017",
+                "name": "reproductive system or breast disease"
+              },
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ],
+            "ranked_position": 6
+          },
+          {
+            "rank": 7,
+            "disease_id": "MONDO_0005008",
+            "disease_name": "colorectal adenocarcinoma",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.6754513550151908,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.8626432232014668
+              },
+              {
+                "datasource_id": "reactome",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.9285669064556789
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.4559480982087158
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.3731293880118311
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.25763134715588315
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "EFO_0010282",
+                "name": "gastrointestinal disease"
+              },
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ],
+            "ranked_position": 7
+          },
+          {
+            "rank": 8,
+            "disease_id": "MONDO_0018177",
+            "disease_name": "glioblastoma",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.664960901578177,
+            "datasource_scores": [
+              {
+                "datasource_id": "intogen",
+                "score": 0.8571354637442761
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.6306736117890006
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.40196623151036964
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.2279740491043579
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9967110614944438
+              },
+              {
+                "datasource_id": "expression_atlas",
+                "score": 0.16888491508015668
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0005071",
+                "name": "nervous system disorder"
+              },
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ],
+            "ranked_position": 8
+          },
+          {
+            "rank": 9,
+            "disease_id": "MONDO_0005070",
+            "disease_name": "neoplasm",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.651167827659101,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9718490895781292
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.30825744790200854
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9993680888701864
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0045024",
+                "name": "cancer or benign tumor"
+              }
+            ],
+            "ranked_position": 9
+          },
+          {
+            "rank": 10,
+            "disease_id": "MONDO_0014481",
+            "disease_name": "inflammatory skin and bowel disease, neonatal, 2",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "target_name": "epidermal growth factor receptor",
+            "overall_association_score": 0.6421270511949738,
+            "datasource_scores": [
+              {
+                "datasource_id": "eva",
+                "score": 0.8304541615440458
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.4563892702111493
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.04897220314093614
+              },
+              {
+                "datasource_id": "gene2phenotype",
+                "score": 0.006079307976116211
+              }
+            ],
+            "therapeutic_areas": [
+              {
+                "id": "MONDO_0005046",
+                "name": "immune system disorder"
+              },
+              {
+                "id": "MONDO_0002051",
+                "name": "integumentary system disorder"
+              },
+              {
+                "id": "OTAR_0000018",
+                "name": "genetic, familial or congenital disease"
+              },
+              {
+                "id": "OTAR_0000006",
+                "name": "musculoskeletal or connective tissue disease"
+              },
+              {
+                "id": "EFO_0010282",
+                "name": "gastrointestinal disease"
+              }
+            ],
+            "ranked_position": 10
+          }
+        ],
+        "ranking_spec": {
+          "primary_metric": "overall_association_score",
+          "direction": "descending",
+          "secondary_metrics": []
+        },
+        "limitations": [
+          "Only the disease-target pairs retrieved by earlier steps are ranked.",
+          "An association score is not a probability and does not imply efficacy.",
+          "Computed from truncated upstream data (retrieve_associated_diseases_3); counts cover only the records that were fetched."
+        ]
+      },
+      "provides": [
+        "disease_ranking"
+      ],
+      "total_count": 10,
+      "fetched_count": 10,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 7.212534546852112e-05
+    },
+    {
+      "step_id": "compare_disease_rank_5",
+      "operation": "compare_disease_rank",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_id": "MONDO_0005233",
+        "disease_name": "non-small cell lung carcinoma",
+        "found_in_ranking": true,
+        "ranked_position": 1,
+        "overall_association_score": 0.8503239816603523,
+        "ranked_disease_count": 10,
+        "top_disease_id": "MONDO_0005233",
+        "top_disease_name": "non-small cell lung carcinoma",
+        "is_top": true,
+        "limitations": [
+          "The position is within the 10 diseases fetched, not among all associated diseases.",
+          "Only an exact disease ID match counts; related or broader disease terms are not merged."
+        ]
+      },
+      "provides": [
+        "disease_rank_comparison"
+      ],
+      "total_count": null,
+      "fetched_count": null,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 3.0957162380218506e-05
+    }
+  ]
+}

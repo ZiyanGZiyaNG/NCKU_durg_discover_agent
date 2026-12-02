@@ -1,0 +1,532 @@
+{
+  "id": "g01_breast_known_targets",
+  "seconds": 7.0,
+  "refused_or_crashed": null,
+  "steps": [
+    {
+      "step_id": "resolve_disease_1",
+      "operation": "resolve_disease",
+      "status": "success",
+      "total_count": 1,
+      "fetched_count": 1,
+      "error": null
+    },
+    {
+      "step_id": "discover_targets_2",
+      "operation": "discover_targets",
+      "status": "success",
+      "total_count": 18173,
+      "fetched_count": 10,
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "step_id": "resolve_disease_1",
+      "operation": "resolve_disease",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_1": {
+          "id": "MONDO_0004989",
+          "name": "breast carcinoma",
+          "symbol": ""
+        }
+      },
+      "provides": [
+        "resolved_disease"
+      ],
+      "total_count": 1,
+      "fetched_count": 1,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 2.0796992909163237
+    },
+    {
+      "step_id": "discover_targets_2",
+      "operation": "discover_targets",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_query": "breast carcinoma",
+        "disease_id": "MONDO_0004989",
+        "disease_name": "breast carcinoma",
+        "requested_target_count": 10,
+        "returned_target_count": 10,
+        "total_associated_target_count": 18173,
+        "association_scope": "indirect",
+        "targets": [
+          {
+            "rank": 1,
+            "target_id": "ENSG00000012048",
+            "target_symbol": "BRCA1",
+            "target_name": "BRCA1 DNA repair associated",
+            "overall_association_score": 0.909756712317304,
+            "datasource_scores": [
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.989598112270601
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.976168709488724
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9699108978555255
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.9551055022651185
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9285669064556789
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.8644753860194648
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.46829519143464304
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.865457038266544
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9983351244026123
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.40179666241146067
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "target_id": "ENSG00000139618",
+            "target_symbol": "BRCA2",
+            "target_name": "BRCA2 DNA repair associated",
+            "overall_association_score": 0.9067844165655082,
+            "datasource_scores": [
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.9916772126842923
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9786773616146389
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9699410714206852
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.948863412847936
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.8632193306524987
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.7676743478169757
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.865457038266544
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.3427518711311005
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9929183106061538
+              }
+            ]
+          },
+          {
+            "rank": 3,
+            "target_id": "ENSG00000083093",
+            "target_symbol": "PALB2",
+            "target_name": "partner and localizer of BRCA2",
+            "overall_association_score": 0.8730183594598575,
+            "datasource_scores": [
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.9843747273444023
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9631730517704179
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9496520648710708
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.8412836902101531
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.7975824957545657
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9784140824414209
+              }
+            ]
+          },
+          {
+            "rank": 4,
+            "target_id": "ENSG00000141510",
+            "target_symbol": "TP53",
+            "target_name": "tumor protein p53",
+            "overall_association_score": 0.86271605802646,
+            "datasource_scores": [
+              {
+                "datasource_id": "intogen",
+                "score": 0.9564293622093953
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.9526048867308915
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9358477770298399
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.8820907288419858
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.865457038266544
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.7291812159078903
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9973039580506481
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.4919941236429295
+              }
+            ]
+          },
+          {
+            "rank": 5,
+            "target_id": "ENSG00000149311",
+            "target_symbol": "ATM",
+            "target_name": "ATM serine/threonine kinase",
+            "overall_association_score": 0.8557916632320413,
+            "datasource_scores": [
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.9748659728360937
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9691933215283236
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.865457038266544
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.7076059334305238
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.592032320584067
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.57753425773104
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.31827784253842134
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9791788901363471
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.35697696435754384
+              }
+            ]
+          },
+          {
+            "rank": 6,
+            "target_id": "ENSG00000183765",
+            "target_symbol": "CHEK2",
+            "target_name": "checkpoint kinase 2",
+            "overall_association_score": 0.8531741841012068,
+            "datasource_scores": [
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.9637795886259215
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9494737350407085
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9176140716135052
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.8148483842986574
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.6893009908072479
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.5015429080295873
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.978530675681064
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.15198269940290526
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.12158615952232422
+              }
+            ]
+          },
+          {
+            "rank": 7,
+            "target_id": "ENSG00000121879",
+            "target_symbol": "PIK3CA",
+            "target_name": "phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit alpha",
+            "overall_association_score": 0.8477742024670334,
+            "datasource_scores": [
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.9618068379178136
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.9507700923463711
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.8086796887864497
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.8007968431539079
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.74943171116676
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.9190679877429972
+              },
+              {
+                "datasource_id": "crispr",
+                "score": 0.45050871494685185
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.995365208375789
+              },
+              {
+                "datasource_id": "clingen",
+                "score": 0.006079307976116211
+              }
+            ]
+          },
+          {
+            "rank": 8,
+            "target_id": "ENSG00000108384",
+            "target_symbol": "RAD51C",
+            "target_name": "RAD51 paralog C",
+            "overall_association_score": 0.8216208646155972,
+            "datasource_scores": [
+              {
+                "datasource_id": "eva",
+                "score": 0.938049902106083
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9066612367713315
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.8860591375189377
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.6940504501635887
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.7289961835702703
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.24955559241957043
+              }
+            ]
+          },
+          {
+            "rank": 9,
+            "target_id": "ENSG00000091831",
+            "target_symbol": "ESR1",
+            "target_name": "estrogen receptor 1",
+            "overall_association_score": 0.8215986749138049,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9402820184532098
+              },
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.9321603717983165
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.8059741624250423
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.7281513591756279
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.9607983220922475
+              },
+              {
+                "datasource_id": "crispr",
+                "score": 0.40285549686197236
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.3039653988058105
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.24528318986968878
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9994088294133605
+              },
+              {
+                "datasource_id": "expression_atlas",
+                "score": 0.08658963623765063
+              }
+            ]
+          },
+          {
+            "rank": 10,
+            "target_id": "ENSG00000039068",
+            "target_symbol": "CDH1",
+            "target_name": "cadherin 1",
+            "overall_association_score": 0.8155586569758012,
+            "datasource_scores": [
+              {
+                "datasource_id": "cancer_gene_census",
+                "score": 0.946101209087735
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9322249904274854
+              },
+              {
+                "datasource_id": "intogen",
+                "score": 0.9321010987734144
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.547137717850459
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.3039653988058105
+              },
+              {
+                "datasource_id": "cancer_biomarkers",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9823546365548043
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Scores are indirect: evidence filed on the disease's subtypes counts toward it. Suitable for lists; rankings and comparisons use direct scores.",
+          "Only the top 10 targets were selected for v1 discovery.",
+          "No underlying evidence records were downloaded in discovery mode.",
+          "The project has not yet defined its own target-selection score or threshold."
+        ]
+      },
+      "provides": [
+        "disease_target_association",
+        "target_candidates"
+      ],
+      "total_count": 18173,
+      "fetched_count": 10,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 4.882429749704897
+    }
+  ]
+}

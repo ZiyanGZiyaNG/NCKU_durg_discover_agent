@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "有哪些藥物作用在 EGFR L858R／T790M 上？各自的作用機制是什麼？",
+  "acceptance_case_id": null,
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 9.492196749895811,
+      "raw_response": "{\"entities\": [{\"mention\": \"EGFR\", \"type\": \"target\", \"english_name\": \"EGFR\", \"variants\": [\"L858R\", \"T790M\"], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"EGFR\", \"types\": [\"target\", \"drug\"]}], \"combine\": [], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [{\"attribute\": \"mechanism_of_action\", \"of_type\": \"drug\"}], \"classify\": [], \"count\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "EGFR",
+            "type": "target",
+            "variants": [
+              "L858R",
+              "T790M"
+            ],
+            "aliases": [],
+            "english_name": "EGFR",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "EGFR",
+            "types": [
+              "target",
+              "drug"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [
+          {
+            "attribute": "mechanism_of_action",
+            "of_type": "drug"
+          }
+        ],
+        "classify": [],
+        "count": [],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 3219,
+      "output_tokens": 1137,
+      "entity_lookups": [
+        {
+          "mention": "EGFR",
+          "entity_type": "target",
+          "status": "verified",
+          "tried": [
+            "EGFR"
+          ],
+          "entity_id": "ENSG00000146648",
+          "canonical_name": "EGFR",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "name"
+        }
+      ],
+      "lookup_seconds": 3.1932204999029636,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "EGFR",
+        "type": "target",
+        "variants": [
+          "L858R",
+          "T790M"
+        ],
+        "aliases": [],
+        "english_name": "EGFR",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "EGFR",
+        "types": [
+          "target",
+          "drug"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [
+      {
+        "attribute": "mechanism_of_action",
+        "of_type": "drug"
+      }
+    ],
+    "classify": [],
+    "count": [],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "EGFR",
+      "entity_type": "target",
+      "status": "verified",
+      "tried": [
+        "EGFR"
+      ],
+      "entity_id": "ENSG00000146648",
+      "canonical_name": "EGFR",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "name"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "4d584f85-5474-4559-8146-1aca6a404eab",
+    "original_question": "有哪些藥物作用在 EGFR L858R／T790M 上？各自的作用機制是什麼？",
+    "research_objective": "沿 「EGFR」target → drug 規劃查詢。",
+    "entities": [
+      {
+        "entity_ref": "target_1",
+        "entity_type": "target",
+        "mention": "EGFR L858R",
+        "entity_id": "ENSG00000146648",
+        "canonical_name": "EGFR",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "target_2",
+        "entity_type": "target",
+        "mention": "EGFR T790M",
+        "entity_id": "ENSG00000146648",
+        "canonical_name": "EGFR",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_target_variants_1",
+        "operation": "resolve_target_variants",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "解析「EGFR」。解析 target 與特定變異型，變異證據不得回退為未分型 target 證據。",
+        "depends_on": [],
+        "entity_refs": [
+          "target_1",
+          "target_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_target_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "variant_specificity_required"
+        ],
+        "provides": [
+          "resolved_target",
+          "resolved_target_variants"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_target_drugs_2",
+        "operation": "retrieve_target_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得作用在標的上的已知藥物。輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+        "depends_on": [
+          "resolve_target_variants_1"
+        ],
+        "entity_refs": [
+          "target_1",
+          "target_2"
+        ],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "target_drug_evidence_2"
+        ],
+        "filters": {
+          "target_variant": [
+            "L858R",
+            "T790M"
+          ]
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "target_drug_evidence"
+        ],
+        "inputs": {
+          "resolve_target_variants_1": {
+            "step_id": "resolve_target_variants_1",
+            "output": "resolved_target_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_mechanisms_3",
+        "operation": "retrieve_mechanisms",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得藥物的作用機制。取得藥物-target 作用機制；不推論疾病療效或核准。",
+        "depends_on": [
+          "retrieve_target_drugs_2"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "retrieve_mechanisms_result_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "group_by_variant": {
+            "variants": [
+              "L858R",
+              "T790M"
+            ],
+            "entity_refs": [
+              "target_1",
+              "target_2"
+            ]
+          }
+        },
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [],
+        "inputs": {
+          "retrieve_target_drugs_2": {
+            "step_id": "retrieve_target_drugs_2",
+            "output": "target_drug_evidence_2"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_target_drugs: 輸入已解析 target，取得已知 target-drug 關係與證據；不負責 tractability、疾病療效或核准。",
+      "retrieve_mechanisms: 取得藥物-target 作用機制；不推論疾病療效或核准。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "missing_not_negative",
+      "provenance_pagination_truncation",
+      "variant_specificity_required"
+    ],
+    "characteristics": {
+      "primary": "single_hop",
+      "secondary": [
+        "evidence_directed"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-12-01T17:09:22.355050Z"
+  },
+  "plan_step_count": 3,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 12.686919249594212,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-12-01T17:09:22.355647Z"
+}

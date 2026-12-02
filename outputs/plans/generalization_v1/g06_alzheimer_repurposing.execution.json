@@ -1,0 +1,4210 @@
+{
+  "id": "g06_alzheimer_repurposing",
+  "seconds": 9.1,
+  "refused_or_crashed": null,
+  "steps": [
+    {
+      "step_id": "resolve_disease_1",
+      "operation": "resolve_disease",
+      "status": "success",
+      "total_count": 1,
+      "fetched_count": 1,
+      "error": null
+    },
+    {
+      "step_id": "discover_targets_2",
+      "operation": "discover_targets",
+      "status": "success",
+      "total_count": 13006,
+      "fetched_count": 10,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_target_drugs_3",
+      "operation": "retrieve_target_drugs",
+      "status": "success",
+      "total_count": 92,
+      "fetched_count": 92,
+      "error": null
+    },
+    {
+      "step_id": "join_disease_target_drug_4",
+      "operation": "join_disease_target_drug",
+      "status": "partial_truncated",
+      "total_count": 92,
+      "fetched_count": 92,
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "step_id": "resolve_disease_1",
+      "operation": "resolve_disease",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_1": {
+          "id": "MONDO_0004975",
+          "name": "Alzheimer disease",
+          "symbol": ""
+        }
+      },
+      "provides": [
+        "resolved_disease"
+      ],
+      "total_count": 1,
+      "fetched_count": 1,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 0.769510000012815
+    },
+    {
+      "step_id": "discover_targets_2",
+      "operation": "discover_targets",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_query": "Alzheimer disease",
+        "disease_id": "MONDO_0004975",
+        "disease_name": "Alzheimer disease",
+        "requested_target_count": 10,
+        "returned_target_count": 10,
+        "total_associated_target_count": 13006,
+        "association_scope": "indirect",
+        "targets": [
+          {
+            "rank": 1,
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "target_name": "amyloid beta precursor protein",
+            "overall_association_score": 0.8743017509514485,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9775231241955992
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9580964074361958
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9319904185527145
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.8165642183880495
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "reactome",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9972599521523058
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.47538638787264004
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "target_id": "ENSG00000080815",
+            "target_symbol": "PSEN1",
+            "target_name": "presenilin 1",
+            "overall_association_score": 0.8678833473880588,
+            "datasource_scores": [
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9953830536655334
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9580964074361958
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9449788212897026
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.6426855212816258
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9860459628256597
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.6968061402275691
+              },
+              {
+                "datasource_id": "expression_atlas",
+                "score": 0.04988096311450684
+              }
+            ]
+          },
+          {
+            "rank": 3,
+            "target_id": "ENSG00000143801",
+            "target_symbol": "PSEN2",
+            "target_name": "presenilin 2",
+            "overall_association_score": 0.818963537542181,
+            "datasource_scores": [
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9471757543886921
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.8986710088765603
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.8126852676405352
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.6426855212816258
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.8866352900841123
+              }
+            ]
+          },
+          {
+            "rank": 4,
+            "target_id": "ENSG00000130203",
+            "target_symbol": "APOE",
+            "target_name": "apolipoprotein E",
+            "overall_association_score": 0.7882988926262811,
+            "datasource_scores": [
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.9731317920411764
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.8000195440393925
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "crispr_screen",
+                "score": 0.2670020417823128
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9992205238110711
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.42296389477088336
+              },
+              {
+                "datasource_id": "expression_atlas",
+                "score": 0.017251532679053088
+              }
+            ]
+          },
+          {
+            "rank": 5,
+            "target_id": "ENSG00000064687",
+            "target_symbol": "ABCA7",
+            "target_name": "ATP binding cassette subfamily A member 7",
+            "overall_association_score": 0.740796098932307,
+            "datasource_scores": [
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.8938383162134467
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.845541143133926
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.973273568642197
+              }
+            ]
+          },
+          {
+            "rank": 6,
+            "target_id": "ENSG00000137642",
+            "target_symbol": "SORL1",
+            "target_name": "sortilin related receptor 1",
+            "overall_association_score": 0.7146776827220991,
+            "datasource_scores": [
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.9151121492069797
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.44488713508550437
+              },
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.3985742045926939
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.3799567485072632
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.31612401475804297
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.3039653988058105
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9816093940986609
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.3268843898757687
+              },
+              {
+                "datasource_id": "expression_atlas",
+                "score": 0.04768036208430157
+              }
+            ]
+          },
+          {
+            "rank": 7,
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "target_name": "glutamate ionotropic receptor NMDA type subunit 1",
+            "overall_association_score": 0.7049058021654173,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9879482584169764
+              },
+              {
+                "datasource_id": "crispr_screen",
+                "score": 0.5815977506239859
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.8752802787547966
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.5374519955132447
+              }
+            ]
+          },
+          {
+            "rank": 8,
+            "target_id": "ENSG00000137845",
+            "target_symbol": "ADAM10",
+            "target_name": "ADAM metallopeptidase domain 10",
+            "overall_association_score": 0.68705203316385,
+            "datasource_scores": [
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.8274613634158176
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.814655333590978
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.381307705835289
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9412848816131375
+              },
+              {
+                "datasource_id": "expression_atlas",
+                "score": 0.02040312242200407
+              }
+            ]
+          },
+          {
+            "rank": 9,
+            "target_id": "ENSG00000164885",
+            "target_symbol": "CDK5",
+            "target_name": "cyclin dependent kinase 5",
+            "overall_association_score": 0.6802283721851972,
+            "datasource_scores": [
+              {
+                "datasource_id": "reactome",
+                "score": 0.9513974960387728
+              },
+              {
+                "datasource_id": "crispr_screen",
+                "score": 0.5815971262173243
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9452247503486507
+              },
+              {
+                "datasource_id": "expression_atlas",
+                "score": 0.08977986793197987
+              }
+            ]
+          },
+          {
+            "rank": 10,
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "target_name": "glutamate ionotropic receptor NMDA type subunit 3B",
+            "overall_association_score": 0.6771580875817478,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9879482584169764
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.46238888038262355
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.3021303714107068
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.289131887344087
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Scores are indirect: evidence filed on the disease's subtypes counts toward it. Suitable for lists; rankings and comparisons use direct scores.",
+          "Only the top 10 targets were selected for v1 discovery.",
+          "No underlying evidence records were downloaded in discovery mode.",
+          "The project has not yet defined its own target-selection score or threshold."
+        ]
+      },
+      "provides": [
+        "disease_target_association",
+        "target_candidates"
+      ],
+      "total_count": 13006,
+      "fetched_count": 10,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 3.6277154590934515
+    },
+    {
+      "step_id": "retrieve_target_drugs_3",
+      "operation": "retrieve_target_drugs",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "by_target": {
+          "ENSG00000142192": {
+            "ensembl_id": "ENSG00000142192",
+            "efo_id": "MONDO_0004975",
+            "total_drug_count": 13,
+            "fetched_drug_count": 13,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL3833321",
+                "drug_name": "LECANEMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein inhibitor"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "dementia",
+                  "Cognitive impairment",
+                  "Parkinson disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL149082",
+                "drug_name": "TRAMIPROSATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein stabiliser"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "glaucoma",
+                  "cerebral amyloid angiopathy"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4297245",
+                "drug_name": "DONANEMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein disrupting agent"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "Cognitive impairment",
+                  "dementia",
+                  "Mental deterioration"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1743025",
+                "drug_name": "GANTENERUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein binding agent"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2108328",
+                "drug_name": "AMILOMOTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_2_3",
+                "drug_max_clinical_stage": "PHASE_2_3",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein vaccine antigen"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2109300",
+                "drug_name": "GSK933776",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein binding agent"
+                ],
+                "disease_indications": [
+                  "atrophic macular degeneration",
+                  "age-related macular degeneration",
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3039540",
+                "drug_name": "ADUCANUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein binding agent"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "dementia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2108576",
+                "drug_name": "BAPINEUZUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein binding agent"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4650301",
+                "drug_name": "VALILTRAMIPROSATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein stabiliser"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1743004",
+                "drug_name": "CRENEZUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein inhibitor"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1743058",
+                "drug_name": "PONEZUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein binding agent"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "cerebral amyloid angiopathy"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2108058",
+                "drug_name": "VANUTIDE CRIDIFICAR",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein vaccine antigen"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1743072",
+                "drug_name": "SOLANEZUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Amyloid-beta A4 protein binding agent"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "dementia",
+                  "Cognitive impairment"
+                ],
+                "exact_disease_match": true
+              }
+            ]
+          },
+          "ENSG00000080815": {
+            "ensembl_id": "ENSG00000080815",
+            "efo_id": "MONDO_0004975",
+            "total_drug_count": 7,
+            "fetched_drug_count": 7,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL520733",
+                "drug_name": "SEMAGACESTAT",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "Parkinson disease",
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1090771",
+                "drug_name": "AVAGACESTAT",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "dementia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL190083",
+                "drug_name": "TARENFLURBIL",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Gamma-secretase modulator"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "prostate cancer"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4297422",
+                "drug_name": "RG-4733",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "breast cancer",
+                  "non-small cell lung carcinoma",
+                  "colorectal cancer",
+                  "melanoma",
+                  "glioblastoma",
+                  "renal cell carcinoma",
+                  "fallopian tube cancer",
+                  "primary peritoneal carcinoma",
+                  "malignant epithelial tumor of ovary",
+                  "ovarian carcinoma",
+                  "prostate cancer",
+                  "prostate adenocarcinoma",
+                  "malignant pancreatic neoplasm",
+                  "pancreatic neoplasm",
+                  "plasma cell myeloma",
+                  "sarcoma",
+                  "malignant glioma",
+                  "lung cancer",
+                  "central nervous system cancer",
+                  "central nervous system neoplasm",
+                  "T-cell leukemia",
+                  "lymphoma",
+                  "kidney cancer",
+                  "ovarian cancer",
+                  "triple-negative breast carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1770916",
+                "drug_name": "NIROGACESTAT",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "desmoid tumor",
+                  "neoplasm",
+                  "fibromatosis",
+                  "Alzheimer disease",
+                  "pancreatic ductal adenocarcinoma",
+                  "Kaposi's sarcoma",
+                  "breast cancer",
+                  "triple-negative breast carcinoma",
+                  "plasma cell myeloma",
+                  "ovarian granulosa tumour",
+                  "T-cell acute lymphoblastic leukemia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4298153",
+                "drug_name": "NIROGACESTAT HYDROBROMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL463981",
+                "drug_name": "BEGACESTAT",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              }
+            ]
+          },
+          "ENSG00000143801": {
+            "ensembl_id": "ENSG00000143801",
+            "efo_id": "MONDO_0004975",
+            "total_drug_count": 7,
+            "fetched_drug_count": 7,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL190083",
+                "drug_name": "TARENFLURBIL",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Gamma-secretase modulator"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "prostate cancer"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4298153",
+                "drug_name": "NIROGACESTAT HYDROBROMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1090771",
+                "drug_name": "AVAGACESTAT",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "dementia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL520733",
+                "drug_name": "SEMAGACESTAT",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "Parkinson disease",
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1770916",
+                "drug_name": "NIROGACESTAT",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "desmoid tumor",
+                  "neoplasm",
+                  "fibromatosis",
+                  "Alzheimer disease",
+                  "pancreatic ductal adenocarcinoma",
+                  "Kaposi's sarcoma",
+                  "breast cancer",
+                  "triple-negative breast carcinoma",
+                  "plasma cell myeloma",
+                  "ovarian granulosa tumour",
+                  "T-cell acute lymphoblastic leukemia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL463981",
+                "drug_name": "BEGACESTAT",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4297422",
+                "drug_name": "RG-4733",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Gamma-secretase inhibitor"
+                ],
+                "disease_indications": [
+                  "breast cancer",
+                  "non-small cell lung carcinoma",
+                  "colorectal cancer",
+                  "melanoma",
+                  "glioblastoma",
+                  "renal cell carcinoma",
+                  "fallopian tube cancer",
+                  "primary peritoneal carcinoma",
+                  "malignant epithelial tumor of ovary",
+                  "ovarian carcinoma",
+                  "prostate cancer",
+                  "prostate adenocarcinoma",
+                  "malignant pancreatic neoplasm",
+                  "pancreatic neoplasm",
+                  "plasma cell myeloma",
+                  "sarcoma",
+                  "malignant glioma",
+                  "lung cancer",
+                  "central nervous system cancer",
+                  "central nervous system neoplasm",
+                  "T-cell leukemia",
+                  "lymphoma",
+                  "kidney cancer",
+                  "ovarian cancer",
+                  "triple-negative breast carcinoma"
+                ],
+                "exact_disease_match": false
+              }
+            ]
+          },
+          "ENSG00000130203": {
+            "ensembl_id": "ENSG00000130203",
+            "efo_id": "MONDO_0004975",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000064687": {
+            "ensembl_id": "ENSG00000064687",
+            "efo_id": "MONDO_0004975",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000137642": {
+            "ensembl_id": "ENSG00000137642",
+            "efo_id": "MONDO_0004975",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000176884": {
+            "ensembl_id": "ENSG00000176884",
+            "efo_id": "MONDO_0004975",
+            "total_drug_count": 31,
+            "fetched_drug_count": 31,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL2107771",
+                "drug_name": "RALFINAMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Voltage-gated N-type calcium channel alpha-1B subunit blocker",
+                  "Monoamine oxidase B inhibitor",
+                  "Sodium channel alpha subunit blocker",
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "neuropathic pain"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1569",
+                "drug_name": "AMANTADINE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Matrix protein 2 inhibitor"
+                ],
+                "disease_indications": [
+                  "Parkinson disease",
+                  "infection",
+                  "Orthomyxoviridae infectious disease",
+                  "postencephalitic Parkinson disease",
+                  "secondary Parkinson disease",
+                  "cerebral atherosclerosis",
+                  "Parkinsonism",
+                  "Dyskinesia",
+                  "brain injury",
+                  "Irritability",
+                  "aggressive behavior"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545351",
+                "drug_name": "AV-101",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "pulmonary arterial hypertension",
+                  "major depressive disorder",
+                  "neuropathic pain",
+                  "Parkinson disease"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1714",
+                "drug_name": "KETAMINE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "neuropathic pain",
+                  "cancer",
+                  "depressive disorder",
+                  "major depressive disorder",
+                  "opioid use disorder",
+                  "suicidal ideation",
+                  "bipolar disorder",
+                  "Pain",
+                  "sickle cell disease",
+                  "idiopathic scoliosis",
+                  "alcohol dependence",
+                  "complex regional pain syndrome",
+                  "suicide",
+                  "post-traumatic stress disorder",
+                  "nicotine dependence",
+                  "Borderline personality disorder",
+                  "obsessive-compulsive disorder",
+                  "treatment resistant depression",
+                  "cardiac arrest"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201023",
+                "drug_name": "ORPHENADRINE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Histamine H1 receptor antagonist",
+                  "Norepinephrine transporter inhibitor",
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Sodium channel alpha subunit blocker"
+                ],
+                "disease_indications": [
+                  "Parkinson disease"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL182066",
+                "drug_name": "RADIPRODIL",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Glutamate NMDA receptor; GRIN1/GRIN2B antagonist"
+                ],
+                "disease_indications": [
+                  "GRIN-related complex neurodevelopmental disorder",
+                  "neuropathy",
+                  "neuropathic pain",
+                  "infantile spasms",
+                  "tuberous sclerosis",
+                  "isolated focal cortical dysplasia type II",
+                  "epilepsy",
+                  "Atypical behavior",
+                  "Seizure"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL452461",
+                "drug_name": "PERZINFOTEL",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "diabetic neuropathy",
+                  "neuropathic pain"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL17350",
+                "drug_name": "TRAXOPRODIL",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate NMDA receptor; GRIN1/GRIN2B antagonist"
+                ],
+                "disease_indications": [
+                  "Parkinson disease",
+                  "major depressive disorder",
+                  "ischemic stroke"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL467084",
+                "drug_name": "LANICEMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor blocker"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "depressive disorder",
+                  "treatment resistant depression",
+                  "post-traumatic stress disorder"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2110954",
+                "drug_name": "NERAMEXANE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Neuronal acetylcholine receptor; alpha9/alpha10 antagonist",
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "Tinnitus",
+                  "cancer pain"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1201293",
+                "drug_name": "ACAMPROSATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist",
+                  "GABA-A receptor; anion channel positive modulator"
+                ],
+                "disease_indications": [
+                  "alcohol dependence",
+                  "eating disorder",
+                  "alcohol withdrawal",
+                  "cocaine dependence",
+                  "fragile X syndrome",
+                  "autism",
+                  "Alzheimer disease",
+                  "major depressive disorder",
+                  "essential tremor",
+                  "methamphetamine dependence",
+                  "Tinnitus",
+                  "autism spectrum disorder",
+                  "amyotrophic lateral sclerosis",
+                  "Addictive alcohol use",
+                  "anxiety",
+                  "obsessive-compulsive disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3707400",
+                "drug_name": "INDANTADOL",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Monoamine oxidase A inhibitor"
+                ],
+                "disease_indications": [
+                  "neuropathic pain",
+                  "diabetic neuropathy"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2068724",
+                "drug_name": "ACAMPROSATE CALCIUM",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist",
+                  "GABA-A receptor; anion channel positive modulator"
+                ],
+                "disease_indications": [
+                  "alcohol dependence",
+                  "Tourette syndrome"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL742",
+                "drug_name": "KETAMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "neuropathic pain",
+                  "mucositis",
+                  "neuropathy",
+                  "Pain",
+                  "cancer pain",
+                  "acute respiratory distress syndrome",
+                  "sedation",
+                  "major depressive disorder",
+                  "suicidal ideation",
+                  "depressive disorder",
+                  "Convulsive status epilepticus",
+                  "status epilepticus",
+                  "migraine disorder",
+                  "Headache",
+                  "injury",
+                  "Chronic pain",
+                  "septic shock",
+                  "status asthmaticus",
+                  "bone fracture",
+                  "bipolar disorder",
+                  "Sepsis",
+                  "major depressive episode",
+                  "renal colic",
+                  "newborn respiratory distress syndrome",
+                  "respiratory distress syndrome in premature infants",
+                  "suicide",
+                  "post-traumatic stress disorder",
+                  "nervous system injury",
+                  "obesity disorder",
+                  "pharyngitis",
+                  "headache disorder",
+                  "sickle cell disease",
+                  "schizophrenia",
+                  "treatment resistant depression",
+                  "cirrhosis of liver",
+                  "acute respiratory failure",
+                  "Agitation",
+                  "anxiety",
+                  "bipolar I disorder",
+                  "alcohol dependence",
+                  "subarachnoid hemorrhage",
+                  "bronchial disorder",
+                  "obstructive sleep apnea syndrome",
+                  "ischemic stroke",
+                  "upper extremity fracture",
+                  "lower extremity fracture",
+                  "dislocation",
+                  "complex regional pain syndrome",
+                  "postpartum depression",
+                  "diabetic neuropathy",
+                  "postherpetic neuralgia",
+                  "brain injury",
+                  "obsessive-compulsive disorder",
+                  "cocaine dependence",
+                  "impaired renal function disease",
+                  "delirium",
+                  "cocaine use disorder",
+                  "Tinnitus",
+                  "cancer",
+                  "Borderline personality disorder",
+                  "autism spectrum disorder",
+                  "Rett syndrome",
+                  "opioid use disorder",
+                  "chronic back pain",
+                  "COVID-19",
+                  "Parkinson disease",
+                  "epilepsy",
+                  "cataract",
+                  "Fatigue",
+                  "multiple sclerosis symptom measurement",
+                  "breast cancer",
+                  "Cognitive impairment",
+                  "anorexia nervosa",
+                  "acute stress disorder",
+                  "opiate dependence",
+                  "cerebral infarction",
+                  "nicotine dependence",
+                  "myalgic encephalomeyelitis/chronic fatigue syndrome",
+                  "systemic lupus erythematosus",
+                  "ADNP-related multiple congenital anomalies - intellectual disability - autism spectrum disorder",
+                  "psychotic disorder",
+                  "cannabis dependence",
+                  "cognitive disorder",
+                  "cardiac arrest",
+                  "dental phobia",
+                  "congenital heart disease",
+                  "cleft palate",
+                  "social phobia",
+                  "hemorrhoid",
+                  "mood disorder",
+                  "rib fracture",
+                  "pain agnosia",
+                  "intracranial hypertension",
+                  "pituitary tumor",
+                  "colorectal cancer",
+                  "morbid obesity",
+                  "femur fracture",
+                  "ruminative stress response",
+                  "Abdominal pain",
+                  "Cough",
+                  "Dysphonia",
+                  "post operative nausea and vomiting",
+                  "fibromyalgia",
+                  "Nausea",
+                  "Vomiting",
+                  "bipolar II disorder",
+                  "hip fracture",
+                  "female reproductive organ cancer",
+                  "respiratory depression",
+                  "hypoxia",
+                  "coronary artery disorder",
+                  "mental disorder",
+                  "substance abuse",
+                  "Coma",
+                  "burn",
+                  "psychiatric disorder",
+                  "acute pancreatitis"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1255840",
+                "drug_name": "NEBOGLAMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor positive allosteric modulator"
+                ],
+                "disease_indications": [
+                  "cocaine dependence"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL41306",
+                "drug_name": "CNS-5161",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor blocker"
+                ],
+                "disease_indications": [
+                  "neuropathic pain"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1699",
+                "drug_name": "MEMANTINE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "dementia",
+                  "autism",
+                  "autism spectrum disorder",
+                  "small cell lung carcinoma",
+                  "nicotine dependence",
+                  "pervasive developmental disorder - not otherwise specified",
+                  "autism spectrum disorder 1",
+                  "Cough",
+                  "Recurrent upper respiratory tract infections",
+                  "Down syndrome",
+                  "sickle cell disease",
+                  "prostate cancer",
+                  "major depressive disorder",
+                  "glioblastoma",
+                  "attention deficit-hyperactivity disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3544917",
+                "drug_name": "RAPASTINEL",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor partial agonist"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "depressive disorder"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2110814",
+                "drug_name": "DELUCEMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "depressive disorder"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1207366",
+                "drug_name": "GW468816",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "nicotine dependence"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545349",
+                "drug_name": "EVT-101",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate NMDA receptor; GRIN1/GRIN2B antagonist"
+                ],
+                "disease_indications": [
+                  "neuropathic pain",
+                  "major depressive disorder"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL395091",
+                "drug_name": "ESKETAMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "depressive disorder",
+                  "major depressive disorder",
+                  "Chronic pain",
+                  "treatment resistant depression",
+                  "suicidal ideation",
+                  "schizophrenia",
+                  "bipolar disorder",
+                  "endometriosis",
+                  "Pain",
+                  "pregnancy",
+                  "post-traumatic stress disorder",
+                  "sleep disorder",
+                  "anxiety",
+                  "liver and intrahepatic bile duct neoplasm",
+                  "Neoplasm of the liver",
+                  "allergic rhinitis",
+                  "dysthymic disorder",
+                  "mortality",
+                  "Rett syndrome",
+                  "obesity disorder",
+                  "fibromyalgia",
+                  "obsessive-compulsive disorder",
+                  "circumcision",
+                  "Sepsis",
+                  "breast cancer",
+                  "complex regional pain syndrome",
+                  "septic shock",
+                  "burn",
+                  "Sleep disturbance",
+                  "autism spectrum disorder",
+                  "delirium",
+                  "respiratory failure",
+                  "Parkinson disease",
+                  "irritable bowel syndrome",
+                  "trigeminal neuralgia",
+                  "postherpetic neuralgia",
+                  "Intrahepatic cholestasis of pregnancy",
+                  "Pruritus",
+                  "hypotensive disorder",
+                  "Hypoxemia"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2068839",
+                "drug_name": "RISLENEMDAZ",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate NMDA receptor; GRIN1/GRIN2B antagonist"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "suicidal ideation",
+                  "depressive disorder",
+                  "Parkinson disease",
+                  "Dyskinesia"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3989872",
+                "drug_name": "APIMOSTINEL",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor partial agonist"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "schizophrenia"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL660",
+                "drug_name": "AMANTADINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Matrix protein 2 inhibitor"
+                ],
+                "disease_indications": [
+                  "Parkinson disease",
+                  "Orthomyxoviridae infectious disease",
+                  "Dyskinesia",
+                  "hepatitis C virus infection",
+                  "chronic hepatitis C virus infection",
+                  "schizophrenia",
+                  "Fatigue",
+                  "multiple sclerosis symptom measurement",
+                  "COVID-19",
+                  "brain injury",
+                  "Aphasia",
+                  "motor neuron disorder",
+                  "amyotrophic lateral sclerosis",
+                  "progressive bulbar palsy",
+                  "lateral sclerosis",
+                  "cocaine dependence",
+                  "Huntington disease",
+                  "choreatic disease",
+                  "infection",
+                  "attention deficit-hyperactivity disorder",
+                  "type 2 diabetes mellitus",
+                  "Coma",
+                  "stroke disorder",
+                  "Reduced consciousness",
+                  "Cognitive impairment"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1200395",
+                "drug_name": "ORPHENADRINE CITRATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Histamine H1 receptor antagonist",
+                  "Norepinephrine transporter inhibitor",
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Sodium channel alpha subunit blocker"
+                ],
+                "disease_indications": [
+                  "Pain"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL900",
+                "drug_name": "ORPHENADRINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Histamine H1 receptor antagonist",
+                  "Norepinephrine transporter inhibitor",
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Sodium channel alpha subunit blocker"
+                ],
+                "disease_indications": [
+                  "Parkinson disease",
+                  "muscle cramp",
+                  "Low back pain",
+                  "osteoarthritis",
+                  "Pain",
+                  "Neck pain"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL807",
+                "drug_name": "MEMANTINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "dementia",
+                  "major depressive disorder",
+                  "Agitation",
+                  "glaucoma",
+                  "schizophrenia",
+                  "social phobia",
+                  "generalized anxiety disorder",
+                  "frontotemporal dementia",
+                  "obsessive-compulsive disorder",
+                  "aggressive behavior",
+                  "cognitive disorder",
+                  "multiple sclerosis symptom measurement",
+                  "opiate dependence",
+                  "fibromyalgia",
+                  "autism",
+                  "autism spectrum disorder",
+                  "Cognitive impairment",
+                  "stroke disorder",
+                  "bipolar disorder",
+                  "alcohol dependence",
+                  "Parkinson disease",
+                  "amyotrophic lateral sclerosis",
+                  "bipolar II disorder",
+                  "depressive disorder",
+                  "motor neuron disorder",
+                  "progressive bulbar palsy",
+                  "lateral sclerosis",
+                  "neuropathy",
+                  "trichotillomania",
+                  "hepatocellular carcinoma",
+                  "AIDS dementia complex",
+                  "diabetic neuropathy",
+                  "bipolar I disorder",
+                  "cocaine dependence",
+                  "behavioral variant of frontotemporal dementia",
+                  "gambling behaviour",
+                  "alcohol drinking",
+                  "glioblastoma",
+                  "Huntington disease",
+                  "alcohol abuse",
+                  "pervasive developmental disorder - not otherwise specified",
+                  "autism spectrum disorder 1",
+                  "neuropathic pain",
+                  "schizoaffective disorder",
+                  "fragile X syndrome",
+                  "atrial fibrillation",
+                  "Premature atrial contractions",
+                  "orthostatic intolerance",
+                  "peripheral neurotoxicity",
+                  "nicotine dependence",
+                  "epilepsy",
+                  "psychotic disorder",
+                  "Down syndrome",
+                  "intracranial subdural hematoma",
+                  "systemic lupus erythematosus",
+                  "major depressive episode",
+                  "alcohol withdrawal",
+                  "fragile X-associated tremor/ataxia syndrome",
+                  "congenital nystagmus",
+                  "bulimia nervosa",
+                  "spinal cord injury"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2106798",
+                "drug_name": "NERAMEXANE MESYLATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Neuronal acetylcholine receptor; alpha9/alpha10 antagonist",
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "Tinnitus",
+                  "congenital nystagmus"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1094",
+                "drug_name": "FELBAMATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "Seizure",
+                  "anemia",
+                  "epilepsy",
+                  "bipolar disorder"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2364609",
+                "drug_name": "ESKETAMINE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "Tinnitus",
+                  "anxiety",
+                  "depressive disorder"
+                ],
+                "exact_disease_match": false
+              }
+            ]
+          },
+          "ENSG00000137845": {
+            "ensembl_id": "ENSG00000137845",
+            "efo_id": "MONDO_0004975",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000164885": {
+            "ensembl_id": "ENSG00000164885",
+            "efo_id": "MONDO_0004975",
+            "total_drug_count": 7,
+            "fetched_drug_count": 7,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL4442620",
+                "drug_name": "RONICICLIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Cyclin-dependent kinase inhibitor"
+                ],
+                "disease_indications": [
+                  "small cell lung carcinoma",
+                  "non-small cell lung carcinoma",
+                  "cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL445813",
+                "drug_name": "AT-7519",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Cyclin-dependent kinase inhibitor"
+                ],
+                "disease_indications": [
+                  "mantle cell lymphoma",
+                  "B-cell chronic lymphocytic leukemia",
+                  "plasma cell myeloma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL14762",
+                "drug_name": "SELICICLIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Cyclin-dependent kinase 2 inhibitor",
+                  "Cyclin-dependent kinase 7 inhibitor",
+                  "Cyclin-dependent kinase 9 inhibitor",
+                  "Cyclin-dependent kinase 1 inhibitor",
+                  "Cyclin-dependent kinase 5 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "ocular hypertension",
+                  "open-angle glaucoma",
+                  "cystic fibrosis",
+                  "ACTH-dependent Cushing syndrome",
+                  "neoplasm",
+                  "breast cancer",
+                  "nasopharyngeal carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2103840",
+                "drug_name": "DINACICLIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Cyclin-dependent kinase 1 inhibitor",
+                  "Cyclin-dependent kinase 2 inhibitor",
+                  "Cyclin-dependent kinase 5 inhibitor",
+                  "Cyclin-dependent kinase 9 inhibitor"
+                ],
+                "disease_indications": [
+                  "B-cell chronic lymphocytic leukemia",
+                  "non-small cell lung carcinoma",
+                  "breast cancer",
+                  "acute lymphoblastic leukemia",
+                  "acute myeloid leukemia",
+                  "mantle cell lymphoma",
+                  "melanoma",
+                  "plasma cell myeloma",
+                  "B-cell prolymphocytic leukemia",
+                  "non-Hodgkin lymphoma",
+                  "neoplasm",
+                  "triple-negative breast carcinoma",
+                  "pancreatic neoplasm",
+                  "malignant pancreatic neoplasm",
+                  "diffuse large B-cell lymphoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL488436",
+                "drug_name": "AZD-5438",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Cyclin-dependent kinase inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545083",
+                "drug_name": "RGB-286638",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Cyclin-dependent kinase 1 inhibitor",
+                  "Cyclin-dependent kinase 2 inhibitor",
+                  "Cyclin-dependent kinase 4 inhibitor",
+                  "Cyclin-dependent kinase 5 inhibitor",
+                  "Cyclin-dependent kinase 7 inhibitor",
+                  "Cyclin-dependent kinase 9 inhibitor"
+                ],
+                "disease_indications": [
+                  "lymphoid neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1230607",
+                "drug_name": "PHA-793887",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Cyclin-dependent kinase inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              }
+            ]
+          },
+          "ENSG00000116032": {
+            "ensembl_id": "ENSG00000116032",
+            "efo_id": "MONDO_0004975",
+            "total_drug_count": 27,
+            "fetched_drug_count": 27,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL1255840",
+                "drug_name": "NEBOGLAMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor positive allosteric modulator"
+                ],
+                "disease_indications": [
+                  "cocaine dependence"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL41306",
+                "drug_name": "CNS-5161",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor blocker"
+                ],
+                "disease_indications": [
+                  "neuropathic pain"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545351",
+                "drug_name": "AV-101",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "pulmonary arterial hypertension",
+                  "major depressive disorder",
+                  "neuropathic pain",
+                  "Parkinson disease"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2068724",
+                "drug_name": "ACAMPROSATE CALCIUM",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist",
+                  "GABA-A receptor; anion channel positive modulator"
+                ],
+                "disease_indications": [
+                  "alcohol dependence",
+                  "Tourette syndrome"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL452461",
+                "drug_name": "PERZINFOTEL",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "diabetic neuropathy",
+                  "neuropathic pain"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201293",
+                "drug_name": "ACAMPROSATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist",
+                  "GABA-A receptor; anion channel positive modulator"
+                ],
+                "disease_indications": [
+                  "alcohol dependence",
+                  "eating disorder",
+                  "alcohol withdrawal",
+                  "cocaine dependence",
+                  "fragile X syndrome",
+                  "autism",
+                  "Alzheimer disease",
+                  "major depressive disorder",
+                  "essential tremor",
+                  "methamphetamine dependence",
+                  "Tinnitus",
+                  "autism spectrum disorder",
+                  "amyotrophic lateral sclerosis",
+                  "Addictive alcohol use",
+                  "anxiety",
+                  "obsessive-compulsive disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2110814",
+                "drug_name": "DELUCEMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "depressive disorder"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2110954",
+                "drug_name": "NERAMEXANE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Neuronal acetylcholine receptor; alpha9/alpha10 antagonist",
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "Tinnitus",
+                  "cancer pain"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL660",
+                "drug_name": "AMANTADINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Matrix protein 2 inhibitor"
+                ],
+                "disease_indications": [
+                  "Parkinson disease",
+                  "Orthomyxoviridae infectious disease",
+                  "Dyskinesia",
+                  "hepatitis C virus infection",
+                  "chronic hepatitis C virus infection",
+                  "schizophrenia",
+                  "Fatigue",
+                  "multiple sclerosis symptom measurement",
+                  "COVID-19",
+                  "brain injury",
+                  "Aphasia",
+                  "motor neuron disorder",
+                  "amyotrophic lateral sclerosis",
+                  "progressive bulbar palsy",
+                  "lateral sclerosis",
+                  "cocaine dependence",
+                  "Huntington disease",
+                  "choreatic disease",
+                  "infection",
+                  "attention deficit-hyperactivity disorder",
+                  "type 2 diabetes mellitus",
+                  "Coma",
+                  "stroke disorder",
+                  "Reduced consciousness",
+                  "Cognitive impairment"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1569",
+                "drug_name": "AMANTADINE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Matrix protein 2 inhibitor"
+                ],
+                "disease_indications": [
+                  "Parkinson disease",
+                  "infection",
+                  "Orthomyxoviridae infectious disease",
+                  "postencephalitic Parkinson disease",
+                  "secondary Parkinson disease",
+                  "cerebral atherosclerosis",
+                  "Parkinsonism",
+                  "Dyskinesia",
+                  "brain injury",
+                  "Irritability",
+                  "aggressive behavior"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL900",
+                "drug_name": "ORPHENADRINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Histamine H1 receptor antagonist",
+                  "Norepinephrine transporter inhibitor",
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Sodium channel alpha subunit blocker"
+                ],
+                "disease_indications": [
+                  "Parkinson disease",
+                  "muscle cramp",
+                  "Low back pain",
+                  "osteoarthritis",
+                  "Pain",
+                  "Neck pain"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1200395",
+                "drug_name": "ORPHENADRINE CITRATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Histamine H1 receptor antagonist",
+                  "Norepinephrine transporter inhibitor",
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Sodium channel alpha subunit blocker"
+                ],
+                "disease_indications": [
+                  "Pain"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201023",
+                "drug_name": "ORPHENADRINE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Histamine H1 receptor antagonist",
+                  "Norepinephrine transporter inhibitor",
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Sodium channel alpha subunit blocker"
+                ],
+                "disease_indications": [
+                  "Parkinson disease"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2106798",
+                "drug_name": "NERAMEXANE MESYLATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Neuronal acetylcholine receptor; alpha9/alpha10 antagonist",
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "Tinnitus",
+                  "congenital nystagmus"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1714",
+                "drug_name": "KETAMINE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "neuropathic pain",
+                  "cancer",
+                  "depressive disorder",
+                  "major depressive disorder",
+                  "opioid use disorder",
+                  "suicidal ideation",
+                  "bipolar disorder",
+                  "Pain",
+                  "sickle cell disease",
+                  "idiopathic scoliosis",
+                  "alcohol dependence",
+                  "complex regional pain syndrome",
+                  "suicide",
+                  "post-traumatic stress disorder",
+                  "nicotine dependence",
+                  "Borderline personality disorder",
+                  "obsessive-compulsive disorder",
+                  "treatment resistant depression",
+                  "cardiac arrest"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1094",
+                "drug_name": "FELBAMATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "Seizure",
+                  "anemia",
+                  "epilepsy",
+                  "bipolar disorder"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL807",
+                "drug_name": "MEMANTINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "dementia",
+                  "major depressive disorder",
+                  "Agitation",
+                  "glaucoma",
+                  "schizophrenia",
+                  "social phobia",
+                  "generalized anxiety disorder",
+                  "frontotemporal dementia",
+                  "obsessive-compulsive disorder",
+                  "aggressive behavior",
+                  "cognitive disorder",
+                  "multiple sclerosis symptom measurement",
+                  "opiate dependence",
+                  "fibromyalgia",
+                  "autism",
+                  "autism spectrum disorder",
+                  "Cognitive impairment",
+                  "stroke disorder",
+                  "bipolar disorder",
+                  "alcohol dependence",
+                  "Parkinson disease",
+                  "amyotrophic lateral sclerosis",
+                  "bipolar II disorder",
+                  "depressive disorder",
+                  "motor neuron disorder",
+                  "progressive bulbar palsy",
+                  "lateral sclerosis",
+                  "neuropathy",
+                  "trichotillomania",
+                  "hepatocellular carcinoma",
+                  "AIDS dementia complex",
+                  "diabetic neuropathy",
+                  "bipolar I disorder",
+                  "cocaine dependence",
+                  "behavioral variant of frontotemporal dementia",
+                  "gambling behaviour",
+                  "alcohol drinking",
+                  "glioblastoma",
+                  "Huntington disease",
+                  "alcohol abuse",
+                  "pervasive developmental disorder - not otherwise specified",
+                  "autism spectrum disorder 1",
+                  "neuropathic pain",
+                  "schizoaffective disorder",
+                  "fragile X syndrome",
+                  "atrial fibrillation",
+                  "Premature atrial contractions",
+                  "orthostatic intolerance",
+                  "peripheral neurotoxicity",
+                  "nicotine dependence",
+                  "epilepsy",
+                  "psychotic disorder",
+                  "Down syndrome",
+                  "intracranial subdural hematoma",
+                  "systemic lupus erythematosus",
+                  "major depressive episode",
+                  "alcohol withdrawal",
+                  "fragile X-associated tremor/ataxia syndrome",
+                  "congenital nystagmus",
+                  "bulimia nervosa",
+                  "spinal cord injury"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3707400",
+                "drug_name": "INDANTADOL",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist",
+                  "Monoamine oxidase A inhibitor"
+                ],
+                "disease_indications": [
+                  "neuropathic pain",
+                  "diabetic neuropathy"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2107771",
+                "drug_name": "RALFINAMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Voltage-gated N-type calcium channel alpha-1B subunit blocker",
+                  "Monoamine oxidase B inhibitor",
+                  "Sodium channel alpha subunit blocker",
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "neuropathic pain"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1207366",
+                "drug_name": "GW468816",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor antagonist"
+                ],
+                "disease_indications": [
+                  "nicotine dependence"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL395091",
+                "drug_name": "ESKETAMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "depressive disorder",
+                  "major depressive disorder",
+                  "Chronic pain",
+                  "treatment resistant depression",
+                  "suicidal ideation",
+                  "schizophrenia",
+                  "bipolar disorder",
+                  "endometriosis",
+                  "Pain",
+                  "pregnancy",
+                  "post-traumatic stress disorder",
+                  "sleep disorder",
+                  "anxiety",
+                  "liver and intrahepatic bile duct neoplasm",
+                  "Neoplasm of the liver",
+                  "allergic rhinitis",
+                  "dysthymic disorder",
+                  "mortality",
+                  "Rett syndrome",
+                  "obesity disorder",
+                  "fibromyalgia",
+                  "obsessive-compulsive disorder",
+                  "circumcision",
+                  "Sepsis",
+                  "breast cancer",
+                  "complex regional pain syndrome",
+                  "septic shock",
+                  "burn",
+                  "Sleep disturbance",
+                  "autism spectrum disorder",
+                  "delirium",
+                  "respiratory failure",
+                  "Parkinson disease",
+                  "irritable bowel syndrome",
+                  "trigeminal neuralgia",
+                  "postherpetic neuralgia",
+                  "Intrahepatic cholestasis of pregnancy",
+                  "Pruritus",
+                  "hypotensive disorder",
+                  "Hypoxemia"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2364609",
+                "drug_name": "ESKETAMINE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "Tinnitus",
+                  "anxiety",
+                  "depressive disorder"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1699",
+                "drug_name": "MEMANTINE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "dementia",
+                  "autism",
+                  "autism spectrum disorder",
+                  "small cell lung carcinoma",
+                  "nicotine dependence",
+                  "pervasive developmental disorder - not otherwise specified",
+                  "autism spectrum disorder 1",
+                  "Cough",
+                  "Recurrent upper respiratory tract infections",
+                  "Down syndrome",
+                  "sickle cell disease",
+                  "prostate cancer",
+                  "major depressive disorder",
+                  "glioblastoma",
+                  "attention deficit-hyperactivity disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3989872",
+                "drug_name": "APIMOSTINEL",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor partial agonist"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "schizophrenia"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL742",
+                "drug_name": "KETAMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "neuropathic pain",
+                  "mucositis",
+                  "neuropathy",
+                  "Pain",
+                  "cancer pain",
+                  "acute respiratory distress syndrome",
+                  "sedation",
+                  "major depressive disorder",
+                  "suicidal ideation",
+                  "depressive disorder",
+                  "Convulsive status epilepticus",
+                  "status epilepticus",
+                  "migraine disorder",
+                  "Headache",
+                  "injury",
+                  "Chronic pain",
+                  "septic shock",
+                  "status asthmaticus",
+                  "bone fracture",
+                  "bipolar disorder",
+                  "Sepsis",
+                  "major depressive episode",
+                  "renal colic",
+                  "newborn respiratory distress syndrome",
+                  "respiratory distress syndrome in premature infants",
+                  "suicide",
+                  "post-traumatic stress disorder",
+                  "nervous system injury",
+                  "obesity disorder",
+                  "pharyngitis",
+                  "headache disorder",
+                  "sickle cell disease",
+                  "schizophrenia",
+                  "treatment resistant depression",
+                  "cirrhosis of liver",
+                  "acute respiratory failure",
+                  "Agitation",
+                  "anxiety",
+                  "bipolar I disorder",
+                  "alcohol dependence",
+                  "subarachnoid hemorrhage",
+                  "bronchial disorder",
+                  "obstructive sleep apnea syndrome",
+                  "ischemic stroke",
+                  "upper extremity fracture",
+                  "lower extremity fracture",
+                  "dislocation",
+                  "complex regional pain syndrome",
+                  "postpartum depression",
+                  "diabetic neuropathy",
+                  "postherpetic neuralgia",
+                  "brain injury",
+                  "obsessive-compulsive disorder",
+                  "cocaine dependence",
+                  "impaired renal function disease",
+                  "delirium",
+                  "cocaine use disorder",
+                  "Tinnitus",
+                  "cancer",
+                  "Borderline personality disorder",
+                  "autism spectrum disorder",
+                  "Rett syndrome",
+                  "opioid use disorder",
+                  "chronic back pain",
+                  "COVID-19",
+                  "Parkinson disease",
+                  "epilepsy",
+                  "cataract",
+                  "Fatigue",
+                  "multiple sclerosis symptom measurement",
+                  "breast cancer",
+                  "Cognitive impairment",
+                  "anorexia nervosa",
+                  "acute stress disorder",
+                  "opiate dependence",
+                  "cerebral infarction",
+                  "nicotine dependence",
+                  "myalgic encephalomeyelitis/chronic fatigue syndrome",
+                  "systemic lupus erythematosus",
+                  "ADNP-related multiple congenital anomalies - intellectual disability - autism spectrum disorder",
+                  "psychotic disorder",
+                  "cannabis dependence",
+                  "cognitive disorder",
+                  "cardiac arrest",
+                  "dental phobia",
+                  "congenital heart disease",
+                  "cleft palate",
+                  "social phobia",
+                  "hemorrhoid",
+                  "mood disorder",
+                  "rib fracture",
+                  "pain agnosia",
+                  "intracranial hypertension",
+                  "pituitary tumor",
+                  "colorectal cancer",
+                  "morbid obesity",
+                  "femur fracture",
+                  "ruminative stress response",
+                  "Abdominal pain",
+                  "Cough",
+                  "Dysphonia",
+                  "post operative nausea and vomiting",
+                  "fibromyalgia",
+                  "Nausea",
+                  "Vomiting",
+                  "bipolar II disorder",
+                  "hip fracture",
+                  "female reproductive organ cancer",
+                  "respiratory depression",
+                  "hypoxia",
+                  "coronary artery disorder",
+                  "mental disorder",
+                  "substance abuse",
+                  "Coma",
+                  "burn",
+                  "psychiatric disorder",
+                  "acute pancreatitis"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3544917",
+                "drug_name": "RAPASTINEL",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor partial agonist"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "depressive disorder"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL467084",
+                "drug_name": "LANICEMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glutamate [NMDA] receptor blocker"
+                ],
+                "disease_indications": [
+                  "major depressive disorder",
+                  "depressive disorder",
+                  "treatment resistant depression",
+                  "post-traumatic stress disorder"
+                ],
+                "exact_disease_match": false
+              }
+            ]
+          }
+        },
+        "failed_targets": {}
+      },
+      "provides": [
+        "target_drug_evidence"
+      ],
+      "total_count": 92,
+      "fetched_count": 92,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 4.693623166531324
+    },
+    {
+      "step_id": "join_disease_target_drug_4",
+      "operation": "join_disease_target_drug",
+      "status": "partial_truncated",
+      "source": "local_analysis",
+      "payload": {
+        "edges": [
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL3833321",
+            "drug_name": "LECANEMAB",
+            "drug_type": "Antibody",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein inhibitor"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL149082",
+            "drug_name": "TRAMIPROSATE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein stabiliser"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL4297245",
+            "drug_name": "DONANEMAB",
+            "drug_type": "Antibody",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein disrupting agent"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL1743025",
+            "drug_name": "GANTENERUMAB",
+            "drug_type": "Antibody",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein binding agent"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL2108328",
+            "drug_name": "AMILOMOTIDE",
+            "drug_type": "Protein",
+            "max_clinical_stage": "PHASE_2_3",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein vaccine antigen"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL2109300",
+            "drug_name": "GSK933776",
+            "drug_type": "Unknown",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein binding agent"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL3039540",
+            "drug_name": "ADUCANUMAB",
+            "drug_type": "Antibody",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein binding agent"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL2108576",
+            "drug_name": "BAPINEUZUMAB",
+            "drug_type": "Antibody",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein binding agent"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL4650301",
+            "drug_name": "VALILTRAMIPROSATE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein stabiliser"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL1743004",
+            "drug_name": "CRENEZUMAB",
+            "drug_type": "Antibody",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein inhibitor"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL1743058",
+            "drug_name": "PONEZUMAB",
+            "drug_type": "Antibody",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein binding agent"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL2108058",
+            "drug_name": "VANUTIDE CRIDIFICAR",
+            "drug_type": "Protein",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein vaccine antigen"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000142192",
+            "target_symbol": "APP",
+            "association_rank": 1,
+            "overall_association_score": 0.8743017509514485,
+            "drug_id": "CHEMBL1743072",
+            "drug_name": "SOLANEZUMAB",
+            "drug_type": "Antibody",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Amyloid-beta A4 protein binding agent"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000080815",
+            "target_symbol": "PSEN1",
+            "association_rank": 2,
+            "overall_association_score": 0.8678833473880588,
+            "drug_id": "CHEMBL520733",
+            "drug_name": "SEMAGACESTAT",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000080815",
+            "target_symbol": "PSEN1",
+            "association_rank": 2,
+            "overall_association_score": 0.8678833473880588,
+            "drug_id": "CHEMBL1090771",
+            "drug_name": "AVAGACESTAT",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000080815",
+            "target_symbol": "PSEN1",
+            "association_rank": 2,
+            "overall_association_score": 0.8678833473880588,
+            "drug_id": "CHEMBL190083",
+            "drug_name": "TARENFLURBIL",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Gamma-secretase modulator"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000080815",
+            "target_symbol": "PSEN1",
+            "association_rank": 2,
+            "overall_association_score": 0.8678833473880588,
+            "drug_id": "CHEMBL4297422",
+            "drug_name": "RG-4733",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000080815",
+            "target_symbol": "PSEN1",
+            "association_rank": 2,
+            "overall_association_score": 0.8678833473880588,
+            "drug_id": "CHEMBL1770916",
+            "drug_name": "NIROGACESTAT",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000080815",
+            "target_symbol": "PSEN1",
+            "association_rank": 2,
+            "overall_association_score": 0.8678833473880588,
+            "drug_id": "CHEMBL4298153",
+            "drug_name": "NIROGACESTAT HYDROBROMIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000080815",
+            "target_symbol": "PSEN1",
+            "association_rank": 2,
+            "overall_association_score": 0.8678833473880588,
+            "drug_id": "CHEMBL463981",
+            "drug_name": "BEGACESTAT",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_1",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000143801",
+            "target_symbol": "PSEN2",
+            "association_rank": 3,
+            "overall_association_score": 0.818963537542181,
+            "drug_id": "CHEMBL190083",
+            "drug_name": "TARENFLURBIL",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Gamma-secretase modulator"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000143801",
+            "target_symbol": "PSEN2",
+            "association_rank": 3,
+            "overall_association_score": 0.818963537542181,
+            "drug_id": "CHEMBL4298153",
+            "drug_name": "NIROGACESTAT HYDROBROMIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000143801",
+            "target_symbol": "PSEN2",
+            "association_rank": 3,
+            "overall_association_score": 0.818963537542181,
+            "drug_id": "CHEMBL1090771",
+            "drug_name": "AVAGACESTAT",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000143801",
+            "target_symbol": "PSEN2",
+            "association_rank": 3,
+            "overall_association_score": 0.818963537542181,
+            "drug_id": "CHEMBL520733",
+            "drug_name": "SEMAGACESTAT",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000143801",
+            "target_symbol": "PSEN2",
+            "association_rank": 3,
+            "overall_association_score": 0.818963537542181,
+            "drug_id": "CHEMBL1770916",
+            "drug_name": "NIROGACESTAT",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000143801",
+            "target_symbol": "PSEN2",
+            "association_rank": 3,
+            "overall_association_score": 0.818963537542181,
+            "drug_id": "CHEMBL463981",
+            "drug_name": "BEGACESTAT",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_1",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000143801",
+            "target_symbol": "PSEN2",
+            "association_rank": 3,
+            "overall_association_score": 0.818963537542181,
+            "drug_id": "CHEMBL4297422",
+            "drug_name": "RG-4733",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Gamma-secretase inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL2107771",
+            "drug_name": "RALFINAMIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Voltage-gated N-type calcium channel alpha-1B subunit blocker",
+              "Monoamine oxidase B inhibitor",
+              "Sodium channel alpha subunit blocker",
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL1569",
+            "drug_name": "AMANTADINE HYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist",
+              "Matrix protein 2 inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL3545351",
+            "drug_name": "AV-101",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL1714",
+            "drug_name": "KETAMINE HYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL1201023",
+            "drug_name": "ORPHENADRINE HYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Histamine H1 receptor antagonist",
+              "Norepinephrine transporter inhibitor",
+              "Glutamate [NMDA] receptor antagonist",
+              "Sodium channel alpha subunit blocker"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL182066",
+            "drug_name": "RADIPRODIL",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Glutamate NMDA receptor; GRIN1/GRIN2B antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL452461",
+            "drug_name": "PERZINFOTEL",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL17350",
+            "drug_name": "TRAXOPRODIL",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate NMDA receptor; GRIN1/GRIN2B antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL467084",
+            "drug_name": "LANICEMINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor blocker"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL2110954",
+            "drug_name": "NERAMEXANE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Neuronal acetylcholine receptor; alpha9/alpha10 antagonist",
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL1201293",
+            "drug_name": "ACAMPROSATE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist",
+              "GABA-A receptor; anion channel positive modulator"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL3707400",
+            "drug_name": "INDANTADOL",
+            "drug_type": "Unknown",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist",
+              "Monoamine oxidase A inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL2068724",
+            "drug_name": "ACAMPROSATE CALCIUM",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist",
+              "GABA-A receptor; anion channel positive modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL742",
+            "drug_name": "KETAMINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL1255840",
+            "drug_name": "NEBOGLAMINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor positive allosteric modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL41306",
+            "drug_name": "CNS-5161",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor blocker"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL1699",
+            "drug_name": "MEMANTINE HYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL3544917",
+            "drug_name": "RAPASTINEL",
+            "drug_type": "Protein",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor partial agonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL2110814",
+            "drug_name": "DELUCEMINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_1",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL1207366",
+            "drug_name": "GW468816",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL3545349",
+            "drug_name": "EVT-101",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate NMDA receptor; GRIN1/GRIN2B antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL395091",
+            "drug_name": "ESKETAMINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL2068839",
+            "drug_name": "RISLENEMDAZ",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate NMDA receptor; GRIN1/GRIN2B antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL3989872",
+            "drug_name": "APIMOSTINEL",
+            "drug_type": "Protein",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor partial agonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL660",
+            "drug_name": "AMANTADINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist",
+              "Matrix protein 2 inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL1200395",
+            "drug_name": "ORPHENADRINE CITRATE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Histamine H1 receptor antagonist",
+              "Norepinephrine transporter inhibitor",
+              "Glutamate [NMDA] receptor antagonist",
+              "Sodium channel alpha subunit blocker"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL900",
+            "drug_name": "ORPHENADRINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Histamine H1 receptor antagonist",
+              "Norepinephrine transporter inhibitor",
+              "Glutamate [NMDA] receptor antagonist",
+              "Sodium channel alpha subunit blocker"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL807",
+            "drug_name": "MEMANTINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "WITHDRAWAL",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL2106798",
+            "drug_name": "NERAMEXANE MESYLATE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Neuronal acetylcholine receptor; alpha9/alpha10 antagonist",
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL1094",
+            "drug_name": "FELBAMATE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000176884",
+            "target_symbol": "GRIN1",
+            "association_rank": 7,
+            "overall_association_score": 0.7049058021654173,
+            "drug_id": "CHEMBL2364609",
+            "drug_name": "ESKETAMINE HYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000164885",
+            "target_symbol": "CDK5",
+            "association_rank": 9,
+            "overall_association_score": 0.6802283721851972,
+            "drug_id": "CHEMBL4442620",
+            "drug_name": "RONICICLIB",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Cyclin-dependent kinase inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000164885",
+            "target_symbol": "CDK5",
+            "association_rank": 9,
+            "overall_association_score": 0.6802283721851972,
+            "drug_id": "CHEMBL445813",
+            "drug_name": "AT-7519",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Cyclin-dependent kinase inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000164885",
+            "target_symbol": "CDK5",
+            "association_rank": 9,
+            "overall_association_score": 0.6802283721851972,
+            "drug_id": "CHEMBL14762",
+            "drug_name": "SELICICLIB",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Cyclin-dependent kinase 2 inhibitor",
+              "Cyclin-dependent kinase 7 inhibitor",
+              "Cyclin-dependent kinase 9 inhibitor",
+              "Cyclin-dependent kinase 1 inhibitor",
+              "Cyclin-dependent kinase 5 inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000164885",
+            "target_symbol": "CDK5",
+            "association_rank": 9,
+            "overall_association_score": 0.6802283721851972,
+            "drug_id": "CHEMBL2103840",
+            "drug_name": "DINACICLIB",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Cyclin-dependent kinase 1 inhibitor",
+              "Cyclin-dependent kinase 2 inhibitor",
+              "Cyclin-dependent kinase 5 inhibitor",
+              "Cyclin-dependent kinase 9 inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000164885",
+            "target_symbol": "CDK5",
+            "association_rank": 9,
+            "overall_association_score": 0.6802283721851972,
+            "drug_id": "CHEMBL488436",
+            "drug_name": "AZD-5438",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_1",
+            "mechanisms_of_action": [
+              "Cyclin-dependent kinase inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000164885",
+            "target_symbol": "CDK5",
+            "association_rank": 9,
+            "overall_association_score": 0.6802283721851972,
+            "drug_id": "CHEMBL3545083",
+            "drug_name": "RGB-286638",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_1",
+            "mechanisms_of_action": [
+              "Cyclin-dependent kinase 1 inhibitor",
+              "Cyclin-dependent kinase 2 inhibitor",
+              "Cyclin-dependent kinase 4 inhibitor",
+              "Cyclin-dependent kinase 5 inhibitor",
+              "Cyclin-dependent kinase 7 inhibitor",
+              "Cyclin-dependent kinase 9 inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000164885",
+            "target_symbol": "CDK5",
+            "association_rank": 9,
+            "overall_association_score": 0.6802283721851972,
+            "drug_id": "CHEMBL1230607",
+            "drug_name": "PHA-793887",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_1",
+            "mechanisms_of_action": [
+              "Cyclin-dependent kinase inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL1255840",
+            "drug_name": "NEBOGLAMINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor positive allosteric modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL41306",
+            "drug_name": "CNS-5161",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor blocker"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL3545351",
+            "drug_name": "AV-101",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL2068724",
+            "drug_name": "ACAMPROSATE CALCIUM",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist",
+              "GABA-A receptor; anion channel positive modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL452461",
+            "drug_name": "PERZINFOTEL",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL1201293",
+            "drug_name": "ACAMPROSATE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist",
+              "GABA-A receptor; anion channel positive modulator"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL2110814",
+            "drug_name": "DELUCEMINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_1",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL2110954",
+            "drug_name": "NERAMEXANE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Neuronal acetylcholine receptor; alpha9/alpha10 antagonist",
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL660",
+            "drug_name": "AMANTADINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist",
+              "Matrix protein 2 inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL1569",
+            "drug_name": "AMANTADINE HYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist",
+              "Matrix protein 2 inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL900",
+            "drug_name": "ORPHENADRINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Histamine H1 receptor antagonist",
+              "Norepinephrine transporter inhibitor",
+              "Glutamate [NMDA] receptor antagonist",
+              "Sodium channel alpha subunit blocker"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL1200395",
+            "drug_name": "ORPHENADRINE CITRATE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Histamine H1 receptor antagonist",
+              "Norepinephrine transporter inhibitor",
+              "Glutamate [NMDA] receptor antagonist",
+              "Sodium channel alpha subunit blocker"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL1201023",
+            "drug_name": "ORPHENADRINE HYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Histamine H1 receptor antagonist",
+              "Norepinephrine transporter inhibitor",
+              "Glutamate [NMDA] receptor antagonist",
+              "Sodium channel alpha subunit blocker"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL2106798",
+            "drug_name": "NERAMEXANE MESYLATE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Neuronal acetylcholine receptor; alpha9/alpha10 antagonist",
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL1714",
+            "drug_name": "KETAMINE HYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL1094",
+            "drug_name": "FELBAMATE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL807",
+            "drug_name": "MEMANTINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "WITHDRAWAL",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL3707400",
+            "drug_name": "INDANTADOL",
+            "drug_type": "Unknown",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist",
+              "Monoamine oxidase A inhibitor"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL2107771",
+            "drug_name": "RALFINAMIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Voltage-gated N-type calcium channel alpha-1B subunit blocker",
+              "Monoamine oxidase B inhibitor",
+              "Sodium channel alpha subunit blocker",
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL1207366",
+            "drug_name": "GW468816",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor antagonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL395091",
+            "drug_name": "ESKETAMINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL2364609",
+            "drug_name": "ESKETAMINE HYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "APPROVAL",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL1699",
+            "drug_name": "MEMANTINE HYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": true
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL3989872",
+            "drug_name": "APIMOSTINEL",
+            "drug_type": "Protein",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor partial agonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL742",
+            "drug_name": "KETAMINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_4",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor negative allosteric modulator"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL3544917",
+            "drug_name": "RAPASTINEL",
+            "drug_type": "Protein",
+            "max_clinical_stage": "PHASE_3",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor partial agonist"
+            ],
+            "exact_disease_match": false
+          },
+          {
+            "disease_id": "MONDO_0004975",
+            "disease_name": "Alzheimer disease",
+            "target_id": "ENSG00000116032",
+            "target_symbol": "GRIN3B",
+            "association_rank": 10,
+            "overall_association_score": 0.6771580875817478,
+            "drug_id": "CHEMBL467084",
+            "drug_name": "LANICEMINE",
+            "drug_type": "Small molecule",
+            "max_clinical_stage": "PHASE_2",
+            "mechanisms_of_action": [
+              "Glutamate [NMDA] receptor blocker"
+            ],
+            "exact_disease_match": false
+          }
+        ],
+        "targets_without_drug_records": [
+          "ENSG00000130203",
+          "ENSG00000064687",
+          "ENSG00000137642",
+          "ENSG00000137845"
+        ],
+        "targets_not_queried": [],
+        "failed_targets": {},
+        "limitations": [
+          "An edge shows that Open Targets has a drug record for the target; it does not show that the drug works for the disease.",
+          "A target with no drug record is not shown to be undruggable.",
+          "Computed from truncated upstream data (discover_targets_2); counts cover only the records that were fetched."
+        ]
+      },
+      "provides": [
+        "disease_target_drug_edges"
+      ],
+      "total_count": 92,
+      "fetched_count": 92,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 0.00011520832777023315
+    }
+  ]
+}

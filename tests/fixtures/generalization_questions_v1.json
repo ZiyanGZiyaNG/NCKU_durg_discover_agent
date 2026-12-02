@@ -1,0 +1,147 @@
+{
+  "version": "1",
+  "drafted": "2026-12-02 by the assistant; labels are not reviewed",
+  "purpose": "Probe whether the slot planner and the executor work beyond the 18 test questions. Each question keeps the shape of a test question (source_case) and changes the disease, target or drug, or only the wording. expected_slots are the source labels with the names swapped; they are a reading guide, not an answer sheet.",
+  "cases": [
+    {
+      "id": "g01_breast_known_targets",
+      "source_case": "pdac_known_targets",
+      "probe": "another cancer",
+      "question": "乳癌有哪些相關聯的標的？",
+      "expected_slots": {"entities": [{"mention": "乳癌", "type": "disease"}], "paths": [{"start": "乳癌", "types": ["disease", "target"]}]}
+    },
+    {
+      "id": "g02_egfr_associated_diseases",
+      "source_case": "kras_associated_diseases",
+      "probe": "another target and disease",
+      "question": "EGFR 與哪些疾病有關聯？證據強度如何？非小細胞肺癌是不是關聯最強的？",
+      "expected_slots": {"entities": [{"mention": "EGFR", "type": "target"}, {"mention": "非小細胞肺癌", "type": "disease"}], "paths": [{"start": "EGFR", "types": ["target", "disease"]}], "ranking": [{"on_type": "disease", "metric": "overall_association_score", "direction": "descending"}], "checks": [{"kind": "rank_position", "entity": "非小細胞肺癌"}]}
+    },
+    {
+      "id": "g03_egfr_variant_drugs",
+      "source_case": "kras_variant_drugs",
+      "probe": "variants on a non-RAS gene",
+      "question": "有哪些藥物作用在 EGFR L858R／T790M 上？各自的作用機制是什麼？",
+      "expected_slots": {"entities": [{"mention": "EGFR", "type": "target", "variants": ["L858R", "T790M"]}], "paths": [{"start": "EGFR", "types": ["target", "drug"]}], "evidence": [{"attribute": "mechanism_of_action", "of_type": "drug"}]}
+    },
+    {
+      "id": "g04_braf_variant_drugs",
+      "source_case": "kras_variant_drugs",
+      "probe": "one variant on a non-RAS gene",
+      "question": "有哪些藥物作用在 BRAF V600E 上？它們的作用機制是什麼？",
+      "expected_slots": {"entities": [{"mention": "BRAF", "type": "target", "variants": ["V600E"]}], "paths": [{"start": "BRAF", "types": ["target", "drug"]}], "evidence": [{"attribute": "mechanism_of_action", "of_type": "drug"}]}
+    },
+    {
+      "id": "g05_trastuzumab_targets_indications",
+      "source_case": "olaparib_targets_indications",
+      "probe": "approval check outside PDAC; an antibody",
+      "question": "Trastuzumab 的標的是什麼？目前核准了哪些適應症？乳癌是其中之一嗎？",
+      "expected_slots": {"entities": [{"mention": "Trastuzumab", "type": "drug"}, {"mention": "乳癌", "type": "disease"}], "paths": [{"start": "Trastuzumab", "types": ["drug", "target"]}, {"start": "Trastuzumab", "types": ["drug", "disease"]}], "checks": [{"kind": "approved_indication", "entity": "乳癌"}]}
+    },
+    {
+      "id": "g06_alzheimer_repurposing",
+      "source_case": "pdac_drug_repurposing",
+      "probe": "non-oncology disease",
+      "question": "有哪些現有藥物可能對阿茲海默症有效？依據是它們的標的與阿茲海默症的關聯。",
+      "expected_slots": {"entities": [{"mention": "阿茲海默症", "type": "disease"}], "paths": [{"start": "阿茲海默症", "types": ["disease", "target", "drug"]}], "combine": [{"kind": "join_path", "paths": [0]}]}
+    },
+    {
+      "id": "g07_nsclc_drugs_other_cancers",
+      "source_case": "pdac_drugs_other_cancers",
+      "probe": "approval scope outside PDAC",
+      "question": "已核准用於治療非小細胞肺癌的 osimertinib 和 gefitinib，它們的標的還牽涉哪些其他癌別？",
+      "expected_slots": {"entities": [{"mention": "非小細胞肺癌", "type": "disease"}, {"mention": "osimertinib", "type": "drug"}, {"mention": "gefitinib", "type": "drug"}], "paths": [{"start": "非小細胞肺癌", "types": ["disease", "drug", "target", "disease"], "via": ["osimertinib", "gefitinib"]}], "combine": [{"kind": "join_path", "paths": [0]}], "filters": [{"name": "approved_for_index_disease", "on_type": "drug"}, {"name": "cancer_only", "on_type": "disease"}, {"name": "exclude_index_disease", "on_type": "disease"}]}
+    },
+    {
+      "id": "g08_ra_crohn_shared_targets",
+      "source_case": "pdac_nsclc_shared_targets",
+      "probe": "non-oncology diseases",
+      "question": "類風濕性關節炎和克隆氏症共享哪些標的？",
+      "expected_slots": {"entities": [{"mention": "類風濕性關節炎", "type": "disease"}, {"mention": "克隆氏症", "type": "disease"}], "paths": [{"start": "類風濕性關節炎", "types": ["disease", "target"]}, {"start": "克隆氏症", "types": ["disease", "target"]}], "combine": [{"kind": "intersect", "paths": [0, 1]}]}
+    },
+    {
+      "id": "g09_her2_breast_evidence_types",
+      "source_case": "cldn182_pdac_evidence_types",
+      "probe": "a protein name that is not the gene symbol (HER2 = ERBB2)",
+      "question": "HER2 與乳癌的關聯，主要來自哪類證據？體細胞突變、表現量資料還是文獻？",
+      "expected_slots": {"entities": [{"mention": "HER2", "type": "target"}, {"mention": "乳癌", "type": "disease"}], "paths": [{"start": "HER2", "types": ["target", "disease"], "end": "乳癌"}], "filters": [{"name": "evidence_type", "on_type": "association", "value": ["somatic_mutation", "rna_expression", "literature"]}], "analyses": [{"name": "compare_evidence_types"}]}
+    },
+    {
+      "id": "g10_braf_melanoma_datasource",
+      "source_case": "kras_pdac_datasource_contribution",
+      "probe": "another target-disease pair",
+      "question": "BRAF 與黑色素瘤這條 target-disease 關聯的 association score 是多少？哪個資料來源貢獻最大？",
+      "expected_slots": {"entities": [{"mention": "BRAF", "type": "target"}, {"mention": "黑色素瘤", "type": "disease"}], "paths": [{"start": "BRAF", "types": ["target", "disease"], "end": "黑色素瘤"}], "analyses": [{"name": "rank_datasource_contributions"}]}
+    },
+    {
+      "id": "g11_parkinson_genetic_without_drug",
+      "source_case": "pdac_genetic_supported_without_clinical_drug",
+      "probe": "non-oncology disease",
+      "question": "帕金森氏症有沒有 genetic evidence 支持、但還沒有藥物進入臨床的標的？",
+      "expected_slots": {"entities": [{"mention": "帕金森氏症", "type": "disease"}], "paths": [{"start": "帕金森氏症", "types": ["disease", "target"]}], "analyses": [{"name": "supported_without_clinical_drug"}]}
+    },
+    {
+      "id": "g12_crc_score_tractability",
+      "source_case": "pdac_score_tractability_filter",
+      "probe": "another cancer and threshold",
+      "question": "列出與大腸直腸癌關聯分數 > 0.6、且具有已知小分子結合口袋（tractability）的標的。",
+      "expected_slots": {"entities": [{"mention": "大腸直腸癌", "type": "disease"}], "paths": [{"start": "大腸直腸癌", "types": ["disease", "target"]}], "filters": [{"name": "overall_association_score", "on_type": "target", "value": {"gt": 0.6}}, {"name": "small_molecule_pocket", "on_type": "target", "value": true}]}
+    },
+    {
+      "id": "g13_breast_phase2_not_approved",
+      "source_case": "pdac_phase2_not_approved",
+      "probe": "approval scope outside PDAC",
+      "question": "哪些乳癌相關標的已有 Phase 2 以上的臨床藥物，但這些藥物尚未核准用於乳癌？",
+      "expected_slots": {"entities": [{"mention": "乳癌", "type": "disease"}], "paths": [{"start": "乳癌", "types": ["disease", "target", "drug"]}], "analyses": [{"name": "phase2_not_approved_for_disease"}]}
+    },
+    {
+      "id": "g14_t2d_first_in_class",
+      "source_case": "pdac_first_in_class_opportunity",
+      "probe": "non-oncology disease",
+      "question": "幫我找 first-in-class 的機會：與第二型糖尿病的遺傳證據分數 ≥ 0.5、但目前沒有任何藥物作用在上面的標的，並回報可成藥性（tractability）。",
+      "expected_slots": {"entities": [{"mention": "第二型糖尿病", "type": "disease"}], "paths": [{"start": "第二型糖尿病", "types": ["disease", "target"]}], "analyses": [{"name": "first_in_class_opportunities"}], "filters": [{"name": "max_genetic_somatic_score", "on_type": "target", "value": {"gte": 0.5}}]}
+    },
+    {
+      "id": "g15_egfr_alk_nsclc_compare",
+      "source_case": "compare_kras_cldn182_pdac",
+      "probe": "another target pair",
+      "question": "比較 EGFR 和 ALK 在非小細胞肺癌上的證據概況，證據類型分布有何不同？",
+      "expected_slots": {"entities": [{"mention": "EGFR", "type": "target"}, {"mention": "ALK", "type": "target"}, {"mention": "非小細胞肺癌", "type": "disease"}], "paths": [{"start": "EGFR", "types": ["target", "disease"], "end": "非小細胞肺癌"}, {"start": "ALK", "types": ["target", "disease"], "end": "非小細胞肺癌"}], "analyses": [{"name": "compare_targets"}]}
+    },
+    {
+      "id": "g16_kinase_coverage_breast_vs_crc",
+      "source_case": "kinase_drug_coverage_pdac_vs_lung",
+      "probe": "other cancers",
+      "question": "統計 kinase 家族在乳癌相關標的中被藥物覆蓋的比例，並與其在大腸直腸癌中的覆蓋率比較。",
+      "expected_slots": {"entities": [{"mention": "kinase 家族", "type": "target", "role": "context"}, {"mention": "乳癌", "type": "disease"}, {"mention": "大腸直腸癌", "type": "disease"}], "paths": [{"start": "乳癌", "types": ["disease", "target"]}, {"start": "大腸直腸癌", "types": ["disease", "target"]}], "analyses": [{"name": "compare_kinase_drug_coverage"}]}
+    },
+    {
+      "id": "g17_jak1_tyk2_safety_expression",
+      "source_case": "shp2_fak_safety_expression",
+      "probe": "other targets, non-oncology context",
+      "question": "抑制 JAK1 或 TYK2 這類發炎訊號路徑上的標的，有什麼已知的安全風險？它們在哪些正常組織高表現？",
+      "expected_slots": {"entities": [{"mention": "JAK1", "type": "target"}, {"mention": "TYK2", "type": "target"}, {"mention": "發炎訊號路徑", "type": "mechanism", "role": "context"}, {"mention": "正常組織", "type": "tissue", "role": "context"}], "evidence": [{"attribute": "safety_risk", "of_type": "target"}, {"attribute": "normal_tissue_expression", "of_type": "target"}], "analyses": [{"name": "integrate_safety_and_expression"}]}
+    },
+    {
+      "id": "p01_approved_worded_differently",
+      "source_case": "pdac_drugs_other_cancers",
+      "probe": "wording: 核可 instead of 核准用於, 腫瘤類型 instead of 癌別",
+      "question": "FDA 已核可治療非小細胞肺癌的 osimertinib，它的標的還和哪些其他腫瘤類型有關？",
+      "expected_slots": {"entities": [{"mention": "非小細胞肺癌", "type": "disease"}, {"mention": "osimertinib", "type": "drug"}], "paths": [{"start": "非小細胞肺癌", "types": ["disease", "drug", "target", "disease"], "via": ["osimertinib"]}], "combine": [{"kind": "join_path", "paths": [0]}], "filters": [{"name": "approved_for_index_disease", "on_type": "drug"}, {"name": "cancer_only", "on_type": "disease"}, {"name": "exclude_index_disease", "on_type": "disease"}]}
+    },
+    {
+      "id": "p02_threshold_in_words",
+      "source_case": "pdac_score_tractability_filter",
+      "probe": "wording: a threshold written in words",
+      "question": "找出跟大腸直腸癌關聯分數高於 0.6，而且有小分子結合口袋的標的。",
+      "expected_slots": {"entities": [{"mention": "大腸直腸癌", "type": "disease"}], "paths": [{"start": "大腸直腸癌", "types": ["disease", "target"]}], "filters": [{"name": "overall_association_score", "on_type": "target", "value": {"gt": 0.6}}, {"name": "small_molecule_pocket", "on_type": "target", "value": true}]}
+    },
+    {
+      "id": "p03_english_shared_targets",
+      "source_case": "pdac_nsclc_shared_targets",
+      "probe": "wording: an English question",
+      "question": "Which targets do breast cancer and ovarian cancer have in common?",
+      "expected_slots": {"entities": [{"mention": "breast cancer", "type": "disease"}, {"mention": "ovarian cancer", "type": "disease"}], "paths": [{"start": "breast cancer", "types": ["disease", "target"]}, {"start": "ovarian cancer", "types": ["disease", "target"]}], "combine": [{"kind": "intersect", "paths": [0, 1]}]}
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "FDA 已核可治療非小細胞肺癌的 osimertinib，它的標的還和哪些其他腫瘤類型有關？",
+  "acceptance_case_id": null,
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "failed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 11.510931042023003,
+      "raw_response": "{\"entities\": [{\"mention\": \"osimertinib\", \"type\": \"drug\", \"english_name\": \"osimertinib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"非小細胞肺癌\", \"type\": \"disease\", \"english_name\": \"non-small cell lung cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"osimertinib\", \"types\": [\"drug\", \"target\", \"disease\"]}], \"combine\": [], \"filters\": [{\"name\": \"cancer_only\", \"on_type\": \"disease\", \"value\": true}, {\"name\": \"exclude_index_disease\", \"on_type\": \"disease\", \"value\": true}], \"ranking\": [{\"on_type\": \"disease\", \"metric\": \"overall_association_score\", \"direction\": \"descending\"}], \"checks\": [{\"kind\": \"approved_indication\", \"entity\": \"非小細胞肺癌\"}], \"evidence\": [{\"attribute\": \"mechanism_of_action\", \"of_type\": \"drug\"}], \"classify\": [], \"count\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "osimertinib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "osimertinib",
+            "role": "named"
+          },
+          {
+            "mention": "非小細胞肺癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "non-small cell lung cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "osimertinib",
+            "types": [
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "cancer_only",
+            "on_type": "disease",
+            "value": true
+          },
+          {
+            "name": "exclude_index_disease",
+            "on_type": "disease",
+            "value": true
+          }
+        ],
+        "ranking": [
+          {
+            "on_type": "disease",
+            "metric": "overall_association_score",
+            "direction": "descending"
+          }
+        ],
+        "checks": [
+          {
+            "kind": "approved_indication",
+            "entity": "非小細胞肺癌"
+          }
+        ],
+        "evidence": [
+          {
+            "attribute": "mechanism_of_action",
+            "of_type": "drug"
+          }
+        ],
+        "classify": [],
+        "count": [],
+        "analyses": []
+      },
+      "errors": [
+        "evidence: the question does not ask for mechanism_of_action; remove it",
+        "ranking: the question does not ask to order results or how strong they are; remove the overall_association_score ranking",
+        "combine: path 0 walks drug -> target -> disease and no analysis uses its rows; add combine join_path for it so each row keeps the links it came through"
+      ],
+      "normalizations": [],
+      "input_tokens": 3228,
+      "output_tokens": 1276,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 2,
+      "duration_seconds": 5.320957249961793,
+      "raw_response": "{\"entities\": [{\"mention\": \"osimertinib\", \"type\": \"drug\", \"english_name\": \"osimertinib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"非小細胞肺癌\", \"type\": \"disease\", \"english_name\": \"non-small cell lung cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"osimertinib\", \"types\": [\"drug\", \"target\", \"disease\"]}], \"combine\": [{\"kind\": \"join_path\", \"paths\": [0]}], \"filters\": [{\"name\": \"cancer_only\", \"on_type\": \"disease\", \"value\": true}, {\"name\": \"exclude_index_disease\", \"on_type\": \"disease\", \"value\": true}], \"ranking\": [], \"checks\": [{\"kind\": \"approved_indication\", \"entity\": \"非小細胞肺癌\"}], \"evidence\": [], \"classify\": [], \"count\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "osimertinib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "osimertinib",
+            "role": "named"
+          },
+          {
+            "mention": "非小細胞肺癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "non-small cell lung cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "osimertinib",
+            "types": [
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [
+          {
+            "kind": "join_path",
+            "paths": [
+              0
+            ]
+          }
+        ],
+        "filters": [
+          {
+            "name": "cancer_only",
+            "on_type": "disease",
+            "value": true
+          },
+          {
+            "name": "exclude_index_disease",
+            "on_type": "disease",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [
+          {
+            "kind": "approved_indication",
+            "entity": "非小細胞肺癌"
+          }
+        ],
+        "evidence": [],
+        "classify": [],
+        "count": [],
+        "analyses": []
+      },
+      "errors": [
+        "combine: no operation joins drug -> target -> disease"
+      ],
+      "normalizations": [],
+      "input_tokens": 3607,
+      "output_tokens": 680,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    },
+    {
+      "attempt": 3,
+      "duration_seconds": 2.7921115420758724,
+      "raw_response": "{\"entities\": [{\"mention\": \"osimertinib\", \"type\": \"drug\", \"english_name\": \"osimertinib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"非小細胞肺癌\", \"type\": \"disease\", \"english_name\": \"non-small cell lung cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"osimertinib\", \"types\": [\"drug\", \"target\", \"disease\"]}], \"combine\": [], \"filters\": [{\"name\": \"cancer_only\", \"on_type\": \"disease\", \"value\": true}, {\"name\": \"exclude_index_disease\", \"on_type\": \"disease\", \"value\": true}], \"ranking\": [], \"checks\": [{\"kind\": \"approved_indication\", \"entity\": \"非小細胞肺癌\"}], \"evidence\": [], \"classify\": [], \"count\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "osimertinib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "osimertinib",
+            "role": "named"
+          },
+          {
+            "mention": "非小細胞肺癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "non-small cell lung cancer",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "osimertinib",
+            "types": [
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [],
+        "filters": [
+          {
+            "name": "cancer_only",
+            "on_type": "disease",
+            "value": true
+          },
+          {
+            "name": "exclude_index_disease",
+            "on_type": "disease",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [
+          {
+            "kind": "approved_indication",
+            "entity": "非小細胞肺癌"
+          }
+        ],
+        "evidence": [],
+        "classify": [],
+        "count": [],
+        "analyses": []
+      },
+      "errors": [
+        "combine: path 0 walks drug -> target -> disease and no analysis uses its rows; add combine join_path for it so each row keeps the links it came through"
+      ],
+      "normalizations": [],
+      "input_tokens": 3512,
+      "output_tokens": 403,
+      "entity_lookups": [],
+      "lookup_seconds": null,
+      "lookup_error": null
+    }
+  ],
+  "slots": null,
+  "entity_lookups": [],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": null,
+  "plan_step_count": null,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": null,
+  "execution_compile_problems": [],
+  "errors": [
+    "no valid slot table"
+  ],
+  "total_duration_seconds": 19.629037708044052,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-12-01T17:22:42.467321Z"
+}

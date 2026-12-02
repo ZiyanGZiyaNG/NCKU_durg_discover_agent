@@ -1,0 +1,2224 @@
+{
+  "id": "g07_nsclc_drugs_other_cancers",
+  "seconds": 4.8,
+  "refused_or_crashed": null,
+  "steps": [
+    {
+      "step_id": "resolve_disease_and_drugs_1",
+      "operation": "resolve_disease_and_drugs",
+      "status": "success",
+      "total_count": 3,
+      "fetched_count": 3,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_disease_drugs_2",
+      "operation": "retrieve_disease_drugs",
+      "status": "success",
+      "total_count": 1066,
+      "fetched_count": 1066,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_drug_targets_3",
+      "operation": "retrieve_drug_targets",
+      "status": "success",
+      "total_count": 2,
+      "fetched_count": 2,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_target_cancers_4",
+      "operation": "retrieve_target_cancers",
+      "status": "partial_truncated",
+      "total_count": 5860,
+      "fetched_count": 100,
+      "error": null
+    },
+    {
+      "step_id": "join_cross_indication_paths_5",
+      "operation": "join_cross_indication_paths",
+      "status": "partial_truncated",
+      "total_count": 158,
+      "fetched_count": 158,
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "step_id": "resolve_disease_and_drugs_1",
+      "operation": "resolve_disease_and_drugs",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_1": {
+          "id": "MONDO_0005233",
+          "name": "non-small cell lung carcinoma",
+          "symbol": "",
+          "entity_type": "disease"
+        },
+        "drug_1": {
+          "id": "CHEMBL3353410",
+          "name": "OSIMERTINIB",
+          "symbol": "",
+          "entity_type": "drug"
+        },
+        "drug_2": {
+          "id": "CHEMBL939",
+          "name": "GEFITINIB",
+          "symbol": "",
+          "entity_type": "drug"
+        }
+      },
+      "provides": [
+        "resolved_disease",
+        "resolved_drug"
+      ],
+      "total_count": 3,
+      "fetched_count": 3,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 1.413903208449483
+    },
+    {
+      "step_id": "retrieve_disease_drugs_2",
+      "operation": "retrieve_disease_drugs",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "by_disease": {
+          "MONDO_0005233": {
+            "disease_id": "MONDO_0005233",
+            "disease_name": "non-small cell lung carcinoma",
+            "total_drug_count": 1066,
+            "fetched_drug_count": 1066,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL939",
+                "drug_name": "GEFITINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "database_status": "approved_exact",
+                "approval_state": "approved",
+                "state_source": "database",
+                "conditions": [],
+                "database_agrees": null
+              },
+              {
+                "drug_id": "CHEMBL3353410",
+                "drug_name": "OSIMERTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "database_status": "approved_exact",
+                "approval_state": "approved",
+                "state_source": "database",
+                "conditions": [],
+                "database_agrees": null
+              }
+            ],
+            "named_drugs_not_found": [],
+            "approval_filter": {
+              "checked": 2,
+              "kept": 2,
+              "unknown": [],
+              "not_approved": [],
+              "label_only_approved": [],
+              "failed": {}
+            }
+          }
+        },
+        "failed_diseases": {},
+        "limitations": [
+          "Only records filed under the exact disease id are listed; a drug recorded under a broader or narrower disease term does not appear.",
+          "A named drug with no record here is not found in this source; that is not evidence that it is unused or unapproved.",
+          "A stage is the Open Targets record for this drug and disease, not an approval conclusion; approval needs an explicit source.",
+          "approved_for_index_disease keeps a drug whose four-state answer is approved or approved_with_conditions. A reviewed official label row (product level) decides first; otherwise the database status read across the disease's ontology and reviewed approval scope. Database approvals need official confirmation and are per molecule, not per product.",
+          "approval_filter.unknown lists drugs the sources cannot settle (for example an approval only on a term that also covers other diseases); they are not kept, and not counted as unapproved.",
+          "approval_filter.label_only_approved lists label-approved drugs missing from this database list (the database can lag an approval)."
+        ]
+      },
+      "provides": [
+        "disease_drug_evidence"
+      ],
+      "total_count": 1066,
+      "fetched_count": 1066,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 1.5141395842656493
+    },
+    {
+      "step_id": "retrieve_drug_targets_3",
+      "operation": "retrieve_drug_targets",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "by_drug": {
+          "CHEMBL3353410": {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL939": {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          }
+        },
+        "failed_drugs": {}
+      },
+      "provides": [
+        "target_drug_evidence"
+      ],
+      "total_count": 2,
+      "fetched_count": 2,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 0.9168189996853471
+    },
+    {
+      "step_id": "retrieve_target_cancers_4",
+      "operation": "retrieve_target_cancers",
+      "status": "partial_truncated",
+      "source": "open_targets",
+      "payload": {
+        "by_target": {
+          "ENSG00000146648": {
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "total_associated_disease_count": 5860,
+            "fetched_disease_count": 100,
+            "diseases": [
+              {
+                "disease_id": "MONDO_0010150",
+                "disease_name": "head and neck squamous cell carcinoma",
+                "overall_association_score": 0.7252247339566977,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0007254",
+                "disease_name": "breast cancer",
+                "overall_association_score": 0.6827418446468533,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005008",
+                "disease_name": "colorectal adenocarcinoma",
+                "overall_association_score": 0.6754513550151908,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0018177",
+                "disease_name": "glioblastoma",
+                "overall_association_score": 0.664960901578177,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005627",
+                "disease_name": "head and neck cancer",
+                "overall_association_score": 0.622052426717903,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005575",
+                "disease_name": "colorectal cancer",
+                "overall_association_score": 0.6160580058815038,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0015277",
+                "disease_name": "medullary thyroid gland carcinoma",
+                "overall_association_score": 0.5958441811946065,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0004986",
+                "disease_name": "urinary bladder carcinoma",
+                "overall_association_score": 0.5938546168756557,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0004989",
+                "disease_name": "breast carcinoma",
+                "overall_association_score": 0.5767023296518397,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0024331",
+                "disease_name": "colorectal carcinoma",
+                "overall_association_score": 0.5653530094613316,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0001187",
+                "disease_name": "urinary bladder cancer",
+                "overall_association_score": 0.5617081164659625,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005096",
+                "disease_name": "squamous cell carcinoma",
+                "overall_association_score": 0.5543908688755536,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005097",
+                "disease_name": "squamous cell lung carcinoma",
+                "overall_association_score": 0.5314867365918944,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0021040",
+                "disease_name": "pancreatic neoplasm",
+                "overall_association_score": 0.51898689523393,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0021100",
+                "disease_name": "breast neoplasm",
+                "overall_association_score": 0.49326461112282816,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005192",
+                "disease_name": "exocrine pancreatic carcinoma",
+                "overall_association_score": 0.4903297347531822,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0015075",
+                "disease_name": "thyroid gland carcinoma",
+                "overall_association_score": 0.4849847693227656,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005335",
+                "disease_name": "colorectal neoplasm",
+                "overall_association_score": 0.4731239785527816,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0003219",
+                "disease_name": "gastroesophageal junction adenocarcinoma",
+                "overall_association_score": 0.4573046123315737,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005595",
+                "disease_name": "laryngeal squamous cell carcinoma",
+                "overall_association_score": 0.4572872406237776,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005580",
+                "disease_name": "esophageal squamous cell carcinoma",
+                "overall_association_score": 0.4536375254217032,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0021042",
+                "disease_name": "glioma",
+                "overall_association_score": 0.45348504449681437,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005036",
+                "disease_name": "gastric adenocarcinoma",
+                "overall_association_score": 0.45162348623826354,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0019086",
+                "disease_name": "carcinoma of esophagus",
+                "overall_association_score": 0.4504542153422396,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0002038",
+                "disease_name": "head and neck carcinoma",
+                "overall_association_score": 0.434537848841627,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0021063",
+                "disease_name": "malignant colon neoplasm",
+                "overall_association_score": 0.4309450769687202,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0015459",
+                "disease_name": "nasopharyngeal carcinoma",
+                "overall_association_score": 0.4284895014693018,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "EFO_1001480",
+                "disease_name": "metastatic colorectal cancer",
+                "overall_association_score": 0.42371428038774817,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0008170",
+                "disease_name": "ovarian cancer",
+                "overall_association_score": 0.4225068309833209,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0006143",
+                "disease_name": "cervical squamous cell carcinoma",
+                "overall_association_score": 0.420240682885617,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0015074",
+                "disease_name": "thyroid tumor",
+                "overall_association_score": 0.41753068333107934,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0002169",
+                "disease_name": "rectum adenocarcinoma",
+                "overall_association_score": 0.41539944654638683,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0002032",
+                "disease_name": "colon carcinoma",
+                "overall_association_score": 0.4127687376823489,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0007576",
+                "disease_name": "esophageal cancer",
+                "overall_association_score": 0.4020958607576685,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005586",
+                "disease_name": "head and neck neoplasm",
+                "overall_association_score": 0.40013873202081185,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0002271",
+                "disease_name": "colon adenocarcinoma",
+                "overall_association_score": 0.3998329079662425,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0020325",
+                "disease_name": "anaplastic large cell lymphoma",
+                "overall_association_score": 0.3991225283521357,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0044704",
+                "disease_name": "oropharynx squamous cell carcinoma",
+                "overall_association_score": 0.3980907011634001,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0001056",
+                "disease_name": "gastric cancer",
+                "overall_association_score": 0.3968835933187031,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0021637",
+                "disease_name": "low grade glioma",
+                "overall_association_score": 0.3881158179142426,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0007256",
+                "disease_name": "hepatocellular carcinoma",
+                "overall_association_score": 0.3865713960263632,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0021310",
+                "disease_name": "malignant tumor of neck",
+                "overall_association_score": 0.38500194153755096,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005140",
+                "disease_name": "ovarian carcinoma",
+                "overall_association_score": 0.3833712502685798,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005028",
+                "disease_name": "esophageal adenocarcinoma",
+                "overall_association_score": 0.3828078852440621,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0004958",
+                "disease_name": "oral cavity squamous cell carcinoma",
+                "overall_association_score": 0.3827293156720495,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0044638",
+                "disease_name": "hypopharynx squamous cell carcinoma",
+                "overall_association_score": 0.38175541219975256,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0018874",
+                "disease_name": "acute myeloid leukemia",
+                "overall_association_score": 0.37860037848178607,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0017043",
+                "disease_name": "congenital mesoblastic nephroma",
+                "overall_association_score": 0.3780770975892945,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0002974",
+                "disease_name": "cervical cancer",
+                "overall_association_score": 0.3774402471870044,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0002752",
+                "disease_name": "ovarian adenocarcinoma",
+                "overall_association_score": 0.3752042092162154,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0016748",
+                "disease_name": "hemangioblastoma",
+                "overall_association_score": 0.37516024912373513,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0006211",
+                "disease_name": "fibrous hamartoma of infancy",
+                "overall_association_score": 0.37262298233159685,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005105",
+                "disease_name": "melanoma",
+                "overall_association_score": 0.371560483050466,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0040679",
+                "disease_name": "urothelial carcinoma",
+                "overall_association_score": 0.3707546569399963,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "EFO_1000101",
+                "disease_name": "Atypical Meningioma",
+                "overall_association_score": 0.3706423967669203,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005157",
+                "disease_name": "lymphoid neoplasm",
+                "overall_association_score": 0.370637263713383,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005184",
+                "disease_name": "pancreatic ductal adenocarcinoma",
+                "overall_association_score": 0.3701944989225757,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "EFO_1000602",
+                "disease_name": "Transitional Meningioma",
+                "overall_association_score": 0.3695798546847018,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0006336",
+                "disease_name": "ovarian endometrioid adenocarcinoma with squamous differentiation",
+                "overall_association_score": 0.3695798546847018,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0009831",
+                "disease_name": "malignant pancreatic neoplasm",
+                "overall_association_score": 0.3638198161842263,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0006047",
+                "disease_name": "pancreatic adenocarcinoma",
+                "overall_association_score": 0.3608180316389957,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0018078",
+                "disease_name": "soft tissue sarcoma",
+                "overall_association_score": 0.351811058611676,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0015356",
+                "disease_name": "hereditary neoplastic syndrome",
+                "overall_association_score": 0.3513895097351163,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005611",
+                "disease_name": "bladder transitional cell carcinoma",
+                "overall_association_score": 0.35035204065046244,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0002447",
+                "disease_name": "endometrial carcinoma",
+                "overall_association_score": 0.3490538046871129,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0006639",
+                "disease_name": "adrenal cortex carcinoma",
+                "overall_association_score": 0.33425354031853527,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005494",
+                "disease_name": "triple-negative breast carcinoma",
+                "overall_association_score": 0.3315794575693132,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0004970",
+                "disease_name": "adenocarcinoma",
+                "overall_association_score": 0.3304081578618971,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0004950",
+                "disease_name": "gastric carcinoma",
+                "overall_association_score": 0.32943645873076816,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0009693",
+                "disease_name": "plasma cell myeloma",
+                "overall_association_score": 0.3282742172716463,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0004608",
+                "disease_name": "oropharynx cancer",
+                "overall_association_score": 0.32679127100801003,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0002501",
+                "disease_name": "brain glioblastoma",
+                "overall_association_score": 0.3205112445343362,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0008433",
+                "disease_name": "small cell lung carcinoma",
+                "overall_association_score": 0.3196457407278502,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0016642",
+                "disease_name": "meningioma",
+                "overall_association_score": 0.31779983189364974,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0002108",
+                "disease_name": "thyroid cancer",
+                "overall_association_score": 0.31675142152074914,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0005075",
+                "disease_name": "thyroid gland papillary carcinoma",
+                "overall_association_score": 0.3150498561070085,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0009807",
+                "disease_name": "osteosarcoma",
+                "overall_association_score": 0.31427557157497493,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0002529",
+                "disease_name": "skin squamous cell carcinoma",
+                "overall_association_score": 0.3139503139789322,
+                "is_cancer": true
+              },
+              {
+                "disease_id": "MONDO_0016681",
+                "disease_name": "gliosarcoma",
+                "overall_association_score": 0.31004881544516644,
+                "is_cancer": true
+              }
+            ],
+            "non_cancer_count": 10,
+            "unclassified_count": 0,
+            "excluded_index_count": 11
+          }
+        },
+        "failed_targets": {},
+        "cancer_only": true,
+        "index_disease_ids": [
+          "MONDO_0005233"
+        ],
+        "index_exclusion_term_count": 47,
+        "truncated": true,
+        "limitations": [
+          "Only the top 100 associated diseases of each target were fetched, so lower-ranked diseases are not listed.",
+          "An association is not a treatment indication; it does not show that a drug works or is approved in that disease.",
+          "Cancer follows the Open Targets therapeutic areas 'cancer or benign tumor' / 'neoplasm' (benign tumours included). Diseases with no therapeutic area are counted as unclassified and left out, not treated as non-cancer.",
+          "Index disease exclusion removes the disease together with its ancestors and descendants in the ontology."
+        ]
+      },
+      "provides": [
+        "target_cancer_evidence"
+      ],
+      "total_count": 5860,
+      "fetched_count": 100,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 0.995886791497469
+    },
+    {
+      "step_id": "join_cross_indication_paths_5",
+      "operation": "join_cross_indication_paths",
+      "status": "partial_truncated",
+      "source": "local_analysis",
+      "payload": {
+        "drugs": [
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "index_disease_records": [
+              {
+                "disease_id": "MONDO_0005233",
+                "disease_name": "non-small cell lung carcinoma",
+                "found_in_source": true,
+                "max_clinical_stage": "APPROVAL"
+              }
+            ]
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "index_disease_records": [
+              {
+                "disease_id": "MONDO_0005233",
+                "disease_name": "non-small cell lung carcinoma",
+                "found_in_source": true,
+                "max_clinical_stage": "APPROVAL"
+              }
+            ]
+          }
+        ],
+        "paths": [
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0010150",
+            "disease_name": "head and neck squamous cell carcinoma",
+            "overall_association_score": 0.7252247339566977
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0007254",
+            "disease_name": "breast cancer",
+            "overall_association_score": 0.6827418446468533
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005008",
+            "disease_name": "colorectal adenocarcinoma",
+            "overall_association_score": 0.6754513550151908
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0018177",
+            "disease_name": "glioblastoma",
+            "overall_association_score": 0.664960901578177
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005627",
+            "disease_name": "head and neck cancer",
+            "overall_association_score": 0.622052426717903
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005575",
+            "disease_name": "colorectal cancer",
+            "overall_association_score": 0.6160580058815038
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0015277",
+            "disease_name": "medullary thyroid gland carcinoma",
+            "overall_association_score": 0.5958441811946065
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004986",
+            "disease_name": "urinary bladder carcinoma",
+            "overall_association_score": 0.5938546168756557
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004989",
+            "disease_name": "breast carcinoma",
+            "overall_association_score": 0.5767023296518397
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0024331",
+            "disease_name": "colorectal carcinoma",
+            "overall_association_score": 0.5653530094613316
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0001187",
+            "disease_name": "urinary bladder cancer",
+            "overall_association_score": 0.5617081164659625
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005096",
+            "disease_name": "squamous cell carcinoma",
+            "overall_association_score": 0.5543908688755536
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005097",
+            "disease_name": "squamous cell lung carcinoma",
+            "overall_association_score": 0.5314867365918944
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021040",
+            "disease_name": "pancreatic neoplasm",
+            "overall_association_score": 0.51898689523393
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021100",
+            "disease_name": "breast neoplasm",
+            "overall_association_score": 0.49326461112282816
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005192",
+            "disease_name": "exocrine pancreatic carcinoma",
+            "overall_association_score": 0.4903297347531822
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0015075",
+            "disease_name": "thyroid gland carcinoma",
+            "overall_association_score": 0.4849847693227656
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005335",
+            "disease_name": "colorectal neoplasm",
+            "overall_association_score": 0.4731239785527816
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0003219",
+            "disease_name": "gastroesophageal junction adenocarcinoma",
+            "overall_association_score": 0.4573046123315737
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005595",
+            "disease_name": "laryngeal squamous cell carcinoma",
+            "overall_association_score": 0.4572872406237776
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005580",
+            "disease_name": "esophageal squamous cell carcinoma",
+            "overall_association_score": 0.4536375254217032
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021042",
+            "disease_name": "glioma",
+            "overall_association_score": 0.45348504449681437
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005036",
+            "disease_name": "gastric adenocarcinoma",
+            "overall_association_score": 0.45162348623826354
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0019086",
+            "disease_name": "carcinoma of esophagus",
+            "overall_association_score": 0.4504542153422396
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002038",
+            "disease_name": "head and neck carcinoma",
+            "overall_association_score": 0.434537848841627
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021063",
+            "disease_name": "malignant colon neoplasm",
+            "overall_association_score": 0.4309450769687202
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0015459",
+            "disease_name": "nasopharyngeal carcinoma",
+            "overall_association_score": 0.4284895014693018
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "EFO_1001480",
+            "disease_name": "metastatic colorectal cancer",
+            "overall_association_score": 0.42371428038774817
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0008170",
+            "disease_name": "ovarian cancer",
+            "overall_association_score": 0.4225068309833209
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0006143",
+            "disease_name": "cervical squamous cell carcinoma",
+            "overall_association_score": 0.420240682885617
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0015074",
+            "disease_name": "thyroid tumor",
+            "overall_association_score": 0.41753068333107934
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002169",
+            "disease_name": "rectum adenocarcinoma",
+            "overall_association_score": 0.41539944654638683
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002032",
+            "disease_name": "colon carcinoma",
+            "overall_association_score": 0.4127687376823489
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0007576",
+            "disease_name": "esophageal cancer",
+            "overall_association_score": 0.4020958607576685
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005586",
+            "disease_name": "head and neck neoplasm",
+            "overall_association_score": 0.40013873202081185
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002271",
+            "disease_name": "colon adenocarcinoma",
+            "overall_association_score": 0.3998329079662425
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0020325",
+            "disease_name": "anaplastic large cell lymphoma",
+            "overall_association_score": 0.3991225283521357
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0044704",
+            "disease_name": "oropharynx squamous cell carcinoma",
+            "overall_association_score": 0.3980907011634001
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0001056",
+            "disease_name": "gastric cancer",
+            "overall_association_score": 0.3968835933187031
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021637",
+            "disease_name": "low grade glioma",
+            "overall_association_score": 0.3881158179142426
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0007256",
+            "disease_name": "hepatocellular carcinoma",
+            "overall_association_score": 0.3865713960263632
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021310",
+            "disease_name": "malignant tumor of neck",
+            "overall_association_score": 0.38500194153755096
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005140",
+            "disease_name": "ovarian carcinoma",
+            "overall_association_score": 0.3833712502685798
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005028",
+            "disease_name": "esophageal adenocarcinoma",
+            "overall_association_score": 0.3828078852440621
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004958",
+            "disease_name": "oral cavity squamous cell carcinoma",
+            "overall_association_score": 0.3827293156720495
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0044638",
+            "disease_name": "hypopharynx squamous cell carcinoma",
+            "overall_association_score": 0.38175541219975256
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0018874",
+            "disease_name": "acute myeloid leukemia",
+            "overall_association_score": 0.37860037848178607
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0017043",
+            "disease_name": "congenital mesoblastic nephroma",
+            "overall_association_score": 0.3780770975892945
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002974",
+            "disease_name": "cervical cancer",
+            "overall_association_score": 0.3774402471870044
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002752",
+            "disease_name": "ovarian adenocarcinoma",
+            "overall_association_score": 0.3752042092162154
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0016748",
+            "disease_name": "hemangioblastoma",
+            "overall_association_score": 0.37516024912373513
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0006211",
+            "disease_name": "fibrous hamartoma of infancy",
+            "overall_association_score": 0.37262298233159685
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005105",
+            "disease_name": "melanoma",
+            "overall_association_score": 0.371560483050466
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0040679",
+            "disease_name": "urothelial carcinoma",
+            "overall_association_score": 0.3707546569399963
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "EFO_1000101",
+            "disease_name": "Atypical Meningioma",
+            "overall_association_score": 0.3706423967669203
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005157",
+            "disease_name": "lymphoid neoplasm",
+            "overall_association_score": 0.370637263713383
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005184",
+            "disease_name": "pancreatic ductal adenocarcinoma",
+            "overall_association_score": 0.3701944989225757
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "EFO_1000602",
+            "disease_name": "Transitional Meningioma",
+            "overall_association_score": 0.3695798546847018
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0006336",
+            "disease_name": "ovarian endometrioid adenocarcinoma with squamous differentiation",
+            "overall_association_score": 0.3695798546847018
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0009831",
+            "disease_name": "malignant pancreatic neoplasm",
+            "overall_association_score": 0.3638198161842263
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0006047",
+            "disease_name": "pancreatic adenocarcinoma",
+            "overall_association_score": 0.3608180316389957
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0018078",
+            "disease_name": "soft tissue sarcoma",
+            "overall_association_score": 0.351811058611676
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0015356",
+            "disease_name": "hereditary neoplastic syndrome",
+            "overall_association_score": 0.3513895097351163
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005611",
+            "disease_name": "bladder transitional cell carcinoma",
+            "overall_association_score": 0.35035204065046244
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002447",
+            "disease_name": "endometrial carcinoma",
+            "overall_association_score": 0.3490538046871129
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0006639",
+            "disease_name": "adrenal cortex carcinoma",
+            "overall_association_score": 0.33425354031853527
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005494",
+            "disease_name": "triple-negative breast carcinoma",
+            "overall_association_score": 0.3315794575693132
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004970",
+            "disease_name": "adenocarcinoma",
+            "overall_association_score": 0.3304081578618971
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004950",
+            "disease_name": "gastric carcinoma",
+            "overall_association_score": 0.32943645873076816
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0009693",
+            "disease_name": "plasma cell myeloma",
+            "overall_association_score": 0.3282742172716463
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004608",
+            "disease_name": "oropharynx cancer",
+            "overall_association_score": 0.32679127100801003
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002501",
+            "disease_name": "brain glioblastoma",
+            "overall_association_score": 0.3205112445343362
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0008433",
+            "disease_name": "small cell lung carcinoma",
+            "overall_association_score": 0.3196457407278502
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0016642",
+            "disease_name": "meningioma",
+            "overall_association_score": 0.31779983189364974
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002108",
+            "disease_name": "thyroid cancer",
+            "overall_association_score": 0.31675142152074914
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005075",
+            "disease_name": "thyroid gland papillary carcinoma",
+            "overall_association_score": 0.3150498561070085
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0009807",
+            "disease_name": "osteosarcoma",
+            "overall_association_score": 0.31427557157497493
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002529",
+            "disease_name": "skin squamous cell carcinoma",
+            "overall_association_score": 0.3139503139789322
+          },
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0016681",
+            "disease_name": "gliosarcoma",
+            "overall_association_score": 0.31004881544516644
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0010150",
+            "disease_name": "head and neck squamous cell carcinoma",
+            "overall_association_score": 0.7252247339566977
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0007254",
+            "disease_name": "breast cancer",
+            "overall_association_score": 0.6827418446468533
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005008",
+            "disease_name": "colorectal adenocarcinoma",
+            "overall_association_score": 0.6754513550151908
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0018177",
+            "disease_name": "glioblastoma",
+            "overall_association_score": 0.664960901578177
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005627",
+            "disease_name": "head and neck cancer",
+            "overall_association_score": 0.622052426717903
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005575",
+            "disease_name": "colorectal cancer",
+            "overall_association_score": 0.6160580058815038
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0015277",
+            "disease_name": "medullary thyroid gland carcinoma",
+            "overall_association_score": 0.5958441811946065
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004986",
+            "disease_name": "urinary bladder carcinoma",
+            "overall_association_score": 0.5938546168756557
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004989",
+            "disease_name": "breast carcinoma",
+            "overall_association_score": 0.5767023296518397
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0024331",
+            "disease_name": "colorectal carcinoma",
+            "overall_association_score": 0.5653530094613316
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0001187",
+            "disease_name": "urinary bladder cancer",
+            "overall_association_score": 0.5617081164659625
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005096",
+            "disease_name": "squamous cell carcinoma",
+            "overall_association_score": 0.5543908688755536
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005097",
+            "disease_name": "squamous cell lung carcinoma",
+            "overall_association_score": 0.5314867365918944
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021040",
+            "disease_name": "pancreatic neoplasm",
+            "overall_association_score": 0.51898689523393
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021100",
+            "disease_name": "breast neoplasm",
+            "overall_association_score": 0.49326461112282816
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005192",
+            "disease_name": "exocrine pancreatic carcinoma",
+            "overall_association_score": 0.4903297347531822
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0015075",
+            "disease_name": "thyroid gland carcinoma",
+            "overall_association_score": 0.4849847693227656
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005335",
+            "disease_name": "colorectal neoplasm",
+            "overall_association_score": 0.4731239785527816
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0003219",
+            "disease_name": "gastroesophageal junction adenocarcinoma",
+            "overall_association_score": 0.4573046123315737
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005595",
+            "disease_name": "laryngeal squamous cell carcinoma",
+            "overall_association_score": 0.4572872406237776
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005580",
+            "disease_name": "esophageal squamous cell carcinoma",
+            "overall_association_score": 0.4536375254217032
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021042",
+            "disease_name": "glioma",
+            "overall_association_score": 0.45348504449681437
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005036",
+            "disease_name": "gastric adenocarcinoma",
+            "overall_association_score": 0.45162348623826354
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0019086",
+            "disease_name": "carcinoma of esophagus",
+            "overall_association_score": 0.4504542153422396
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002038",
+            "disease_name": "head and neck carcinoma",
+            "overall_association_score": 0.434537848841627
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021063",
+            "disease_name": "malignant colon neoplasm",
+            "overall_association_score": 0.4309450769687202
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0015459",
+            "disease_name": "nasopharyngeal carcinoma",
+            "overall_association_score": 0.4284895014693018
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "EFO_1001480",
+            "disease_name": "metastatic colorectal cancer",
+            "overall_association_score": 0.42371428038774817
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0008170",
+            "disease_name": "ovarian cancer",
+            "overall_association_score": 0.4225068309833209
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0006143",
+            "disease_name": "cervical squamous cell carcinoma",
+            "overall_association_score": 0.420240682885617
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0015074",
+            "disease_name": "thyroid tumor",
+            "overall_association_score": 0.41753068333107934
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002169",
+            "disease_name": "rectum adenocarcinoma",
+            "overall_association_score": 0.41539944654638683
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002032",
+            "disease_name": "colon carcinoma",
+            "overall_association_score": 0.4127687376823489
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0007576",
+            "disease_name": "esophageal cancer",
+            "overall_association_score": 0.4020958607576685
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005586",
+            "disease_name": "head and neck neoplasm",
+            "overall_association_score": 0.40013873202081185
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002271",
+            "disease_name": "colon adenocarcinoma",
+            "overall_association_score": 0.3998329079662425
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0020325",
+            "disease_name": "anaplastic large cell lymphoma",
+            "overall_association_score": 0.3991225283521357
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0044704",
+            "disease_name": "oropharynx squamous cell carcinoma",
+            "overall_association_score": 0.3980907011634001
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0001056",
+            "disease_name": "gastric cancer",
+            "overall_association_score": 0.3968835933187031
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021637",
+            "disease_name": "low grade glioma",
+            "overall_association_score": 0.3881158179142426
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0007256",
+            "disease_name": "hepatocellular carcinoma",
+            "overall_association_score": 0.3865713960263632
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0021310",
+            "disease_name": "malignant tumor of neck",
+            "overall_association_score": 0.38500194153755096
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005140",
+            "disease_name": "ovarian carcinoma",
+            "overall_association_score": 0.3833712502685798
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005028",
+            "disease_name": "esophageal adenocarcinoma",
+            "overall_association_score": 0.3828078852440621
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004958",
+            "disease_name": "oral cavity squamous cell carcinoma",
+            "overall_association_score": 0.3827293156720495
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0044638",
+            "disease_name": "hypopharynx squamous cell carcinoma",
+            "overall_association_score": 0.38175541219975256
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0018874",
+            "disease_name": "acute myeloid leukemia",
+            "overall_association_score": 0.37860037848178607
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0017043",
+            "disease_name": "congenital mesoblastic nephroma",
+            "overall_association_score": 0.3780770975892945
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002974",
+            "disease_name": "cervical cancer",
+            "overall_association_score": 0.3774402471870044
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002752",
+            "disease_name": "ovarian adenocarcinoma",
+            "overall_association_score": 0.3752042092162154
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0016748",
+            "disease_name": "hemangioblastoma",
+            "overall_association_score": 0.37516024912373513
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0006211",
+            "disease_name": "fibrous hamartoma of infancy",
+            "overall_association_score": 0.37262298233159685
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005105",
+            "disease_name": "melanoma",
+            "overall_association_score": 0.371560483050466
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0040679",
+            "disease_name": "urothelial carcinoma",
+            "overall_association_score": 0.3707546569399963
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "EFO_1000101",
+            "disease_name": "Atypical Meningioma",
+            "overall_association_score": 0.3706423967669203
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005157",
+            "disease_name": "lymphoid neoplasm",
+            "overall_association_score": 0.370637263713383
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005184",
+            "disease_name": "pancreatic ductal adenocarcinoma",
+            "overall_association_score": 0.3701944989225757
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "EFO_1000602",
+            "disease_name": "Transitional Meningioma",
+            "overall_association_score": 0.3695798546847018
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0006336",
+            "disease_name": "ovarian endometrioid adenocarcinoma with squamous differentiation",
+            "overall_association_score": 0.3695798546847018
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0009831",
+            "disease_name": "malignant pancreatic neoplasm",
+            "overall_association_score": 0.3638198161842263
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0006047",
+            "disease_name": "pancreatic adenocarcinoma",
+            "overall_association_score": 0.3608180316389957
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0018078",
+            "disease_name": "soft tissue sarcoma",
+            "overall_association_score": 0.351811058611676
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0015356",
+            "disease_name": "hereditary neoplastic syndrome",
+            "overall_association_score": 0.3513895097351163
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005611",
+            "disease_name": "bladder transitional cell carcinoma",
+            "overall_association_score": 0.35035204065046244
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002447",
+            "disease_name": "endometrial carcinoma",
+            "overall_association_score": 0.3490538046871129
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0006639",
+            "disease_name": "adrenal cortex carcinoma",
+            "overall_association_score": 0.33425354031853527
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005494",
+            "disease_name": "triple-negative breast carcinoma",
+            "overall_association_score": 0.3315794575693132
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004970",
+            "disease_name": "adenocarcinoma",
+            "overall_association_score": 0.3304081578618971
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004950",
+            "disease_name": "gastric carcinoma",
+            "overall_association_score": 0.32943645873076816
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0009693",
+            "disease_name": "plasma cell myeloma",
+            "overall_association_score": 0.3282742172716463
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0004608",
+            "disease_name": "oropharynx cancer",
+            "overall_association_score": 0.32679127100801003
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002501",
+            "disease_name": "brain glioblastoma",
+            "overall_association_score": 0.3205112445343362
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0008433",
+            "disease_name": "small cell lung carcinoma",
+            "overall_association_score": 0.3196457407278502
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0016642",
+            "disease_name": "meningioma",
+            "overall_association_score": 0.31779983189364974
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002108",
+            "disease_name": "thyroid cancer",
+            "overall_association_score": 0.31675142152074914
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0005075",
+            "disease_name": "thyroid gland papillary carcinoma",
+            "overall_association_score": 0.3150498561070085
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0009807",
+            "disease_name": "osteosarcoma",
+            "overall_association_score": 0.31427557157497493
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0002529",
+            "disease_name": "skin squamous cell carcinoma",
+            "overall_association_score": 0.3139503139789322
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "disease_id": "MONDO_0016681",
+            "disease_name": "gliosarcoma",
+            "overall_association_score": 0.31004881544516644
+          }
+        ],
+        "groups": [
+          {
+            "drug_id": "CHEMBL3353410",
+            "drug_name": "OSIMERTINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "other_disease_count": 79
+          },
+          {
+            "drug_id": "CHEMBL939",
+            "drug_name": "GEFITINIB",
+            "target_id": "ENSG00000146648",
+            "target_symbol": "EGFR",
+            "other_disease_count": 79
+          }
+        ],
+        "incomplete": {},
+        "limitations": [
+          "A path shows that a drug's target is associated with another disease; it is not a treatment indication and not evidence that the drug works or is approved there.",
+          "Paths are grouped by drug and target; the same disease reached through different targets or drugs appears once per path.",
+          "Stages in index_disease_records are Open Targets records, not approval conclusions; approval needs an explicit source.",
+          "Each target's disease list is truncated to its top associations."
+        ]
+      },
+      "provides": [
+        "cross_indication_paths"
+      ],
+      "total_count": 158,
+      "fetched_count": 158,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 0.00010362453758716583
+    }
+  ]
+}

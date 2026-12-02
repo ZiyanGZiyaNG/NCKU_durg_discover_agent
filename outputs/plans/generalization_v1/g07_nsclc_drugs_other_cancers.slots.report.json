@@ -1,0 +1,531 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "已核准用於治療非小細胞肺癌的 osimertinib 和 gefitinib，它們的標的還牽涉哪些其他癌別？",
+  "acceptance_case_id": null,
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 26.061341375112534,
+      "raw_response": "{\"entities\": [{\"mention\": \"非小細胞肺癌\", \"type\": \"disease\", \"english_name\": \"non-small cell lung cancer\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"osimertinib\", \"type\": \"drug\", \"english_name\": \"osimertinib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"gefitinib\", \"type\": \"drug\", \"english_name\": \"gefitinib\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"非小細胞肺癌\", \"types\": [\"disease\", \"drug\", \"target\", \"disease\"], \"via\": [\"osimertinib\", \"gefitinib\"]}], \"combine\": [{\"kind\": \"join_path\", \"paths\": [0]}], \"filters\": [{\"name\": \"approved_for_index_disease\", \"on_type\": \"drug\", \"value\": true}, {\"name\": \"exclude_index_disease\", \"on_type\": \"disease\", \"value\": true}, {\"name\": \"cancer_only\", \"on_type\": \"disease\", \"value\": true}], \"ranking\": [], \"checks\": [], \"evidence\": [], \"classify\": [], \"count\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "非小細胞肺癌",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "non-small cell lung cancer",
+            "role": "named"
+          },
+          {
+            "mention": "osimertinib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "osimertinib",
+            "role": "named"
+          },
+          {
+            "mention": "gefitinib",
+            "type": "drug",
+            "variants": [],
+            "aliases": [],
+            "english_name": "gefitinib",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "非小細胞肺癌",
+            "types": [
+              "disease",
+              "drug",
+              "target",
+              "disease"
+            ],
+            "via": [
+              "osimertinib",
+              "gefitinib"
+            ],
+            "end": null
+          }
+        ],
+        "combine": [
+          {
+            "kind": "join_path",
+            "paths": [
+              0
+            ]
+          }
+        ],
+        "filters": [
+          {
+            "name": "approved_for_index_disease",
+            "on_type": "drug",
+            "value": true
+          },
+          {
+            "name": "exclude_index_disease",
+            "on_type": "disease",
+            "value": true
+          },
+          {
+            "name": "cancer_only",
+            "on_type": "disease",
+            "value": true
+          }
+        ],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "classify": [],
+        "count": [],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 3230,
+      "output_tokens": 1308,
+      "entity_lookups": [
+        {
+          "mention": "非小細胞肺癌",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "non-small cell lung cancer"
+          ],
+          "entity_id": "MONDO_0005233",
+          "canonical_name": "non-small cell lung carcinoma",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "synonym"
+        },
+        {
+          "mention": "osimertinib",
+          "entity_type": "drug",
+          "status": "verified",
+          "tried": [
+            "osimertinib"
+          ],
+          "entity_id": "CHEMBL3353410",
+          "canonical_name": "OSIMERTINIB",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "name"
+        },
+        {
+          "mention": "gefitinib",
+          "entity_type": "drug",
+          "status": "verified",
+          "tried": [
+            "gefitinib"
+          ],
+          "entity_id": "CHEMBL939",
+          "canonical_name": "GEFITINIB",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "name"
+        }
+      ],
+      "lookup_seconds": 2.6123342495411634,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "非小細胞肺癌",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "non-small cell lung cancer",
+        "role": "named"
+      },
+      {
+        "mention": "osimertinib",
+        "type": "drug",
+        "variants": [],
+        "aliases": [],
+        "english_name": "osimertinib",
+        "role": "named"
+      },
+      {
+        "mention": "gefitinib",
+        "type": "drug",
+        "variants": [],
+        "aliases": [],
+        "english_name": "gefitinib",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "非小細胞肺癌",
+        "types": [
+          "disease",
+          "drug",
+          "target",
+          "disease"
+        ],
+        "via": [
+          "osimertinib",
+          "gefitinib"
+        ],
+        "end": null
+      }
+    ],
+    "combine": [
+      {
+        "kind": "join_path",
+        "paths": [
+          0
+        ]
+      }
+    ],
+    "filters": [
+      {
+        "name": "approved_for_index_disease",
+        "on_type": "drug",
+        "value": true
+      },
+      {
+        "name": "exclude_index_disease",
+        "on_type": "disease",
+        "value": true
+      },
+      {
+        "name": "cancer_only",
+        "on_type": "disease",
+        "value": true
+      }
+    ],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "classify": [],
+    "count": [],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "非小細胞肺癌",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "non-small cell lung cancer"
+      ],
+      "entity_id": "MONDO_0005233",
+      "canonical_name": "non-small cell lung carcinoma",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "synonym"
+    },
+    {
+      "mention": "osimertinib",
+      "entity_type": "drug",
+      "status": "verified",
+      "tried": [
+        "osimertinib"
+      ],
+      "entity_id": "CHEMBL3353410",
+      "canonical_name": "OSIMERTINIB",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "name"
+    },
+    {
+      "mention": "gefitinib",
+      "entity_type": "drug",
+      "status": "verified",
+      "tried": [
+        "gefitinib"
+      ],
+      "entity_id": "CHEMBL939",
+      "canonical_name": "GEFITINIB",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "name"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "4eda6a8f-750f-4898-a84e-9eb528a387a2",
+    "original_question": "已核准用於治療非小細胞肺癌的 osimertinib 和 gefitinib，它們的標的還牽涉哪些其他癌別？",
+    "research_objective": "沿 「非小細胞肺癌」disease → drug → target → disease 規劃查詢；連接路徑上的每條邊。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "非小細胞肺癌",
+        "entity_id": "MONDO_0005233",
+        "canonical_name": "non-small cell lung carcinoma",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "drug_1",
+        "entity_type": "drug",
+        "mention": "osimertinib",
+        "entity_id": "CHEMBL3353410",
+        "canonical_name": "OSIMERTINIB",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "drug_2",
+        "entity_type": "drug",
+        "mention": "gefitinib",
+        "entity_id": "CHEMBL939",
+        "canonical_name": "GEFITINIB",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_disease_and_drugs_1",
+        "operation": "resolve_disease_and_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "分別解析「非小細胞肺癌」「osimertinib」「gefitinib」。分別解析一個疾病與多個藥物 mention，保留歧義。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1",
+          "drug_1",
+          "drug_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease",
+          "resolved_drug"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "retrieve_disease_drugs_2",
+        "operation": "retrieve_disease_drugs",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得用於該疾病的藥物。取得與疾病用途相關的藥物紀錄，並區分核准、試驗與關聯。",
+        "depends_on": [
+          "resolve_disease_and_drugs_1"
+        ],
+        "entity_refs": [
+          "disease_1"
+        ],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "disease_drug_evidence_2"
+        ],
+        "filters": {
+          "approved_for_index_disease": true
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "approval_requires_explicit_source",
+          "missing_not_negative",
+          "provenance_pagination_truncation",
+          "database_approval_requires_official_confirmation",
+          "formulation_specific_approval"
+        ],
+        "provides": [
+          "disease_drug_evidence"
+        ],
+        "inputs": {
+          "resolve_disease_and_drugs_1": {
+            "step_id": "resolve_disease_and_drugs_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_drug_targets_3",
+        "operation": "retrieve_drug_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得藥物的作用標的。輸入已解析藥物，取得其已知作用標的與 mechanism evidence。",
+        "depends_on": [
+          "retrieve_disease_drugs_2"
+        ],
+        "entity_refs": [
+          "drug_1",
+          "drug_2"
+        ],
+        "sources": [
+          "open_targets",
+          "chembl"
+        ],
+        "outputs": [
+          "target_drug_evidence_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "target_drug_evidence"
+        ],
+        "inputs": {
+          "retrieve_disease_drugs_2": {
+            "step_id": "retrieve_disease_drugs_2",
+            "output": "disease_drug_evidence_2"
+          }
+        }
+      },
+      {
+        "step_id": "retrieve_target_cancers_4",
+        "operation": "retrieve_target_cancers",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得標的關聯的癌別。輸入 target，取得其關聯癌別；關聯不代表治療適應症。",
+        "depends_on": [
+          "retrieve_drug_targets_3"
+        ],
+        "entity_refs": [],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "target_cancer_evidence_4"
+        ],
+        "filters": {
+          "exclude_index_disease": true,
+          "cancer_only": true
+        },
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_indication",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "target_cancer_evidence"
+        ],
+        "inputs": {
+          "retrieve_drug_targets_3": {
+            "step_id": "retrieve_drug_targets_3",
+            "output": "target_drug_evidence_3"
+          }
+        }
+      },
+      {
+        "step_id": "join_cross_indication_paths_5",
+        "operation": "join_cross_indication_paths",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "把起點疾病的藥物、藥物的標的、標的的其他疾病串成路徑，保留每條邊。連接 disease-drug-target-other disease 路徑，不把關聯誤稱核准適應症。",
+        "depends_on": [
+          "retrieve_disease_drugs_2",
+          "retrieve_drug_targets_3",
+          "retrieve_target_cancers_4"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "cross_indication_paths_5"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "group_by_drug_and_target": {
+            "path": "disease -> drug -> target -> disease",
+            "edge_steps": [
+              "retrieve_disease_drugs_2",
+              "retrieve_drug_targets_3",
+              "retrieve_target_cancers_4"
+            ],
+            "start_entity_refs": [
+              "disease_1"
+            ]
+          }
+        },
+        "safeguards": [
+          "association_does_not_imply_indication"
+        ],
+        "provides": [
+          "cross_indication_paths"
+        ],
+        "inputs": {
+          "retrieve_disease_drugs_2": {
+            "step_id": "retrieve_disease_drugs_2",
+            "output": "disease_drug_evidence_2"
+          },
+          "retrieve_drug_targets_3": {
+            "step_id": "retrieve_drug_targets_3",
+            "output": "target_drug_evidence_3"
+          },
+          "retrieve_target_cancers_4": {
+            "step_id": "retrieve_target_cancers_4",
+            "output": "target_cancer_evidence_4"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "retrieve_disease_drugs: 取得與疾病用途相關的藥物紀錄，並區分核准、試驗與關聯。",
+      "retrieve_drug_targets: 輸入已解析藥物，取得其已知作用標的與 mechanism evidence。",
+      "retrieve_target_cancers: 輸入 target，取得其關聯癌別；關聯不代表治療適應症。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "approval_requires_explicit_source",
+      "association_does_not_imply_indication",
+      "database_approval_requires_official_confirmation",
+      "formulation_specific_approval",
+      "missing_not_negative",
+      "provenance_pagination_truncation"
+    ],
+    "characteristics": {
+      "primary": "multi_hop",
+      "secondary": []
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-12-01T17:10:51.327445Z"
+  },
+  "plan_step_count": 5,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 28.674905749969184,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-12-01T17:10:51.327780Z"
+}

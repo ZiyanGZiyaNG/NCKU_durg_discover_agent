@@ -1,0 +1,2083 @@
+{
+  "id": "g04_braf_variant_drugs",
+  "seconds": 209.9,
+  "refused_or_crashed": null,
+  "steps": [
+    {
+      "step_id": "resolve_target_variants_1",
+      "operation": "resolve_target_variants",
+      "status": "success",
+      "total_count": 1,
+      "fetched_count": 1,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_target_drugs_2",
+      "operation": "retrieve_target_drugs",
+      "status": "success",
+      "total_count": 18,
+      "fetched_count": 18,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_mechanisms_3",
+      "operation": "retrieve_mechanisms",
+      "status": "success",
+      "total_count": 18,
+      "fetched_count": 18,
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "step_id": "resolve_target_variants_1",
+      "operation": "resolve_target_variants",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "target_1": {
+          "id": "ENSG00000157764",
+          "name": "B-Raf proto-oncogene, serine/threonine kinase",
+          "symbol": "BRAF",
+          "entity_type": "target",
+          "mention": "BRAF V600E",
+          "variant": "V600E",
+          "variant_as_written": "V600E",
+          "variant_evidence_scope": "gene_level_only"
+        }
+      },
+      "provides": [
+        "resolved_target",
+        "resolved_target_variants"
+      ],
+      "total_count": 1,
+      "fetched_count": 1,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 0.46268999949097633
+    },
+    {
+      "step_id": "retrieve_target_drugs_2",
+      "operation": "retrieve_target_drugs",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "by_target": {
+          "ENSG00000157764": {
+            "ensembl_id": "ENSG00000157764",
+            "efo_id": "",
+            "total_drug_count": 18,
+            "fetched_drug_count": 18,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL3977543",
+                "drug_name": "BELVARAFENIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "RAF serine/threonine protein kinase inhibitor"
+                ],
+                "disease_indications": [
+                  "central nervous system neoplasm",
+                  "central nervous system cancer",
+                  "melanoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4303729",
+                "drug_name": "PLIXORAFENIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor"
+                ],
+                "disease_indications": [
+                  "melanoma",
+                  "thyroid cancer",
+                  "neoplasm",
+                  "hairy cell leukemia",
+                  "glioma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1336",
+                "drug_name": "SORAFENIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase RAF inhibitor",
+                  "Platelet-derived growth factor receptor beta inhibitor",
+                  "Stem cell growth factor receptor inhibitor",
+                  "Tyrosine-protein kinase receptor FLT3 inhibitor",
+                  "Serine/threonine-protein kinase B-raf inhibitor",
+                  "Vascular endothelial growth factor receptor inhibitor",
+                  "Tyrosine-protein kinase receptor RET inhibitor"
+                ],
+                "disease_indications": [
+                  "hepatocellular carcinoma",
+                  "renal cell carcinoma",
+                  "neoplasm",
+                  "renal cell adenocarcinoma",
+                  "melanoma",
+                  "non-small cell lung carcinoma",
+                  "squamous cell carcinoma",
+                  "Neoplasm of the liver",
+                  "liver and intrahepatic bile duct neoplasm",
+                  "exocrine pancreatic carcinoma",
+                  "acute myeloid leukemia",
+                  "differentiated thyroid carcinoma",
+                  "liver cancer",
+                  "breast cancer",
+                  "Portal vein thrombosis",
+                  "hepatoblastoma",
+                  "acute monocytic leukemia",
+                  "myelodysplastic syndrome",
+                  "cancer",
+                  "prostate cancer",
+                  "primary peritoneal carcinoma",
+                  "thyroid gland papillary carcinoma",
+                  "thyroid cancer",
+                  "pancreatic neoplasm",
+                  "malignant pancreatic neoplasm",
+                  "ovarian carcinoma",
+                  "malignant epithelial tumor of ovary",
+                  "fallopian tube cancer",
+                  "ovarian cancer",
+                  "head and neck cancer",
+                  "kidney cancer",
+                  "soft tissue sarcoma",
+                  "uterine carcinoma",
+                  "uterine cancer",
+                  "uterine carcinosarcoma",
+                  "cholangiocarcinoma",
+                  "gallbladder cancer",
+                  "gastroesophageal junction adenocarcinoma",
+                  "gastric adenocarcinoma",
+                  "plasma cell myeloma",
+                  "non-Hodgkin lymphoma",
+                  "B-cell chronic lymphocytic leukemia",
+                  "colorectal cancer",
+                  "uveal melanoma",
+                  "peritoneum cancer",
+                  "lung adenocarcinoma",
+                  "bronchioloalveolar carcinoma",
+                  "bladder transitional cell carcinoma",
+                  "clear cell renal carcinoma",
+                  "kidney neoplasm",
+                  "glioblastoma",
+                  "gastric cancer",
+                  "neuroendocrine neoplasm",
+                  "chronic myeloid leukemia",
+                  "biliary tract cancer",
+                  "urothelial carcinoma",
+                  "nasopharyngeal carcinoma",
+                  "adrenal cortex carcinoma",
+                  "malignant mesothelioma",
+                  "non-small cell squamous lung carcinoma",
+                  "sarcoma",
+                  "bone sarcoma",
+                  "osteosarcoma",
+                  "colorectal carcinoma",
+                  "esophageal cancer",
+                  "bile duct cancer",
+                  "head and neck squamous cell carcinoma",
+                  "gastrointestinal stromal tumor",
+                  "gallbladder carcinoma",
+                  "small cell lung carcinoma",
+                  "urinary bladder cancer",
+                  "low-grade astrocytoma",
+                  "keloid",
+                  "medullary thyroid gland carcinoma",
+                  "collecting duct carcinoma",
+                  "malignant glioma",
+                  "rhabdomyosarcoma",
+                  "Ewing sarcoma/peripheral primitive neuroectodermal tumor",
+                  "desmoplastic small round cell tumor",
+                  "Hermansky-Pudlak syndrome",
+                  "thyroid gland undifferentiated (anaplastic) carcinoma",
+                  "mixed phenotype acute leukemia",
+                  "neuroblastoma",
+                  "gliosarcoma",
+                  "hepatitis B virus infection",
+                  "chronic hepatitis B virus infection",
+                  "cirrhosis of liver",
+                  "type 1 diabetes mellitus",
+                  "poorly differentiated thyroid gland carcinoma",
+                  "thyroid gland follicular carcinoma",
+                  "Hodgkins lymphoma",
+                  "cervical cancer",
+                  "carcinoma of liver and intrahepatic biliary tract",
+                  "grade III glioma",
+                  "leukemia",
+                  "thrombotic disease",
+                  "fibrolamellar hepatocellular carcinoma",
+                  "rhabdoid tumor",
+                  "acute lymphoblastic leukemia",
+                  "acute leukemia",
+                  "Kaposi's sarcoma",
+                  "adrenal gland cancer",
+                  "lung cancer",
+                  "spindle cell neoplasm",
+                  "pancreatic adenocarcinoma",
+                  "pulmonary arterial hypertension",
+                  "astrocytoma (excluding glioblastoma)",
+                  "brain neoplasm",
+                  "plexiform neurofibroma",
+                  "neurofibromatosis type 1",
+                  "lymphoma",
+                  "anaplastic oligoastrocytoma",
+                  "anaplastic oligodendroglioma",
+                  "anaplastic astrocytoma",
+                  "acute promyelocytic leukemia",
+                  "myeloproliferative disorder",
+                  "adenoid cystic carcinoma",
+                  "ovarian adenocarcinoma",
+                  "endometrial cancer",
+                  "rectum adenocarcinoma",
+                  "rectal cancer",
+                  "Immunoblastic Lymphadenopathy",
+                  "primary cutaneous T-cell non-Hodgkin lymphoma",
+                  "anaplastic large cell lymphoma",
+                  "mature T-cell and NK-cell non-Hodgkin lymphoma",
+                  "myeloid leukemia",
+                  "hematopoietic and lymphoid cell neoplasm",
+                  "acute leukemia of ambiguous lineage",
+                  "Barrett esophagus",
+                  "hepatobiliary neoplasm",
+                  "pancreatic neuroendocrine tumor"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1946170",
+                "drug_name": "REGORAFENIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Tyrosine-protein kinase ABL inhibitor",
+                  "Serine/threonine-protein kinase RAF inhibitor",
+                  "Stem cell growth factor receptor inhibitor",
+                  "Fibroblast growth factor receptor 1 inhibitor",
+                  "MAP kinase p38 beta inhibitor",
+                  "Fibroblast growth factor receptor 2 inhibitor",
+                  "Tyrosine-protein kinase FRK inhibitor",
+                  "Discoidin domain-containing receptor 2 inhibitor",
+                  "Serine/threonine-protein kinase B-raf inhibitor",
+                  "Tyrosine-protein kinase TIE-2 inhibitor",
+                  "Platelet-derived growth factor receptor inhibitor",
+                  "Vascular endothelial growth factor receptor inhibitor",
+                  "Tyrosine-protein kinase receptor RET inhibitor",
+                  "Ephrin type-A receptor 2 inhibitor",
+                  "Nerve growth factor receptor Trk-A inhibitor"
+                ],
+                "disease_indications": [
+                  "colorectal cancer",
+                  "metastatic colorectal cancer",
+                  "colorectal neoplasm",
+                  "neoplasm",
+                  "gastrointestinal stromal tumor",
+                  "hepatocellular carcinoma",
+                  "colon carcinoma",
+                  "malignant colon neoplasm",
+                  "liver cancer",
+                  "esophageal cancer",
+                  "glioblastoma",
+                  "colorectal carcinoma",
+                  "Ewing sarcoma",
+                  "renal cell adenocarcinoma",
+                  "liposarcoma",
+                  "synovial sarcoma",
+                  "soft tissue sarcoma",
+                  "leiomyosarcoma",
+                  "sarcoma",
+                  "gastric cancer",
+                  "colorectal adenocarcinoma",
+                  "osteosarcoma",
+                  "angiosarcoma",
+                  "cholangiocarcinoma",
+                  "pancreatic adenocarcinoma",
+                  "adenoid cystic carcinoma",
+                  "Klatskin's tumor",
+                  "intrahepatic cholangiocarcinoma",
+                  "age-related macular degeneration",
+                  "gastroesophageal junction adenocarcinoma",
+                  "esophageal adenocarcinoma",
+                  "gastric adenocarcinoma",
+                  "carcinoid tumor",
+                  "ovarian cancer",
+                  "primary peritoneal carcinoma",
+                  "fallopian tube cancer",
+                  "thymoma",
+                  "pancreatic neoplasm",
+                  "thymic carcinoma",
+                  "malignant pancreatic neoplasm",
+                  "melanoma",
+                  "chondrosarcoma",
+                  "chordoma",
+                  "ovarian carcinoma",
+                  "malignant epithelial tumor of ovary",
+                  "medullary thyroid gland carcinoma",
+                  "breast cancer",
+                  "non-small cell lung carcinoma",
+                  "urothelial carcinoma",
+                  "thyroid gland carcinoma",
+                  "plasma cell myeloma",
+                  "non-Hodgkin lymphoma",
+                  "hepatitis B virus infection",
+                  "chronic hepatitis B virus infection",
+                  "metastatic malignant neoplasm",
+                  "rectal cancer",
+                  "bone sarcoma",
+                  "cancer",
+                  "adenocarcinoma",
+                  "gastric neoplasm",
+                  "progression free survival",
+                  "biliary tract cancer",
+                  "digestive system cancer",
+                  "meningioma",
+                  "digestive system neuroendocrine tumor, grade 1/2",
+                  "differentiated thyroid carcinoma",
+                  "gastric carcinoma",
+                  "malignant pleural mesothelioma",
+                  "rhabdomyosarcoma",
+                  "head and neck cancer",
+                  "lung cancer",
+                  "myeloproliferative disorder",
+                  "myelodysplastic syndrome",
+                  "acute myeloid leukemia",
+                  "hematopoietic and lymphoid cell neoplasm",
+                  "hepatobiliary neoplasm",
+                  "fibrosarcoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3348923",
+                "drug_name": "TOVORAFENIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "RAF serine/threonine protein kinase inhibitor"
+                ],
+                "disease_indications": [
+                  "glioma",
+                  "low grade glioma",
+                  "melanoma",
+                  "neoplasm",
+                  "craniopharyngioma",
+                  "Langerhans cell histiocytosis",
+                  "diffuse intrinsic pontine glioma",
+                  "malignant glioma",
+                  "hairy cell leukemia"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2105729",
+                "drug_name": "DABRAFENIB MESYLATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor"
+                ],
+                "disease_indications": [
+                  "melanoma",
+                  "metastatic melanoma",
+                  "low grade glioma",
+                  "Erdheim-Chester disease"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545027",
+                "drug_name": "XL-281",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1_2",
+                "drug_max_clinical_stage": "PHASE_1_2",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor",
+                  "Serine/threonine-protein kinase RAF inhibitor"
+                ],
+                "disease_indications": [
+                  "colorectal cancer",
+                  "melanoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2028663",
+                "drug_name": "DABRAFENIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor"
+                ],
+                "disease_indications": [
+                  "melanoma",
+                  "glioma",
+                  "neoplasm",
+                  "cutaneous melanoma",
+                  "soft tissue sarcoma",
+                  "thyroid cancer",
+                  "differentiated thyroid carcinoma",
+                  "ameloblastoma",
+                  "non-small cell lung carcinoma",
+                  "thyroid gland undifferentiated (anaplastic) carcinoma",
+                  "low grade glioma",
+                  "malignant glioma",
+                  "small intestine adenocarcinoma",
+                  "hairy cell leukemia",
+                  "nongerminomatous germ cell tumor",
+                  "plasma cell myeloma",
+                  "biliary tract cancer",
+                  "gastrointestinal stromal tumor",
+                  "metastatic melanoma",
+                  "acral lentiginous melanoma",
+                  "Erdheim-Chester disease",
+                  "lymphoma",
+                  "thyroid gland carcinoma",
+                  "non-Hodgkin lymphoma",
+                  "lung cancer",
+                  "colorectal cancer",
+                  "gastric cancer",
+                  "cancer",
+                  "anaplastic ganglioglioma",
+                  "metastatic malignant neoplasm",
+                  "progression free survival",
+                  "Papillary Craniopharyngioma",
+                  "thyroid gland papillary carcinoma",
+                  "medullary thyroid gland carcinoma",
+                  "poorly differentiated thyroid gland carcinoma",
+                  "thyroid gland follicular carcinoma",
+                  "Langerhans cell histiocytosis",
+                  "plexiform neurofibroma",
+                  "neuroblastoma",
+                  "hematopoietic and lymphoid cell neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545080",
+                "drug_name": "RG-7256",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor"
+                ],
+                "disease_indications": [
+                  "melanoma",
+                  "thyroid cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4209157",
+                "drug_name": "LIFIRAFENIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1_2",
+                "drug_max_clinical_stage": "PHASE_1_2",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor"
+                ],
+                "disease_indications": [
+                  "endometrial cancer",
+                  "non-small cell lung carcinoma",
+                  "thyroid gland papillary carcinoma",
+                  "thyroid cancer",
+                  "melanoma",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4583691",
+                "drug_name": "NAPORAFENIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "B-raf/RAF proto-oncogene serine/threonine-protein kinase inhibitor"
+                ],
+                "disease_indications": [
+                  "melanoma",
+                  "non-small cell lung carcinoma",
+                  "colorectal cancer",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3301612",
+                "drug_name": "ENCORAFENIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor"
+                ],
+                "disease_indications": [
+                  "melanoma",
+                  "colorectal neoplasm",
+                  "neoplasm",
+                  "metastatic melanoma",
+                  "metastatic colorectal cancer",
+                  "malignant colon neoplasm",
+                  "colon carcinoma",
+                  "colorectal cancer",
+                  "non-small cell lung carcinoma",
+                  "plasma cell myeloma",
+                  "cancer",
+                  "malignant glioma",
+                  "thyroid cancer",
+                  "hairy cell leukemia",
+                  "malignant pancreatic neoplasm",
+                  "pancreatic neoplasm",
+                  "colorectal carcinoma",
+                  "cutaneous melanoma",
+                  "pancreatic adenocarcinoma",
+                  "digestive system neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2029988",
+                "drug_name": "CEP-32496",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1_2",
+                "drug_max_clinical_stage": "PHASE_1_2",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor",
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Tyrosine-protein kinase receptor RET inhibitor"
+                ],
+                "disease_indications": [
+                  "lung adenocarcinoma",
+                  "non-small cell squamous lung carcinoma",
+                  "non-small cell lung carcinoma",
+                  "ovarian cancer",
+                  "cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1200485",
+                "drug_name": "SORAFENIB TOSYLATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase RAF inhibitor",
+                  "Platelet-derived growth factor receptor beta inhibitor",
+                  "Stem cell growth factor receptor inhibitor",
+                  "Tyrosine-protein kinase receptor FLT3 inhibitor",
+                  "Serine/threonine-protein kinase B-raf inhibitor",
+                  "Vascular endothelial growth factor receptor inhibitor",
+                  "Tyrosine-protein kinase receptor RET inhibitor"
+                ],
+                "disease_indications": [
+                  "renal cell carcinoma",
+                  "thyroid gland carcinoma",
+                  "liver cancer",
+                  "hepatocellular carcinoma",
+                  "cirrhosis of liver",
+                  "desmoid tumor",
+                  "lung cancer",
+                  "non-small cell lung carcinoma",
+                  "malignant mesothelioma",
+                  "melanoma",
+                  "neuroendocrine neoplasm",
+                  "non-Hodgkin lymphoma",
+                  "small cell lung carcinoma",
+                  "sarcoma",
+                  "gastrointestinal stromal tumor",
+                  "medullary thyroid gland carcinoma",
+                  "glioblastoma",
+                  "prostate cancer",
+                  "breast cancer",
+                  "malignant epithelial tumor of ovary",
+                  "ovarian carcinoma",
+                  "peritoneum cancer",
+                  "fallopian tube cancer",
+                  "epithelioid hemangioendothelioma",
+                  "angiosarcoma",
+                  "gastric adenocarcinoma",
+                  "esophageal adenocarcinoma",
+                  "bladder transitional cell carcinoma",
+                  "acute myeloid leukemia",
+                  "Wilms tumor",
+                  "thyroid gland papillary carcinoma",
+                  "rhabdomyosarcoma",
+                  "acute lymphoblastic leukemia",
+                  "kidney cancer",
+                  "soft tissue sarcoma",
+                  "cancer",
+                  "myelodysplastic syndrome",
+                  "rectal cancer",
+                  "chronic myeloid leukemia",
+                  "acute leukemia",
+                  "plasma cell myeloma",
+                  "malignant colon neoplasm",
+                  "colon carcinoma",
+                  "head and neck cancer",
+                  "exocrine pancreatic carcinoma",
+                  "colorectal cancer",
+                  "clear cell renal carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1229517",
+                "drug_name": "VEMURAFENIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor"
+                ],
+                "disease_indications": [
+                  "metastatic melanoma",
+                  "melanoma",
+                  "neoplasm",
+                  "cutaneous melanoma",
+                  "colorectal cancer",
+                  "non-small cell lung carcinoma",
+                  "childhood malignant neoplasm",
+                  "cancer",
+                  "thyroid gland papillary carcinoma",
+                  "Erdheim-Chester disease",
+                  "Langerhans cell histiocytosis",
+                  "clear cell sarcoma",
+                  "ovarian cancer",
+                  "pleomorphic xanthoastrocytoma",
+                  "thyroid gland undifferentiated (anaplastic) carcinoma",
+                  "cholangiocarcinoma",
+                  "thyroid cancer",
+                  "thyroid gland carcinoma",
+                  "hairy cell leukemia",
+                  "metastatic colorectal cancer",
+                  "gastrointestinal stromal tumor",
+                  "prostate cancer",
+                  "urinary bladder carcinoma",
+                  "B-cell chronic lymphocytic leukemia",
+                  "sarcoma",
+                  "plasma cell myeloma",
+                  "acute myeloid leukemia",
+                  "breast cancer",
+                  "non-Hodgkin lymphoma",
+                  "poorly differentiated thyroid gland carcinoma",
+                  "craniopharyngioma",
+                  "lung cancer",
+                  "gastric cancer",
+                  "adenocarcinoma",
+                  "digestive system neoplasm",
+                  "Histiocytosis",
+                  "pancreatic neoplasm",
+                  "malignant pancreatic neoplasm",
+                  "progression free survival",
+                  "differentiated thyroid carcinoma",
+                  "mesothelioma",
+                  "anal squamous cell carcinoma",
+                  "testicular cancer",
+                  "leiomyosarcoma",
+                  "colorectal carcinoma",
+                  "lymphoma",
+                  "hematopoietic and lymphoid cell neoplasm",
+                  "brain neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL558752",
+                "drug_name": "RAF-265",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor",
+                  "Vascular endothelial growth factor receptor 2 inhibitor"
+                ],
+                "disease_indications": [
+                  "melanoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL5314407",
+                "drug_name": "ARQ-736",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor",
+                  "Serine/threonine-protein kinase RAF inhibitor"
+                ],
+                "disease_indications": [
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3577124",
+                "drug_name": "LY-3009120",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor",
+                  "Serine/threonine-protein kinase RAF inhibitor",
+                  "Serine/threonine-protein kinase A-Raf inhibitor"
+                ],
+                "disease_indications": [
+                  "cancer"
+                ],
+                "exact_disease_match": false
+              }
+            ]
+          }
+        },
+        "failed_targets": {},
+        "variant_context": {
+          "requested_variants": [
+            {
+              "target_id": "ENSG00000157764",
+              "target_symbol": "BRAF",
+              "variant": "V600E"
+            }
+          ],
+          "evidence_scope": "drug_mechanism_variant_from_chembl",
+          "statement": "Drugs are grouped by ChEMBL's mechanism records: variant_specific names one mutation; multi_variant_or_pan_ras names several or acts on a target covering several RAS proteins; unannotated has neither and its variant scope is unknown. A missing annotation is not evidence of pan-RAS activity. Association and disease evidence stay gene level.",
+          "variant_groups": {
+            "variant_specific": [
+              {
+                "drug_id": "CHEMBL2105729",
+                "drug_name": "DABRAFENIB MESYLATE",
+                "variant_group": "variant_specific",
+                "variants": [
+                  "V600E"
+                ],
+                "ras_proteins": [],
+                "basis": "ChEMBL mechanism names V600E",
+                "matches_requested": [
+                  "V600E"
+                ]
+              },
+              {
+                "drug_id": "CHEMBL3301612",
+                "drug_name": "ENCORAFENIB",
+                "variant_group": "variant_specific",
+                "variants": [
+                  "V600E"
+                ],
+                "ras_proteins": [],
+                "basis": "ChEMBL mechanism names V600E",
+                "matches_requested": [
+                  "V600E"
+                ]
+              },
+              {
+                "drug_id": "CHEMBL1229517",
+                "drug_name": "VEMURAFENIB",
+                "variant_group": "variant_specific",
+                "variants": [
+                  "V600E"
+                ],
+                "ras_proteins": [],
+                "basis": "ChEMBL mechanism names V600E",
+                "matches_requested": [
+                  "V600E"
+                ]
+              }
+            ],
+            "multi_variant_or_pan_ras": [],
+            "unannotated": [
+              {
+                "drug_id": "CHEMBL3977543",
+                "drug_name": "BELVARAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL4303729",
+                "drug_name": "PLIXORAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL1336",
+                "drug_name": "SORAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL1946170",
+                "drug_name": "REGORAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL3348923",
+                "drug_name": "TOVORAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL3545027",
+                "drug_name": "XL-281",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL2028663",
+                "drug_name": "DABRAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL3545080",
+                "drug_name": "RG-7256",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL4209157",
+                "drug_name": "LIFIRAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL4583691",
+                "drug_name": "NAPORAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL2029988",
+                "drug_name": "CEP-32496",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL1200485",
+                "drug_name": "SORAFENIB TOSYLATE",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL558752",
+                "drug_name": "RAF-265",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL5314407",
+                "drug_name": "ARQ-736",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL3577124",
+                "drug_name": "LY-3009120",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              }
+            ]
+          },
+          "variant_source": "ChEMBL mechanism variant_sequence (EBI ChEMBL API, live)"
+        }
+      },
+      "provides": [
+        "target_drug_evidence"
+      ],
+      "total_count": 18,
+      "fetched_count": 18,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 193.8120667496696
+    },
+    {
+      "step_id": "retrieve_mechanisms_3",
+      "operation": "retrieve_mechanisms",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "by_drug": {
+          "CHEMBL3977543": {
+            "drug_id": "CHEMBL3977543",
+            "drug_name": "BELVARAFENIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "RAF serine/threonine protein kinase inhibitor",
+                "target_ids": [
+                  "ENSG00000132155",
+                  "ENSG00000157764",
+                  "ENSG00000078061"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000132155",
+                "target_symbol": "RAF1",
+                "target_name": "Raf-1 proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000078061",
+                "target_symbol": "ARAF",
+                "target_name": "A-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4303729": {
+            "drug_id": "CHEMBL4303729",
+            "drug_name": "PLIXORAFENIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL1336": {
+            "drug_id": "CHEMBL1336",
+            "drug_name": "SORAFENIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 7,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase RAF inhibitor",
+                "target_ids": [
+                  "ENSG00000132155"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Platelet-derived growth factor receptor beta inhibitor",
+                "target_ids": [
+                  "ENSG00000113721"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000157404"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase receptor FLT3 inhibitor",
+                "target_ids": [
+                  "ENSG00000122025"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Vascular endothelial growth factor receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000102755",
+                  "ENSG00000037280",
+                  "ENSG00000128052"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase receptor RET inhibitor",
+                "target_ids": [
+                  "ENSG00000165731"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000132155",
+                "target_symbol": "RAF1",
+                "target_name": "Raf-1 proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000113721",
+                "target_symbol": "PDGFRB",
+                "target_name": "platelet derived growth factor receptor beta"
+              },
+              {
+                "target_id": "ENSG00000157404",
+                "target_symbol": "KIT",
+                "target_name": "KIT proto-oncogene, receptor tyrosine kinase"
+              },
+              {
+                "target_id": "ENSG00000122025",
+                "target_symbol": "FLT3",
+                "target_name": "fms related receptor tyrosine kinase 3"
+              },
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000102755",
+                "target_symbol": "FLT1",
+                "target_name": "fms related receptor tyrosine kinase 1"
+              },
+              {
+                "target_id": "ENSG00000037280",
+                "target_symbol": "FLT4",
+                "target_name": "fms related receptor tyrosine kinase 4"
+              },
+              {
+                "target_id": "ENSG00000128052",
+                "target_symbol": "KDR",
+                "target_name": "kinase insert domain receptor"
+              },
+              {
+                "target_id": "ENSG00000165731",
+                "target_symbol": "RET",
+                "target_name": "ret proto-oncogene"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL1946170": {
+            "drug_id": "CHEMBL1946170",
+            "drug_name": "REGORAFENIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 15,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase ABL inhibitor",
+                "target_ids": [
+                  "ENSG00000097007"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase RAF inhibitor",
+                "target_ids": [
+                  "ENSG00000132155"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000157404"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Fibroblast growth factor receptor 1 inhibitor",
+                "target_ids": [
+                  "ENSG00000077782"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "MAP kinase p38 beta inhibitor",
+                "target_ids": [
+                  "ENSG00000185386"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Fibroblast growth factor receptor 2 inhibitor",
+                "target_ids": [
+                  "ENSG00000066468"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase FRK inhibitor",
+                "target_ids": [
+                  "ENSG00000111816"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Discoidin domain-containing receptor 2 inhibitor",
+                "target_ids": [
+                  "ENSG00000162733"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase TIE-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000120156"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Platelet-derived growth factor receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000113721",
+                  "ENSG00000134853"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Vascular endothelial growth factor receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000102755",
+                  "ENSG00000037280",
+                  "ENSG00000128052"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase receptor RET inhibitor",
+                "target_ids": [
+                  "ENSG00000165731"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Ephrin type-A receptor 2 inhibitor",
+                "target_ids": [
+                  "ENSG00000142627"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Nerve growth factor receptor Trk-A inhibitor",
+                "target_ids": [
+                  "ENSG00000198400"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000097007",
+                "target_symbol": "ABL1",
+                "target_name": "ABL proto-oncogene 1, non-receptor tyrosine kinase"
+              },
+              {
+                "target_id": "ENSG00000132155",
+                "target_symbol": "RAF1",
+                "target_name": "Raf-1 proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000157404",
+                "target_symbol": "KIT",
+                "target_name": "KIT proto-oncogene, receptor tyrosine kinase"
+              },
+              {
+                "target_id": "ENSG00000077782",
+                "target_symbol": "FGFR1",
+                "target_name": "fibroblast growth factor receptor 1"
+              },
+              {
+                "target_id": "ENSG00000185386",
+                "target_symbol": "MAPK11",
+                "target_name": "mitogen-activated protein kinase 11"
+              },
+              {
+                "target_id": "ENSG00000066468",
+                "target_symbol": "FGFR2",
+                "target_name": "fibroblast growth factor receptor 2"
+              },
+              {
+                "target_id": "ENSG00000111816",
+                "target_symbol": "FRK",
+                "target_name": "fyn related Src family tyrosine kinase"
+              },
+              {
+                "target_id": "ENSG00000162733",
+                "target_symbol": "DDR2",
+                "target_name": "discoidin domain receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000120156",
+                "target_symbol": "TEK",
+                "target_name": "TEK receptor tyrosine kinase"
+              },
+              {
+                "target_id": "ENSG00000113721",
+                "target_symbol": "PDGFRB",
+                "target_name": "platelet derived growth factor receptor beta"
+              },
+              {
+                "target_id": "ENSG00000134853",
+                "target_symbol": "PDGFRA",
+                "target_name": "platelet derived growth factor receptor alpha"
+              },
+              {
+                "target_id": "ENSG00000102755",
+                "target_symbol": "FLT1",
+                "target_name": "fms related receptor tyrosine kinase 1"
+              },
+              {
+                "target_id": "ENSG00000037280",
+                "target_symbol": "FLT4",
+                "target_name": "fms related receptor tyrosine kinase 4"
+              },
+              {
+                "target_id": "ENSG00000128052",
+                "target_symbol": "KDR",
+                "target_name": "kinase insert domain receptor"
+              },
+              {
+                "target_id": "ENSG00000165731",
+                "target_symbol": "RET",
+                "target_name": "ret proto-oncogene"
+              },
+              {
+                "target_id": "ENSG00000142627",
+                "target_symbol": "EPHA2",
+                "target_name": "EPH receptor A2"
+              },
+              {
+                "target_id": "ENSG00000198400",
+                "target_symbol": "NTRK1",
+                "target_name": "neurotrophic receptor tyrosine kinase 1"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3348923": {
+            "drug_id": "CHEMBL3348923",
+            "drug_name": "TOVORAFENIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "RAF serine/threonine protein kinase inhibitor",
+                "target_ids": [
+                  "ENSG00000132155",
+                  "ENSG00000157764",
+                  "ENSG00000078061"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000132155",
+                "target_symbol": "RAF1",
+                "target_name": "Raf-1 proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000078061",
+                "target_symbol": "ARAF",
+                "target_name": "A-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2105729": {
+            "drug_id": "CHEMBL2105729",
+            "drug_name": "DABRAFENIB MESYLATE",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3545027": {
+            "drug_id": "CHEMBL3545027",
+            "drug_name": "XL-281",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase RAF inhibitor",
+                "target_ids": [
+                  "ENSG00000132155"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000132155",
+                "target_symbol": "RAF1",
+                "target_name": "Raf-1 proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2028663": {
+            "drug_id": "CHEMBL2028663",
+            "drug_name": "DABRAFENIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3545080": {
+            "drug_id": "CHEMBL3545080",
+            "drug_name": "RG-7256",
+            "drug_type": "Unknown",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4209157": {
+            "drug_id": "CHEMBL4209157",
+            "drug_name": "LIFIRAFENIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4583691": {
+            "drug_id": "CHEMBL4583691",
+            "drug_name": "NAPORAFENIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "B-raf/RAF proto-oncogene serine/threonine-protein kinase inhibitor",
+                "target_ids": [
+                  "ENSG00000132155",
+                  "ENSG00000157764"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000132155",
+                "target_symbol": "RAF1",
+                "target_name": "Raf-1 proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3301612": {
+            "drug_id": "CHEMBL3301612",
+            "drug_name": "ENCORAFENIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2029988": {
+            "drug_id": "CHEMBL2029988",
+            "drug_name": "CEP-32496",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase receptor RET inhibitor",
+                "target_ids": [
+                  "ENSG00000165731"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000165731",
+                "target_symbol": "RET",
+                "target_name": "ret proto-oncogene"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL1200485": {
+            "drug_id": "CHEMBL1200485",
+            "drug_name": "SORAFENIB TOSYLATE",
+            "drug_type": "Small molecule",
+            "mechanism_count": 7,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase RAF inhibitor",
+                "target_ids": [
+                  "ENSG00000132155"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Platelet-derived growth factor receptor beta inhibitor",
+                "target_ids": [
+                  "ENSG00000113721"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000157404"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase receptor FLT3 inhibitor",
+                "target_ids": [
+                  "ENSG00000122025"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Vascular endothelial growth factor receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000102755",
+                  "ENSG00000037280",
+                  "ENSG00000128052"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase receptor RET inhibitor",
+                "target_ids": [
+                  "ENSG00000165731"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000132155",
+                "target_symbol": "RAF1",
+                "target_name": "Raf-1 proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000113721",
+                "target_symbol": "PDGFRB",
+                "target_name": "platelet derived growth factor receptor beta"
+              },
+              {
+                "target_id": "ENSG00000157404",
+                "target_symbol": "KIT",
+                "target_name": "KIT proto-oncogene, receptor tyrosine kinase"
+              },
+              {
+                "target_id": "ENSG00000122025",
+                "target_symbol": "FLT3",
+                "target_name": "fms related receptor tyrosine kinase 3"
+              },
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000102755",
+                "target_symbol": "FLT1",
+                "target_name": "fms related receptor tyrosine kinase 1"
+              },
+              {
+                "target_id": "ENSG00000037280",
+                "target_symbol": "FLT4",
+                "target_name": "fms related receptor tyrosine kinase 4"
+              },
+              {
+                "target_id": "ENSG00000128052",
+                "target_symbol": "KDR",
+                "target_name": "kinase insert domain receptor"
+              },
+              {
+                "target_id": "ENSG00000165731",
+                "target_symbol": "RET",
+                "target_name": "ret proto-oncogene"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL1229517": {
+            "drug_id": "CHEMBL1229517",
+            "drug_name": "VEMURAFENIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL558752": {
+            "drug_id": "CHEMBL558752",
+            "drug_name": "RAF-265",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Vascular endothelial growth factor receptor 2 inhibitor",
+                "target_ids": [
+                  "ENSG00000128052"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000128052",
+                "target_symbol": "KDR",
+                "target_name": "kinase insert domain receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL5314407": {
+            "drug_id": "CHEMBL5314407",
+            "drug_name": "ARQ-736",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase RAF inhibitor",
+                "target_ids": [
+                  "ENSG00000132155"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000132155",
+                "target_symbol": "RAF1",
+                "target_name": "Raf-1 proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3577124": {
+            "drug_id": "CHEMBL3577124",
+            "drug_name": "LY-3009120",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase B-raf inhibitor",
+                "target_ids": [
+                  "ENSG00000157764"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase RAF inhibitor",
+                "target_ids": [
+                  "ENSG00000132155"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Serine/threonine-protein kinase A-Raf inhibitor",
+                "target_ids": [
+                  "ENSG00000078061"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000157764",
+                "target_symbol": "BRAF",
+                "target_name": "B-Raf proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000132155",
+                "target_symbol": "RAF1",
+                "target_name": "Raf-1 proto-oncogene, serine/threonine kinase"
+              },
+              {
+                "target_id": "ENSG00000078061",
+                "target_symbol": "ARAF",
+                "target_name": "A-Raf proto-oncogene, serine/threonine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          }
+        },
+        "failed_drugs": {},
+        "variant_context": {
+          "requested_variants": [
+            {
+              "target_id": "ENSG00000157764",
+              "target_symbol": "BRAF",
+              "variant": "V600E"
+            }
+          ],
+          "evidence_scope": "drug_mechanism_variant_from_chembl",
+          "statement": "Drugs are grouped by ChEMBL's mechanism records: variant_specific names one mutation; multi_variant_or_pan_ras names several or acts on a target covering several RAS proteins; unannotated has neither and its variant scope is unknown. A missing annotation is not evidence of pan-RAS activity. Association and disease evidence stay gene level.",
+          "variant_groups": {
+            "variant_specific": [
+              {
+                "drug_id": "CHEMBL2105729",
+                "drug_name": "DABRAFENIB MESYLATE",
+                "variant_group": "variant_specific",
+                "variants": [
+                  "V600E"
+                ],
+                "ras_proteins": [],
+                "basis": "ChEMBL mechanism names V600E",
+                "matches_requested": [
+                  "V600E"
+                ]
+              },
+              {
+                "drug_id": "CHEMBL3301612",
+                "drug_name": "ENCORAFENIB",
+                "variant_group": "variant_specific",
+                "variants": [
+                  "V600E"
+                ],
+                "ras_proteins": [],
+                "basis": "ChEMBL mechanism names V600E",
+                "matches_requested": [
+                  "V600E"
+                ]
+              },
+              {
+                "drug_id": "CHEMBL1229517",
+                "drug_name": "VEMURAFENIB",
+                "variant_group": "variant_specific",
+                "variants": [
+                  "V600E"
+                ],
+                "ras_proteins": [],
+                "basis": "ChEMBL mechanism names V600E",
+                "matches_requested": [
+                  "V600E"
+                ]
+              }
+            ],
+            "multi_variant_or_pan_ras": [],
+            "unannotated": [
+              {
+                "drug_id": "CHEMBL3977543",
+                "drug_name": "BELVARAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL4303729",
+                "drug_name": "PLIXORAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL1336",
+                "drug_name": "SORAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL1946170",
+                "drug_name": "REGORAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL3348923",
+                "drug_name": "TOVORAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL3545027",
+                "drug_name": "XL-281",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL2028663",
+                "drug_name": "DABRAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL3545080",
+                "drug_name": "RG-7256",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL4209157",
+                "drug_name": "LIFIRAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL4583691",
+                "drug_name": "NAPORAFENIB",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL2029988",
+                "drug_name": "CEP-32496",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL1200485",
+                "drug_name": "SORAFENIB TOSYLATE",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL558752",
+                "drug_name": "RAF-265",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL5314407",
+                "drug_name": "ARQ-736",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              },
+              {
+                "drug_id": "CHEMBL3577124",
+                "drug_name": "LY-3009120",
+                "variant_group": "unannotated",
+                "variants": [],
+                "ras_proteins": [],
+                "basis": "no variant or multi-RAS target in ChEMBL mechanisms",
+                "matches_requested": []
+              }
+            ]
+          },
+          "variant_source": "ChEMBL mechanism variant_sequence (EBI ChEMBL API, live)"
+        }
+      },
+      "provides": [
+        "mechanism_evidence"
+      ],
+      "total_count": 18,
+      "fetched_count": 18,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 15.635044583119452
+    }
+  ]
+}

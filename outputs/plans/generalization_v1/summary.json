@@ -1,0 +1,597 @@
+{
+  "questions_version": "1",
+  "generated_at": "2026-12-01T17:23:31.086926+00:00",
+  "runs": [
+    {
+      "id": "g01_breast_known_targets",
+      "probe": "another cancer",
+      "seconds": 8.37,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "乳癌",
+          "status": "verified",
+          "id": "MONDO_0004989",
+          "tried": [
+            "breast carcinoma"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g02_egfr_associated_diseases",
+      "probe": "another target and disease",
+      "seconds": 20.74,
+      "model_calls": 2,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "EGFR",
+          "status": "verified",
+          "id": "ENSG00000146648",
+          "tried": [
+            "EGFR"
+          ]
+        },
+        {
+          "mention": "非小細胞肺癌",
+          "status": "verified",
+          "id": "MONDO_0005233",
+          "tried": [
+            "non-small cell lung cancer"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g03_egfr_variant_drugs",
+      "probe": "variants on a non-RAS gene",
+      "seconds": 12.69,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "EGFR",
+          "status": "verified",
+          "id": "ENSG00000146648",
+          "tried": [
+            "EGFR"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g04_braf_variant_drugs",
+      "probe": "one variant on a non-RAS gene",
+      "seconds": 11.34,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "BRAF",
+          "status": "verified",
+          "id": "ENSG00000157764",
+          "tried": [
+            "BRAF"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g05_trastuzumab_targets_indications",
+      "probe": "approval check outside PDAC; an antibody",
+      "seconds": 33.28,
+      "model_calls": 2,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "Trastuzumab",
+          "status": "verified",
+          "id": "CHEMBL1201585",
+          "tried": [
+            "trastuzumab"
+          ]
+        },
+        {
+          "mention": "乳癌",
+          "status": "verified",
+          "id": "MONDO_0004989",
+          "tried": [
+            "breast carcinoma"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g06_alzheimer_repurposing",
+      "probe": "non-oncology disease",
+      "seconds": 15.68,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "阿茲海默症",
+          "status": "verified",
+          "id": "MONDO_0004975",
+          "tried": [
+            "Alzheimer's disease"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g07_nsclc_drugs_other_cancers",
+      "probe": "approval scope outside PDAC",
+      "seconds": 28.68,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "非小細胞肺癌",
+          "status": "verified",
+          "id": "MONDO_0005233",
+          "tried": [
+            "non-small cell lung cancer"
+          ]
+        },
+        {
+          "mention": "osimertinib",
+          "status": "verified",
+          "id": "CHEMBL3353410",
+          "tried": [
+            "osimertinib"
+          ]
+        },
+        {
+          "mention": "gefitinib",
+          "status": "verified",
+          "id": "CHEMBL939",
+          "tried": [
+            "gefitinib"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g08_ra_crohn_shared_targets",
+      "probe": "non-oncology diseases",
+      "seconds": 7.71,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "類風濕性關節炎",
+          "status": "verified",
+          "id": "MONDO_0008383",
+          "tried": [
+            "rheumatoid arthritis"
+          ]
+        },
+        {
+          "mention": "克隆氏症",
+          "status": "verified",
+          "id": "MONDO_0005011",
+          "tried": [
+            "Crohn's disease"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g09_her2_breast_evidence_types",
+      "probe": "a protein name that is not the gene symbol (HER2 = ERBB2)",
+      "seconds": 35.12,
+      "model_calls": 2,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": false,
+      "label_missing": [],
+      "label_unexpected": [
+        "evidence evidence_by_type association"
+      ],
+      "entities": [
+        {
+          "mention": "HER2",
+          "status": "verified",
+          "id": "ENSG00000141736",
+          "tried": [
+            "ERBB2"
+          ]
+        },
+        {
+          "mention": "乳癌",
+          "status": "verified",
+          "id": "MONDO_0004989",
+          "tried": [
+            "breast carcinoma"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g10_braf_melanoma_datasource",
+      "probe": "another target-disease pair",
+      "seconds": 545.68,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": false,
+      "label_missing": [],
+      "label_unexpected": [
+        "evidence datasource_scores association"
+      ],
+      "entities": [
+        {
+          "mention": "BRAF",
+          "status": "verified",
+          "id": "ENSG00000157764",
+          "tried": [
+            "BRAF"
+          ]
+        },
+        {
+          "mention": "黑色素瘤",
+          "status": "verified",
+          "id": "MONDO_0005105",
+          "tried": [
+            "melanoma"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g11_parkinson_genetic_without_drug",
+      "probe": "non-oncology disease",
+      "seconds": 8.61,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "帕金森氏症",
+          "status": "verified",
+          "id": "MONDO_0005180",
+          "tried": [
+            "Parkinson's disease"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g12_crc_score_tractability",
+      "probe": "another cancer and threshold",
+      "seconds": 13.98,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "大腸直腸癌",
+          "status": "verified",
+          "id": "MONDO_0005575",
+          "tried": [
+            "colorectal cancer"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g13_breast_phase2_not_approved",
+      "probe": "approval scope outside PDAC",
+      "seconds": 14.76,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": false,
+      "label_missing": [
+        "path '乳癌' disease->target->drug"
+      ],
+      "label_unexpected": [
+        "path '乳癌' disease->target"
+      ],
+      "entities": [
+        {
+          "mention": "乳癌",
+          "status": "verified",
+          "id": "MONDO_0004989",
+          "tried": [
+            "breast carcinoma"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g14_t2d_first_in_class",
+      "probe": "non-oncology disease",
+      "seconds": 15.3,
+      "model_calls": 2,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": false,
+      "label_missing": [],
+      "label_unexpected": [
+        "evidence genetic_evidence target",
+        "evidence tractability target"
+      ],
+      "entities": [
+        {
+          "mention": "第二型糖尿病",
+          "status": "verified",
+          "id": "MONDO_0005148",
+          "tried": [
+            "type 2 diabetes"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g15_egfr_alk_nsclc_compare",
+      "probe": "another target pair",
+      "seconds": 19.2,
+      "model_calls": 2,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": false,
+      "label_missing": [],
+      "label_unexpected": [
+        "analysis compare_evidence_types",
+        "evidence evidence_by_type association"
+      ],
+      "entities": [
+        {
+          "mention": "EGFR",
+          "status": "verified",
+          "id": "ENSG00000146648",
+          "tried": [
+            "EGFR"
+          ]
+        },
+        {
+          "mention": "ALK",
+          "status": "verified",
+          "id": "ENSG00000171094",
+          "tried": [
+            "ALK"
+          ]
+        },
+        {
+          "mention": "非小細胞肺癌",
+          "status": "verified",
+          "id": "MONDO_0005233",
+          "tried": [
+            "non-small cell lung cancer"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g16_kinase_coverage_breast_vs_crc",
+      "probe": "other cancers",
+      "seconds": 11.71,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "乳癌",
+          "status": "verified",
+          "id": "MONDO_0004989",
+          "tried": [
+            "breast carcinoma"
+          ]
+        },
+        {
+          "mention": "大腸直腸癌",
+          "status": "verified",
+          "id": "MONDO_0024331",
+          "tried": [
+            "colorectal carcinoma"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "g17_jak1_tyk2_safety_expression",
+      "probe": "other targets, non-oncology context",
+      "seconds": 19.55,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": false,
+      "label_missing": [
+        "analysis integrate_safety_and_expression",
+        "entity '正常組織' tissue [] (context)",
+        "entity '發炎訊號路徑' mechanism [] (context)"
+      ],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "JAK1",
+          "status": "verified",
+          "id": "ENSG00000162434",
+          "tried": [
+            "JAK1"
+          ]
+        },
+        {
+          "mention": "TYK2",
+          "status": "verified",
+          "id": "ENSG00000105397",
+          "tried": [
+            "TYK2"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "p01_approved_worded_differently",
+      "probe": "wording: 核可 instead of 核准用於, 腫瘤類型 instead of 癌別",
+      "seconds": 19.63,
+      "model_calls": 3,
+      "has_plan": false,
+      "operation_rules": null,
+      "compiles": null,
+      "label_match": null,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [],
+      "errors": [
+        "no valid slot table"
+      ],
+      "last_attempt_errors": [
+        "combine: path 0 walks drug -> target -> disease and no analysis uses its rows; add combine join_path for it so each row keeps the links it came through"
+      ]
+    },
+    {
+      "id": "p02_threshold_in_words",
+      "probe": "wording: a threshold written in words",
+      "seconds": 42.98,
+      "model_calls": 3,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": false,
+      "label_missing": [
+        "filter overall_association_score target {'gt': 0.6}"
+      ],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "大腸直腸癌",
+          "status": "verified",
+          "id": "MONDO_0024331",
+          "tried": [
+            "colorectal carcinoma"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    },
+    {
+      "id": "p03_english_shared_targets",
+      "probe": "wording: an English question",
+      "seconds": 5.63,
+      "model_calls": 1,
+      "has_plan": true,
+      "operation_rules": true,
+      "compiles": true,
+      "label_match": true,
+      "label_missing": [],
+      "label_unexpected": [],
+      "entities": [
+        {
+          "mention": "breast cancer",
+          "status": "verified",
+          "id": "MONDO_0007254",
+          "tried": [
+            "breast cancer"
+          ]
+        },
+        {
+          "mention": "ovarian cancer",
+          "status": "verified",
+          "id": "MONDO_0008170",
+          "tried": [
+            "ovarian cancer"
+          ]
+        }
+      ],
+      "errors": [],
+      "last_attempt_errors": []
+    }
+  ]
+}

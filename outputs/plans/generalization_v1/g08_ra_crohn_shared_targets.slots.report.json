@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0",
+  "planner_mode": "slots",
+  "question": "類風濕性關節炎和克隆氏症共享哪些標的？",
+  "acceptance_case_id": null,
+  "model": "nim:nvidia/nemotron-3.5-super-vl-120b-a12b (reasoning_effort=low, reasoning_budget=1000)",
+  "status": "passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "duration_seconds": 5.226483625359833,
+      "raw_response": "{\"entities\": [{\"mention\": \"類風濕性關節炎\", \"type\": \"disease\", \"english_name\": \"rheumatoid arthritis\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}, {\"mention\": \"克隆氏症\", \"type\": \"disease\", \"english_name\": \"Crohn's disease\", \"variants\": [], \"aliases\": [], \"role\": \"named\"}], \"paths\": [{\"start\": \"類風濕性關節炎\", \"types\": [\"disease\", \"target\"]}, {\"start\": \"克隆氏症\", \"types\": [\"disease\", \"target\"]}], \"combine\": [{\"kind\": \"intersect\", \"paths\": [0, 1]}], \"filters\": [], \"ranking\": [], \"checks\": [], \"evidence\": [], \"classify\": [], \"count\": [], \"analyses\": []}",
+      "slots": {
+        "entities": [
+          {
+            "mention": "類風濕性關節炎",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "rheumatoid arthritis",
+            "role": "named"
+          },
+          {
+            "mention": "克隆氏症",
+            "type": "disease",
+            "variants": [],
+            "aliases": [],
+            "english_name": "Crohn's disease",
+            "role": "named"
+          }
+        ],
+        "paths": [
+          {
+            "start": "類風濕性關節炎",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          },
+          {
+            "start": "克隆氏症",
+            "types": [
+              "disease",
+              "target"
+            ],
+            "via": [],
+            "end": null
+          }
+        ],
+        "combine": [
+          {
+            "kind": "intersect",
+            "paths": [
+              0,
+              1
+            ]
+          }
+        ],
+        "filters": [],
+        "ranking": [],
+        "checks": [],
+        "evidence": [],
+        "classify": [],
+        "count": [],
+        "analyses": []
+      },
+      "errors": [],
+      "normalizations": [],
+      "input_tokens": 3206,
+      "output_tokens": 526,
+      "entity_lookups": [
+        {
+          "mention": "類風濕性關節炎",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "rheumatoid arthritis"
+          ],
+          "entity_id": "MONDO_0008383",
+          "canonical_name": "rheumatoid arthritis",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "name"
+        },
+        {
+          "mention": "克隆氏症",
+          "entity_type": "disease",
+          "status": "verified",
+          "tried": [
+            "Crohn's disease"
+          ],
+          "entity_id": "MONDO_0005011",
+          "canonical_name": "Crohn disease",
+          "other_type": null,
+          "candidates": [],
+          "source": "open_targets_search",
+          "matched_on": "name"
+        }
+      ],
+      "lookup_seconds": 2.4868079172447324,
+      "lookup_error": null
+    }
+  ],
+  "slots": {
+    "entities": [
+      {
+        "mention": "類風濕性關節炎",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "rheumatoid arthritis",
+        "role": "named"
+      },
+      {
+        "mention": "克隆氏症",
+        "type": "disease",
+        "variants": [],
+        "aliases": [],
+        "english_name": "Crohn's disease",
+        "role": "named"
+      }
+    ],
+    "paths": [
+      {
+        "start": "類風濕性關節炎",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      },
+      {
+        "start": "克隆氏症",
+        "types": [
+          "disease",
+          "target"
+        ],
+        "via": [],
+        "end": null
+      }
+    ],
+    "combine": [
+      {
+        "kind": "intersect",
+        "paths": [
+          0,
+          1
+        ]
+      }
+    ],
+    "filters": [],
+    "ranking": [],
+    "checks": [],
+    "evidence": [],
+    "classify": [],
+    "count": [],
+    "analyses": []
+  },
+  "entity_lookups": [
+    {
+      "mention": "類風濕性關節炎",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "rheumatoid arthritis"
+      ],
+      "entity_id": "MONDO_0008383",
+      "canonical_name": "rheumatoid arthritis",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "name"
+    },
+    {
+      "mention": "克隆氏症",
+      "entity_type": "disease",
+      "status": "verified",
+      "tried": [
+        "Crohn's disease"
+      ],
+      "entity_id": "MONDO_0005011",
+      "canonical_name": "Crohn disease",
+      "other_type": null,
+      "candidates": [],
+      "source": "open_targets_search",
+      "matched_on": "name"
+    }
+  ],
+  "lookup_warnings": [],
+  "assembly_notes": [],
+  "final_plan": {
+    "schema_version": "2.0",
+    "manifest_id": "b1fe023b-94c9-4255-8bf7-d5d672f48267",
+    "original_question": "類風濕性關節炎和克隆氏症共享哪些標的？",
+    "research_objective": "沿 「類風濕性關節炎」disease → target、「克隆氏症」disease → target 規劃查詢；連接路徑上的每條邊。",
+    "entities": [
+      {
+        "entity_ref": "disease_1",
+        "entity_type": "disease",
+        "mention": "類風濕性關節炎",
+        "entity_id": "MONDO_0008383",
+        "canonical_name": "rheumatoid arthritis",
+        "resolution_status": "verified"
+      },
+      {
+        "entity_ref": "disease_2",
+        "entity_type": "disease",
+        "mention": "克隆氏症",
+        "entity_id": "MONDO_0005011",
+        "canonical_name": "Crohn disease",
+        "resolution_status": "verified"
+      }
+    ],
+    "plan_steps": [
+      {
+        "step_id": "resolve_diseases_1",
+        "operation": "resolve_diseases",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "分別解析「類風濕性關節炎」「克隆氏症」。分別解析多個疾病 mention，不合併不同疾病範圍。",
+        "depends_on": [],
+        "entity_refs": [
+          "disease_1",
+          "disease_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "resolved_disease_1"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [],
+        "provides": [
+          "resolved_disease"
+        ],
+        "inputs": {}
+      },
+      {
+        "step_id": "discover_targets_per_disease_2",
+        "operation": "discover_targets_per_disease",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "取得每個疾病各自的相關聯標的，分開保留。對多個已解析疾病分別取得 associated targets，保留各疾病獨立結果。",
+        "depends_on": [
+          "resolve_diseases_1"
+        ],
+        "entity_refs": [
+          "disease_1",
+          "disease_2"
+        ],
+        "sources": [
+          "open_targets"
+        ],
+        "outputs": [
+          "disease_target_association_2"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": null,
+        "safeguards": [
+          "association_does_not_imply_efficacy",
+          "association_score_not_probability",
+          "missing_not_negative",
+          "provenance_pagination_truncation"
+        ],
+        "provides": [
+          "disease_target_association",
+          "target_candidates"
+        ],
+        "inputs": {
+          "resolve_diseases_1": {
+            "step_id": "resolve_diseases_1",
+            "output": "resolved_disease_1"
+          }
+        }
+      },
+      {
+        "step_id": "intersect_targets_3",
+        "operation": "intersect_targets",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "幾個疾病都有的相關聯標的（交集），各疾病的分數分開保留。計算各疾病 target 集合交集，保留每個 target 在各疾病的原始證據。",
+        "depends_on": [
+          "discover_targets_per_disease_2"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "target_intersection_3"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "target_set_intersection": {
+            "entity_refs": [
+              "disease_1",
+              "disease_2"
+            ],
+            "per_entity_steps": [
+              "discover_targets_per_disease_2"
+            ]
+          }
+        },
+        "safeguards": [],
+        "provides": [
+          "target_intersection"
+        ],
+        "inputs": {
+          "discover_targets_per_disease_2": {
+            "step_id": "discover_targets_per_disease_2",
+            "output": "disease_target_association_2"
+          }
+        }
+      },
+      {
+        "step_id": "compare_association_evidence_4",
+        "operation": "compare_association_evidence",
+        "operation_status": "approved",
+        "proposed_operation_name": null,
+        "proposal_reason": null,
+        "description": "並列各疾病的關聯分數，不合成單一分數。以相同維度並列比較多個 disease-target 關聯證據，不建立未定義的綜合分數。",
+        "depends_on": [
+          "intersect_targets_3"
+        ],
+        "entity_refs": [],
+        "sources": [],
+        "outputs": [
+          "association_comparison_4"
+        ],
+        "filters": {},
+        "ranking": null,
+        "aggregation": {
+          "report_scores_per_disease": {
+            "entity_refs": [
+              "disease_1",
+              "disease_2"
+            ],
+            "within_step": "intersect_targets_3",
+            "combined_score": false
+          }
+        },
+        "safeguards": [
+          "score_not_comparable_without_context"
+        ],
+        "provides": [
+          "association_comparison"
+        ],
+        "inputs": {
+          "intersect_targets_3": {
+            "step_id": "intersect_targets_3",
+            "output": "target_intersection_3"
+          }
+        }
+      }
+    ],
+    "evidence_requirements": [
+      "discover_targets_per_disease: 對多個已解析疾病分別取得 associated targets，保留各疾病獨立結果。"
+    ],
+    "completion_criteria": [
+      "每個步驟回傳結果或明確標示缺失；缺失不等於否定。",
+      "保留每筆紀錄的來源、分頁與截斷資訊。"
+    ],
+    "global_safeguards": [
+      "association_does_not_imply_efficacy",
+      "association_score_not_probability",
+      "missing_not_negative",
+      "provenance_pagination_truncation",
+      "score_not_comparable_without_context"
+    ],
+    "characteristics": {
+      "primary": "multi_hop",
+      "secondary": [
+        "comparison_and_aggregation"
+      ]
+    },
+    "created_before_retrieval": true,
+    "generated_at": "2026-12-01T17:10:59.043624Z"
+  },
+  "plan_step_count": 4,
+  "slot_acceptance": null,
+  "plan_acceptance": null,
+  "operation_rules": {
+    "passed": true,
+    "findings": []
+  },
+  "execution_compile_problems": [],
+  "errors": [],
+  "total_duration_seconds": 7.714185459539294,
+  "evidence_collection_started": false,
+  "executed_retrieval_tools": [],
+  "generated_at": "2026-12-01T17:10:59.043856Z"
+}

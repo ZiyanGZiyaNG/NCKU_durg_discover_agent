@@ -1,0 +1,5207 @@
+{
+  "id": "g14_t2d_first_in_class",
+  "seconds": 31.3,
+  "refused_or_crashed": null,
+  "steps": [
+    {
+      "step_id": "resolve_disease_1",
+      "operation": "resolve_disease",
+      "status": "success",
+      "total_count": 1,
+      "fetched_count": 1,
+      "error": null
+    },
+    {
+      "step_id": "discover_targets_2",
+      "operation": "discover_targets",
+      "status": "success",
+      "total_count": 10206,
+      "fetched_count": 10,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_genetic_evidence_3",
+      "operation": "retrieve_genetic_evidence",
+      "status": "success",
+      "total_count": 10,
+      "fetched_count": 10,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_tractability_4",
+      "operation": "retrieve_tractability",
+      "status": "success",
+      "total_count": 280,
+      "fetched_count": 280,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_genetic_and_somatic_evidence_5",
+      "operation": "retrieve_genetic_and_somatic_evidence",
+      "status": "success",
+      "total_count": 10,
+      "fetched_count": 10,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_target_drugs_6",
+      "operation": "retrieve_target_drugs",
+      "status": "success",
+      "total_count": 112,
+      "fetched_count": 112,
+      "error": null
+    },
+    {
+      "step_id": "filter_first_in_class_candidates_7",
+      "operation": "filter_first_in_class_candidates",
+      "status": "no_records",
+      "total_count": 10,
+      "fetched_count": 0,
+      "error": null
+    },
+    {
+      "step_id": "rank_opportunities_8",
+      "operation": "rank_opportunities",
+      "status": "no_records",
+      "total_count": 0,
+      "fetched_count": 0,
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "step_id": "resolve_disease_1",
+      "operation": "resolve_disease",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_1": {
+          "id": "MONDO_0005148",
+          "name": "type 2 diabetes mellitus",
+          "symbol": ""
+        }
+      },
+      "provides": [
+        "resolved_disease"
+      ],
+      "total_count": 1,
+      "fetched_count": 1,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 0.4657858330756426
+    },
+    {
+      "step_id": "discover_targets_2",
+      "operation": "discover_targets",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_query": "type 2 diabetes mellitus",
+        "disease_id": "MONDO_0005148",
+        "disease_name": "type 2 diabetes mellitus",
+        "requested_target_count": 10,
+        "returned_target_count": 10,
+        "total_associated_target_count": 10206,
+        "association_scope": "indirect",
+        "targets": [
+          {
+            "rank": 1,
+            "target_id": "ENSG00000187486",
+            "target_symbol": "KCNJ11",
+            "target_name": "potassium inwardly rectifying channel subfamily J member 11",
+            "overall_association_score": 0.8772147341544883,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9984847978522379
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.9580187075838174
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9145725163362355
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.865457038266544
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.7133145042531812
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.938931423307246
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "target_id": "ENSG00000006071",
+            "target_symbol": "ABCC8",
+            "target_name": "ATP binding cassette subfamily C member 8",
+            "overall_association_score": 0.8764122840406745,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9984835835668301
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.9459284174345828
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.940672358134372
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.8897742701710087
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.6189714963749121
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.7758237980601571
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.5515115604087089
+              }
+            ]
+          },
+          {
+            "rank": 3,
+            "target_id": "ENSG00000106633",
+            "target_symbol": "GCK",
+            "target_name": "glucokinase",
+            "overall_association_score": 0.8679864643690597,
+            "datasource_scores": [
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.9939138587279628
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9033637394077025
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.865457038266544
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.7165678189396232
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.6098787576660025
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9611162418265885
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.7543682319495564
+              }
+            ]
+          },
+          {
+            "rank": 4,
+            "target_id": "ENSG00000132170",
+            "target_symbol": "PPARG",
+            "target_name": "peroxisome proliferator activated receptor gamma",
+            "overall_association_score": 0.8609754807916995,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9972358433076591
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.9770045049244512
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9190679877429972
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.8475039768737684
+              },
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.2971312810025403
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9525526048990725
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.609424223250191
+              }
+            ]
+          },
+          {
+            "rank": 5,
+            "target_id": "ENSG00000135100",
+            "target_symbol": "HNF1A",
+            "target_name": "HNF1 homeobox A",
+            "overall_association_score": 0.8498006482361665,
+            "datasource_scores": [
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.9747658350770844
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.9382473127377635
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.900443032435016
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.8274613634158176
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.24610727383978453
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9728939491485709
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.5247274466493356
+              }
+            ]
+          },
+          {
+            "rank": 6,
+            "target_id": "ENSG00000101076",
+            "target_symbol": "HNF4A",
+            "target_name": "hepatocyte nuclear factor 4 alpha",
+            "overall_association_score": 0.7992035751395097,
+            "datasource_scores": [
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.9247308551055338
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.8830529570723616
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.7599134970145264
+              },
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.6416913772763981
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.3039653988058105
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.3039653988058105
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.19757750922377684
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.6402380038624214
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.48124139678267924
+              }
+            ]
+          },
+          {
+            "rank": 7,
+            "target_id": "ENSG00000275410",
+            "target_symbol": "HNF1B",
+            "target_name": "HNF1 homeobox B",
+            "overall_association_score": 0.7768015094007761,
+            "datasource_scores": [
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9238174470993381
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9033810220694233
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.8200931965391037
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.3039653988058105
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.3039653988058105
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.7836371124260042
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.3639073754503164
+              }
+            ]
+          },
+          {
+            "rank": 8,
+            "target_id": "ENSG00000171105",
+            "target_symbol": "INSR",
+            "target_name": "insulin receptor",
+            "overall_association_score": 0.7702043607097213,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9983637394799427
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.616036541579776
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.6048563144543871
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.4137306817079088
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.3039653988058105
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0.19453785523571876
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.5451942499436822
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.5448517763197686
+              }
+            ]
+          },
+          {
+            "rank": 9,
+            "target_id": "ENSG00000112164",
+            "target_symbol": "GLP1R",
+            "target_name": "glucagon like peptide 1 receptor",
+            "overall_association_score": 0.7686888126020472,
+            "datasource_scores": [
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.9980303496590591
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.9201796394885731
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9905973362541052
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.19453785523571876
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.27344727276570713
+              }
+            ]
+          },
+          {
+            "rank": 10,
+            "target_id": "ENSG00000109501",
+            "target_symbol": "WFS1",
+            "target_name": "wolframin ER transmembrane glycoprotein",
+            "overall_association_score": 0.7639156818834071,
+            "datasource_scores": [
+              {
+                "datasource_id": "eva",
+                "score": 0.9337288698251796
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.9019910269793803
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.7599134970145264
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.6609575579942248
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.5824826455539326
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Scores are indirect: evidence filed on the disease's subtypes counts toward it. Suitable for lists; rankings and comparisons use direct scores.",
+          "Only the top 10 targets were selected for v1 discovery.",
+          "No underlying evidence records were downloaded in discovery mode.",
+          "The project has not yet defined its own target-selection score or threshold."
+        ]
+      },
+      "provides": [
+        "disease_target_association",
+        "target_candidates"
+      ],
+      "total_count": 10206,
+      "fetched_count": 10,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 1.1000001253560185
+    },
+    {
+      "step_id": "retrieve_genetic_evidence_3",
+      "operation": "retrieve_genetic_evidence",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_id": "MONDO_0005148",
+        "datatype_id": "genetic_association",
+        "germline_datasources": [
+          "gwas_credible_sets",
+          "gene_burden",
+          "eva",
+          "genomics_england",
+          "gene2phenotype",
+          "uniprot_literature",
+          "uniprot_variants",
+          "orphanet",
+          "clingen"
+        ],
+        "somatic_datasources": [
+          "cancer_gene_census",
+          "intogen",
+          "eva_somatic"
+        ],
+        "direction_rows_fetched": 2289,
+        "direction_rows_total": 2289,
+        "direction_error": null,
+        "targets": [
+          {
+            "target_id": "ENSG00000187486",
+            "target_symbol": "KCNJ11",
+            "target_name": "potassium inwardly rectifying channel subfamily J member 11",
+            "genetic_evidence_score": 0.9214601900100006,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 116,
+                "unrecorded/risk": 27,
+                "LoF/risk": 17
+              },
+              "somatic": {
+                "unrecorded/unrecorded": 13,
+                "unrecorded/risk": 1
+              }
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000006071",
+            "target_symbol": "ABCC8",
+            "target_name": "ATP binding cassette subfamily C member 8",
+            "genetic_evidence_score": 0.9173713763530777,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 330,
+                "unrecorded/risk": 115,
+                "LoF/risk": 176,
+                "LoF/unrecorded": 2
+              },
+              "somatic": {
+                "unrecorded/unrecorded": 6
+              }
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000106633",
+            "target_symbol": "GCK",
+            "target_name": "glucokinase",
+            "genetic_evidence_score": 0.9303607608240911,
+            "direction_counts": {
+              "germline": {
+                "LoF/unrecorded": 26,
+                "LoF/risk": 91,
+                "unrecorded/unrecorded": 98,
+                "unrecorded/risk": 27
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000132170",
+            "target_symbol": "PPARG",
+            "target_name": "peroxisome proliferator activated receptor gamma",
+            "genetic_evidence_score": 0.8977188386358025,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 63,
+                "unrecorded/risk": 2,
+                "LoF/risk": 6,
+                "LoF/unrecorded": 1
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000135100",
+            "target_symbol": "HNF1A",
+            "target_name": "HNF1 homeobox A",
+            "genetic_evidence_score": 0.9464470693030463,
+            "direction_counts": {
+              "germline": {
+                "LoF/risk": 37,
+                "unrecorded/unrecorded": 175,
+                "unrecorded/risk": 15,
+                "LoF/unrecorded": 21
+              },
+              "somatic": {
+                "unrecorded/unrecorded": 6
+              }
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000101076",
+            "target_symbol": "HNF4A",
+            "target_name": "hepatocyte nuclear factor 4 alpha",
+            "genetic_evidence_score": 0.8656311895134291,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/risk": 12,
+                "unrecorded/unrecorded": 128,
+                "LoF/risk": 7,
+                "LoF/protect": 2,
+                "LoF/unrecorded": 5
+              },
+              "somatic": {
+                "unrecorded/unrecorded": 2
+              }
+            },
+            "direction_of_effect": "mixed"
+          },
+          {
+            "target_id": "ENSG00000275410",
+            "target_symbol": "HNF1B",
+            "target_name": "HNF1 homeobox B",
+            "genetic_evidence_score": 0.8391513705831514,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 159,
+                "LoF/risk": 26,
+                "unrecorded/risk": 9,
+                "LoF/unrecorded": 1
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000171105",
+            "target_symbol": "INSR",
+            "target_name": "insulin receptor",
+            "genetic_evidence_score": 0.5974682664039399,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/risk": 1,
+                "unrecorded/unrecorded": 18
+              },
+              "somatic": {
+                "unrecorded/unrecorded": 1
+              }
+            },
+            "direction_of_effect": "unknown"
+          },
+          {
+            "target_id": "ENSG00000112164",
+            "target_symbol": "GLP1R",
+            "target_name": "glucagon like peptide 1 receptor",
+            "genetic_evidence_score": 0.7750512826380022,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 15
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "unknown"
+          },
+          {
+            "target_id": "ENSG00000109501",
+            "target_symbol": "WFS1",
+            "target_name": "wolframin ER transmembrane glycoprotein",
+            "genetic_evidence_score": 0.9273813012560197,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 463,
+                "LoF/risk": 36,
+                "unrecorded/risk": 30,
+                "LoF/unrecorded": 3
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          }
+        ],
+        "limitations": [
+          "Genetic means germline: the genetic_association datatype (GWAS credible sets, gene burden, ClinVar germline, Genomics England, Gene2Phenotype, UniProt, Orphanet, ClinGen). Somatic evidence (somatic_mutation) is counted separately.",
+          "direction_of_effect summarises Open Targets' directionOnTarget (LoF/GoF) and directionOnTrait (risk/protect) on germline and somatic evidence rows: inhibition_consistent (GoF raises risk, or LoF protects), inhibition_inconsistent (LoF raises risk: tumour-suppressor-like), mixed, or unknown (no direction recorded).",
+          "Scores are Open Targets datatype association scores for this disease (genetic_association); they are not probabilities or evidence of efficacy.",
+          "A target with no score for a datatype has none listed in this source; the score is missing, not zero.",
+          "Only the candidate targets from earlier steps were queried."
+        ]
+      },
+      "provides": [
+        "genetic_evidence"
+      ],
+      "total_count": 10,
+      "fetched_count": 10,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 2.0180288748815656
+    },
+    {
+      "step_id": "retrieve_tractability_4",
+      "operation": "retrieve_tractability",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "by_target": {
+          "ENSG00000187486": {
+            "target_id": "ENSG00000187486",
+            "target_symbol": "KCNJ11",
+            "assessment_count": 28,
+            "assessments": [
+              {
+                "modality": "SM",
+                "label": "Approved Drug",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Structure with Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Med-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Druggable Family",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC high conf",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt SigP or TMHMM",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Human Protein Atlas loc",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Literature",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "UniProt Ubiquitination",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Database Ubiquitination",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Half-life Data",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Small Molecule Binder",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Advanced Clinical",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Phase 1 Clinical",
+                "value": false
+              }
+            ],
+            "limitations": [
+              "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+            ]
+          },
+          "ENSG00000006071": {
+            "target_id": "ENSG00000006071",
+            "target_symbol": "ABCC8",
+            "assessment_count": 28,
+            "assessments": [
+              {
+                "modality": "SM",
+                "label": "Approved Drug",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Structure with Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Med-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Druggable Family",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc high conf",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC high conf",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt SigP or TMHMM",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Human Protein Atlas loc",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Literature",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "UniProt Ubiquitination",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Database Ubiquitination",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Half-life Data",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Small Molecule Binder",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Advanced Clinical",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Phase 1 Clinical",
+                "value": false
+              }
+            ],
+            "limitations": [
+              "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+            ]
+          },
+          "ENSG00000106633": {
+            "target_id": "ENSG00000106633",
+            "target_symbol": "GCK",
+            "assessment_count": 28,
+            "assessments": [
+              {
+                "modality": "SM",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Advanced Clinical",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Structure with Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Pocket",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Med-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Druggable Family",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt SigP or TMHMM",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Human Protein Atlas loc",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Literature",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "UniProt Ubiquitination",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Database Ubiquitination",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Half-life Data",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Small Molecule Binder",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Phase 1 Clinical",
+                "value": false
+              }
+            ],
+            "limitations": [
+              "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+            ]
+          },
+          "ENSG00000132170": {
+            "target_id": "ENSG00000132170",
+            "target_symbol": "PPARG",
+            "assessment_count": 28,
+            "assessments": [
+              {
+                "modality": "SM",
+                "label": "Approved Drug",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Structure with Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Pocket",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Med-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Druggable Family",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt SigP or TMHMM",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Human Protein Atlas loc",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Literature",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "UniProt Ubiquitination",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Database Ubiquitination",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Half-life Data",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Small Molecule Binder",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Phase 1 Clinical",
+                "value": false
+              }
+            ],
+            "limitations": [
+              "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+            ]
+          },
+          "ENSG00000135100": {
+            "target_id": "ENSG00000135100",
+            "target_symbol": "HNF1A",
+            "assessment_count": 28,
+            "assessments": [
+              {
+                "modality": "SM",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Structure with Ligand",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Ligand",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Med-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Druggable Family",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt SigP or TMHMM",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Human Protein Atlas loc",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Literature",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "UniProt Ubiquitination",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Database Ubiquitination",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Half-life Data",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Small Molecule Binder",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Phase 1 Clinical",
+                "value": false
+              }
+            ],
+            "limitations": [
+              "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+            ]
+          },
+          "ENSG00000101076": {
+            "target_id": "ENSG00000101076",
+            "target_symbol": "HNF4A",
+            "assessment_count": 28,
+            "assessments": [
+              {
+                "modality": "SM",
+                "label": "Approved Drug",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Structure with Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Med-Quality Pocket",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Druggable Family",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt SigP or TMHMM",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Human Protein Atlas loc",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Literature",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "UniProt Ubiquitination",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Database Ubiquitination",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Half-life Data",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Small Molecule Binder",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Phase 1 Clinical",
+                "value": false
+              }
+            ],
+            "limitations": [
+              "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+            ]
+          },
+          "ENSG00000275410": {
+            "target_id": "ENSG00000275410",
+            "target_symbol": "HNF1B",
+            "assessment_count": 28,
+            "assessments": [
+              {
+                "modality": "SM",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Structure with Ligand",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Ligand",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Med-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Druggable Family",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt SigP or TMHMM",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Human Protein Atlas loc",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Literature",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "UniProt Ubiquitination",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Database Ubiquitination",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Half-life Data",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Small Molecule Binder",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Phase 1 Clinical",
+                "value": false
+              }
+            ],
+            "limitations": [
+              "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+            ]
+          },
+          "ENSG00000171105": {
+            "target_id": "ENSG00000171105",
+            "target_symbol": "INSR",
+            "assessment_count": 28,
+            "assessments": [
+              {
+                "modality": "SM",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Advanced Clinical",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Structure with Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Pocket",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Med-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Druggable Family",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC high conf",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc med conf",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt SigP or TMHMM",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Human Protein Atlas loc",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Literature",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "UniProt Ubiquitination",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Database Ubiquitination",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Half-life Data",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Small Molecule Binder",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Approved Drug",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Phase 1 Clinical",
+                "value": false
+              }
+            ],
+            "limitations": [
+              "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+            ]
+          },
+          "ENSG00000112164": {
+            "target_id": "ENSG00000112164",
+            "target_symbol": "GLP1R",
+            "assessment_count": 28,
+            "assessments": [
+              {
+                "modality": "SM",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Advanced Clinical",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Structure with Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Ligand",
+                "value": true
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Med-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Druggable Family",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc high conf",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC high conf",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt SigP or TMHMM",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Human Protein Atlas loc",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Literature",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "UniProt Ubiquitination",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Database Ubiquitination",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Half-life Data",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Small Molecule Binder",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Approved Drug",
+                "value": true
+              },
+              {
+                "modality": "OC",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Phase 1 Clinical",
+                "value": false
+              }
+            ],
+            "limitations": [
+              "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+            ]
+          },
+          "ENSG00000109501": {
+            "target_id": "ENSG00000109501",
+            "target_symbol": "WFS1",
+            "assessment_count": 28,
+            "assessments": [
+              {
+                "modality": "SM",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Structure with Ligand",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Ligand",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "High-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Med-Quality Pocket",
+                "value": false
+              },
+              {
+                "modality": "SM",
+                "label": "Druggable Family",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC high conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt loc med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "UniProt SigP or TMHMM",
+                "value": true
+              },
+              {
+                "modality": "AB",
+                "label": "GO CC med conf",
+                "value": false
+              },
+              {
+                "modality": "AB",
+                "label": "Human Protein Atlas loc",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Phase 1 Clinical",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Literature",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "UniProt Ubiquitination",
+                "value": false
+              },
+              {
+                "modality": "PR",
+                "label": "Database Ubiquitination",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Half-life Data",
+                "value": true
+              },
+              {
+                "modality": "PR",
+                "label": "Small Molecule Binder",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Approved Drug",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Advanced Clinical",
+                "value": false
+              },
+              {
+                "modality": "OC",
+                "label": "Phase 1 Clinical",
+                "value": false
+              }
+            ],
+            "limitations": [
+              "Tractability is an in silico druggability assessment, not evidence of efficacy or of an existing drug."
+            ]
+          }
+        },
+        "failed_targets": {}
+      },
+      "provides": [
+        "tractability_evidence"
+      ],
+      "total_count": 280,
+      "fetched_count": 280,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 8.813057541847229
+    },
+    {
+      "step_id": "retrieve_genetic_and_somatic_evidence_5",
+      "operation": "retrieve_genetic_and_somatic_evidence",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_id": "MONDO_0005148",
+        "datatype_ids": [
+          "genetic_association",
+          "somatic_mutation"
+        ],
+        "germline_datasources": [
+          "gwas_credible_sets",
+          "gene_burden",
+          "eva",
+          "genomics_england",
+          "gene2phenotype",
+          "uniprot_literature",
+          "uniprot_variants",
+          "orphanet",
+          "clingen"
+        ],
+        "somatic_datasources": [
+          "cancer_gene_census",
+          "intogen",
+          "eva_somatic"
+        ],
+        "direction_rows_fetched": 2289,
+        "direction_rows_total": 2289,
+        "direction_error": null,
+        "targets": [
+          {
+            "target_id": "ENSG00000187486",
+            "target_symbol": "KCNJ11",
+            "target_name": "potassium inwardly rectifying channel subfamily J member 11",
+            "genetic_evidence_score": 0.9214601900100006,
+            "somatic_evidence_score": 0.7133145042531812,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 116,
+                "unrecorded/risk": 27,
+                "LoF/risk": 17
+              },
+              "somatic": {
+                "unrecorded/unrecorded": 13,
+                "unrecorded/risk": 1
+              }
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000006071",
+            "target_symbol": "ABCC8",
+            "target_name": "ATP binding cassette subfamily C member 8",
+            "genetic_evidence_score": 0.9173713763530777,
+            "somatic_evidence_score": 0.6189714963749121,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 330,
+                "unrecorded/risk": 115,
+                "LoF/risk": 176,
+                "LoF/unrecorded": 2
+              },
+              "somatic": {
+                "unrecorded/unrecorded": 6
+              }
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000106633",
+            "target_symbol": "GCK",
+            "target_name": "glucokinase",
+            "genetic_evidence_score": 0.9303607608240911,
+            "somatic_evidence_score": null,
+            "direction_counts": {
+              "germline": {
+                "LoF/unrecorded": 26,
+                "LoF/risk": 91,
+                "unrecorded/unrecorded": 98,
+                "unrecorded/risk": 27
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000132170",
+            "target_symbol": "PPARG",
+            "target_name": "peroxisome proliferator activated receptor gamma",
+            "genetic_evidence_score": 0.8977188386358025,
+            "somatic_evidence_score": null,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 63,
+                "unrecorded/risk": 2,
+                "LoF/risk": 6,
+                "LoF/unrecorded": 1
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000135100",
+            "target_symbol": "HNF1A",
+            "target_name": "HNF1 homeobox A",
+            "genetic_evidence_score": 0.9464470693030463,
+            "somatic_evidence_score": 0.24610727383978453,
+            "direction_counts": {
+              "germline": {
+                "LoF/risk": 37,
+                "unrecorded/unrecorded": 175,
+                "unrecorded/risk": 15,
+                "LoF/unrecorded": 21
+              },
+              "somatic": {
+                "unrecorded/unrecorded": 6
+              }
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000101076",
+            "target_symbol": "HNF4A",
+            "target_name": "hepatocyte nuclear factor 4 alpha",
+            "genetic_evidence_score": 0.8656311895134291,
+            "somatic_evidence_score": 0.19757750922377684,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/risk": 12,
+                "unrecorded/unrecorded": 128,
+                "LoF/risk": 7,
+                "LoF/protect": 2,
+                "LoF/unrecorded": 5
+              },
+              "somatic": {
+                "unrecorded/unrecorded": 2
+              }
+            },
+            "direction_of_effect": "mixed"
+          },
+          {
+            "target_id": "ENSG00000275410",
+            "target_symbol": "HNF1B",
+            "target_name": "HNF1 homeobox B",
+            "genetic_evidence_score": 0.8391513705831514,
+            "somatic_evidence_score": null,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 159,
+                "LoF/risk": 26,
+                "unrecorded/risk": 9,
+                "LoF/unrecorded": 1
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000171105",
+            "target_symbol": "INSR",
+            "target_name": "insulin receptor",
+            "genetic_evidence_score": 0.5974682664039399,
+            "somatic_evidence_score": 0.19453785523571876,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/risk": 1,
+                "unrecorded/unrecorded": 18
+              },
+              "somatic": {
+                "unrecorded/unrecorded": 1
+              }
+            },
+            "direction_of_effect": "unknown"
+          },
+          {
+            "target_id": "ENSG00000112164",
+            "target_symbol": "GLP1R",
+            "target_name": "glucagon like peptide 1 receptor",
+            "genetic_evidence_score": 0.7750512826380022,
+            "somatic_evidence_score": null,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 15
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "unknown"
+          },
+          {
+            "target_id": "ENSG00000109501",
+            "target_symbol": "WFS1",
+            "target_name": "wolframin ER transmembrane glycoprotein",
+            "genetic_evidence_score": 0.9273813012560197,
+            "somatic_evidence_score": null,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 463,
+                "LoF/risk": 36,
+                "unrecorded/risk": 30,
+                "LoF/unrecorded": 3
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          }
+        ],
+        "limitations": [
+          "Genetic means germline: the genetic_association datatype (GWAS credible sets, gene burden, ClinVar germline, Genomics England, Gene2Phenotype, UniProt, Orphanet, ClinGen). Somatic evidence (somatic_mutation) is counted separately.",
+          "direction_of_effect summarises Open Targets' directionOnTarget (LoF/GoF) and directionOnTrait (risk/protect) on germline and somatic evidence rows: inhibition_consistent (GoF raises risk, or LoF protects), inhibition_inconsistent (LoF raises risk: tumour-suppressor-like), mixed, or unknown (no direction recorded).",
+          "Scores are Open Targets datatype association scores for this disease (genetic_association, somatic_mutation); they are not probabilities or evidence of efficacy.",
+          "A target with no score for a datatype has none listed in this source; the score is missing, not zero.",
+          "Only the candidate targets from earlier steps were queried."
+        ]
+      },
+      "provides": [
+        "genetic_somatic_evidence"
+      ],
+      "total_count": 10,
+      "fetched_count": 10,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 7.7873375415802
+    },
+    {
+      "step_id": "retrieve_target_drugs_6",
+      "operation": "retrieve_target_drugs",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "by_target": {
+          "ENSG00000187486": {
+            "ensembl_id": "ENSG00000187486",
+            "efo_id": "MONDO_0005148",
+            "total_drug_count": 15,
+            "fetched_drug_count": 15,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL1073",
+                "drug_name": "GLIPIZIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "chronic kidney disease",
+                  "cardiovascular disorder",
+                  "atherosclerosis",
+                  "stage 5 chronic kidney disease",
+                  "pancreatic ductal adenocarcinoma",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "heart failure",
+                  "stroke disorder",
+                  "liver disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL498",
+                "drug_name": "CHLORPROPAMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "diabetes insipidus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1272",
+                "drug_name": "REPAGLINIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "cystic fibrosis-related diabetes",
+                  "cystic fibrosis",
+                  "prediabetes syndrome",
+                  "latent autoimmune diabetes in adults"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4298005",
+                "drug_name": "MITIGLINIDE CALCIUM DIHYDRATE",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1481",
+                "drug_name": "GLIMEPIRIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "inherited lipid metabolism disorder",
+                  "cardiovascular disorder",
+                  "Hypoglycemia",
+                  "congestive heart failure",
+                  "maturity-onset diabetes of the young",
+                  "heart failure",
+                  "Impaired glucose tolerance",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "stroke disorder",
+                  "liver disorder",
+                  "chronic pancreatitis",
+                  "epilepsy",
+                  "Global developmental delay"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1589",
+                "drug_name": "ACETOHEXAMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL817",
+                "drug_name": "TOLAZAMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL802",
+                "drug_name": "MINOXIDIL",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 2, Kir6.2 opener"
+                ],
+                "disease_indications": [
+                  "hypotrichosis",
+                  "hypertensive disorder",
+                  "androgenetic alopecia",
+                  "Williams syndrome",
+                  "alopecia",
+                  "alopecia totalis",
+                  "alopecia universalis congenita",
+                  "alopecia areata",
+                  "ovarian cancer",
+                  "vitiligo",
+                  "acne",
+                  "vitamin D deficiency",
+                  "breast cancer",
+                  "Sparse eyebrow"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL181",
+                "drug_name": "DIAZOXIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Potassium channel, inwardly rectifying, subfamily J, member 11 opener",
+                  "Potassium channel, inwardly rectifying, subfamily J, member 8 opener"
+                ],
+                "disease_indications": [
+                  "Hypoglycemia",
+                  "hyperinsulinemic hypoglycemia",
+                  "hyperinsulinism",
+                  "pancreatic insulinoma",
+                  "hypertensive disorder",
+                  "obesity disorder",
+                  "congenital isolated hyperinsulinism",
+                  "type 2 diabetes mellitus",
+                  "Prader-Willi syndrome",
+                  "major depressive disorder",
+                  "non-alcoholic fatty liver",
+                  "Insulin resistance",
+                  "type 1 diabetes mellitus",
+                  "ischemia reperfusion injury",
+                  "polycystic ovary syndrome"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL783",
+                "drug_name": "NATEGLINIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL471498",
+                "drug_name": "MITIGLINIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL782",
+                "drug_name": "TOLBUTAMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL427216",
+                "drug_name": "GLICLAZIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "endothelial dysfunction",
+                  "psoriasis",
+                  "Hyperglycemia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL472",
+                "drug_name": "GLYBURIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "stroke disorder",
+                  "heart disorder",
+                  "congestive heart failure",
+                  "gestational diabetes",
+                  "neonatal diabetes mellitus",
+                  "brain edema",
+                  "cardiovascular disorder",
+                  "type 1 diabetes mellitus",
+                  "brain injury",
+                  "edema",
+                  "ischemic stroke",
+                  "Hyperglycemia",
+                  "spinal cord injury",
+                  "myocardial ischemia",
+                  "neuropathic pain",
+                  "ischemia reperfusion injury",
+                  "hypertensive disorder",
+                  "inflammation",
+                  "arterial stiffness measurement",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "heart failure",
+                  "liver disorder",
+                  "epilepsy",
+                  "Global developmental delay"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1200338",
+                "drug_name": "PINACIDIL",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 2, Kir6.2 opener"
+                ],
+                "disease_indications": [
+                  "hypertensive disorder"
+                ],
+                "exact_disease_match": false
+              }
+            ]
+          },
+          "ENSG00000006071": {
+            "ensembl_id": "ENSG00000006071",
+            "efo_id": "MONDO_0005148",
+            "total_drug_count": 12,
+            "fetched_drug_count": 12,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL782",
+                "drug_name": "TOLBUTAMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1073",
+                "drug_name": "GLIPIZIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "chronic kidney disease",
+                  "cardiovascular disorder",
+                  "atherosclerosis",
+                  "stage 5 chronic kidney disease",
+                  "pancreatic ductal adenocarcinoma",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "heart failure",
+                  "stroke disorder",
+                  "liver disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1481",
+                "drug_name": "GLIMEPIRIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "inherited lipid metabolism disorder",
+                  "cardiovascular disorder",
+                  "Hypoglycemia",
+                  "congestive heart failure",
+                  "maturity-onset diabetes of the young",
+                  "heart failure",
+                  "Impaired glucose tolerance",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "stroke disorder",
+                  "liver disorder",
+                  "chronic pancreatitis",
+                  "epilepsy",
+                  "Global developmental delay"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1589",
+                "drug_name": "ACETOHEXAMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL471498",
+                "drug_name": "MITIGLINIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL427216",
+                "drug_name": "GLICLAZIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "endothelial dysfunction",
+                  "psoriasis",
+                  "Hyperglycemia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL817",
+                "drug_name": "TOLAZAMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4298005",
+                "drug_name": "MITIGLINIDE CALCIUM DIHYDRATE",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL498",
+                "drug_name": "CHLORPROPAMIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "diabetes insipidus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL783",
+                "drug_name": "NATEGLINIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL472",
+                "drug_name": "GLYBURIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "stroke disorder",
+                  "heart disorder",
+                  "congestive heart failure",
+                  "gestational diabetes",
+                  "neonatal diabetes mellitus",
+                  "brain edema",
+                  "cardiovascular disorder",
+                  "type 1 diabetes mellitus",
+                  "brain injury",
+                  "edema",
+                  "ischemic stroke",
+                  "Hyperglycemia",
+                  "spinal cord injury",
+                  "myocardial ischemia",
+                  "neuropathic pain",
+                  "ischemia reperfusion injury",
+                  "hypertensive disorder",
+                  "inflammation",
+                  "arterial stiffness measurement",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "heart failure",
+                  "liver disorder",
+                  "epilepsy",
+                  "Global developmental delay"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1272",
+                "drug_name": "REPAGLINIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Sulfonylurea receptor 1, Kir6.2 blocker"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "cystic fibrosis-related diabetes",
+                  "cystic fibrosis",
+                  "prediabetes syndrome",
+                  "latent autoimmune diabetes in adults"
+                ],
+                "exact_disease_match": true
+              }
+            ]
+          },
+          "ENSG00000106633": {
+            "ensembl_id": "ENSG00000106633",
+            "efo_id": "MONDO_0005148",
+            "total_drug_count": 6,
+            "fetched_drug_count": 6,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL2165620",
+                "drug_name": "PF-04991532",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Hexokinase type IV activator"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3219124",
+                "drug_name": "AZD-1656",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Hexokinase type IV activator"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "type 1 diabetes mellitus",
+                  "Hypoglycemia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4297399",
+                "drug_name": "LY-2608204",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Hexokinase type IV activator"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4297302",
+                "drug_name": "MK-0941",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Hexokinase type IV activator"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4297508",
+                "drug_name": "DORZAGLIATIN",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Hexokinase type IV activator"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "monogenic diabetes",
+                  "Impaired glucose tolerance",
+                  "cystic fibrosis"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2165615",
+                "drug_name": "NERIGLIATIN",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Hexokinase type IV activator"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              }
+            ]
+          },
+          "ENSG00000132170": {
+            "ensembl_id": "ENSG00000132170",
+            "efo_id": "MONDO_0005148",
+            "total_drug_count": 40,
+            "fetched_drug_count": 40,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL4297404",
+                "drug_name": "MK-0767",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist",
+                  "Peroxisome proliferator-activated receptor alpha agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "Hyperglycemia",
+                  "metabolic syndrome",
+                  "inherited lipid metabolism disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3545176",
+                "drug_name": "DB959",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_2_3",
+                "drug_max_clinical_stage": "PHASE_2_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor delta agonist",
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL490029",
+                "drug_name": "MK-0533",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma modulator"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1267",
+                "drug_name": "LERIGLITAZONE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "X-linked cerebral adrenoleukodystrophy",
+                  "adrenomyeloneuropathy",
+                  "Friedreich ataxia",
+                  "adrenoleukodystrophy"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1232583",
+                "drug_name": "INDEGLITAZAR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL329123",
+                "drug_name": "ETALOCIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Leukotriene B4 receptor 1 antagonist",
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "pancreatic neoplasm",
+                  "malignant pancreatic neoplasm",
+                  "exocrine pancreatic carcinoma",
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545278",
+                "drug_name": "ATX08-001",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma modulator"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "postherpetic neuralgia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4091374",
+                "drug_name": "LANIFIBRANOR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor agonist"
+                ],
+                "disease_indications": [
+                  "cirrhosis of liver",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "Hepatic fibrosis",
+                  "systemic sclerosis",
+                  "scleroderma",
+                  "non-alcoholic fatty liver",
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL107367",
+                "drug_name": "FARGLITAZAR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 1 diabetes mellitus",
+                  "Hepatic fibrosis",
+                  "hepatitis C virus infection"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1200760",
+                "drug_name": "BALSALAZIDE DISODIUM",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Arachidonate 5-lipoxygenase inhibitor",
+                  "Peroxisome proliferator-activated receptor gamma agonist",
+                  "Cyclooxygenase inhibitor"
+                ],
+                "disease_indications": [
+                  "ulcerative colitis",
+                  "inflammatory bowel disease"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL704",
+                "drug_name": "MESALAMINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Arachidonate 5-lipoxygenase inhibitor",
+                  "Peroxisome proliferator-activated receptor gamma agonist",
+                  "Cyclooxygenase inhibitor"
+                ],
+                "disease_indications": [
+                  "ulcerative colitis",
+                  "proctitis",
+                  "Crohn disease",
+                  "proctosigmoiditis",
+                  "collagenous colitis",
+                  "irritable bowel syndrome",
+                  "lymphocytic colitis",
+                  "Oral ulcer",
+                  "diarrheal disease",
+                  "microscopic colitis",
+                  "colitis",
+                  "diverticular disease",
+                  "Pain",
+                  "eosinophilic esophagitis",
+                  "chronic beryllium disease",
+                  "HIV infectious disease",
+                  "Blastocystis infectious disease",
+                  "Anal fissure",
+                  "gout",
+                  "inflammatory bowel disease",
+                  "ulcerative proctosigmoiditis",
+                  "hidradenitis suppurativa"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL425",
+                "drug_name": "OLSALAZINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Arachidonate 5-lipoxygenase inhibitor",
+                  "Peroxisome proliferator-activated receptor gamma agonist",
+                  "Cyclooxygenase inhibitor"
+                ],
+                "disease_indications": [
+                  "ulcerative colitis",
+                  "ankylosing spondylitis"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545280",
+                "drug_name": "EFATUTAZONE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "metastatic colorectal cancer",
+                  "non-small cell lung carcinoma",
+                  "colorectal cancer",
+                  "myxoid liposarcoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1762621",
+                "drug_name": "BARDOXOLONE METHYL",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma antagonist",
+                  "Inhibitor of nuclear factor kappa B kinase beta subunit inhibitor",
+                  "Keap1/Nrf2 inhibitor"
+                ],
+                "disease_indications": [
+                  "mixed connective tissue disease",
+                  "pulmonary arterial hypertension",
+                  "pulmonary hypertension",
+                  "diabetic kidney disease",
+                  "chronic kidney disease",
+                  "autosomal dominant polycystic kidney disease",
+                  "Alport syndrome",
+                  "melanoma",
+                  "type 2 diabetes mellitus",
+                  "focal segmental glomerulosclerosis",
+                  "IgA glomerulonephritis",
+                  "COVID-19",
+                  "liver disorder",
+                  "lymphoid neoplasm",
+                  "neoplasm",
+                  "exocrine pancreatic carcinoma",
+                  "obesity disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL595",
+                "drug_name": "PIOGLITAZONE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "coronary artery disorder",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "Lipoatrophy",
+                  "hypertensive disorder",
+                  "inherited lipid metabolism disorder",
+                  "metabolic syndrome",
+                  "heart disorder",
+                  "congestive heart failure",
+                  "Friedreich ataxia",
+                  "hepatitis C virus infection",
+                  "Insulin resistance",
+                  "non-alcoholic fatty liver",
+                  "prostate carcinoma",
+                  "anti-neutrophil cytoplasmic antibody-associated vasculitis",
+                  "Nephropathy",
+                  "type 1 diabetes mellitus",
+                  "peripheral arterial disease",
+                  "intermittent vascular claudication",
+                  "depressive disorder",
+                  "lipodystrophy",
+                  "chronic kidney disease",
+                  "obesity disorder",
+                  "prostate cancer",
+                  "chronic hepatitis C virus infection",
+                  "fatty liver disease",
+                  "heart failure",
+                  "asthma",
+                  "major depressive disorder",
+                  "amyotrophic lateral sclerosis",
+                  "Cognitive impairment",
+                  "Mental deterioration",
+                  "cardiovascular disorder",
+                  "kidney failure",
+                  "chronic pancreatitis",
+                  "intracerebral hemorrhage",
+                  "non-small cell lung carcinoma",
+                  "dysplastic oral keratinocyte",
+                  "Alzheimer disease",
+                  "autism spectrum disorder",
+                  "Parkinson disease",
+                  "abnormal glucose tolerance",
+                  "alcohol dependence",
+                  "thyroid gland carcinoma",
+                  "pancreatic neoplasm",
+                  "malignant pancreatic neoplasm",
+                  "Hyperglycemia",
+                  "ischemic stroke",
+                  "stage 5 chronic kidney disease",
+                  "spinal cord injury",
+                  "decubitus ulcer",
+                  "chronic myeloid leukemia",
+                  "autosomal dominant polycystic kidney disease",
+                  "acute myeloid leukemia",
+                  "acute lung injury",
+                  "pneumonia",
+                  "adrenomyeloneuropathy",
+                  "adrenoleukodystrophy",
+                  "polycystic ovary syndrome",
+                  "dedifferentiated liposarcoma",
+                  "myxoid liposarcoma",
+                  "Fatigue",
+                  "breast cancer",
+                  "Hepatic fibrosis",
+                  "cirrhosis of liver",
+                  "COVID-19",
+                  "oral mucosa leukoplakia",
+                  "aortic stenosis",
+                  "aortic valve calcification",
+                  "cancer",
+                  "Cachexia",
+                  "pulmonary arterial hypertension",
+                  "acute pancreatitis",
+                  "plasma cell myeloma",
+                  "opiate dependence",
+                  "nicotine dependence",
+                  "melanoma",
+                  "systemic lupus erythematosus",
+                  "cocaine dependence",
+                  "chronic granulomatous disease",
+                  "multiple sclerosis symptom measurement",
+                  "Left ventricular diastolic dysfunction",
+                  "cystic fibrosis",
+                  "autoimmune pulmonary alveolar proteinosis",
+                  "inclusion body myositis",
+                  "prediabetes syndrome",
+                  "inflammation",
+                  "Infertility",
+                  "overactive bladder",
+                  "gastroparesis",
+                  "diabetic kidney disease",
+                  "diabetic ketoacidosis",
+                  "Impaired glucose tolerance",
+                  "atherosclerosis",
+                  "rheumatoid arthritis",
+                  "Uric acid nephrolithiasis",
+                  "psoriasis",
+                  "hyperlipidemia",
+                  "oxidative stress",
+                  "atopic eczema",
+                  "obstructive sleep apnea syndrome",
+                  "hyperandrogenism"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2103824",
+                "drug_name": "ARHALOFENATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2_3",
+                "drug_max_clinical_stage": "PHASE_2_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma modulator",
+                  "Solute carrier family 22 member 12 inhibitor"
+                ],
+                "disease_indications": [
+                  "gout",
+                  "type 2 diabetes mellitus",
+                  "hyperuricemia",
+                  "amyotrophic lateral sclerosis"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL264374",
+                "drug_name": "BEZAFIBRATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor agonist"
+                ],
+                "disease_indications": [
+                  "cardiovascular disorder",
+                  "familial hyperlipidemia",
+                  "carnitine palmitoyltransferase II deficiency",
+                  "primary biliary cholangitis",
+                  "Combined hyperlipidemia",
+                  "Pruritus",
+                  "sclerosing cholangitis",
+                  "very long chain acyl-CoA dehydrogenase deficiency",
+                  "long chain acyl-CoA dehydrogenase deficiency",
+                  "inborn mitochondrial myopathy",
+                  "bipolar disorder",
+                  "myelodysplastic syndrome",
+                  "adrenoleukodystrophy",
+                  "hypertriglyceridemia"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL186179",
+                "drug_name": "MURAGLITAZAR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor alpha agonist",
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3545020",
+                "drug_name": "MBX-2044",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma modulator"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL408",
+                "drug_name": "TROGLITAZONE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "atherosclerosis",
+                  "liposarcoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL592054",
+                "drug_name": "IMIGLITAZAR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor alpha agonist",
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3545279",
+                "drug_name": "EFATUTAZONE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "colorectal cancer",
+                  "thyroid cancer",
+                  "myxoid liposarcoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201346",
+                "drug_name": "BALSALAZIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Arachidonate 5-lipoxygenase inhibitor",
+                  "Peroxisome proliferator-activated receptor gamma agonist",
+                  "Cyclooxygenase inhibitor"
+                ],
+                "disease_indications": [
+                  "inflammatory bowel disease"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2103991",
+                "drug_name": "BALAGLITAZONE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma partial agonist"
+                ],
+                "disease_indications": [
+                  "type 1 diabetes mellitus",
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2104984",
+                "drug_name": "SODELGLITAZAR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor agonist"
+                ],
+                "disease_indications": [
+                  "familial hyperlipidemia",
+                  "type 2 diabetes mellitus",
+                  "inherited lipid metabolism disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL519504",
+                "drug_name": "ALEGLITAZAR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor alpha agonist",
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "heart failure"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3545295",
+                "drug_name": "AVE0847",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor delta agonist",
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "familial hyperlipidemia"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2104753",
+                "drug_name": "RIVOGLITAZONE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "dry eye syndrome"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4650349",
+                "drug_name": "CHIGLITAZAR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "Insulin resistance",
+                  "polycystic ovary syndrome",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "cirrhosis of liver"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL121",
+                "drug_name": "ROSIGLITAZONE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "Alzheimer disease",
+                  "coronary artery disorder",
+                  "atherosclerosis",
+                  "prostate carcinoma",
+                  "Insulin resistance",
+                  "hypertensive disorder",
+                  "vascular disorder",
+                  "inherited lipid metabolism disorder",
+                  "cardiovascular disorder",
+                  "autonomic neuropathy",
+                  "abnormal glucose tolerance",
+                  "smoking behavior",
+                  "nicotine dependence",
+                  "chronic kidney disease",
+                  "metabolic syndrome",
+                  "liposarcoma",
+                  "heart failure",
+                  "ulcerative colitis",
+                  "endometriosis",
+                  "primary cutaneous T-cell non-Hodgkin lymphoma",
+                  "Cognitive impairment",
+                  "Impaired glucose tolerance",
+                  "Lipoatrophy",
+                  "rheumatoid arthritis",
+                  "ischemia reperfusion injury",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "osteoporosis",
+                  "asthma",
+                  "hyperinsulinism",
+                  "non-small cell lung carcinoma",
+                  "renal cell carcinoma",
+                  "urogenital neoplasm",
+                  "head and neck squamous cell carcinoma",
+                  "gastroesophageal junction adenocarcinoma",
+                  "melanoma",
+                  "hepatocellular carcinoma",
+                  "Fever",
+                  "endothelial dysfunction",
+                  "focal segmental glomerulosclerosis",
+                  "estrogen-receptor positive breast cancer",
+                  "breast cancer",
+                  "hypertriglyceridemia",
+                  "major depressive disorder",
+                  "depressive disorder",
+                  "non-alcoholic fatty liver",
+                  "edema",
+                  "diabetic kidney disease",
+                  "Proteinuria",
+                  "Moderate albuminuria",
+                  "stage 5 chronic kidney disease",
+                  "inflammation",
+                  "mortality",
+                  "heart disorder",
+                  "polycystic ovary syndrome",
+                  "cancer",
+                  "malaria",
+                  "pituitary gland adenoma"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL5314405",
+                "drug_name": "CLX-0921",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1715",
+                "drug_name": "PIOGLITAZONE HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "sensorineural hearing loss disorder",
+                  "psoriasis",
+                  "asthma",
+                  "non-small cell lung carcinoma",
+                  "chronic myeloid leukemia",
+                  "oropharynx cancer",
+                  "oral cavity cancer",
+                  "Sepsis",
+                  "septic shock",
+                  "fatty liver disease",
+                  "pancreatic adenocarcinoma",
+                  "exocrine pancreatic carcinoma"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL843",
+                "drug_name": "ROSIGLITAZONE MALEATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "cardiovascular disorder",
+                  "atherosclerosis",
+                  "differentiated thyroid carcinoma",
+                  "pituitary gland adenoma",
+                  "ACTH-dependent Cushing syndrome"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1201013",
+                "drug_name": "OLSALAZINE SODIUM",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Arachidonate 5-lipoxygenase inhibitor",
+                  "Peroxisome proliferator-activated receptor gamma agonist",
+                  "Cyclooxygenase inhibitor"
+                ],
+                "disease_indications": [
+                  "ulcerative colitis"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL5095027",
+                "drug_name": "OMS405",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "nicotine dependence",
+                  "opiate dependence"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4297530",
+                "drug_name": "SAROGLITAZAR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor alpha agonist",
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "inherited lipid metabolism disorder",
+                  "non-alcoholic fatty liver",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "primary biliary cholangitis",
+                  "hypertriglyceridemia",
+                  "fibrosis",
+                  "Cholestatic liver disease",
+                  "liver disorder",
+                  "cirrhosis of liver"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1236924",
+                "drug_name": "INT131",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma modulator"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "multiple sclerosis symptom measurement"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL282686",
+                "drug_name": "TESAGLITAZAR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor alpha agonist",
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 1 diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "inherited lipid metabolism disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL181954",
+                "drug_name": "NAVEGLITAZAR",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor alpha agonist",
+                  "Peroxisome proliferator-activated receptor gamma agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL93747",
+                "drug_name": "NETOGLITAZONE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Peroxisome proliferator-activated receptor gamma modulator"
+                ],
+                "disease_indications": [
+                  "non-alcoholic fatty liver"
+                ],
+                "exact_disease_match": false
+              }
+            ]
+          },
+          "ENSG00000135100": {
+            "ensembl_id": "ENSG00000135100",
+            "efo_id": "MONDO_0005148",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000101076": {
+            "ensembl_id": "ENSG00000101076",
+            "efo_id": "MONDO_0005148",
+            "total_drug_count": 1,
+            "fetched_drug_count": 1,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL253371",
+                "drug_name": "ALVERINE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Serotonin 1a (5-HT1a) receptor antagonist",
+                  "Hepatocyte nuclear factor 4-alpha activator"
+                ],
+                "disease_indications": [
+                  "gastrointestinal disease",
+                  "portal hypertension",
+                  "cirrhosis of liver"
+                ],
+                "exact_disease_match": false
+              }
+            ]
+          },
+          "ENSG00000275410": {
+            "ensembl_id": "ENSG00000275410",
+            "efo_id": "MONDO_0005148",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000171105": {
+            "ensembl_id": "ENSG00000171105",
+            "efo_id": "MONDO_0005148",
+            "total_drug_count": 21,
+            "fetched_drug_count": 21,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL575448",
+                "drug_name": "BMS-754807",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Insulin-like growth factor I receptor inhibitor",
+                  "Insulin receptor inhibitor"
+                ],
+                "disease_indications": [
+                  "breast cancer",
+                  "colorectal cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201540",
+                "drug_name": "INSULIN SUSP ISOPHANE RECOMBINANT HUMAN",
+                "drug_type": "Protein",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "gestational diabetes"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201497",
+                "drug_name": "INSULIN GLARGINE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "type 1 diabetes mellitus",
+                  "malaria",
+                  "Hypoglycemia",
+                  "cystic fibrosis",
+                  "Burkitt lymphoma",
+                  "acute lymphoblastic leukemia",
+                  "lymphoblastic lymphoma",
+                  "ST Elevation Myocardial Infarction",
+                  "Hyperglycemia",
+                  "chronic kidney disease",
+                  "prediabetes syndrome",
+                  "varicose ulcer",
+                  "gestational diabetes",
+                  "diabetic ketoacidosis",
+                  "pemphigus vulgaris",
+                  "Impaired glucose tolerance",
+                  "cardiovascular disorder",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "heart failure",
+                  "stroke disorder",
+                  "liver disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2107869",
+                "drug_name": "INSULIN DEGLUDEC",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "type 1 diabetes mellitus",
+                  "cirrhosis of liver",
+                  "Hypoglycemia",
+                  "diabetic ketoacidosis",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "heart failure",
+                  "stroke disorder",
+                  "liver disorder",
+                  "Hyperglycemia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2108569",
+                "drug_name": "INSULIN PEGLISPRO",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "type 1 diabetes mellitus",
+                  "Hypoglycemia",
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1091644",
+                "drug_name": "LINSITINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Insulin-like growth factor I receptor inhibitor",
+                  "Insulin receptor inhibitor"
+                ],
+                "disease_indications": [
+                  "adrenal cortex carcinoma",
+                  "breast cancer",
+                  "hepatocellular carcinoma",
+                  "non-small cell lung carcinoma",
+                  "liver cancer",
+                  "head and neck squamous cell carcinoma",
+                  "small cell lung carcinoma",
+                  "gastrointestinal stromal tumor",
+                  "Ewing sarcoma",
+                  "malignant epithelial tumor of ovary",
+                  "ovarian carcinoma",
+                  "neoplasm",
+                  "pancreatic ductal adenocarcinoma",
+                  "plasma cell myeloma",
+                  "colorectal cancer",
+                  "mesothelioma",
+                  "lung cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL5283463",
+                "drug_name": "KW-2450",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1_2",
+                "drug_max_clinical_stage": "PHASE_1_2",
+                "mechanisms_of_action": [
+                  "Insulin-like growth factor I receptor inhibitor",
+                  "Insulin receptor inhibitor"
+                ],
+                "disease_indications": [
+                  "breast cancer",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2104391",
+                "drug_name": "INSULIN DETEMIR",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "type 1 diabetes mellitus",
+                  "cystic fibrosis-related diabetes",
+                  "cystic fibrosis",
+                  "Alzheimer disease",
+                  "gestational diabetes",
+                  "Hyperglycemia",
+                  "obesity disorder",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "heart failure",
+                  "stroke disorder",
+                  "liver disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2108973",
+                "drug_name": "INSULIN HUMAN, ISOPHANE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 1 diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "gestational diabetes",
+                  "Impaired glucose tolerance",
+                  "latent autoimmune diabetes in adults",
+                  "diabetes mellitus",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "heart failure",
+                  "stroke disorder",
+                  "liver disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4594581",
+                "drug_name": "INSULIN ICODEC",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "type 1 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1201629",
+                "drug_name": "INSULIN PURIFIED BEEF",
+                "drug_type": "Protein",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201613",
+                "drug_name": "INSULIN GLULISINE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 1 diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "Hypoglycemia",
+                  "ST Elevation Myocardial Infarction",
+                  "Alzheimer disease",
+                  "gestational diabetes",
+                  "Down syndrome",
+                  "chronic obstructive pulmonary disease",
+                  "Hyperglycemia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1201545",
+                "drug_name": "INSULIN SUSP ISOPHANE BEEF",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "type 1 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1201496",
+                "drug_name": "INSULIN ASPART",
+                "drug_type": "Protein",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "gestational diabetes",
+                  "type 1 diabetes mellitus",
+                  "cystic fibrosis-related diabetes",
+                  "type 2 diabetes mellitus",
+                  "Burkitt lymphoma",
+                  "acute lymphoblastic leukemia",
+                  "lymphoblastic lymphoma",
+                  "cirrhosis of liver",
+                  "Hypoglycemia",
+                  "Mental deterioration",
+                  "Alzheimer disease",
+                  "ischemic stroke",
+                  "Impaired glucose tolerance",
+                  "Hyperglycemia",
+                  "kidney disorder",
+                  "diabetic ketoacidosis"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1201539",
+                "drug_name": "INSULIN PORK",
+                "drug_type": "Protein",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 1 diabetes mellitus",
+                  "Hyperglycemia",
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1201538",
+                "drug_name": "INSULIN LISPRO",
+                "drug_type": "Protein",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "type 1 diabetes mellitus",
+                  "Hyperglycemia",
+                  "Hypoglycemia",
+                  "chronic kidney disease",
+                  "prediabetes syndrome",
+                  "Sjogren syndrome",
+                  "gestational diabetes",
+                  "glucose metabolic process",
+                  "Alzheimer disease",
+                  "hypotensive disorder",
+                  "sarcopenia"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2108305",
+                "drug_name": "INSULIN TREGOPIL",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_2_3",
+                "drug_max_clinical_stage": "PHASE_2_3",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "type 1 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1201630",
+                "drug_name": "INSULIN PURIFIED PORK",
+                "drug_type": "Protein",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2108964",
+                "drug_name": "INSULIN, ISOPHANE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 1 diabetes mellitus",
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL1201644",
+                "drug_name": "INSULIN ZINC SUSP RECOMBINANT HUMAN",
+                "drug_type": "Protein",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201631",
+                "drug_name": "INSULIN HUMAN",
+                "drug_type": "Protein",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Insulin receptor agonist"
+                ],
+                "disease_indications": [
+                  "diabetes mellitus",
+                  "type 2 diabetes mellitus",
+                  "coronary artery disorder",
+                  "gestational diabetes",
+                  "type 1 diabetes mellitus",
+                  "acute coronary syndrome",
+                  "acute myocardial infarction",
+                  "septic shock",
+                  "Sepsis",
+                  "asthma",
+                  "kidney failure",
+                  "stroke disorder",
+                  "cardiac arrhythmia",
+                  "bipolar disorder",
+                  "major depressive disorder",
+                  "cystic fibrosis",
+                  "obesity disorder",
+                  "diabetic kidney disease",
+                  "Hyperglycemia",
+                  "ischemic stroke",
+                  "heart failure",
+                  "chronic kidney disease",
+                  "stage 5 chronic kidney disease",
+                  "myocardial infarction",
+                  "Anosmia",
+                  "keratoconus",
+                  "wound healing",
+                  "Cognitive impairment",
+                  "Alzheimer disease",
+                  "cystic fibrosis-related diabetes",
+                  "mortality",
+                  "acute kidney injury",
+                  "congestive heart failure",
+                  "diabetic polyneuropathy",
+                  "diabetic neuropathy",
+                  "Parkinson disease",
+                  "multiple system atrophy",
+                  "non-alcoholic fatty liver",
+                  "Mental deterioration",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "HIV-associated neurocognitive disorder",
+                  "memory impairment",
+                  "schizoaffective disorder",
+                  "schizophrenia",
+                  "post-traumatic stress disorder",
+                  "behavioral variant of frontotemporal dementia",
+                  "frontotemporal dementia",
+                  "semantic dementia",
+                  "cognitive disorder",
+                  "metabolic syndrome",
+                  "pemphigus vulgaris",
+                  "subarachnoid hemorrhage",
+                  "intracerebral hemorrhage",
+                  "latent autoimmune diabetes in adults",
+                  "injury",
+                  "hypogonadotropic hypogonadism",
+                  "decubitus ulcer",
+                  "multiple sclerosis symptom measurement",
+                  "Insulin resistance",
+                  "post-operative delirium",
+                  "alcohol dependence",
+                  "keloid",
+                  "diabetic retinopathy",
+                  "Hypoglycemia",
+                  "open-angle glaucoma",
+                  "Optic disc drusen",
+                  "anterior ischemic optic neuropathy",
+                  "glaucoma",
+                  "hereditary optic neuropathy",
+                  "COVID-19",
+                  "spinal cord injury",
+                  "carpal tunnel syndrome",
+                  "tympanic membrane perforation",
+                  "Multiple Organ Failure",
+                  "infection",
+                  "mitochondrial disease",
+                  "diabetic ketoacidosis",
+                  "pregnancy disorder",
+                  "hypertensive disorder",
+                  "cirrhosis of liver",
+                  "burn",
+                  "Increased body weight",
+                  "Reduced visual acuity",
+                  "Nephropathy",
+                  "retinal disorder",
+                  "hypertriglyceridemia",
+                  "acute pancreatitis",
+                  "Neonatal hypoglycemia",
+                  "rheumatoid arthritis",
+                  "cerebral palsy",
+                  "Visual impairment",
+                  "diabetic foot",
+                  "cardiovascular disorder",
+                  "breast cancer",
+                  "kidney disorder",
+                  "eye disorder",
+                  "liver disorder",
+                  "angina pectoris",
+                  "angina unstable",
+                  "inherited lipid metabolism disorder",
+                  "Hyperkalemia",
+                  "acne",
+                  "Decreased liver function",
+                  "chronic pancreatitis",
+                  "pancreatic neoplasm"
+                ],
+                "exact_disease_match": true
+              }
+            ]
+          },
+          "ENSG00000112164": {
+            "ensembl_id": "ENSG00000112164",
+            "efo_id": "MONDO_0005148",
+            "total_drug_count": 17,
+            "fetched_drug_count": 17,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL4518483",
+                "drug_name": "DANUGLIPRON",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "obesity disorder",
+                  "non-alcoholic fatty liver"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL414357",
+                "drug_name": "EXENATIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "cardiovascular disorder",
+                  "Overweight",
+                  "obesity disorder",
+                  "myocardial infarction",
+                  "coronary artery disorder",
+                  "Hyperglycemia",
+                  "schizophrenia",
+                  "diastolic heart failure",
+                  "polycystic ovary syndrome",
+                  "Parkinson disease",
+                  "pseudotumor cerebri",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "stroke disorder",
+                  "myocardial ischemia",
+                  "morbid obesity",
+                  "fatty liver disease",
+                  "type 1 diabetes mellitus",
+                  "Oligomenorrhea",
+                  "hyperandrogenism",
+                  "Impaired glucose tolerance",
+                  "non-alcoholic fatty liver",
+                  "Alzheimer disease",
+                  "alcohol dependence",
+                  "ischemic stroke",
+                  "multiple system atrophy",
+                  "cerebral small vessel disease",
+                  "septic shock",
+                  "Sepsis",
+                  "smoking cessation",
+                  "cocaine use disorder",
+                  "hypertensive disorder",
+                  "nicotine dependence",
+                  "Prader-Willi syndrome",
+                  "inherited lipid metabolism disorder",
+                  "acute pancreatitis",
+                  "Wolfram syndrome",
+                  "heart failure",
+                  "brain ischemia",
+                  "nervous system injury",
+                  "kidney failure",
+                  "kidney disorder",
+                  "eye disorder",
+                  "liver disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4297630",
+                "drug_name": "COTADUTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glucagon receptor agonist",
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "chronic kidney disease",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "non-alcoholic fatty liver"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4084119",
+                "drug_name": "LIRAGLUTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "obesity disorder",
+                  "Overweight",
+                  "diabetes mellitus",
+                  "gestational diabetes",
+                  "Weight loss",
+                  "type 1 diabetes mellitus",
+                  "prediabetes syndrome",
+                  "diabetic kidney disease",
+                  "mood disorder",
+                  "Prader-Willi syndrome",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "non-alcoholic fatty liver",
+                  "body weight",
+                  "binge eating disorder",
+                  "polycystic ovary syndrome",
+                  "Mental deterioration",
+                  "Alzheimer disease",
+                  "cardiovascular disorder",
+                  "Hypoglycemia",
+                  "Infertility",
+                  "maturity-onset diabetes of the young",
+                  "atypical endometrial hyperplasia",
+                  "heart failure",
+                  "Impaired glucose tolerance",
+                  "coronary artery disorder",
+                  "ischemia",
+                  "psoriatic arthritis",
+                  "Parkinson disease",
+                  "short bowel syndrome",
+                  "nicotine dependence",
+                  "sleep apnea syndrome",
+                  "latent autoimmune diabetes in adults",
+                  "opioid use disorder",
+                  "memory impairment",
+                  "systemic inflammation",
+                  "acute leukemia",
+                  "multiple sclerosis symptom measurement",
+                  "Increased body weight",
+                  "psoriasis",
+                  "congestive heart failure",
+                  "myocardial infarction",
+                  "diabetic neuropathy",
+                  "acute myocardial infarction",
+                  "ischemic cardiomyopathy",
+                  "diabetic cardiomyopathy",
+                  "transient ischemic attack",
+                  "obstructive sleep apnea syndrome",
+                  "kidney disorder",
+                  "eye disorder",
+                  "stroke disorder",
+                  "liver disorder",
+                  "atrial fibrillation",
+                  "hypertensive disorder",
+                  "inherited lipid metabolism disorder",
+                  "chronic kidney disease"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4650495",
+                "drug_name": "PEGSEBRENATIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "Alzheimer disease",
+                  "Parkinson disease",
+                  "type 2 diabetes mellitus",
+                  "multiple sclerosis symptom measurement"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2108724",
+                "drug_name": "SEMAGLUTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "obesity disorder",
+                  "diabetes mellitus",
+                  "Overweight",
+                  "non-alcoholic fatty liver",
+                  "hypertensive disorder",
+                  "hyperlipidemia",
+                  "cirrhosis of liver",
+                  "diabetic retinopathy",
+                  "peripheral arterial disease",
+                  "chronic kidney disease",
+                  "Alzheimer disease",
+                  "dementia",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "atrial fibrillation",
+                  "albuminuria",
+                  "prediabetes syndrome",
+                  "osteoarthritis, knee",
+                  "coronary atherosclerosis",
+                  "type 1 diabetes mellitus",
+                  "Klinefelter syndrome",
+                  "polycystic ovary syndrome",
+                  "Hyperglycemia",
+                  "Increased body weight",
+                  "pseudotumor cerebri",
+                  "ischemic stroke",
+                  "morbid obesity",
+                  "psoriasis",
+                  "smoking cessation",
+                  "myocardial infarction",
+                  "stroke disorder",
+                  "Insulin resistance",
+                  "metabolic syndrome",
+                  "fatty liver disease",
+                  "cystic fibrosis-related diabetes",
+                  "Parkinson disease",
+                  "major depressive disorder",
+                  "COVID-19",
+                  "liver disorder",
+                  "kidney disorder",
+                  "asthma",
+                  "alcohol dependence",
+                  "nicotine dependence",
+                  "diabetic kidney disease",
+                  "Cognitive impairment",
+                  "opioid use disorder",
+                  "cocaine use disorder",
+                  "Infertility",
+                  "spermatogenic failure",
+                  "cardiovascular disorder",
+                  "trichotillomania",
+                  "rectal cancer",
+                  "colorectal cancer",
+                  "diabetic ketoacidosis",
+                  "heart failure",
+                  "Hypoglycemia",
+                  "systemic sclerosis",
+                  "Weight loss",
+                  "eye disorder",
+                  "Impaired glucose tolerance",
+                  "Hepatic fibrosis",
+                  "pulmonary embolism",
+                  "body weight",
+                  "Urinary incontinence",
+                  "lower urinary tract symptom",
+                  "pelvic organ prolapse",
+                  "overactive bladder",
+                  "fecal incontinence",
+                  "obstructive sleep apnea syndrome",
+                  "short bowel syndrome",
+                  "inherited obesity",
+                  "psoriasis vulgaris",
+                  "schizophrenia",
+                  "bipolar disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL5095485",
+                "drug_name": "RETATRUTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Glucagon receptor agonist",
+                  "Glucagon-like peptide 1 receptor agonist",
+                  "Gastric inhibitory polypeptide receptor agonist"
+                ],
+                "disease_indications": [
+                  "obesity disorder",
+                  "cardiovascular disorder",
+                  "type 2 diabetes mellitus",
+                  "osteoarthritis",
+                  "Overweight",
+                  "chronic kidney disease",
+                  "Hypoglycemia",
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2107860",
+                "drug_name": "TASPOGLUTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 1 diabetes mellitus",
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3990012",
+                "drug_name": "PEGAPAMODUTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2108336",
+                "drug_name": "LIXISENATIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "Hypoglycemia",
+                  "postprandial hyperlipidemia",
+                  "obesity disorder",
+                  "Parkinson disease",
+                  "type 1 diabetes mellitus",
+                  "cardiovascular disorder"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2107841",
+                "drug_name": "ALBIGLUTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "congestive heart failure",
+                  "type 1 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4297576",
+                "drug_name": "EFINOPEGDUTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist",
+                  "Glucagon receptor agonist"
+                ],
+                "disease_indications": [
+                  "obesity disorder",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "type 2 diabetes mellitus",
+                  "non-alcoholic fatty liver"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4297839",
+                "drug_name": "TIRZEPATIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Gastric inhibitory polypeptide receptor agonist",
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "obesity disorder",
+                  "hypertensive disorder",
+                  "diabetes mellitus",
+                  "hyperlipidemia",
+                  "Overweight",
+                  "obstructive sleep apnea syndrome",
+                  "psoriasis vulgaris",
+                  "psoriatic arthritis",
+                  "type 1 diabetes mellitus",
+                  "ulcerative colitis",
+                  "Crohn disease",
+                  "Hepatic fibrosis",
+                  "cirrhosis of liver",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "chronic kidney disease",
+                  "Insulin resistance",
+                  "endometrial cancer",
+                  "metastatic neoplasm",
+                  "breast cancer",
+                  "autosomal dominant polycystic kidney disease",
+                  "opioid use disorder",
+                  "atrial fibrillation",
+                  "binge eating disorder",
+                  "schizophrenia",
+                  "lipodystrophy",
+                  "Infertility",
+                  "spermatogenic failure",
+                  "acute lymphoblastic leukemia",
+                  "atypical endometrial hyperplasia",
+                  "Endometrial Intraepithelial Neoplasia",
+                  "fatty liver disease",
+                  "non-alcoholic fatty liver",
+                  "smoking cessation",
+                  "prostate cancer",
+                  "hidradenitis suppurativa",
+                  "chronic renal failure syndrome",
+                  "congestive heart failure",
+                  "Weight loss",
+                  "psoriasis",
+                  "metabolic syndrome"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL5314776",
+                "drug_name": "SURVODUTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist",
+                  "Glucagon receptor agonist"
+                ],
+                "disease_indications": [
+                  "Overweight",
+                  "obesity disorder",
+                  "type 2 diabetes mellitus",
+                  "metabolic dysfunction-associated steatohepatitis",
+                  "cirrhosis of liver",
+                  "Hepatic fibrosis",
+                  "albuminuria",
+                  "non-alcoholic fatty liver"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4650470",
+                "drug_name": "EFPEGLENATIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "obesity disorder",
+                  "diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL2108027",
+                "drug_name": "DULAGLUTIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor agonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "diabetes mellitus",
+                  "chronic kidney disease",
+                  "Middle cerebral artery stenosis",
+                  "Polydipsia",
+                  "nicotine dependence",
+                  "type 1 diabetes mellitus",
+                  "cystic fibrosis-related diabetes",
+                  "Irregular menstruation",
+                  "insulin secretion",
+                  "non-alcoholic fatty liver",
+                  "cardiovascular disorder",
+                  "obesity disorder",
+                  "kidney disorder",
+                  "myocardial infarction",
+                  "eye disorder",
+                  "heart failure",
+                  "stroke disorder",
+                  "liver disorder",
+                  "type 2 diabetes nephropathy",
+                  "bipolar disorder",
+                  "albuminuria"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL4297949",
+                "drug_name": "AVEXITIDE",
+                "drug_type": "Protein",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Glucagon-like peptide 1 receptor antagonist"
+                ],
+                "disease_indications": [
+                  "type 2 diabetes mellitus",
+                  "congenital isolated hyperinsulinism",
+                  "Hypoglycemia",
+                  "gastroparesis",
+                  "obesity disorder",
+                  "hyperinsulinemic hypoglycemia",
+                  "Impaired glucose tolerance",
+                  "monogenic diabetes",
+                  "diabetes mellitus",
+                  "abnormal glucose tolerance",
+                  "inherited lipid metabolism disorder",
+                  "ischemia reperfusion injury",
+                  "endothelial dysfunction",
+                  "type 1 diabetes mellitus"
+                ],
+                "exact_disease_match": true
+              }
+            ]
+          },
+          "ENSG00000109501": {
+            "ensembl_id": "ENSG00000109501",
+            "efo_id": "MONDO_0005148",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          }
+        },
+        "failed_targets": {}
+      },
+      "provides": [
+        "target_drug_evidence"
+      ],
+      "total_count": 112,
+      "fetched_count": 112,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 11.162131457589567
+    },
+    {
+      "step_id": "filter_first_in_class_candidates_7",
+      "operation": "filter_first_in_class_candidates",
+      "status": "no_records",
+      "source": "local_analysis",
+      "payload": {
+        "targets": [],
+        "excluded_target_ids": [
+          "ENSG00000187486",
+          "ENSG00000006071",
+          "ENSG00000106633",
+          "ENSG00000132170",
+          "ENSG00000101076",
+          "ENSG00000171105",
+          "ENSG00000112164"
+        ],
+        "not_an_inhibition_opportunity_ids": [
+          "ENSG00000135100",
+          "ENSG00000275410",
+          "ENSG00000109501"
+        ],
+        "unevaluable_target_ids": [],
+        "filter_spec": {
+          "max_genetic_somatic_score": {
+            "gte": 0.5
+          }
+        },
+        "evaluated_on": "2026-12-01",
+        "limitations": [
+          "A target whose recorded direction of effect is a loss of function raising risk (tumour-suppressor-like) is not an inhibitor opportunity even without a drug; it is listed in not_an_inhibition_opportunity_ids. A target with no recorded direction is kept, with direction_of_effect 'unknown'.",
+          "No known drug means no drug record was found for the target in the Open Targets known-drug data on the evaluated_on date; it does not prove that no drug exists.",
+          "A target whose drug retrieval failed is unevaluable, not 'no drug'.",
+          "Evidence scores are Open Targets association scores, not probabilities or evidence of efficacy."
+        ]
+      },
+      "provides": [
+        "first_in_class_candidates"
+      ],
+      "total_count": 10,
+      "fetched_count": 0,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 7.570907473564148e-05
+    },
+    {
+      "step_id": "rank_opportunities_8",
+      "operation": "rank_opportunities",
+      "status": "no_records",
+      "source": "local_analysis",
+      "payload": {
+        "opportunities": [],
+        "ranking_spec": {
+          "primary_metric": "max_genetic_somatic_score",
+          "direction": "descending",
+          "secondary_metrics": []
+        },
+        "limitations": [
+          "The order reflects the chosen metric only; it is not a probability of success.",
+          "Tractability is shown as warnings and does not change the order."
+        ]
+      },
+      "provides": [
+        "opportunity_ranking"
+      ],
+      "total_count": 0,
+      "fetched_count": 0,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 1.9875355064868927e-05
+    }
+  ]
+}

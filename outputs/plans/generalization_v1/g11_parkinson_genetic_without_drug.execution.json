@@ -1,0 +1,1131 @@
+{
+  "id": "g11_parkinson_genetic_without_drug",
+  "seconds": 12.4,
+  "refused_or_crashed": null,
+  "steps": [
+    {
+      "step_id": "resolve_disease_1",
+      "operation": "resolve_disease",
+      "status": "success",
+      "total_count": 1,
+      "fetched_count": 1,
+      "error": null
+    },
+    {
+      "step_id": "discover_targets_2",
+      "operation": "discover_targets",
+      "status": "success",
+      "total_count": 8994,
+      "fetched_count": 10,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_genetic_evidence_3",
+      "operation": "retrieve_genetic_evidence",
+      "status": "success",
+      "total_count": 10,
+      "fetched_count": 10,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_target_drugs_4",
+      "operation": "retrieve_target_drugs",
+      "status": "success",
+      "total_count": 2,
+      "fetched_count": 2,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_clinical_stage_5",
+      "operation": "retrieve_clinical_stage",
+      "status": "success",
+      "total_count": 2,
+      "fetched_count": 2,
+      "error": null
+    },
+    {
+      "step_id": "filter_supported_without_clinical_drug_6",
+      "operation": "filter_supported_without_clinical_drug",
+      "status": "success",
+      "total_count": 10,
+      "fetched_count": 9,
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "step_id": "resolve_disease_1",
+      "operation": "resolve_disease",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_1": {
+          "id": "MONDO_0005180",
+          "name": "Parkinson disease",
+          "symbol": ""
+        }
+      },
+      "provides": [
+        "resolved_disease"
+      ],
+      "total_count": 1,
+      "fetched_count": 1,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 0.4514670418575406
+    },
+    {
+      "step_id": "discover_targets_2",
+      "operation": "discover_targets",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_query": "Parkinson disease",
+        "disease_id": "MONDO_0005180",
+        "disease_name": "Parkinson disease",
+        "requested_target_count": 10,
+        "returned_target_count": 10,
+        "total_associated_target_count": 8994,
+        "association_scope": "indirect",
+        "targets": [
+          {
+            "rank": 1,
+            "target_id": "ENSG00000188906",
+            "target_symbol": "LRRK2",
+            "target_name": "leucine rich repeat kinase 2",
+            "overall_association_score": 0.8789712145032307,
+            "datasource_scores": [
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9818602383993099
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9549947196932794
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9211867320545182
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.8986756809575888
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "clingen",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "crispr_screen",
+                "score": 0.5554697974314395
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9986842123579223
+              },
+              {
+                "datasource_id": "gene_burden",
+                "score": 0.15198269940290526
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.26305165612654846
+              }
+            ]
+          },
+          {
+            "rank": 2,
+            "target_id": "ENSG00000159363",
+            "target_symbol": "ATP13A2",
+            "target_name": "ATPase cation transporting 13A2",
+            "overall_association_score": 0.871459791049066,
+            "datasource_scores": [
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9818602383993099
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9471757543886921
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9405898947630835
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.8274613634158176
+              },
+              {
+                "datasource_id": "clingen",
+                "score": 0.7599134970145264
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "gene2phenotype",
+                "score": 0.3799567485072632
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.8654707779700692
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.3492562432278763
+              }
+            ]
+          },
+          {
+            "rank": 3,
+            "target_id": "ENSG00000145335",
+            "target_symbol": "SNCA",
+            "target_name": "synuclein alpha",
+            "overall_association_score": 0.8706361661916207,
+            "datasource_scores": [
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9607983220922475
+              },
+              {
+                "datasource_id": "gwas_credible_sets",
+                "score": 0.9338273285483738
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9285669064556789
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9018911206868835
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.865457038266544
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.7599134970145264
+              },
+              {
+                "datasource_id": "clingen",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "clinical_precedence",
+                "score": 0.4905856212646354
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9973733034670464
+              },
+              {
+                "datasource_id": "expression_atlas",
+                "score": 0.035571037018887086
+              }
+            ]
+          },
+          {
+            "rank": 4,
+            "target_id": "ENSG00000185345",
+            "target_symbol": "PRKN",
+            "target_name": "parkin RBR E3 ubiquitin protein ligase",
+            "overall_association_score": 0.8519861101276245,
+            "datasource_scores": [
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9808931791459704
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9402275804522039
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.865457038266544
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.6839221473130737
+              },
+              {
+                "datasource_id": "clingen",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.992591202892283
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.42872461935233547
+              }
+            ]
+          },
+          {
+            "rank": 5,
+            "target_id": "ENSG00000158828",
+            "target_symbol": "PINK1",
+            "target_name": "PTEN induced kinase 1",
+            "overall_association_score": 0.8508349657836074,
+            "datasource_scores": [
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9786773616146389
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.937998907902955
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9190679877429972
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "clingen",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9846253091531267
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.33420995598698866
+              },
+              {
+                "datasource_id": "eva_somatic",
+                "score": 0
+              }
+            ]
+          },
+          {
+            "rank": 6,
+            "target_id": "ENSG00000184381",
+            "target_symbol": "PLA2G6",
+            "target_name": "phospholipase A2 group VI",
+            "overall_association_score": 0.8270750649133735,
+            "datasource_scores": [
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9703567939903968
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9436264133182745
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.7599134970145264
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9292716526295659
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.5639708993778164
+              }
+            ]
+          },
+          {
+            "rank": 7,
+            "target_id": "ENSG00000116675",
+            "target_symbol": "DNAJC6",
+            "target_name": "DnaJ heat shock protein family (Hsp40) member C6",
+            "overall_association_score": 0.8195170115599697,
+            "datasource_scores": [
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9703567939903968
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9049295457499611
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.7599134970145264
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.8282887458294229
+              },
+              {
+                "datasource_id": "expression_atlas",
+                "score": 0.025659148735852226
+              }
+            ]
+          },
+          {
+            "rank": 8,
+            "target_id": "ENSG00000116288",
+            "target_symbol": "PARK7",
+            "target_name": "Parkinsonism associated deglycase",
+            "overall_association_score": 0.8108202784777676,
+            "datasource_scores": [
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.9285669064556789
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.9000085012324378
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.865457038266544
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "clingen",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9845524635880211
+              },
+              {
+                "datasource_id": "impc",
+                "score": 0.25229128100882275
+              }
+            ]
+          },
+          {
+            "rank": 9,
+            "target_id": "ENSG00000100225",
+            "target_symbol": "FBXO7",
+            "target_name": "F-box protein 7",
+            "overall_association_score": 0.8005213951330551,
+            "datasource_scores": [
+              {
+                "datasource_id": "eva",
+                "score": 0.9388058960987863
+              },
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9066612367713315
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.7599134970145264
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.8240334971211508
+              }
+            ]
+          },
+          {
+            "rank": 10,
+            "target_id": "ENSG00000069329",
+            "target_symbol": "VPS35",
+            "target_name": "VPS35 retromer complex component",
+            "overall_association_score": 0.7848130188303171,
+            "datasource_scores": [
+              {
+                "datasource_id": "genomics_england",
+                "score": 0.9421515329208274
+              },
+              {
+                "datasource_id": "eva",
+                "score": 0.7925635825312448
+              },
+              {
+                "datasource_id": "orphanet",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "clingen",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_literature",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "uniprot_variants",
+                "score": 0.607930797611621
+              },
+              {
+                "datasource_id": "europepmc",
+                "score": 0.9598253227589479
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "Scores are indirect: evidence filed on the disease's subtypes counts toward it. Suitable for lists; rankings and comparisons use direct scores.",
+          "Only the top 10 targets were selected for v1 discovery.",
+          "No underlying evidence records were downloaded in discovery mode.",
+          "The project has not yet defined its own target-selection score or threshold."
+        ]
+      },
+      "provides": [
+        "disease_target_association",
+        "target_candidates"
+      ],
+      "total_count": 8994,
+      "fetched_count": 10,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 1.0502390824258327
+    },
+    {
+      "step_id": "retrieve_genetic_evidence_3",
+      "operation": "retrieve_genetic_evidence",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_id": "MONDO_0005180",
+        "datatype_id": "genetic_association",
+        "germline_datasources": [
+          "gwas_credible_sets",
+          "gene_burden",
+          "eva",
+          "genomics_england",
+          "gene2phenotype",
+          "uniprot_literature",
+          "uniprot_variants",
+          "orphanet",
+          "clingen"
+        ],
+        "somatic_datasources": [
+          "cancer_gene_census",
+          "intogen",
+          "eva_somatic"
+        ],
+        "direction_rows_fetched": 3001,
+        "direction_rows_total": 4346,
+        "direction_error": null,
+        "targets": [
+          {
+            "target_id": "ENSG00000188906",
+            "target_symbol": "LRRK2",
+            "target_name": "leucine rich repeat kinase 2",
+            "genetic_evidence_score": 0.9265335220433195,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 734,
+                "GoF/risk": 1,
+                "unrecorded/risk": 14,
+                "LoF/unrecorded": 36
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_consistent"
+          },
+          {
+            "target_id": "ENSG00000159363",
+            "target_symbol": "ATP13A2",
+            "target_name": "ATPase cation transporting 13A2",
+            "genetic_evidence_score": 0.9361935033576313,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 622,
+                "LoF/risk": 83,
+                "unrecorded/risk": 10,
+                "LoF/unrecorded": 8
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000145335",
+            "target_symbol": "SNCA",
+            "target_name": "synuclein alpha",
+            "genetic_evidence_score": 0.9227757236462982,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 193,
+                "unrecorded/risk": 26,
+                "GoF/risk": 1,
+                "LoF/unrecorded": 2
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_consistent"
+          },
+          {
+            "target_id": "ENSG00000185345",
+            "target_symbol": "PRKN",
+            "target_name": "parkin RBR E3 ubiquitin protein ligase",
+            "genetic_evidence_score": 0.9429780788524745,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 146,
+                "unrecorded/risk": 31,
+                "LoF/risk": 29
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000158828",
+            "target_symbol": "PINK1",
+            "target_name": "PTEN induced kinase 1",
+            "genetic_evidence_score": 0.9409407832591852,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 226,
+                "unrecorded/risk": 9,
+                "LoF/risk": 39,
+                "LoF/unrecorded": 4
+              },
+              "somatic": {
+                "LoF/unrecorded": 1
+              }
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000184381",
+            "target_symbol": "PLA2G6",
+            "target_name": "phospholipase A2 group VI",
+            "genetic_evidence_score": 0.8824795008782672,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 90,
+                "unrecorded/risk": 79,
+                "LoF/risk": 54
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000116675",
+            "target_symbol": "DNAJC6",
+            "target_name": "DnaJ heat shock protein family (Hsp40) member C6",
+            "genetic_evidence_score": 0.8261339595091769,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 157,
+                "LoF/risk": 12,
+                "unrecorded/risk": 2
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000116288",
+            "target_symbol": "PARK7",
+            "target_name": "Parkinsonism associated deglycase",
+            "genetic_evidence_score": 0.8971471088559767,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 58,
+                "unrecorded/risk": 9,
+                "LoF/risk": 5,
+                "LoF/unrecorded": 6
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000100225",
+            "target_symbol": "FBXO7",
+            "target_name": "F-box protein 7",
+            "genetic_evidence_score": 0.87893789639048,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 135,
+                "unrecorded/risk": 3,
+                "LoF/risk": 44,
+                "LoF/unrecorded": 6
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent"
+          },
+          {
+            "target_id": "ENSG00000069329",
+            "target_symbol": "VPS35",
+            "target_name": "VPS35 retromer complex component",
+            "genetic_evidence_score": 0.743579374287263,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 119,
+                "unrecorded/risk": 4,
+                "LoF/unrecorded": 3
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "unknown"
+          }
+        ],
+        "limitations": [
+          "Genetic means germline: the genetic_association datatype (GWAS credible sets, gene burden, ClinVar germline, Genomics England, Gene2Phenotype, UniProt, Orphanet, ClinGen). Somatic evidence (somatic_mutation) is counted separately.",
+          "direction_of_effect summarises Open Targets' directionOnTarget (LoF/GoF) and directionOnTrait (risk/protect) on germline and somatic evidence rows: inhibition_consistent (GoF raises risk, or LoF protects), inhibition_inconsistent (LoF raises risk: tumour-suppressor-like), mixed, or unknown (no direction recorded).",
+          "Scores are Open Targets datatype association scores for this disease (genetic_association); they are not probabilities or evidence of efficacy.",
+          "A target with no score for a datatype has none listed in this source; the score is missing, not zero.",
+          "Only the candidate targets from earlier steps were queried."
+        ]
+      },
+      "provides": [
+        "genetic_evidence"
+      ],
+      "total_count": 10,
+      "fetched_count": 10,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 6.349071917124093
+    },
+    {
+      "step_id": "retrieve_target_drugs_4",
+      "operation": "retrieve_target_drugs",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "by_target": {
+          "ENSG00000188906": {
+            "ensembl_id": "ENSG00000188906",
+            "efo_id": "MONDO_0005180",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000159363": {
+            "ensembl_id": "ENSG00000159363",
+            "efo_id": "MONDO_0005180",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000145335": {
+            "ensembl_id": "ENSG00000145335",
+            "efo_id": "MONDO_0005180",
+            "total_drug_count": 2,
+            "fetched_drug_count": 2,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL4298077",
+                "drug_name": "PRASINEZUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Alpha-synuclein binding agent"
+                ],
+                "disease_indications": [
+                  "Parkinson disease",
+                  "Mental deterioration"
+                ],
+                "exact_disease_match": true
+              },
+              {
+                "drug_id": "CHEMBL3833330",
+                "drug_name": "CINPANEMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Alpha-synuclein inhibitor"
+                ],
+                "disease_indications": [
+                  "Parkinson disease"
+                ],
+                "exact_disease_match": true
+              }
+            ]
+          },
+          "ENSG00000185345": {
+            "ensembl_id": "ENSG00000185345",
+            "efo_id": "MONDO_0005180",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000158828": {
+            "ensembl_id": "ENSG00000158828",
+            "efo_id": "MONDO_0005180",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000184381": {
+            "ensembl_id": "ENSG00000184381",
+            "efo_id": "MONDO_0005180",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000116675": {
+            "ensembl_id": "ENSG00000116675",
+            "efo_id": "MONDO_0005180",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000116288": {
+            "ensembl_id": "ENSG00000116288",
+            "efo_id": "MONDO_0005180",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000100225": {
+            "ensembl_id": "ENSG00000100225",
+            "efo_id": "MONDO_0005180",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          },
+          "ENSG00000069329": {
+            "ensembl_id": "ENSG00000069329",
+            "efo_id": "MONDO_0005180",
+            "total_drug_count": 0,
+            "fetched_drug_count": 0,
+            "drugs": []
+          }
+        },
+        "failed_targets": {}
+      },
+      "provides": [
+        "target_drug_evidence"
+      ],
+      "total_count": 2,
+      "fetched_count": 2,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 4.564550790935755
+    },
+    {
+      "step_id": "retrieve_clinical_stage_5",
+      "operation": "retrieve_clinical_stage",
+      "status": "success",
+      "source": "local_analysis",
+      "payload": {
+        "by_target": {
+          "ENSG00000188906": {
+            "drug_record_count": 0,
+            "stages_present": [],
+            "drugs": []
+          },
+          "ENSG00000159363": {
+            "drug_record_count": 0,
+            "stages_present": [],
+            "drugs": []
+          },
+          "ENSG00000145335": {
+            "drug_record_count": 2,
+            "stages_present": [
+              "PHASE_2",
+              "PHASE_3"
+            ],
+            "drugs": [
+              {
+                "drug_id": "CHEMBL4298077",
+                "drug_name": "PRASINEZUMAB",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3"
+              },
+              {
+                "drug_id": "CHEMBL3833330",
+                "drug_name": "CINPANEMAB",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2"
+              }
+            ]
+          },
+          "ENSG00000185345": {
+            "drug_record_count": 0,
+            "stages_present": [],
+            "drugs": []
+          },
+          "ENSG00000158828": {
+            "drug_record_count": 0,
+            "stages_present": [],
+            "drugs": []
+          },
+          "ENSG00000184381": {
+            "drug_record_count": 0,
+            "stages_present": [],
+            "drugs": []
+          },
+          "ENSG00000116675": {
+            "drug_record_count": 0,
+            "stages_present": [],
+            "drugs": []
+          },
+          "ENSG00000116288": {
+            "drug_record_count": 0,
+            "stages_present": [],
+            "drugs": []
+          },
+          "ENSG00000100225": {
+            "drug_record_count": 0,
+            "stages_present": [],
+            "drugs": []
+          },
+          "ENSG00000069329": {
+            "drug_record_count": 0,
+            "stages_present": [],
+            "drugs": []
+          }
+        },
+        "failed_targets": {},
+        "limitations": [
+          "A clinical stage is a development stage, not an approval.",
+          "No drug record is missing evidence, not proof that no drug exists."
+        ]
+      },
+      "provides": [
+        "clinical_stage_evidence"
+      ],
+      "total_count": 2,
+      "fetched_count": 2,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 3.908481448888779e-05
+    },
+    {
+      "step_id": "filter_supported_without_clinical_drug_6",
+      "operation": "filter_supported_without_clinical_drug",
+      "status": "success",
+      "source": "local_analysis",
+      "payload": {
+        "targets": [
+          {
+            "target_id": "ENSG00000188906",
+            "target_symbol": "LRRK2",
+            "target_name": "leucine rich repeat kinase 2",
+            "genetic_evidence_score": 0.9265335220433195,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 734,
+                "GoF/risk": 1,
+                "unrecorded/risk": 14,
+                "LoF/unrecorded": 36
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_consistent",
+            "drug_record_count": 0,
+            "stages_present": []
+          },
+          {
+            "target_id": "ENSG00000159363",
+            "target_symbol": "ATP13A2",
+            "target_name": "ATPase cation transporting 13A2",
+            "genetic_evidence_score": 0.9361935033576313,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 622,
+                "LoF/risk": 83,
+                "unrecorded/risk": 10,
+                "LoF/unrecorded": 8
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent",
+            "drug_record_count": 0,
+            "stages_present": []
+          },
+          {
+            "target_id": "ENSG00000185345",
+            "target_symbol": "PRKN",
+            "target_name": "parkin RBR E3 ubiquitin protein ligase",
+            "genetic_evidence_score": 0.9429780788524745,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 146,
+                "unrecorded/risk": 31,
+                "LoF/risk": 29
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent",
+            "drug_record_count": 0,
+            "stages_present": []
+          },
+          {
+            "target_id": "ENSG00000158828",
+            "target_symbol": "PINK1",
+            "target_name": "PTEN induced kinase 1",
+            "genetic_evidence_score": 0.9409407832591852,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 226,
+                "unrecorded/risk": 9,
+                "LoF/risk": 39,
+                "LoF/unrecorded": 4
+              },
+              "somatic": {
+                "LoF/unrecorded": 1
+              }
+            },
+            "direction_of_effect": "inhibition_inconsistent",
+            "drug_record_count": 0,
+            "stages_present": []
+          },
+          {
+            "target_id": "ENSG00000184381",
+            "target_symbol": "PLA2G6",
+            "target_name": "phospholipase A2 group VI",
+            "genetic_evidence_score": 0.8824795008782672,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 90,
+                "unrecorded/risk": 79,
+                "LoF/risk": 54
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent",
+            "drug_record_count": 0,
+            "stages_present": []
+          },
+          {
+            "target_id": "ENSG00000116675",
+            "target_symbol": "DNAJC6",
+            "target_name": "DnaJ heat shock protein family (Hsp40) member C6",
+            "genetic_evidence_score": 0.8261339595091769,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 157,
+                "LoF/risk": 12,
+                "unrecorded/risk": 2
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent",
+            "drug_record_count": 0,
+            "stages_present": []
+          },
+          {
+            "target_id": "ENSG00000116288",
+            "target_symbol": "PARK7",
+            "target_name": "Parkinsonism associated deglycase",
+            "genetic_evidence_score": 0.8971471088559767,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 58,
+                "unrecorded/risk": 9,
+                "LoF/risk": 5,
+                "LoF/unrecorded": 6
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent",
+            "drug_record_count": 0,
+            "stages_present": []
+          },
+          {
+            "target_id": "ENSG00000100225",
+            "target_symbol": "FBXO7",
+            "target_name": "F-box protein 7",
+            "genetic_evidence_score": 0.87893789639048,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 135,
+                "unrecorded/risk": 3,
+                "LoF/risk": 44,
+                "LoF/unrecorded": 6
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "inhibition_inconsistent",
+            "drug_record_count": 0,
+            "stages_present": []
+          },
+          {
+            "target_id": "ENSG00000069329",
+            "target_symbol": "VPS35",
+            "target_name": "VPS35 retromer complex component",
+            "genetic_evidence_score": 0.743579374287263,
+            "direction_counts": {
+              "germline": {
+                "unrecorded/unrecorded": 119,
+                "unrecorded/risk": 4,
+                "LoF/unrecorded": 3
+              },
+              "somatic": {}
+            },
+            "direction_of_effect": "unknown",
+            "drug_record_count": 0,
+            "stages_present": []
+          }
+        ],
+        "excluded_target_ids": [
+          "ENSG00000145335"
+        ],
+        "unevaluable_target_ids": [],
+        "filter_spec": {},
+        "evaluated_on": "2026-12-01",
+        "limitations": [
+          "No drug record means none was found in the Open Targets known-drug data on the evaluated_on date; it does not prove that no drug exists.",
+          "Any drug record counts as a drug here; stages_present is listed on excluded rows' source data so the reader can judge stages.",
+          "A target whose drug retrieval failed is unevaluable, not 'no drug'.",
+          "Genetic evidence is an Open Targets association score, not a probability or evidence of efficacy.",
+          "Genetic means germline (genetic_association); each row keeps its direction_of_effect, and a tumour-suppressor-like target (inhibition_inconsistent) is not a target for an inhibitor."
+        ]
+      },
+      "provides": [
+        "supported_without_clinical_drug"
+      ],
+      "total_count": 10,
+      "fetched_count": 9,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 5.883257836103439e-05
+    }
+  ]
+}

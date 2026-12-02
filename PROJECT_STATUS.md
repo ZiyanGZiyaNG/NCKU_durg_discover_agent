@@ -1964,4 +1964,99 @@ criteria, the measured values and the known limits are in
   the slot planner meets them on three runs before it is kept.
 - Carried forward, not P1: reading errors that still run (phase 2, quality);
   the 胰臟癌 lookup policy (research team); the trial-intervention executor
-  gap (problem 1).
+  gap (problem 1; drug IDs resolved on 2026-12-02, see below).
+
+### Trial interventions resolved to drug IDs (2026-12-02)
+
+`pdac_clinical_mechanism_distribution` (unscored) was planned as disease →
+clinical_trial → drug → mechanisms → classify → count since 11-27, and refused
+at compile: trial interventions carried drug names only, and the mechanism
+step needs drug IDs. The 11-25 plan for it compiled, but only because it
+skipped the trials (disease drugs → mechanisms); it failed the answer sheet.
+- `retrieve_interventions` (the clinical_trial → drug hop) now resolves its
+  DRUG and BIOLOGICAL intervention names with the one name rule: an Open
+  Targets drug hit whose name, or else exact synonym, is the name, taken only
+  when exactly one drug matches. It adds `drugs` (ID, names, trial count,
+  most-used first) and `drug_lookup` (unresolved, not searched, failed) and
+  provides `intervention_evidence`. At most 100 names per step
+  (`MAX_INTERVENTION_LOOKUPS`), most-used first; the rest are listed and the
+  step is `partial_truncated`. A failed lookup makes it `partial_error`.
+- `retrieve_mechanisms_and_modalities` accepts `intervention_evidence` after
+  `resolved_drug` and `target_drug_evidence`, so every plan that reached it
+  before reads the same drugs.
+- Unchanged: the slot planner prompt (same text) and the plans assembled from
+  all 16 labels. Tests: 526 passed (5 new in
+  `tests/test_trial_interventions.py`).
+
+Executed live (`outputs/plans/trial_mechanism_exec_v1`, the plan from
+`slot_v17_labels_r1`): all six steps `success`, 421 s.
+- 胰臟癌 → MONDO_0005192; 44 trials; 65 drug or biological intervention
+  names, 48 resolved, 17 unresolved (placebo, regimens such as "gemcitabine;
+  irinotecan; leucovorin; 5-fluorouracil; oxaliplatin", code names such as
+  CEND-1 and SGN-CD47M, "liposomal cisplatin").
+- 48 drugs classified: inhibition 40, unspecified 6, other 3, activation 1.
+
+The chain runs, but the result does not answer the question yet:
+- the executor classifies by `mechanism_category_rules_v1` (action types).
+  The question set's `mechanism_priority_v1` (cell therapy, immune
+  mechanism, ADC, other antibody, targeted small molecule, chemotherapy; one
+  category per drug) is decided but not implemented;
+- the `clinical_development` rule is not applied: the plan has no trial
+  status filter, and drugs from comparator arms and background chemotherapy
+  are counted (only experimental-arm investigational drugs should be);
+- salt forms are separate drugs (GEMCITABINE and GEMCITABINE HYDROCHLORIDE);
+- the 胰臟癌 node brings supportive-care trials (PANCRELIPASE);
+- lookups are sequential: 219 s for 65 names, 180 s for 48 drugs' mechanisms.
+
+
+### Questions beyond the test set (2026-12-02)
+
+The 18 questions are a test set; real use will bring other diseases, targets
+and wording. `tests/fixtures/generalization_questions_v1.json` holds 20
+questions drafted by the assistant: 17 keep the shape of a test question and
+change the disease, target or drug (breast, colorectal and lung cancer,
+melanoma, Alzheimer's, Parkinson's, rheumatoid arthritis, Crohn's, type 2
+diabetes; EGFR, BRAF, HER2, ALK, JAK1, TYK2; trastuzumab, osimertinib,
+gefitinib), and 3 change only the wording (「已核可」, a threshold in words, an
+English question). Their `expected_slots` are the source labels with names
+swapped, not reviewed answer sheets. `run_generalization.py` plans them and
+executes the plans that compile. One run, NIM, `outputs/plans/generalization_v1`.
+
+Planner:
+- 19 of 20 plans pass the operation rules and compile; median 15.7 s per
+  question. One call for the BRAF/melanoma question took 543 s (NIM).
+- All 31 names resolved to one ID, including HER2 → ERBB2, 阿茲海默症,
+  類風濕性關節炎, and English disease names.
+- 12 tables equal the swapped label; 5 add rows that do not change the answer.
+- `p02_threshold_in_words`, silently wrong: 「高於 0.6」 has no `>` sign, so the
+  question check refused the model's correct `gt 0.6` filter three times; the
+  last table dropped it and the plan runs without the threshold.
+- `p01_approved_worded_differently`, no valid table: 「已核可治療」 is not in the
+  approval word list (「已核准用於」 only), and the model's reading drug → target
+  → disease has no join operation.
+- `g17_jak1_tyk2_safety_expression` leaves out the integrating analysis.
+
+Executor (19 plans): every step ran; no error or refusal. Checked by hand:
+- trastuzumab → ERBB2, approved for breast carcinoma (`approved_exact`);
+  osimertinib and gefitinib approved for NSCLC, their EGFR paths reach other
+  cancers. Non-oncology diseases ran like the others.
+- `g13_breast_phase2_not_approved` keeps INAVOLISIB (PIK3CA), approved for a
+  breast cancer subgroup, in the answer with `approved_on_broader_term`: its
+  approval is recorded on "breast neoplasm". This follows the set's decided
+  rule (「尚未核准」 = not confirmed approved in the checked sources; an
+  approval only on a broader or mixed term is kept and flagged for official
+  confirmation). Whether a broader term confirms approval is decided only
+  inside a reviewed scope, and `APPROVAL_SCOPES` (`execution/analysis.py`)
+  has one, keyed to MONDO_0005184 (PDAC). 胰臟癌 now resolves to
+  MONDO_0005192, so even the PDAC question runs without it: SOTORASIB and
+  ADAGRASIB, approved on "neoplasm", are flagged instead of judged not
+  approved. A general scope rule is a research-team decision.
+- `g03_egfr_variant_drugs`: the ChEMBL call for variant groups failed twice
+  (connection dropped; on a second execution, HTTP 500 for one request
+  listing 82 drug IDs, likely too many for one call). `variant_error` is recorded but the
+  step reports `success`. The 50-drug mechanism cap cut OSIMERTINIB, the
+  T790M drug, from the mechanisms.
+- `g17`: Open Targets has no safety liability records for JAK1 or TYK2
+  (`no_records`, stated as not evidence of safety).
+- `g14_t2d_first_in_class`: no candidate among the top 10 targets
+  (`no_records`).

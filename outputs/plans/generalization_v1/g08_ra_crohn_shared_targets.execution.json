@@ -1,0 +1,1128 @@
+{
+  "id": "g08_ra_crohn_shared_targets",
+  "seconds": 3.0,
+  "refused_or_crashed": null,
+  "steps": [
+    {
+      "step_id": "resolve_diseases_1",
+      "operation": "resolve_diseases",
+      "status": "success",
+      "total_count": 2,
+      "fetched_count": 2,
+      "error": null
+    },
+    {
+      "step_id": "discover_targets_per_disease_2",
+      "operation": "discover_targets_per_disease",
+      "status": "success",
+      "total_count": 14775,
+      "fetched_count": 20,
+      "error": null
+    },
+    {
+      "step_id": "intersect_targets_3",
+      "operation": "intersect_targets",
+      "status": "partial_truncated",
+      "total_count": 4,
+      "fetched_count": 4,
+      "error": null
+    },
+    {
+      "step_id": "compare_association_evidence_4",
+      "operation": "compare_association_evidence",
+      "status": "partial_truncated",
+      "total_count": 4,
+      "fetched_count": 4,
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "step_id": "resolve_diseases_1",
+      "operation": "resolve_diseases",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "disease_1": {
+          "id": "MONDO_0008383",
+          "name": "rheumatoid arthritis",
+          "symbol": ""
+        },
+        "disease_2": {
+          "id": "MONDO_0005011",
+          "name": "Crohn disease",
+          "symbol": ""
+        }
+      },
+      "provides": [
+        "resolved_disease"
+      ],
+      "total_count": 2,
+      "fetched_count": 2,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 0.9200876671820879
+    },
+    {
+      "step_id": "discover_targets_per_disease_2",
+      "operation": "discover_targets_per_disease",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "targets": [
+          {
+            "target_id": "ENSG00000105397",
+            "target_symbol": "TYK2",
+            "target_name": "tyrosine kinase 2",
+            "disease_ids": [
+              "MONDO_0008383",
+              "MONDO_0005011"
+            ]
+          },
+          {
+            "target_id": "ENSG00000160712",
+            "target_symbol": "IL6R",
+            "target_name": "interleukin 6 receptor",
+            "disease_ids": [
+              "MONDO_0008383"
+            ]
+          },
+          {
+            "target_id": "ENSG00000113302",
+            "target_symbol": "IL12B",
+            "target_name": "interleukin 12B",
+            "disease_ids": [
+              "MONDO_0008383",
+              "MONDO_0005011"
+            ]
+          },
+          {
+            "target_id": "ENSG00000162434",
+            "target_symbol": "JAK1",
+            "target_name": "Janus kinase 1",
+            "disease_ids": [
+              "MONDO_0008383"
+            ]
+          },
+          {
+            "target_id": "ENSG00000056972",
+            "target_symbol": "TRAF3IP2",
+            "target_name": "TRAF3 interacting protein 2",
+            "disease_ids": [
+              "MONDO_0008383"
+            ]
+          },
+          {
+            "target_id": "ENSG00000232810",
+            "target_symbol": "TNF",
+            "target_name": "tumor necrosis factor",
+            "disease_ids": [
+              "MONDO_0008383",
+              "MONDO_0005011"
+            ]
+          },
+          {
+            "target_id": "ENSG00000159339",
+            "target_symbol": "PADI4",
+            "target_name": "peptidyl arginine deiminase 4",
+            "disease_ids": [
+              "MONDO_0008383"
+            ]
+          },
+          {
+            "target_id": "ENSG00000096968",
+            "target_symbol": "JAK2",
+            "target_name": "Janus kinase 2",
+            "disease_ids": [
+              "MONDO_0008383",
+              "MONDO_0005011"
+            ]
+          },
+          {
+            "target_id": "ENSG00000134242",
+            "target_symbol": "PTPN22",
+            "target_name": "protein tyrosine phosphatase non-receptor type 22",
+            "disease_ids": [
+              "MONDO_0008383"
+            ]
+          },
+          {
+            "target_id": "ENSG00000240972",
+            "target_symbol": "MIF",
+            "target_name": "macrophage migration inhibitory factor",
+            "disease_ids": [
+              "MONDO_0008383"
+            ]
+          },
+          {
+            "target_id": "ENSG00000167207",
+            "target_symbol": "NOD2",
+            "target_name": "nucleotide binding oligomerization domain containing 2",
+            "disease_ids": [
+              "MONDO_0005011"
+            ]
+          },
+          {
+            "target_id": "ENSG00000115232",
+            "target_symbol": "ITGA4",
+            "target_name": "integrin subunit alpha 4",
+            "disease_ids": [
+              "MONDO_0005011"
+            ]
+          },
+          {
+            "target_id": "ENSG00000136634",
+            "target_symbol": "IL10",
+            "target_name": "interleukin 10",
+            "disease_ids": [
+              "MONDO_0005011"
+            ]
+          },
+          {
+            "target_id": "ENSG00000110944",
+            "target_symbol": "IL23A",
+            "target_name": "interleukin 23 subunit alpha",
+            "disease_ids": [
+              "MONDO_0005011"
+            ]
+          },
+          {
+            "target_id": "ENSG00000113580",
+            "target_symbol": "NR3C1",
+            "target_name": "nuclear receptor subfamily 3 group C member 1",
+            "disease_ids": [
+              "MONDO_0005011"
+            ]
+          },
+          {
+            "target_id": "ENSG00000139626",
+            "target_symbol": "ITGB7",
+            "target_name": "integrin subunit beta 7",
+            "disease_ids": [
+              "MONDO_0005011"
+            ]
+          }
+        ],
+        "association_scope": "indirect",
+        "limitations": [
+          "Scores are indirect: evidence filed on the disease's subtypes counts toward it. Suitable for lists; rankings and comparisons use direct scores.",
+          "Each disease keeps its own scores under by_disease; the merged target list has IDs only, because a score belongs to one disease.",
+          "Only the top 10 targets of each disease were fetched."
+        ],
+        "by_disease": {
+          "MONDO_0008383": {
+            "disease_query": "rheumatoid arthritis",
+            "disease_id": "MONDO_0008383",
+            "disease_name": "rheumatoid arthritis",
+            "requested_target_count": 10,
+            "returned_target_count": 10,
+            "total_associated_target_count": 8420,
+            "association_scope": "indirect",
+            "targets": [
+              {
+                "rank": 1,
+                "target_id": "ENSG00000105397",
+                "target_symbol": "TYK2",
+                "target_name": "tyrosine kinase 2",
+                "overall_association_score": 0.763825465200706,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9914019175206491
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.9731961765839988
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.8271193810235968
+                  },
+                  {
+                    "datasource_id": "impc",
+                    "score": 0.26827986098600837
+                  }
+                ]
+              },
+              {
+                "rank": 2,
+                "target_id": "ENSG00000160712",
+                "target_symbol": "IL6R",
+                "target_name": "interleukin 6 receptor",
+                "overall_association_score": 0.751690492375485,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9934933197802531
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.8978311373726781
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.833520493962114
+                  }
+                ]
+              },
+              {
+                "rank": 3,
+                "target_id": "ENSG00000113302",
+                "target_symbol": "IL12B",
+                "target_name": "interleukin 12B",
+                "overall_association_score": 0.7452752344606981,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9847642681127319
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.9189901043348859
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.5134218944030698
+                  }
+                ]
+              },
+              {
+                "rank": 4,
+                "target_id": "ENSG00000162434",
+                "target_symbol": "JAK1",
+                "target_name": "Janus kinase 1",
+                "overall_association_score": 0.718689448504761,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9933302824928972
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.6935060372649307
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.5167851228398721
+                  },
+                  {
+                    "datasource_id": "impc",
+                    "score": 0.319893185703235
+                  }
+                ]
+              },
+              {
+                "rank": 5,
+                "target_id": "ENSG00000056972",
+                "target_symbol": "TRAF3IP2",
+                "target_name": "TRAF3 interacting protein 2",
+                "overall_association_score": 0.7183131839800645,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9457466776013786
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.871471757008798
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.5898295413257296
+                  },
+                  {
+                    "datasource_id": "impc",
+                    "score": 0.3720688464082524
+                  },
+                  {
+                    "datasource_id": "expression_atlas",
+                    "score": 0.024730415607504327
+                  }
+                ]
+              },
+              {
+                "rank": 6,
+                "target_id": "ENSG00000232810",
+                "target_symbol": "TNF",
+                "target_name": "tumor necrosis factor",
+                "overall_association_score": 0.7164118889890062,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9986009227001763
+                  },
+                  {
+                    "datasource_id": "uniprot_literature",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.9977421498027513
+                  },
+                  {
+                    "datasource_id": "impc",
+                    "score": 0.45499905068577773
+                  }
+                ]
+              },
+              {
+                "rank": 7,
+                "target_id": "ENSG00000159339",
+                "target_symbol": "PADI4",
+                "target_name": "peptidyl arginine deiminase 4",
+                "overall_association_score": 0.6923380096806654,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.8905521077521079
+                  },
+                  {
+                    "datasource_id": "eva",
+                    "score": 0.8007968431539079
+                  },
+                  {
+                    "datasource_id": "uniprot_literature",
+                    "score": 0.3039653988058105
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.9850014018755117
+                  },
+                  {
+                    "datasource_id": "impc",
+                    "score": 0.2507106609350326
+                  }
+                ]
+              },
+              {
+                "rank": 8,
+                "target_id": "ENSG00000096968",
+                "target_symbol": "JAK2",
+                "target_name": "Janus kinase 2",
+                "overall_association_score": 0.6885846799619112,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9933131604978239
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.4955164299619426
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.5138003824834689
+                  },
+                  {
+                    "datasource_id": "impc",
+                    "score": 0.32475663208412797
+                  }
+                ]
+              },
+              {
+                "rank": 9,
+                "target_id": "ENSG00000134242",
+                "target_symbol": "PTPN22",
+                "target_name": "protein tyrosine phosphatase non-receptor type 22",
+                "overall_association_score": 0.6878443398922724,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.9378450827575822
+                  },
+                  {
+                    "datasource_id": "uniprot_literature",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "datasource_id": "eva",
+                    "score": 0.24317231904464845
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.9636109129592879
+                  },
+                  {
+                    "datasource_id": "impc",
+                    "score": 0.29673102231423226
+                  },
+                  {
+                    "datasource_id": "expression_atlas",
+                    "score": 0.0334432182644848
+                  }
+                ]
+              },
+              {
+                "rank": 10,
+                "target_id": "ENSG00000240972",
+                "target_symbol": "MIF",
+                "target_name": "macrophage migration inhibitory factor",
+                "overall_association_score": 0.680249427109468,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9457466776013786
+                  },
+                  {
+                    "datasource_id": "uniprot_literature",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.9553174713819784
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "Scores are indirect: evidence filed on the disease's subtypes counts toward it. Suitable for lists; rankings and comparisons use direct scores.",
+              "Only the top 10 targets were selected for v1 discovery.",
+              "No underlying evidence records were downloaded in discovery mode.",
+              "The project has not yet defined its own target-selection score or threshold."
+            ]
+          },
+          "MONDO_0005011": {
+            "disease_query": "Crohn disease",
+            "disease_id": "MONDO_0005011",
+            "disease_name": "Crohn disease",
+            "requested_target_count": 10,
+            "returned_target_count": 10,
+            "total_associated_target_count": 6355,
+            "association_scope": "indirect",
+            "targets": [
+              {
+                "rank": 1,
+                "target_id": "ENSG00000167207",
+                "target_symbol": "NOD2",
+                "target_name": "nucleotide binding oligomerization domain containing 2",
+                "overall_association_score": 0.7728858034375119,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.9432615475464939
+                  },
+                  {
+                    "datasource_id": "eva",
+                    "score": 0.8950134356765839
+                  },
+                  {
+                    "datasource_id": "gene_burden",
+                    "score": 0.8283875242775275
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.894406416486462
+                  },
+                  {
+                    "datasource_id": "expression_atlas",
+                    "score": 0.13755176419601767
+                  }
+                ]
+              },
+              {
+                "rank": 2,
+                "target_id": "ENSG00000113302",
+                "target_symbol": "IL12B",
+                "target_name": "interleukin 12B",
+                "overall_association_score": 0.744043262156595,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9896836832208163
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.9248409926037888
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.1350331813393993
+                  }
+                ]
+              },
+              {
+                "rank": 3,
+                "target_id": "ENSG00000115232",
+                "target_symbol": "ITGA4",
+                "target_name": "integrin subunit alpha 4",
+                "overall_association_score": 0.7234763511553677,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9840258538504181
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.8156461598656142
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.09568206136649506
+                  }
+                ]
+              },
+              {
+                "rank": 4,
+                "target_id": "ENSG00000105397",
+                "target_symbol": "TYK2",
+                "target_name": "tyrosine kinase 2",
+                "overall_association_score": 0.6905739616449147,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9170950295422526
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.8618771110824588
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.1519839976552487
+                  }
+                ]
+              },
+              {
+                "rank": 5,
+                "target_id": "ENSG00000096968",
+                "target_symbol": "JAK2",
+                "target_name": "Janus kinase 2",
+                "overall_association_score": 0.6867279830324432,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9165920788573957
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.8162692203864558
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.40302012368448376
+                  }
+                ]
+              },
+              {
+                "rank": 6,
+                "target_id": "ENSG00000136634",
+                "target_symbol": "IL10",
+                "target_name": "interleukin 10",
+                "overall_association_score": 0.6420232892135511,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.8954611096042614
+                  },
+                  {
+                    "datasource_id": "genomics_england",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.38860879182184127
+                  }
+                ]
+              },
+              {
+                "rank": 7,
+                "target_id": "ENSG00000232810",
+                "target_symbol": "TNF",
+                "target_name": "tumor necrosis factor",
+                "overall_association_score": 0.6237649307111897,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9943337641853845
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.6282461613376163
+                  },
+                  {
+                    "datasource_id": "expression_atlas",
+                    "score": 0.013494346275827055
+                  }
+                ]
+              },
+              {
+                "rank": 8,
+                "target_id": "ENSG00000110944",
+                "target_symbol": "IL23A",
+                "target_name": "interleukin 23 subunit alpha",
+                "overall_association_score": 0.6110123408741716,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9896836832208163
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.28838448194168526
+                  },
+                  {
+                    "datasource_id": "expression_atlas",
+                    "score": 0.04346988110355612
+                  }
+                ]
+              },
+              {
+                "rank": 9,
+                "target_id": "ENSG00000113580",
+                "target_symbol": "NR3C1",
+                "target_name": "nuclear receptor subfamily 3 group C member 1",
+                "overall_association_score": 0.6100317858538333,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.995184874997554
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.1654218225266221
+                  }
+                ]
+              },
+              {
+                "rank": 10,
+                "target_id": "ENSG00000139626",
+                "target_symbol": "ITGB7",
+                "target_name": "integrin subunit beta 7",
+                "overall_association_score": 0.5993168932259838,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9844629370714788
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.02735688589252295
+                  }
+                ]
+              }
+            ],
+            "limitations": [
+              "Scores are indirect: evidence filed on the disease's subtypes counts toward it. Suitable for lists; rankings and comparisons use direct scores.",
+              "Only the top 10 targets were selected for v1 discovery.",
+              "No underlying evidence records were downloaded in discovery mode.",
+              "The project has not yet defined its own target-selection score or threshold."
+            ]
+          }
+        },
+        "failed_diseases": {}
+      },
+      "provides": [
+        "disease_target_association",
+        "target_candidates"
+      ],
+      "total_count": 14775,
+      "fetched_count": 20,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 2.062741625122726
+    },
+    {
+      "step_id": "intersect_targets_3",
+      "operation": "intersect_targets",
+      "status": "partial_truncated",
+      "source": "local_analysis",
+      "payload": {
+        "disease_ids": [
+          "MONDO_0008383",
+          "MONDO_0005011"
+        ],
+        "shared_targets": [
+          {
+            "target_id": "ENSG00000105397",
+            "target_symbol": "TYK2",
+            "target_name": "tyrosine kinase 2",
+            "per_disease": {
+              "MONDO_0008383": {
+                "rank": 1,
+                "overall_association_score": 0.763825465200706,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9914019175206491
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.9731961765839988
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.8271193810235968
+                  },
+                  {
+                    "datasource_id": "impc",
+                    "score": 0.26827986098600837
+                  }
+                ]
+              },
+              "MONDO_0005011": {
+                "rank": 4,
+                "overall_association_score": 0.6905739616449147,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9170950295422526
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.8618771110824588
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.1519839976552487
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "target_id": "ENSG00000113302",
+            "target_symbol": "IL12B",
+            "target_name": "interleukin 12B",
+            "per_disease": {
+              "MONDO_0008383": {
+                "rank": 3,
+                "overall_association_score": 0.7452752344606981,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9847642681127319
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.9189901043348859
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.5134218944030698
+                  }
+                ]
+              },
+              "MONDO_0005011": {
+                "rank": 2,
+                "overall_association_score": 0.744043262156595,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9896836832208163
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.9248409926037888
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.1350331813393993
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "target_id": "ENSG00000232810",
+            "target_symbol": "TNF",
+            "target_name": "tumor necrosis factor",
+            "per_disease": {
+              "MONDO_0008383": {
+                "rank": 6,
+                "overall_association_score": 0.7164118889890062,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9986009227001763
+                  },
+                  {
+                    "datasource_id": "uniprot_literature",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.9977421498027513
+                  },
+                  {
+                    "datasource_id": "impc",
+                    "score": 0.45499905068577773
+                  }
+                ]
+              },
+              "MONDO_0005011": {
+                "rank": 7,
+                "overall_association_score": 0.6237649307111897,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9943337641853845
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.6282461613376163
+                  },
+                  {
+                    "datasource_id": "expression_atlas",
+                    "score": 0.013494346275827055
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "target_id": "ENSG00000096968",
+            "target_symbol": "JAK2",
+            "target_name": "Janus kinase 2",
+            "per_disease": {
+              "MONDO_0008383": {
+                "rank": 8,
+                "overall_association_score": 0.6885846799619112,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9933131604978239
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.4955164299619426
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.5138003824834689
+                  },
+                  {
+                    "datasource_id": "impc",
+                    "score": 0.32475663208412797
+                  }
+                ]
+              },
+              "MONDO_0005011": {
+                "rank": 5,
+                "overall_association_score": 0.6867279830324432,
+                "datasource_scores": [
+                  {
+                    "datasource_id": "clinical_precedence",
+                    "score": 0.9165920788573957
+                  },
+                  {
+                    "datasource_id": "gwas_credible_sets",
+                    "score": 0.8162692203864558
+                  },
+                  {
+                    "datasource_id": "europepmc",
+                    "score": 0.40302012368448376
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "not_shared_target_ids": {
+          "MONDO_0008383": [
+            "ENSG00000160712",
+            "ENSG00000162434",
+            "ENSG00000056972",
+            "ENSG00000159339",
+            "ENSG00000134242",
+            "ENSG00000240972"
+          ],
+          "MONDO_0005011": [
+            "ENSG00000167207",
+            "ENSG00000115232",
+            "ENSG00000136634",
+            "ENSG00000110944",
+            "ENSG00000113580",
+            "ENSG00000139626"
+          ]
+        },
+        "set_sizes": {
+          "MONDO_0008383": 10,
+          "MONDO_0005011": 10
+        },
+        "limitations": [
+          "Only the targets fetched for each disease were compared; a target outside a disease's fetched list may still be associated with it.",
+          "Computed from truncated upstream data (discover_targets_per_disease_2); counts cover only the records that were fetched."
+        ]
+      },
+      "provides": [
+        "target_intersection"
+      ],
+      "total_count": 4,
+      "fetched_count": 4,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 6.541609764099121e-05
+    },
+    {
+      "step_id": "compare_association_evidence_4",
+      "operation": "compare_association_evidence",
+      "status": "partial_truncated",
+      "source": "local_analysis",
+      "payload": {
+        "disease_ids": [
+          "MONDO_0008383",
+          "MONDO_0005011"
+        ],
+        "datasource_ids": [
+          "clinical_precedence",
+          "europepmc",
+          "expression_atlas",
+          "gwas_credible_sets",
+          "impc",
+          "uniprot_literature"
+        ],
+        "rows": [
+          {
+            "target_id": "ENSG00000105397",
+            "target_symbol": "TYK2",
+            "overall_association_score": {
+              "MONDO_0008383": 0.763825465200706,
+              "MONDO_0005011": 0.6905739616449147
+            },
+            "datasource_scores": {
+              "clinical_precedence": {
+                "MONDO_0008383": 0.9914019175206491,
+                "MONDO_0005011": 0.9170950295422526
+              },
+              "europepmc": {
+                "MONDO_0008383": 0.8271193810235968,
+                "MONDO_0005011": 0.1519839976552487
+              },
+              "expression_atlas": {
+                "MONDO_0008383": null,
+                "MONDO_0005011": null
+              },
+              "gwas_credible_sets": {
+                "MONDO_0008383": 0.9731961765839988,
+                "MONDO_0005011": 0.8618771110824588
+              },
+              "impc": {
+                "MONDO_0008383": 0.26827986098600837,
+                "MONDO_0005011": null
+              },
+              "uniprot_literature": {
+                "MONDO_0008383": null,
+                "MONDO_0005011": null
+              }
+            }
+          },
+          {
+            "target_id": "ENSG00000113302",
+            "target_symbol": "IL12B",
+            "overall_association_score": {
+              "MONDO_0008383": 0.7452752344606981,
+              "MONDO_0005011": 0.744043262156595
+            },
+            "datasource_scores": {
+              "clinical_precedence": {
+                "MONDO_0008383": 0.9847642681127319,
+                "MONDO_0005011": 0.9896836832208163
+              },
+              "europepmc": {
+                "MONDO_0008383": 0.5134218944030698,
+                "MONDO_0005011": 0.1350331813393993
+              },
+              "expression_atlas": {
+                "MONDO_0008383": null,
+                "MONDO_0005011": null
+              },
+              "gwas_credible_sets": {
+                "MONDO_0008383": 0.9189901043348859,
+                "MONDO_0005011": 0.9248409926037888
+              },
+              "impc": {
+                "MONDO_0008383": null,
+                "MONDO_0005011": null
+              },
+              "uniprot_literature": {
+                "MONDO_0008383": null,
+                "MONDO_0005011": null
+              }
+            }
+          },
+          {
+            "target_id": "ENSG00000232810",
+            "target_symbol": "TNF",
+            "overall_association_score": {
+              "MONDO_0008383": 0.7164118889890062,
+              "MONDO_0005011": 0.6237649307111897
+            },
+            "datasource_scores": {
+              "clinical_precedence": {
+                "MONDO_0008383": 0.9986009227001763,
+                "MONDO_0005011": 0.9943337641853845
+              },
+              "europepmc": {
+                "MONDO_0008383": 0.9977421498027513,
+                "MONDO_0005011": 0.6282461613376163
+              },
+              "expression_atlas": {
+                "MONDO_0008383": null,
+                "MONDO_0005011": 0.013494346275827055
+              },
+              "gwas_credible_sets": {
+                "MONDO_0008383": null,
+                "MONDO_0005011": null
+              },
+              "impc": {
+                "MONDO_0008383": 0.45499905068577773,
+                "MONDO_0005011": null
+              },
+              "uniprot_literature": {
+                "MONDO_0008383": 0.607930797611621,
+                "MONDO_0005011": null
+              }
+            }
+          },
+          {
+            "target_id": "ENSG00000096968",
+            "target_symbol": "JAK2",
+            "overall_association_score": {
+              "MONDO_0008383": 0.6885846799619112,
+              "MONDO_0005011": 0.6867279830324432
+            },
+            "datasource_scores": {
+              "clinical_precedence": {
+                "MONDO_0008383": 0.9933131604978239,
+                "MONDO_0005011": 0.9165920788573957
+              },
+              "europepmc": {
+                "MONDO_0008383": 0.5138003824834689,
+                "MONDO_0005011": 0.40302012368448376
+              },
+              "expression_atlas": {
+                "MONDO_0008383": null,
+                "MONDO_0005011": null
+              },
+              "gwas_credible_sets": {
+                "MONDO_0008383": 0.4955164299619426,
+                "MONDO_0005011": 0.8162692203864558
+              },
+              "impc": {
+                "MONDO_0008383": 0.32475663208412797,
+                "MONDO_0005011": null
+              },
+              "uniprot_literature": {
+                "MONDO_0008383": null,
+                "MONDO_0005011": null
+              }
+            }
+          }
+        ],
+        "limitations": [
+          "Missing values are null, not zero.",
+          "No combined score is computed; scores are Open Targets association scores, not probabilities of success.",
+          "Computed from truncated upstream data (intersect_targets_3); counts cover only the records that were fetched."
+        ]
+      },
+      "provides": [
+        "association_comparison"
+      ],
+      "total_count": 4,
+      "fetched_count": 4,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 0.00010562501847743988
+    }
+  ]
+}

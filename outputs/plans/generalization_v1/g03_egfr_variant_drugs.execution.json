@@ -1,0 +1,4139 @@
+{
+  "id": "g03_egfr_variant_drugs",
+  "seconds": 387.0,
+  "refused_or_crashed": null,
+  "steps": [
+    {
+      "step_id": "resolve_target_variants_1",
+      "operation": "resolve_target_variants",
+      "status": "success",
+      "total_count": 2,
+      "fetched_count": 2,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_target_drugs_2",
+      "operation": "retrieve_target_drugs",
+      "status": "success",
+      "total_count": 82,
+      "fetched_count": 82,
+      "error": null
+    },
+    {
+      "step_id": "retrieve_mechanisms_3",
+      "operation": "retrieve_mechanisms",
+      "status": "partial_truncated",
+      "total_count": 82,
+      "fetched_count": 50,
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "step_id": "resolve_target_variants_1",
+      "operation": "resolve_target_variants",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "target_1": {
+          "id": "ENSG00000146648",
+          "name": "epidermal growth factor receptor",
+          "symbol": "EGFR",
+          "entity_type": "target",
+          "mention": "EGFR L858R",
+          "variant": "L858R",
+          "variant_as_written": "L858R",
+          "variant_evidence_scope": "gene_level_only"
+        },
+        "target_2": {
+          "id": "ENSG00000146648",
+          "name": "epidermal growth factor receptor",
+          "symbol": "EGFR",
+          "entity_type": "target",
+          "mention": "EGFR T790M",
+          "variant": "T790M",
+          "variant_as_written": "T790M",
+          "variant_evidence_scope": "gene_level_only"
+        }
+      },
+      "provides": [
+        "resolved_target",
+        "resolved_target_variants"
+      ],
+      "total_count": 2,
+      "fetched_count": 2,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 2.4144632080569863
+    },
+    {
+      "step_id": "retrieve_target_drugs_2",
+      "operation": "retrieve_target_drugs",
+      "status": "success",
+      "source": "open_targets",
+      "payload": {
+        "by_target": {
+          "ENSG00000146648": {
+            "ensembl_id": "ENSG00000146648",
+            "efo_id": "",
+            "total_drug_count": 82,
+            "fetched_drug_count": 82,
+            "drugs": [
+              {
+                "drug_id": "CHEMBL3678958",
+                "drug_name": "RUSERONTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Tyrosine-protein kinase receptor FLT3 inhibitor",
+                  "Tyrosine-protein kinase ABL inhibitor"
+                ],
+                "disease_indications": [
+                  "acute myeloid leukemia",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3544983",
+                "drug_name": "TESEVATINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Ephrin type-B receptor 4 inhibitor",
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "polycystic kidney disease",
+                  "lung adenocarcinoma",
+                  "autosomal dominant polycystic kidney disease",
+                  "leptomeningeal metastasis",
+                  "glioblastoma",
+                  "kidney disorder",
+                  "breast cancer",
+                  "gastroesophageal junction adenocarcinoma",
+                  "esophageal adenocarcinoma",
+                  "gastric adenocarcinoma",
+                  "autosomal recessive polycystic kidney disease"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1173655",
+                "drug_name": "AFATINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "neoplasm",
+                  "breast cancer",
+                  "squamous cell carcinoma",
+                  "lung adenocarcinoma",
+                  "head and neck squamous cell carcinoma",
+                  "squamous cell lung carcinoma",
+                  "glioma",
+                  "glioblastoma",
+                  "malignant glioma",
+                  "cancer",
+                  "colorectal cancer",
+                  "prostate cancer",
+                  "inflammatory breast carcinoma",
+                  "malignant pancreatic neoplasm",
+                  "pancreatic neoplasm",
+                  "gastric cancer",
+                  "gastroesophageal junction adenocarcinoma",
+                  "esophageal cancer",
+                  "esophageal squamous cell carcinoma",
+                  "lymphoma",
+                  "plasma cell myeloma",
+                  "endometrial serous adenocarcinoma",
+                  "squamous cell carcinoma of penis",
+                  "urothelial carcinoma",
+                  "thyroid gland carcinoma",
+                  "non-Hodgkin lymphoma",
+                  "chordoma",
+                  "lung cancer",
+                  "gallbladder cancer",
+                  "gallbladder carcinoma",
+                  "cholangiocarcinoma",
+                  "pancreatic adenocarcinoma",
+                  "cutaneous squamous cell carcinoma",
+                  "head and neck cancer",
+                  "rhabdomyosarcoma",
+                  "primitive neuroectodermal tumor",
+                  "endometriosis",
+                  "gastric adenocarcinoma",
+                  "oral cavity squamous cell carcinoma",
+                  "laryngeal squamous cell carcinoma",
+                  "oropharynx squamous cell carcinoma",
+                  "hypopharynx squamous cell carcinoma",
+                  "adenocarcinoma",
+                  "brain cancer",
+                  "pancreatic ductal adenocarcinoma",
+                  "Pleural effusion",
+                  "hematopoietic and lymphoid cell neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4298088",
+                "drug_name": "CETUXIMAB SAROTALOCAN",
+                "drug_type": "Antibody drug conjugate",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 binding agent"
+                ],
+                "disease_indications": [
+                  "head and neck cancer",
+                  "head and neck squamous cell carcinoma",
+                  "cutaneous squamous cell carcinoma",
+                  "non-small cell lung carcinoma",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2109391",
+                "drug_name": "MDX-447",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 cross-linking agent",
+                  "High affinity immunoglobulin gamma Fc receptor I cross-linking agent"
+                ],
+                "disease_indications": [
+                  "glioblastoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1947204",
+                "drug_name": "ALLITINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545311",
+                "drug_name": "BRIGATINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "ALK tyrosine kinase receptor inhibitor",
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "anaplastic large cell lymphoma",
+                  "neoplasm",
+                  "mature T-cell and NK-cell non-Hodgkin lymphoma",
+                  "meningioma",
+                  "ependymoma",
+                  "acoustic neuroma",
+                  "digestive system neoplasm",
+                  "breast cancer",
+                  "malignant pancreatic neoplasm",
+                  "pancreatic neoplasm",
+                  "inflammatory myofibroblastic tumor"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4558324",
+                "drug_name": "LAZERTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "neoplasm",
+                  "lung cancer",
+                  "lung adenocarcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2109389",
+                "drug_name": "IMGATUZUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 antagonist",
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Low affinity immunoglobulin gamma Fc region receptor III-A cross-linking agent"
+                ],
+                "disease_indications": [
+                  "metastatic colorectal cancer",
+                  "non-small cell lung carcinoma",
+                  "colorectal cancer",
+                  "cutaneous squamous cell carcinoma",
+                  "head and neck squamous cell carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2105712",
+                "drug_name": "AFATINIB DIMALEATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "breast cancer",
+                  "squamous cell carcinoma",
+                  "glioma",
+                  "cancer",
+                  "pancreatic neoplasm",
+                  "malignant pancreatic neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL5314410",
+                "drug_name": "THELIATINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3623290",
+                "drug_name": "AZD-3759",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2_3",
+                "drug_max_clinical_stage": "PHASE_2_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "leptomeningeal metastasis"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL5314411",
+                "drug_name": "EPITINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "glioblastoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201827",
+                "drug_name": "PANITUMUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "colorectal cancer",
+                  "colorectal adenocarcinoma",
+                  "colorectal neoplasm",
+                  "neoplasm",
+                  "metastatic colorectal cancer",
+                  "head and neck squamous cell carcinoma",
+                  "gastric neoplasm",
+                  "gastric cancer",
+                  "oropharynx squamous cell carcinoma",
+                  "oral cavity squamous cell carcinoma",
+                  "hypopharynx squamous cell carcinoma",
+                  "laryngeal squamous cell carcinoma",
+                  "squamous cell carcinoma",
+                  "urothelial carcinoma",
+                  "colon carcinoma",
+                  "malignant colon neoplasm",
+                  "pancreatic ductal adenocarcinoma",
+                  "head and neck cancer",
+                  "non-small cell lung carcinoma",
+                  "colorectal carcinoma",
+                  "prostate cancer",
+                  "rectum adenocarcinoma",
+                  "renal carcinoma",
+                  "pancreatic adenocarcinoma",
+                  "exocrine pancreatic carcinoma",
+                  "gastroesophageal junction adenocarcinoma",
+                  "biliary tract cancer",
+                  "cholangiocarcinoma",
+                  "rectal cancer",
+                  "esophageal adenocarcinoma",
+                  "ovarian cancer",
+                  "breast cancer",
+                  "triple-negative breast carcinoma",
+                  "salivary duct carcinoma",
+                  "glioblastoma",
+                  "gliosarcoma",
+                  "inflammatory breast carcinoma",
+                  "esophageal squamous cell carcinoma",
+                  "undifferentiated carcinoma of esophagus",
+                  "cutaneous squamous cell carcinoma",
+                  "cervical cancer",
+                  "carcinoid syndrome",
+                  "small intestine adenocarcinoma",
+                  "ampulla of vater adenocarcinoma",
+                  "malignant epithelial tumor of ovary",
+                  "ovarian carcinoma",
+                  "gallbladder cancer",
+                  "gallbladder carcinoma",
+                  "gastric adenocarcinoma",
+                  "esophageal cancer",
+                  "salivary gland cancer",
+                  "urinary bladder cancer",
+                  "thyroid gland carcinoma",
+                  "plasma cell myeloma",
+                  "non-Hodgkin lymphoma",
+                  "pancreatic neoplasm",
+                  "endometrial cancer",
+                  "malignant pancreatic neoplasm",
+                  "cancer",
+                  "anal squamous cell carcinoma",
+                  "kidney neoplasm",
+                  "urinary bladder carcinoma",
+                  "skin squamous cell carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2109388",
+                "drug_name": "FUTUXIMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 antagonist"
+                ],
+                "disease_indications": [
+                  "metastatic colorectal cancer",
+                  "colorectal carcinoma",
+                  "colorectal cancer",
+                  "head and neck cancer",
+                  "non-small cell lung carcinoma",
+                  "head and neck squamous cell carcinoma",
+                  "glioblastoma",
+                  "gliosarcoma",
+                  "esophageal squamous cell carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL554",
+                "drug_name": "LAPATINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "breast cancer",
+                  "breast neoplasm",
+                  "neoplasm",
+                  "head and neck squamous cell carcinoma",
+                  "gastric cancer",
+                  "triple-negative breast carcinoma",
+                  "gastric adenocarcinoma",
+                  "gastroesophageal junction adenocarcinoma",
+                  "esophageal adenocarcinoma",
+                  "soft tissue sarcoma",
+                  "breast adenocarcinoma",
+                  "inflammatory breast carcinoma",
+                  "colorectal cancer",
+                  "bronchioloalveolar carcinoma",
+                  "non-small cell lung carcinoma",
+                  "salivary gland cancer",
+                  "adenoid cystic carcinoma",
+                  "prostate cancer",
+                  "hepatocellular carcinoma",
+                  "biliary tract cancer",
+                  "esophageal squamous cell carcinoma",
+                  "gastric cardia adenocarcinoma",
+                  "malignant glioma",
+                  "cervical carcinoma",
+                  "cervical cancer",
+                  "ovarian cancer",
+                  "urinary bladder carcinoma",
+                  "colorectal adenocarcinoma",
+                  "ependymoma",
+                  "malignant pancreatic neoplasm",
+                  "pancreatic neoplasm",
+                  "peritoneum cancer",
+                  "prolactin-producing pituitary gland adenoma",
+                  "NF2-related schwannomatosis",
+                  "neurofibromatosis type 1",
+                  "melanoma",
+                  "small cell lung carcinoma",
+                  "transitional cell carcinoma",
+                  "squamous carcinoma in situ",
+                  "squamous cell carcinoma",
+                  "urogenital neoplasm",
+                  "head and neck cancer",
+                  "cancer",
+                  "malignant colon neoplasm",
+                  "liver cancer",
+                  "colon carcinoma",
+                  "lung cancer",
+                  "glioblastoma",
+                  "germ cell tumor",
+                  "endometrial cancer",
+                  "gallbladder carcinoma",
+                  "digestive system neoplasm",
+                  "primitive neuroectodermal tumor",
+                  "medulloblastoma",
+                  "renal carcinoma",
+                  "kidney neoplasm",
+                  "thyroid cancer",
+                  "bone giant cell tumor",
+                  "malignant epithelial tumor of ovary",
+                  "ovarian carcinoma",
+                  "non-Hodgkin lymphoma",
+                  "breast carcinoma",
+                  "endometrial carcinoma",
+                  "carcinosarcoma",
+                  "mantle cell lymphoma",
+                  "plasma cell myeloma",
+                  "acoustic neuroma",
+                  "ductal breast carcinoma in situ"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3137345",
+                "drug_name": "DULIGOTUZUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor tyrosine-protein kinase erbB-3 inhibitor"
+                ],
+                "disease_indications": [
+                  "colorectal cancer",
+                  "head and neck squamous cell carcinoma",
+                  "non-small cell lung carcinoma",
+                  "pancreatic neoplasm",
+                  "malignant pancreatic neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL607707",
+                "drug_name": "PELITINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "lymphoma",
+                  "non-small cell lung carcinoma",
+                  "colorectal cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2109390",
+                "drug_name": "MAB-425",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "UNKNOWN",
+                "drug_max_clinical_stage": "UNKNOWN",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "malignant glioma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4594549",
+                "drug_name": "PIMURUTAMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_2_3",
+                "drug_max_clinical_stage": "PHASE_2_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "non-small cell squamous lung carcinoma",
+                  "head and neck neoplasm",
+                  "head and neck squamous cell carcinoma",
+                  "esophageal squamous cell carcinoma",
+                  "esophageal adenosquamous carcinoma",
+                  "cutaneous squamous cell carcinoma",
+                  "colorectal cancer",
+                  "gastric cancer",
+                  "hepatocellular carcinoma",
+                  "small cell lung carcinoma",
+                  "nasopharyngeal carcinoma",
+                  "rectal cancer",
+                  "carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2408045",
+                "drug_name": "SAPITINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Receptor tyrosine-protein kinase erbB-3 inhibitor",
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "breast cancer",
+                  "gastric cancer",
+                  "colorectal cancer",
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL6068478",
+                "drug_name": "LAZERTINIB MESYLATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL545315",
+                "drug_name": "CANERTINIB DIHYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor"
+                ],
+                "disease_indications": [
+                  "lymphoma",
+                  "non-small cell lung carcinoma",
+                  "breast cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545396",
+                "drug_name": "BMS-690514",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Vascular endothelial growth factor receptor inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor"
+                ],
+                "disease_indications": [
+                  "Chronic pain",
+                  "non-small cell lung carcinoma",
+                  "breast cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545308",
+                "drug_name": "ROCILETINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "neoplasm",
+                  "lung cancer",
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4650279",
+                "drug_name": "TUXOBERTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1_2",
+                "drug_max_clinical_stage": "PHASE_1_2",
+                "mechanisms_of_action": [
+                  "Receptor protein-tyrosine kinase erbB-2 negative allosteric modulator",
+                  "Epidermal growth factor receptor erbB1 negative allosteric modulator"
+                ],
+                "disease_indications": [
+                  "colorectal cancer",
+                  "breast cancer",
+                  "urinary bladder carcinoma",
+                  "endometrial cancer",
+                  "non-small cell lung carcinoma",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL587723",
+                "drug_name": "AEE-788",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1_2",
+                "drug_max_clinical_stage": "PHASE_1_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Vascular endothelial growth factor receptor 2 inhibitor",
+                  "Vascular endothelial growth factor receptor 1 inhibitor"
+                ],
+                "disease_indications": [
+                  "glioblastoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3707277",
+                "drug_name": "DEPATUXIZUMAB MAFODOTIN",
+                "drug_type": "Antibody drug conjugate",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 binding agent",
+                  "Tubulin inhibitor"
+                ],
+                "disease_indications": [
+                  "glioblastoma",
+                  "malignant glioma",
+                  "brain cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3647420",
+                "drug_name": "PYROTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor"
+                ],
+                "disease_indications": [
+                  "breast cancer",
+                  "non-small cell lung carcinoma",
+                  "lung adenocarcinoma",
+                  "colorectal cancer",
+                  "triple-negative breast carcinoma",
+                  "biliary tract cancer",
+                  "gastric cancer",
+                  "esophageal adenocarcinoma",
+                  "cancer",
+                  "lung cancer",
+                  "urothelial carcinoma",
+                  "salivary gland carcinoma",
+                  "esophageal squamous cell carcinoma",
+                  "hepatocellular carcinoma",
+                  "malignant pancreatic neoplasm",
+                  "pancreatic neoplasm",
+                  "gastric carcinoma",
+                  "salivary gland cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL180022",
+                "drug_name": "NERATINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor"
+                ],
+                "disease_indications": [
+                  "breast neoplasm",
+                  "neoplasm",
+                  "breast cancer",
+                  "non-small cell lung carcinoma",
+                  "glioblastoma",
+                  "metastatic colorectal cancer",
+                  "triple-negative breast carcinoma",
+                  "meningioma",
+                  "ependymoma",
+                  "acoustic neuroma",
+                  "prostate cancer",
+                  "cancer",
+                  "gastric cancer",
+                  "Familial gastric cancer",
+                  "female reproductive organ cancer",
+                  "malignant pancreatic neoplasm",
+                  "pancreatic neoplasm",
+                  "colorectal cancer",
+                  "inflammatory breast carcinoma",
+                  "lung adenocarcinoma",
+                  "ocular melanoma",
+                  "chronic myeloid leukemia",
+                  "hematopoietic and lymphoid cell neoplasm",
+                  "ovarian cancer",
+                  "esophageal cancer",
+                  "urinary bladder carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4650289",
+                "drug_name": "KBP5209",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3989921",
+                "drug_name": "NERATINIB MALEATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor"
+                ],
+                "disease_indications": [
+                  "breast cancer",
+                  "breast carcinoma",
+                  "pancreatic neoplasm",
+                  "endometrial cancer",
+                  "malignant pancreatic neoplasm",
+                  "ovarian cancer",
+                  "biliary tract cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3989988",
+                "drug_name": "MODOTUXIMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 antagonist",
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "colorectal carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3663929",
+                "drug_name": "NAQUOTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3786343",
+                "drug_name": "OLMUTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "lung cancer",
+                  "neoplasm",
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL553",
+                "drug_name": "ERLOTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "cancer",
+                  "pancreatic neoplasm",
+                  "neoplasm",
+                  "malignant pancreatic neoplasm",
+                  "metastatic colorectal cancer",
+                  "exocrine pancreatic carcinoma",
+                  "lung cancer",
+                  "malignant epithelial tumor of ovary",
+                  "primary peritoneal carcinoma",
+                  "fallopian tube cancer",
+                  "ovarian carcinoma",
+                  "colorectal cancer",
+                  "head and neck squamous cell carcinoma",
+                  "pancreatic adenocarcinoma",
+                  "carcinoma of esophagus",
+                  "hepatocellular carcinoma",
+                  "squamous cell lung carcinoma",
+                  "squamous cell carcinoma",
+                  "non-small cell squamous lung carcinoma",
+                  "colon carcinoma",
+                  "malignant colon neoplasm",
+                  "ovarian cancer",
+                  "endometrial cancer",
+                  "breast cancer",
+                  "cervical squamous cell carcinoma",
+                  "gastroesophageal junction adenocarcinoma",
+                  "gastric adenocarcinoma",
+                  "glioblastoma",
+                  "brain neoplasm",
+                  "renal cell carcinoma",
+                  "fallopian tube carcinoma",
+                  "prostate cancer",
+                  "lung adenocarcinoma",
+                  "malignant mesothelioma",
+                  "gliosarcoma",
+                  "gastric cancer",
+                  "esophageal adenocarcinoma",
+                  "cholangiocarcinoma",
+                  "cutaneous squamous cell carcinoma",
+                  "thymic carcinoma",
+                  "thymoma",
+                  "urinary bladder cancer",
+                  "bronchioloalveolar carcinoma",
+                  "adenocarcinoma",
+                  "esophageal cancer",
+                  "vulvar squamous cell carcinoma",
+                  "head and neck cancer",
+                  "myelodysplastic syndrome",
+                  "gastric cardia adenocarcinoma",
+                  "nasopharyngeal carcinoma",
+                  "nasopharyngeal neoplasm",
+                  "liver cancer",
+                  "grade III glioma",
+                  "malignant glioma",
+                  "carcinoma",
+                  "biliary tract cancer",
+                  "neuroendocrine neoplasm",
+                  "psoriasis",
+                  "ependymoma",
+                  "acquired polycythemia vera",
+                  "gallbladder carcinoma",
+                  "papillary renal cell carcinoma",
+                  "acute myeloid leukemia",
+                  "diffuse intrinsic pontine glioma",
+                  "small cell lung carcinoma",
+                  "leukemia",
+                  "germ cell tumor",
+                  "oral cavity squamous cell carcinoma",
+                  "thyroid gland carcinoma",
+                  "plasma cell myeloma",
+                  "non-Hodgkin lymphoma",
+                  "digestive system neoplasm",
+                  "renal cell adenocarcinoma",
+                  "urothelial carcinoma",
+                  "hypopharynx squamous cell carcinoma",
+                  "clear cell renal carcinoma",
+                  "anaplastic astrocytoma",
+                  "rectal cancer",
+                  "carcinoma of liver and intrahepatic biliary tract",
+                  "triple-negative breast carcinoma",
+                  "pancreatic ductal adenocarcinoma",
+                  "hepatitis C virus infection",
+                  "Ebola hemorrhagic fever",
+                  "age-related macular degeneration",
+                  "oropharynx squamous cell carcinoma",
+                  "lymphoma",
+                  "cervical cancer",
+                  "melanoma",
+                  "low grade glioma",
+                  "sclerosing cholangitis",
+                  "non-small cell lung adenocarcinoma",
+                  "uveal melanoma",
+                  "mesothelioma",
+                  "hematopoietic and lymphoid cell neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL598797",
+                "drug_name": "CUDC-101",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Histone deacetylase inhibitor"
+                ],
+                "disease_indications": [
+                  "breast cancer",
+                  "liver cancer",
+                  "gastric cancer",
+                  "non-small cell lung carcinoma",
+                  "head and neck cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2103842",
+                "drug_name": "VARLITINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2_3",
+                "drug_max_clinical_stage": "PHASE_2_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor"
+                ],
+                "disease_indications": [
+                  "biliary tract cancer",
+                  "gastric cancer",
+                  "gastric adenocarcinoma",
+                  "esophageal adenocarcinoma",
+                  "breast cancer",
+                  "cholangiocarcinoma",
+                  "exocrine pancreatic carcinoma",
+                  "hepatocellular carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3787344",
+                "drug_name": "NAZARTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Epidermal growth factor receptor inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "triple-negative breast carcinoma",
+                  "colorectal cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2107861",
+                "drug_name": "ZALUTUMUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 antagonist"
+                ],
+                "disease_indications": [
+                  "head and neck cancer",
+                  "head and neck squamous cell carcinoma",
+                  "non-small cell lung carcinoma",
+                  "colorectal cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1614725",
+                "drug_name": "TAK-285",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201179",
+                "drug_name": "LAPATINIB DITOSYLATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "breast cancer",
+                  "breast carcinoma",
+                  "urinary bladder cancer",
+                  "inflammatory breast carcinoma",
+                  "endometrial carcinoma",
+                  "head and neck squamous cell carcinoma",
+                  "prostate cancer",
+                  "gastric cancer",
+                  "glioblastoma",
+                  "gliosarcoma",
+                  "hepatocellular carcinoma",
+                  "liver cancer",
+                  "biliary tract cancer",
+                  "ovarian carcinoma",
+                  "primary peritoneal carcinoma",
+                  "malignant epithelial tumor of ovary",
+                  "breast adenocarcinoma",
+                  "exocrine pancreatic carcinoma",
+                  "laryngeal squamous cell carcinoma",
+                  "hypopharynx squamous cell carcinoma",
+                  "malignant glioma",
+                  "ductal breast carcinoma in situ"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1743047",
+                "drug_name": "NECITUMUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "colorectal cancer",
+                  "non-small cell squamous lung carcinoma",
+                  "neoplasm",
+                  "lung cancer",
+                  "squamous cell carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4650319",
+                "drug_name": "MOBOCERTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "neoplasm",
+                  "lung adenocarcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2108038",
+                "drug_name": "MATUZUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "gastric adenocarcinoma",
+                  "ovarian cancer",
+                  "primary peritoneal carcinoma",
+                  "non-small cell lung carcinoma",
+                  "esophageal cancer",
+                  "adenocarcinoma",
+                  "gastric cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4297865",
+                "drug_name": "ABIVERTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Tyrosine-protein kinase BTK inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "prostate cancer",
+                  "B-cell chronic lymphocytic leukemia",
+                  "B-cell non-Hodgkin lymphoma",
+                  "diffuse large B-cell lymphoma",
+                  "mantle cell lymphoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3786098",
+                "drug_name": "PF-06459988",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2108359",
+                "drug_name": "NIMOTUZUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "head and neck cancer",
+                  "glioblastoma",
+                  "head and neck squamous cell carcinoma",
+                  "nasopharyngeal neoplasm",
+                  "gastric cancer",
+                  "gastroesophageal junction adenocarcinoma",
+                  "nasopharyngeal carcinoma",
+                  "cervical cancer",
+                  "exocrine pancreatic carcinoma",
+                  "esophageal squamous cell carcinoma",
+                  "diffuse intrinsic pontine glioma",
+                  "esophageal cancer",
+                  "cancer",
+                  "gastric adenocarcinoma",
+                  "cervical squamous cell carcinoma",
+                  "colorectal cancer",
+                  "malignant pancreatic neoplasm",
+                  "pancreatic neoplasm",
+                  "non-small cell lung carcinoma",
+                  "carcinoma of esophagus",
+                  "oropharynx squamous cell carcinoma",
+                  "hypopharynx squamous cell carcinoma",
+                  "rectum adenocarcinoma",
+                  "breast cancer",
+                  "squamous cell lung carcinoma",
+                  "glioma",
+                  "brainstem neoplasm",
+                  "oral cavity squamous cell carcinoma",
+                  "penile cancer",
+                  "oropharyngeal carcinoma",
+                  "leptomeningeal metastasis",
+                  "pancreatic neuroendocrine neoplasm",
+                  "hepatocellular carcinoma",
+                  "tonsil carcinoma",
+                  "pancreatic ductal adenocarcinoma",
+                  "neoplasm",
+                  "urinary bladder carcinoma",
+                  "lung cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3707294",
+                "drug_name": "DEPATUXIZUMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "brain glioblastoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4761468",
+                "drug_name": "AUMOLERTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "neoplasm",
+                  "lung cancer",
+                  "squamous cell carcinoma",
+                  "leptomeningeal metastasis",
+                  "cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4594472",
+                "drug_name": "BAFISONTAMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Hepatocyte growth factor receptor inhibitor",
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "colorectal cancer",
+                  "neoplasm",
+                  "non-small cell lung carcinoma",
+                  "gastric cancer",
+                  "hepatocellular carcinoma",
+                  "cholangiocarcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL258940",
+                "drug_name": "FALNIDAMOL",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545063",
+                "drug_name": "OSIMERTINIB MESYLATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL6067986",
+                "drug_name": "AV-412",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2087361",
+                "drug_name": "ICOTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "neoplasm",
+                  "non-small cell lung carcinoma",
+                  "lung adenocarcinoma",
+                  "esophageal squamous cell carcinoma",
+                  "squamous cell lung carcinoma",
+                  "adenocarcinoma",
+                  "nasopharyngeal carcinoma",
+                  "triple-negative breast carcinoma",
+                  "esophageal cancer",
+                  "acoustic neuroma",
+                  "neurofibromatosis type 1",
+                  "NF2-related schwannomatosis",
+                  "non-small cell squamous lung carcinoma",
+                  "lung cancer",
+                  "gastric adenocarcinoma",
+                  "gastroesophageal junction adenocarcinoma",
+                  "pancreatic adenocarcinoma",
+                  "cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL31965",
+                "drug_name": "CANERTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor"
+                ],
+                "disease_indications": [
+                  "lymphoma",
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4297866",
+                "drug_name": "ABIVERTINIB MALEATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Tyrosine-protein kinase BTK inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "COVID-19"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1079742",
+                "drug_name": "ERLOTINIB HYDROCHLORIDE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "exocrine pancreatic carcinoma",
+                  "pancreatic neoplasm",
+                  "malignant pancreatic neoplasm",
+                  "colorectal cancer",
+                  "malignant pleural mesothelioma",
+                  "gastric cancer",
+                  "esophageal cancer",
+                  "gastric neoplasm",
+                  "breast cancer",
+                  "glioblastoma",
+                  "papillary renal cell carcinoma",
+                  "malignant peripheral nerve sheath tumor",
+                  "renal cell carcinoma",
+                  "hepatocellular carcinoma",
+                  "head and neck squamous cell carcinoma",
+                  "cholangiocarcinoma",
+                  "gliosarcoma",
+                  "adenocarcinoma",
+                  "melanoma",
+                  "pancreatic adenocarcinoma",
+                  "esophageal adenocarcinoma",
+                  "esophageal squamous cell carcinoma",
+                  "triple-negative breast carcinoma",
+                  "transitional cell carcinoma",
+                  "adenoma",
+                  "malignant peritoneal mesothelioma",
+                  "acute myeloid leukemia",
+                  "urinary bladder carcinoma",
+                  "classic familial adenomatous polyposis",
+                  "malignant glioma",
+                  "meningioma",
+                  "low grade glioma",
+                  "esophagitis",
+                  "lung cancer",
+                  "biliary tract cancer",
+                  "brain cancer",
+                  "brain stem glioma",
+                  "head and neck cancer",
+                  "astrocytoma (excluding glioblastoma)",
+                  "cervical squamous cell carcinoma",
+                  "cancer",
+                  "carcinoma of duodenum",
+                  "carcinoma of the ampulla of vater",
+                  "nasopharyngeal carcinoma",
+                  "estrogen-receptor negative breast cancer",
+                  "squamous cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4297842",
+                "drug_name": "TOMUZOTUXIMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "head and neck squamous cell carcinoma",
+                  "colorectal cancer",
+                  "non-small cell lung carcinoma",
+                  "breast cancer",
+                  "head and neck cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545154",
+                "drug_name": "POZIOTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "HER2 positive breast carcinoma",
+                  "lung adenocarcinoma",
+                  "head and neck squamous cell carcinoma",
+                  "breast cancer",
+                  "esophageal cancer",
+                  "esophageal squamous cell carcinoma",
+                  "colorectal cancer",
+                  "glioblastoma",
+                  "gastric cancer",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4297774",
+                "drug_name": "AMIVANTAMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Hepatocyte growth factor receptor inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "neoplasm",
+                  "colorectal cancer",
+                  "head and neck squamous cell carcinoma",
+                  "gastric cancer",
+                  "esophageal cancer",
+                  "adenoid cystic carcinoma",
+                  "hepatocellular carcinoma",
+                  "cutaneous squamous cell carcinoma",
+                  "head and neck cancer",
+                  "cancer",
+                  "glioblastoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL939",
+                "drug_name": "GEFITINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "WITHDRAWAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "neoplasm",
+                  "head and neck squamous cell carcinoma",
+                  "head and neck cancer",
+                  "bladder transitional cell carcinoma",
+                  "lung adenocarcinoma",
+                  "adenocarcinoma",
+                  "non-small cell squamous lung carcinoma",
+                  "colorectal carcinoma",
+                  "carcinoma of urethra",
+                  "urethra neoplasm",
+                  "renal cell carcinoma",
+                  "glioblastoma",
+                  "ovarian carcinoma",
+                  "primary peritoneal carcinoma",
+                  "malignant epithelial tumor of ovary",
+                  "breast cancer",
+                  "prostate cancer",
+                  "prostate adenocarcinoma",
+                  "colorectal adenocarcinoma",
+                  "malignant mesothelioma",
+                  "colorectal cancer",
+                  "meningioma",
+                  "endometrial cancer",
+                  "endometrial carcinoma",
+                  "bronchioloalveolar carcinoma",
+                  "breast carcinoma",
+                  "cervical cancer",
+                  "synovial sarcoma",
+                  "skin squamous cell carcinoma",
+                  "hepatocellular carcinoma",
+                  "neuroendocrine neoplasm",
+                  "ductal breast carcinoma in situ",
+                  "thyroid cancer",
+                  "esophageal cancer",
+                  "squamous cell carcinoma",
+                  "acute myeloid leukemia",
+                  "Fever",
+                  "neutropenia",
+                  "neuroblastoma",
+                  "pancreatic neoplasm",
+                  "malignant pancreatic neoplasm",
+                  "exocrine pancreatic carcinoma",
+                  "ovarian cancer",
+                  "peritoneum cancer",
+                  "fallopian tube carcinoma",
+                  "germ cell tumor",
+                  "gastric cancer",
+                  "head and neck carcinoma",
+                  "small cell lung carcinoma",
+                  "kidney cancer",
+                  "esophageal adenocarcinoma",
+                  "gastroesophageal junction adenocarcinoma",
+                  "salivary gland cancer",
+                  "lung cancer",
+                  "triple-negative breast carcinoma",
+                  "gallbladder carcinoma",
+                  "cancer",
+                  "osteosarcoma",
+                  "brain stem glioma",
+                  "breast adenocarcinoma",
+                  "esophageal squamous cell carcinoma",
+                  "hypopharynx squamous cell carcinoma",
+                  "oropharynx squamous cell carcinoma",
+                  "laryngeal squamous cell carcinoma",
+                  "oral cavity squamous cell carcinoma",
+                  "nasopharyngeal carcinoma",
+                  "fallopian tube cancer",
+                  "glioma",
+                  "leptomeningeal metastasis",
+                  "pancreatic neuroendocrine tumor"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2029988",
+                "drug_name": "CEP-32496",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1_2",
+                "drug_max_clinical_stage": "PHASE_1_2",
+                "mechanisms_of_action": [
+                  "Serine/threonine-protein kinase B-raf inhibitor",
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Tyrosine-protein kinase receptor RET inhibitor"
+                ],
+                "disease_indications": [
+                  "lung adenocarcinoma",
+                  "non-small cell squamous lung carcinoma",
+                  "non-small cell lung carcinoma",
+                  "ovarian cancer",
+                  "cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1201577",
+                "drug_name": "CETUXIMAB",
+                "drug_type": "Antibody",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "colorectal cancer",
+                  "malignant tumor of neck",
+                  "squamous cell carcinoma",
+                  "colorectal adenocarcinoma",
+                  "colorectal carcinoma",
+                  "head and neck neoplasm",
+                  "colorectal neoplasm",
+                  "neoplasm",
+                  "hypopharynx squamous cell carcinoma",
+                  "laryngeal squamous cell carcinoma",
+                  "oropharynx squamous cell carcinoma",
+                  "pancreatic adenocarcinoma",
+                  "malignant colon neoplasm",
+                  "colon carcinoma",
+                  "non-small cell lung carcinoma",
+                  "head and neck squamous cell carcinoma",
+                  "colon adenocarcinoma",
+                  "rectum adenocarcinoma",
+                  "head and neck carcinoma",
+                  "head and neck cancer",
+                  "carcinoma of esophagus",
+                  "esophageal cancer",
+                  "gastroesophageal junction adenocarcinoma",
+                  "gastric adenocarcinoma",
+                  "oropharynx cancer",
+                  "metastatic colorectal cancer",
+                  "nasopharyngeal carcinoma",
+                  "oral cavity neoplasm",
+                  "exocrine pancreatic carcinoma",
+                  "ovarian cancer",
+                  "primary peritoneal carcinoma",
+                  "fallopian tube cancer",
+                  "ovarian carcinoma",
+                  "malignant epithelial tumor of ovary",
+                  "cervical carcinoma",
+                  "bronchioloalveolar carcinoma",
+                  "esophageal adenocarcinoma",
+                  "hepatocellular carcinoma",
+                  "soft tissue sarcoma",
+                  "adenocarcinoma",
+                  "laryngeal neoplasm",
+                  "gastric cancer",
+                  "progesterone-receptor negative breast cancer",
+                  "estrogen-receptor negative breast cancer",
+                  "skin squamous cell carcinoma",
+                  "breast cancer",
+                  "cervical cancer",
+                  "rectal cancer",
+                  "pancreatic neoplasm",
+                  "malignant pancreatic neoplasm",
+                  "anus cancer",
+                  "anal carcinoma",
+                  "plasma cell myeloma",
+                  "endometrial cancer",
+                  "prostate cancer",
+                  "glioblastoma",
+                  "breast carcinoma",
+                  "liver cancer",
+                  "hypopharynx cancer",
+                  "hypopharyngeal carcinoma",
+                  "gallbladder carcinoma",
+                  "cholangiocarcinoma",
+                  "carcinoma of the ampulla of vater",
+                  "triple-negative breast carcinoma",
+                  "urothelial carcinoma",
+                  "larynx cancer",
+                  "esophageal squamous cell carcinoma",
+                  "oral cavity squamous cell carcinoma",
+                  "undifferentiated carcinoma",
+                  "malignant pleural mesothelioma",
+                  "thymic carcinoma",
+                  "thymoma",
+                  "breast adenocarcinoma",
+                  "biliary tract cancer",
+                  "steatosis",
+                  "Erdheim-Chester disease",
+                  "Langerhans cell histiocytosis",
+                  "clear cell sarcoma",
+                  "pleomorphic xanthoastrocytoma",
+                  "thyroid gland undifferentiated (anaplastic) carcinoma",
+                  "cutaneous squamous cell carcinoma",
+                  "penile carcinoma",
+                  "neuropathic pain",
+                  "cardia cancer",
+                  "oral mucositis",
+                  "anaplastic oligoastrocytoma",
+                  "anaplastic astrocytoma",
+                  "oropharyngeal carcinoma",
+                  "cancer",
+                  "basal cell carcinoma",
+                  "anal squamous cell carcinoma",
+                  "chordoma",
+                  "renal cell carcinoma",
+                  "lung adenocarcinoma",
+                  "adenoid cystic carcinoma",
+                  "oral cavity cancer",
+                  "malignant glioma",
+                  "diffuse intrinsic pontine glioma",
+                  "metastatic malignant neoplasm",
+                  "small intestine cancer",
+                  "pancreatic ductal adenocarcinoma",
+                  "glioma",
+                  "paraganglioma",
+                  "gastric mucosal hypertrophy",
+                  "lung cancer",
+                  "gastrointestinal stromal tumor",
+                  "kidney cancer",
+                  "digestive system neoplasm",
+                  "hematopoietic and lymphoid cell neoplasm",
+                  "acral lentiginous melanoma",
+                  "melanoma",
+                  "acute lymphoblastic leukemia",
+                  "tongue neoplasm",
+                  "lip and oral cavity carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3353410",
+                "drug_name": "OSIMERTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "neoplasm",
+                  "melanoma",
+                  "lung cancer",
+                  "cancer",
+                  "lymphoma",
+                  "plasma cell myeloma",
+                  "leptomeningeal metastasis",
+                  "glioblastoma",
+                  "lung adenocarcinoma",
+                  "non-small cell lung adenocarcinoma",
+                  "squamous cell lung carcinoma",
+                  "pancreatic neoplasm",
+                  "ovarian cancer",
+                  "breast cancer",
+                  "prostate cancer",
+                  "sarcoma",
+                  "malignant pancreatic neoplasm",
+                  "mesothelioma",
+                  "head and neck squamous cell carcinoma",
+                  "esophageal squamous cell carcinoma",
+                  "gastric cancer",
+                  "small cell lung carcinoma",
+                  "colorectal cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1645462",
+                "drug_name": "AC-480",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor"
+                ],
+                "disease_indications": [
+                  "malignant glioma",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545235",
+                "drug_name": "SIMOTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL24828",
+                "drug_name": "VANDETANIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_4",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Tyrosine-protein kinase SRC inhibitor",
+                  "Tyrosine-protein kinase BRK inhibitor",
+                  "Tyrosine-protein kinase TIE-2 inhibitor",
+                  "Vascular endothelial growth factor receptor inhibitor",
+                  "Tyrosine-protein kinase receptor RET inhibitor",
+                  "Ephrin receptor inhibitor",
+                  "Epidermal growth factor receptor inhibitor"
+                ],
+                "disease_indications": [
+                  "medullary thyroid gland carcinoma",
+                  "thyroid gland carcinoma",
+                  "thyroid tumor",
+                  "neoplasm",
+                  "non-small cell lung carcinoma",
+                  "thyroid cancer",
+                  "breast cancer",
+                  "plasma cell myeloma",
+                  "small cell lung carcinoma",
+                  "malignant epithelial tumor of ovary",
+                  "fallopian tube cancer",
+                  "ovarian carcinoma",
+                  "primary peritoneal carcinoma",
+                  "colorectal cancer",
+                  "head and neck squamous cell carcinoma",
+                  "prostate cancer",
+                  "hepatocellular carcinoma",
+                  "thyroid gland follicular carcinoma",
+                  "thyroid gland papillary carcinoma",
+                  "pheochromocytoma",
+                  "kidney neoplasm",
+                  "pancreatic neoplasm",
+                  "malignant mesothelioma",
+                  "gastric cancer",
+                  "intrahepatic cholangiocarcinoma",
+                  "gallbladder cancer",
+                  "carcinoma",
+                  "bile duct carcinoma",
+                  "transitional cell carcinoma",
+                  "grade III glioma",
+                  "glioblastoma",
+                  "clear cell renal carcinoma",
+                  "exocrine pancreatic carcinoma",
+                  "gastrointestinal stromal tumor",
+                  "acute myeloid leukemia",
+                  "thyroid gland undifferentiated (anaplastic) carcinoma",
+                  "poorly differentiated thyroid gland carcinoma",
+                  "gliosarcoma",
+                  "peritoneum cancer",
+                  "ovarian cancer",
+                  "hereditary leiomyomatosis and renal cell cancer",
+                  "papillary renal cell carcinoma",
+                  "renal cell carcinoma",
+                  "glioma",
+                  "brain stem glioma",
+                  "colorectal adenocarcinoma",
+                  "medulloblastoma",
+                  "neuroblastoma",
+                  "biliary tract neoplasm",
+                  "malignant glioma",
+                  "pancreatic adenocarcinoma",
+                  "esophageal cancer",
+                  "lymphoma",
+                  "anaplastic astrocytoma",
+                  "diffuse intrinsic pontine glioma",
+                  "paraganglioma",
+                  "adrenal gland pheochromocytoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3545200",
+                "drug_name": "S-222611",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4297661",
+                "drug_name": "TARLOXOTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "head and neck squamous cell carcinoma",
+                  "skin squamous cell carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2105719",
+                "drug_name": "DACOMITINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "neoplasm",
+                  "lung adenocarcinoma",
+                  "gastric cancer",
+                  "glioblastoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL1963502",
+                "drug_name": "PKI-166",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "esophageal cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3989970",
+                "drug_name": "MAVELERTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1_2",
+                "drug_max_clinical_stage": "PHASE_1_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4297258",
+                "drug_name": "FIRMONERTINIB",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma",
+                  "lung adenocarcinoma",
+                  "lung cancer",
+                  "leptomeningeal metastasis",
+                  "non-small cell lung adenocarcinoma",
+                  "neoplasm"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2107863",
+                "drug_name": "RINDOPEPIMUT",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 vaccine antigen"
+                ],
+                "disease_indications": [
+                  "brain cancer",
+                  "glioblastoma",
+                  "diffuse intrinsic pontine glioma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL3109738",
+                "drug_name": "JNJ-26483327",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Tyrosine-protein kinase FYN inhibitor",
+                  "Tyrosine-protein kinase LCK inhibitor",
+                  "Tyrosine-protein kinase Lyn inhibitor",
+                  "Tyrosine-protein kinase SRC inhibitor",
+                  "Vascular endothelial growth factor receptor 3 inhibitor",
+                  "Tyrosine-protein kinase YES inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4594515",
+                "drug_name": "LOSATUXIZUMAB VEDOTIN",
+                "drug_type": "Antibody drug conjugate",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Tubulin inhibitor",
+                  "Epidermal growth factor receptor binding agent"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4650281",
+                "drug_name": "CLN-081",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_3",
+                "drug_max_clinical_stage": "PHASE_3",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL422872",
+                "drug_name": "AZD-4769",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_1",
+                "drug_max_clinical_stage": "PHASE_1",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL2110732",
+                "drug_name": "DACOMITINIB ANHYDROUS",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                  "Receptor protein-tyrosine kinase erbB-4 inhibitor"
+                ],
+                "disease_indications": [
+                  "head and neck squamous cell carcinoma",
+                  "glioblastoma",
+                  "esophageal cancer",
+                  "squamous cell carcinoma of penis",
+                  "non-small cell lung carcinoma",
+                  "skin squamous cell carcinoma",
+                  "cancer",
+                  "thyroid gland carcinoma",
+                  "plasma cell myeloma",
+                  "non-Hodgkin lymphoma",
+                  "oral cavity cancer",
+                  "pancreatic neoplasm",
+                  "colorectal cancer",
+                  "malignant pancreatic neoplasm",
+                  "triple-negative breast carcinoma",
+                  "hematopoietic and lymphoid cell neoplasm",
+                  "lung cancer"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4802239",
+                "drug_name": "MOBOCERTINIB SUCCINATE",
+                "drug_type": "Small molecule",
+                "max_clinical_stage": "APPROVAL",
+                "drug_max_clinical_stage": "APPROVAL",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "non-small cell lung carcinoma"
+                ],
+                "exact_disease_match": false
+              },
+              {
+                "drug_id": "CHEMBL4650290",
+                "drug_name": "GC1118",
+                "drug_type": "Unknown",
+                "max_clinical_stage": "PHASE_2",
+                "drug_max_clinical_stage": "PHASE_2",
+                "mechanisms_of_action": [
+                  "Epidermal growth factor receptor erbB1 inhibitor"
+                ],
+                "disease_indications": [
+                  "glioblastoma",
+                  "gastroesophageal junction adenocarcinoma",
+                  "gastric adenocarcinoma",
+                  "colorectal cancer",
+                  "neoplasm",
+                  "gastric cancer"
+                ],
+                "exact_disease_match": false
+              }
+            ]
+          }
+        },
+        "failed_targets": {},
+        "variant_context": {
+          "requested_variants": [
+            {
+              "target_id": "ENSG00000146648",
+              "target_symbol": "EGFR",
+              "variant": "L858R"
+            },
+            {
+              "target_id": "ENSG00000146648",
+              "target_symbol": "EGFR",
+              "variant": "T790M"
+            }
+          ],
+          "evidence_scope": "gene_level_only",
+          "statement": "Open Targets holds drug and mechanism records per target, not per variant. These results describe the target as a whole and do not show that a drug acts on the named variant.",
+          "variant_groups": null,
+          "variant_error": "ChEMBL mechanisms: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+        }
+      },
+      "provides": [
+        "target_drug_evidence"
+      ],
+      "total_count": 82,
+      "fetched_count": 82,
+      "truncated": false,
+      "error": null,
+      "elapsed_seconds": 318.53813166730106
+    },
+    {
+      "step_id": "retrieve_mechanisms_3",
+      "operation": "retrieve_mechanisms",
+      "status": "partial_truncated",
+      "source": "open_targets",
+      "payload": {
+        "by_drug": {
+          "CHEMBL3678958": {
+            "drug_id": "CHEMBL3678958",
+            "drug_name": "RUSERONTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase receptor FLT3 inhibitor",
+                "target_ids": [
+                  "ENSG00000122025"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase ABL inhibitor",
+                "target_ids": [
+                  "ENSG00000097007"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000122025",
+                "target_symbol": "FLT3",
+                "target_name": "fms related receptor tyrosine kinase 3"
+              },
+              {
+                "target_id": "ENSG00000097007",
+                "target_symbol": "ABL1",
+                "target_name": "ABL proto-oncogene 1, non-receptor tyrosine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3544983": {
+            "drug_id": "CHEMBL3544983",
+            "drug_name": "TESEVATINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Ephrin type-B receptor 4 inhibitor",
+                "target_ids": [
+                  "ENSG00000196411"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000196411",
+                "target_symbol": "EPHB4",
+                "target_name": "EPH receptor B4"
+              },
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL1173655": {
+            "drug_id": "CHEMBL1173655",
+            "drug_name": "AFATINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-4 inhibitor",
+                "target_ids": [
+                  "ENSG00000178568"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000178568",
+                "target_symbol": "ERBB4",
+                "target_name": "erb-b2 receptor tyrosine kinase 4"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4298088": {
+            "drug_id": "CHEMBL4298088",
+            "drug_name": "CETUXIMAB SAROTALOCAN",
+            "drug_type": "Antibody drug conjugate",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "BINDING AGENT",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 binding agent",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2109391": {
+            "drug_id": "CHEMBL2109391",
+            "drug_name": "MDX-447",
+            "drug_type": "Unknown",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "CROSS-LINKING AGENT",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 cross-linking agent",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "CROSS-LINKING AGENT",
+                "mechanism_of_action": "High affinity immunoglobulin gamma Fc receptor I cross-linking agent",
+                "target_ids": [
+                  "ENSG00000150337"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000150337",
+                "target_symbol": "FCGR1A",
+                "target_name": "Fc gamma receptor Ia"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL1947204": {
+            "drug_id": "CHEMBL1947204",
+            "drug_name": "ALLITINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3545311": {
+            "drug_id": "CHEMBL3545311",
+            "drug_name": "BRIGATINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "ALK tyrosine kinase receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000171094"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000171094",
+                "target_symbol": "ALK",
+                "target_name": "ALK receptor tyrosine kinase"
+              },
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4558324": {
+            "drug_id": "CHEMBL4558324",
+            "drug_name": "LAZERTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2109389": {
+            "drug_id": "CHEMBL2109389",
+            "drug_name": "IMGATUZUMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "ANTAGONIST",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 antagonist",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "CROSS-LINKING AGENT",
+                "mechanism_of_action": "Low affinity immunoglobulin gamma Fc region receptor III-A cross-linking agent",
+                "target_ids": [
+                  "ENSG00000203747"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000203747",
+                "target_symbol": "FCGR3A",
+                "target_name": "Fc gamma receptor IIIa"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2105712": {
+            "drug_id": "CHEMBL2105712",
+            "drug_name": "AFATINIB DIMALEATE",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-4 inhibitor",
+                "target_ids": [
+                  "ENSG00000178568"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000178568",
+                "target_symbol": "ERBB4",
+                "target_name": "erb-b2 receptor tyrosine kinase 4"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL5314410": {
+            "drug_id": "CHEMBL5314410",
+            "drug_name": "THELIATINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3623290": {
+            "drug_id": "CHEMBL3623290",
+            "drug_name": "AZD-3759",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL5314411": {
+            "drug_id": "CHEMBL5314411",
+            "drug_name": "EPITINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL1201827": {
+            "drug_id": "CHEMBL1201827",
+            "drug_name": "PANITUMUMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2109388": {
+            "drug_id": "CHEMBL2109388",
+            "drug_name": "FUTUXIMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "ANTAGONIST",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 antagonist",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL554": {
+            "drug_id": "CHEMBL554",
+            "drug_name": "LAPATINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3137345": {
+            "drug_id": "CHEMBL3137345",
+            "drug_name": "DULIGOTUZUMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor tyrosine-protein kinase erbB-3 inhibitor",
+                "target_ids": [
+                  "ENSG00000065361"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000065361",
+                "target_symbol": "ERBB3",
+                "target_name": "erb-b2 receptor tyrosine kinase 3"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL607707": {
+            "drug_id": "CHEMBL607707",
+            "drug_name": "PELITINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2109390": {
+            "drug_id": "CHEMBL2109390",
+            "drug_name": "MAB-425",
+            "drug_type": "Unknown",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4594549": {
+            "drug_id": "CHEMBL4594549",
+            "drug_name": "PIMURUTAMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2408045": {
+            "drug_id": "CHEMBL2408045",
+            "drug_name": "SAPITINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor tyrosine-protein kinase erbB-3 inhibitor",
+                "target_ids": [
+                  "ENSG00000065361"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000065361",
+                "target_symbol": "ERBB3",
+                "target_name": "erb-b2 receptor tyrosine kinase 3"
+              },
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL6068478": {
+            "drug_id": "CHEMBL6068478",
+            "drug_name": "LAZERTINIB MESYLATE",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL545315": {
+            "drug_id": "CHEMBL545315",
+            "drug_name": "CANERTINIB DIHYDROCHLORIDE",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-4 inhibitor",
+                "target_ids": [
+                  "ENSG00000178568"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000178568",
+                "target_symbol": "ERBB4",
+                "target_name": "erb-b2 receptor tyrosine kinase 4"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3545396": {
+            "drug_id": "CHEMBL3545396",
+            "drug_name": "BMS-690514",
+            "drug_type": "Small molecule",
+            "mechanism_count": 4,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Vascular endothelial growth factor receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000102755",
+                  "ENSG00000037280",
+                  "ENSG00000128052"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-4 inhibitor",
+                "target_ids": [
+                  "ENSG00000178568"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000102755",
+                "target_symbol": "FLT1",
+                "target_name": "fms related receptor tyrosine kinase 1"
+              },
+              {
+                "target_id": "ENSG00000037280",
+                "target_symbol": "FLT4",
+                "target_name": "fms related receptor tyrosine kinase 4"
+              },
+              {
+                "target_id": "ENSG00000128052",
+                "target_symbol": "KDR",
+                "target_name": "kinase insert domain receptor"
+              },
+              {
+                "target_id": "ENSG00000178568",
+                "target_symbol": "ERBB4",
+                "target_name": "erb-b2 receptor tyrosine kinase 4"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3545308": {
+            "drug_id": "CHEMBL3545308",
+            "drug_name": "ROCILETINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4650279": {
+            "drug_id": "CHEMBL4650279",
+            "drug_name": "TUXOBERTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "NEGATIVE ALLOSTERIC MODULATOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 negative allosteric modulator",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "NEGATIVE ALLOSTERIC MODULATOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 negative allosteric modulator",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL587723": {
+            "drug_id": "CHEMBL587723",
+            "drug_name": "AEE-788",
+            "drug_type": "Small molecule",
+            "mechanism_count": 4,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Vascular endothelial growth factor receptor 2 inhibitor",
+                "target_ids": [
+                  "ENSG00000128052"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Vascular endothelial growth factor receptor 1 inhibitor",
+                "target_ids": [
+                  "ENSG00000102755"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000128052",
+                "target_symbol": "KDR",
+                "target_name": "kinase insert domain receptor"
+              },
+              {
+                "target_id": "ENSG00000102755",
+                "target_symbol": "FLT1",
+                "target_name": "fms related receptor tyrosine kinase 1"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3707277": {
+            "drug_id": "CHEMBL3707277",
+            "drug_name": "DEPATUXIZUMAB MAFODOTIN",
+            "drug_type": "Antibody drug conjugate",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "BINDING AGENT",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 binding agent",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tubulin inhibitor",
+                "target_ids": [
+                  "ENSG00000188229",
+                  "ENSG00000101162",
+                  "ENSG00000198033",
+                  "ENSG00000127824",
+                  "ENSG00000258947",
+                  "ENSG00000167552",
+                  "ENSG00000104833",
+                  "ENSG00000261456",
+                  "ENSG00000196230",
+                  "ENSG00000123416",
+                  "ENSG00000167553",
+                  "ENSG00000152086",
+                  "ENSG00000137267",
+                  "ENSG00000137285",
+                  "ENSG00000176014"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000188229",
+                "target_symbol": "TUBB4B",
+                "target_name": "tubulin beta 4B class IVb"
+              },
+              {
+                "target_id": "ENSG00000101162",
+                "target_symbol": "TUBB1",
+                "target_name": "tubulin beta 1 class VI"
+              },
+              {
+                "target_id": "ENSG00000198033",
+                "target_symbol": "TUBA3C",
+                "target_name": "tubulin alpha 3c"
+              },
+              {
+                "target_id": "ENSG00000127824",
+                "target_symbol": "TUBA4A",
+                "target_name": "tubulin alpha 4a"
+              },
+              {
+                "target_id": "ENSG00000258947",
+                "target_symbol": "TUBB3",
+                "target_name": "tubulin beta 3 class III"
+              },
+              {
+                "target_id": "ENSG00000167552",
+                "target_symbol": "TUBA1A",
+                "target_name": "tubulin alpha 1a"
+              },
+              {
+                "target_id": "ENSG00000104833",
+                "target_symbol": "TUBB4A",
+                "target_name": "tubulin beta 4A class IVa"
+              },
+              {
+                "target_id": "ENSG00000261456",
+                "target_symbol": "TUBB8",
+                "target_name": "tubulin beta 8 class VIII"
+              },
+              {
+                "target_id": "ENSG00000196230",
+                "target_symbol": "TUBB",
+                "target_name": "tubulin beta class I"
+              },
+              {
+                "target_id": "ENSG00000123416",
+                "target_symbol": "TUBA1B",
+                "target_name": "tubulin alpha 1b"
+              },
+              {
+                "target_id": "ENSG00000167553",
+                "target_symbol": "TUBA1C",
+                "target_name": "tubulin alpha 1c"
+              },
+              {
+                "target_id": "ENSG00000152086",
+                "target_symbol": "TUBA3E",
+                "target_name": "tubulin alpha 3e"
+              },
+              {
+                "target_id": "ENSG00000137267",
+                "target_symbol": "TUBB2A",
+                "target_name": "tubulin beta 2A class IIa"
+              },
+              {
+                "target_id": "ENSG00000137285",
+                "target_symbol": "TUBB2B",
+                "target_name": "tubulin beta 2B class IIb"
+              },
+              {
+                "target_id": "ENSG00000176014",
+                "target_symbol": "TUBB6",
+                "target_name": "tubulin beta 6 class V"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3647420": {
+            "drug_id": "CHEMBL3647420",
+            "drug_name": "PYROTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL180022": {
+            "drug_id": "CHEMBL180022",
+            "drug_name": "NERATINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-4 inhibitor",
+                "target_ids": [
+                  "ENSG00000178568"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000178568",
+                "target_symbol": "ERBB4",
+                "target_name": "erb-b2 receptor tyrosine kinase 4"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4650289": {
+            "drug_id": "CHEMBL4650289",
+            "drug_name": "KBP5209",
+            "drug_type": "Unknown",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000141736",
+                  "ENSG00000146648",
+                  "ENSG00000178568",
+                  "ENSG00000065361"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000178568",
+                "target_symbol": "ERBB4",
+                "target_name": "erb-b2 receptor tyrosine kinase 4"
+              },
+              {
+                "target_id": "ENSG00000065361",
+                "target_symbol": "ERBB3",
+                "target_name": "erb-b2 receptor tyrosine kinase 3"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3989921": {
+            "drug_id": "CHEMBL3989921",
+            "drug_name": "NERATINIB MALEATE",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-4 inhibitor",
+                "target_ids": [
+                  "ENSG00000178568"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000178568",
+                "target_symbol": "ERBB4",
+                "target_name": "erb-b2 receptor tyrosine kinase 4"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3989988": {
+            "drug_id": "CHEMBL3989988",
+            "drug_name": "MODOTUXIMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "ANTAGONIST",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 antagonist",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3663929": {
+            "drug_id": "CHEMBL3663929",
+            "drug_name": "NAQUOTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3786343": {
+            "drug_id": "CHEMBL3786343",
+            "drug_name": "OLMUTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL553": {
+            "drug_id": "CHEMBL553",
+            "drug_name": "ERLOTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL598797": {
+            "drug_id": "CHEMBL598797",
+            "drug_name": "CUDC-101",
+            "drug_type": "Small molecule",
+            "mechanism_count": 3,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Histone deacetylase inhibitor",
+                "target_ids": [
+                  "ENSG00000116478",
+                  "ENSG00000171720",
+                  "ENSG00000094631",
+                  "ENSG00000196591",
+                  "ENSG00000108840",
+                  "ENSG00000061273",
+                  "ENSG00000147099",
+                  "ENSG00000163517",
+                  "ENSG00000068024",
+                  "ENSG00000048052",
+                  "ENSG00000100429"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000116478",
+                "target_symbol": "HDAC1",
+                "target_name": "histone deacetylase 1"
+              },
+              {
+                "target_id": "ENSG00000171720",
+                "target_symbol": "HDAC3",
+                "target_name": "histone deacetylase 3"
+              },
+              {
+                "target_id": "ENSG00000094631",
+                "target_symbol": "HDAC6",
+                "target_name": "histone deacetylase 6"
+              },
+              {
+                "target_id": "ENSG00000196591",
+                "target_symbol": "HDAC2",
+                "target_name": "histone deacetylase 2"
+              },
+              {
+                "target_id": "ENSG00000108840",
+                "target_symbol": "HDAC5",
+                "target_name": "histone deacetylase 5"
+              },
+              {
+                "target_id": "ENSG00000061273",
+                "target_symbol": "HDAC7",
+                "target_name": "histone deacetylase 7"
+              },
+              {
+                "target_id": "ENSG00000147099",
+                "target_symbol": "HDAC8",
+                "target_name": "histone deacetylase 8"
+              },
+              {
+                "target_id": "ENSG00000163517",
+                "target_symbol": "HDAC11",
+                "target_name": "histone deacetylase 11"
+              },
+              {
+                "target_id": "ENSG00000068024",
+                "target_symbol": "HDAC4",
+                "target_name": "histone deacetylase 4"
+              },
+              {
+                "target_id": "ENSG00000048052",
+                "target_symbol": "HDAC9",
+                "target_name": "histone deacetylase 9"
+              },
+              {
+                "target_id": "ENSG00000100429",
+                "target_symbol": "HDAC10",
+                "target_name": "histone deacetylase 10"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2103842": {
+            "drug_id": "CHEMBL2103842",
+            "drug_name": "VARLITINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3787344": {
+            "drug_id": "CHEMBL3787344",
+            "drug_name": "NAZARTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2107861": {
+            "drug_id": "CHEMBL2107861",
+            "drug_name": "ZALUTUMUMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "ANTAGONIST",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 antagonist",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL1614725": {
+            "drug_id": "CHEMBL1614725",
+            "drug_name": "TAK-285",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL1201179": {
+            "drug_id": "CHEMBL1201179",
+            "drug_name": "LAPATINIB DITOSYLATE",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Receptor protein-tyrosine kinase erbB-2 inhibitor",
+                "target_ids": [
+                  "ENSG00000141736"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000141736",
+                "target_symbol": "ERBB2",
+                "target_name": "erb-b2 receptor tyrosine kinase 2"
+              },
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL1743047": {
+            "drug_id": "CHEMBL1743047",
+            "drug_name": "NECITUMUMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4650319": {
+            "drug_id": "CHEMBL4650319",
+            "drug_name": "MOBOCERTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2108038": {
+            "drug_id": "CHEMBL2108038",
+            "drug_name": "MATUZUMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4297865": {
+            "drug_id": "CHEMBL4297865",
+            "drug_name": "ABIVERTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 2,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              },
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Tyrosine-protein kinase BTK inhibitor",
+                "target_ids": [
+                  "ENSG00000010671"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              },
+              {
+                "target_id": "ENSG00000010671",
+                "target_symbol": "BTK",
+                "target_name": "Bruton tyrosine kinase"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3786098": {
+            "drug_id": "CHEMBL3786098",
+            "drug_name": "PF-06459988",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL2108359": {
+            "drug_id": "CHEMBL2108359",
+            "drug_name": "NIMOTUZUMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL3707294": {
+            "drug_id": "CHEMBL3707294",
+            "drug_name": "DEPATUXIZUMAB",
+            "drug_type": "Antibody",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          },
+          "CHEMBL4761468": {
+            "drug_id": "CHEMBL4761468",
+            "drug_name": "AUMOLERTINIB",
+            "drug_type": "Small molecule",
+            "mechanism_count": 1,
+            "mechanisms": [
+              {
+                "action_type": "INHIBITOR",
+                "mechanism_of_action": "Epidermal growth factor receptor erbB1 inhibitor",
+                "target_ids": [
+                  "ENSG00000146648"
+                ]
+              }
+            ],
+            "targets": [
+              {
+                "target_id": "ENSG00000146648",
+                "target_symbol": "EGFR",
+                "target_name": "epidermal growth factor receptor"
+              }
+            ],
+            "limitations": [
+              "Targets come from curated mechanism-of-action records; no record does not mean the drug has no target."
+            ]
+          }
+        },
+        "failed_drugs": {},
+        "variant_context": {
+          "requested_variants": [
+            {
+              "target_id": "ENSG00000146648",
+              "target_symbol": "EGFR",
+              "variant": "L858R"
+            },
+            {
+              "target_id": "ENSG00000146648",
+              "target_symbol": "EGFR",
+              "variant": "T790M"
+            }
+          ],
+          "evidence_scope": "gene_level_only",
+          "statement": "Open Targets holds drug and mechanism records per target, not per variant. These results describe the target as a whole and do not show that a drug acts on the named variant.",
+          "variant_groups": null,
+          "variant_error": "ChEMBL mechanisms: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+        }
+      },
+      "provides": [
+        "mechanism_evidence"
+      ],
+      "total_count": 82,
+      "fetched_count": 50,
+      "truncated": true,
+      "error": null,
+      "elapsed_seconds": 66.0696522090584
+    }
+  ]
+}
