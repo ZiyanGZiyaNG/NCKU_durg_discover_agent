@@ -256,7 +256,9 @@ def classify_indication(
     as covering the disease; approvals on its mixed ancestors are reported as
     approved_on_mixed_term (needs official confirmation), and approvals on
     other ancestors are listed under generic_approvals without setting the
-    status. Without a scope, every ancestor counts, as before.
+    status. Without a scope, every ancestor counts, as before, but an approval
+    on a narrower term comes first, since an unreviewed ancestor can be very
+    broad.
     """
     ancestors, descendants = set(ancestor_ids), set(descendant_ids)
     if broader_scope is None:
@@ -276,12 +278,19 @@ def classify_indication(
     broader, narrower = approved_in(in_scope), approved_in(descendants)
     mixed = approved_in(mixed_ids)
     generic = approved_in(ancestors - in_scope - mixed_ids)
+    # Without a reviewed scope a broader term may be as wide as "neoplasm", so
+    # it does not hide a definite approval on a subtype (gemcitabine on
+    # "malignant pancreatic neoplasm": approved on "neoplasm" and on its
+    # subtype "exocrine pancreatic carcinoma").
+    reviewed_broader = broader if broader_scope is not None else []
     if exact is not None and exact["max_clinical_stage"] == APPROVED_STAGE:
         status = "approved_exact"
-    elif broader:
+    elif reviewed_broader:
         status = "approved_on_broader_term"
     elif narrower:
         status = "approved_on_narrower_term"
+    elif broader:
+        status = "approved_on_broader_term"
     elif mixed:
         status = "approved_on_mixed_term"
     elif exact is not None:

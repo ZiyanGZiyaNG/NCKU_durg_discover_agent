@@ -1087,7 +1087,8 @@ class FilterSupportedWithoutClinicalDrugAdapter:
                 "drug_record_count": record["drug_record_count"] if record else None,
                 "stages_present": record["stages_present"] if record else None,
             }
-            if view["genetic_evidence_score"] is None:
+            # A missing score and a score of 0 both mean no genetic support.
+            if not view["genetic_evidence_score"]:
                 rejected.append(row["target_id"])
             elif view["drug_record_count"] is None:
                 unevaluable.append(row["target_id"])
@@ -1131,6 +1132,8 @@ class FilterSupportedWithoutClinicalDrugAdapter:
                     "A target whose drug retrieval failed is unevaluable, not 'no drug'.",
                     "Genetic evidence is an Open Targets association score, not a "
                     "probability or evidence of efficacy.",
+                    "A target counts as genetically supported only when its genetic "
+                    "score is above 0; a score of 0 or none is excluded.",
                     "Genetic means germline (genetic_association); each row keeps its "
                     "direction_of_effect, and a tumour-suppressor-like target "
                     "(inhibition_inconsistent) is not a target for an inhibitor.",

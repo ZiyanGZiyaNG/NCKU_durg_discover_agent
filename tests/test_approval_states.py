@@ -75,6 +75,14 @@ def test_a_broader_approval_without_a_reviewed_scope_is_unknown():
     assert approval_state("CHEMBL_X", "X", "MONDO_NO_SCOPE", verdict)["approval_state"] == "unknown"
 
 
+def test_a_subtype_approval_counts_even_beside_an_unreviewed_broader_one():
+    rows = [_row("MONDO_PARENT", "APPROVAL", "neoplasm"), _row("MONDO_SUB", "APPROVAL", "a subtype")]
+    verdict = classify_indication(rows, "MONDO_NO_SCOPE", ["MONDO_PARENT"], ["MONDO_SUB"])
+    state = approval_state("CHEMBL_X", "X", "MONDO_NO_SCOPE", verdict)
+    assert state["approval_state"] == "approved_with_conditions"
+    assert state["conditions"] == ["subtype only: a subtype"]
+
+
 def test_salt_forms_use_the_parent_label_row():
     assert parent_name("GEMCITABINE HYDROCHLORIDE") == "GEMCITABINE"
     assert parent_name("IRINOTECAN HYDROCHLORIDE TRIHYDRATE") == "IRINOTECAN"

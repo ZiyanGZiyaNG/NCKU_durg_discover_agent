@@ -32,9 +32,22 @@ def test_an_approval_on_a_narrower_subtype_is_reported_on_its_own():
     assert result["broader_approvals"] == []
 
 
-def test_a_broader_approval_still_comes_before_a_narrower_one():
-    rows = [_row(NEOPLASM, "APPROVAL"), _row(SUBTYPE, "APPROVAL")]
-    assert classify_indication(rows, PDAC, [NEOPLASM], [SUBTYPE])["status"] == "approved_on_broader_term"
+def test_a_reviewed_broader_approval_still_comes_before_a_narrower_one():
+    from execution.analysis import APPROVAL_SCOPES
+
+    exocrine = "MONDO_0005192"  # a specific term in PDAC's reviewed scope
+    rows = [_row(exocrine, "APPROVAL"), _row(SUBTYPE, "APPROVAL")]
+    result = classify_indication(rows, PDAC, [exocrine], [SUBTYPE], APPROVAL_SCOPES[PDAC])
+    assert result["status"] == "approved_on_broader_term"
+
+
+def test_an_unreviewed_broader_approval_does_not_hide_a_narrower_one():
+    # gemcitabine on malignant pancreatic neoplasm: approved on "neoplasm"
+    # (an ancestor with no reviewed scope) and on exocrine pancreatic carcinoma
+    rows = [_row("MONDO_0005070", "APPROVAL", "neoplasm"), _row(SUBTYPE, "APPROVAL", "a subtype")]
+    result = classify_indication(rows, "MONDO_NO_SCOPE", ["MONDO_0005070"], [SUBTYPE])
+    assert result["status"] == "approved_on_narrower_term"
+    assert result["broader_approvals"] == [{"disease_id": "MONDO_0005070", "disease_name": "neoplasm"}]
 
 
 def _board():

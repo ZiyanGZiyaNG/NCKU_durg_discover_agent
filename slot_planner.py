@@ -1713,7 +1713,9 @@ def _look_up_one(entity: SlotEntity, search: EntitySearch) -> tuple[EntityLookup
 
 
 def lookup_entities(
-    slots: QuerySlots, search: EntitySearch
+    slots: QuerySlots,
+    search: EntitySearch,
+    known: dict[tuple[str, str], EntityLookup] | None = None,
 ) -> tuple[list[EntityLookup], list[str]]:
     """Look every named entity up in Open Targets with the executor's rule.
 
@@ -1726,6 +1728,9 @@ def lookup_entities(
     unresolved, as before, and gets a warning. Returns the lookups in table
     order and the warnings. Entities are looked up concurrently. Raises
     OpenTargetsError when the search itself fails.
+
+    known holds names already verified before the table, keyed by
+    (normalized mention, type): such an entity takes that lookup as it is.
     """
     named = [
         entity for entity in slots.entities
@@ -1733,9 +1738,243 @@ def lookup_entities(
     ]
     if not named:
         return [], []
+
+    def one(entity: SlotEntity) -> tuple[EntityLookup, str | None]:
+        found = (known or {}).get((_norm(entity.mention), entity.type))
+        if found is not None:
+            return found.model_copy(update={"mention": entity.mention}), None
+        return _look_up_one(entity, search)
+
     with ThreadPoolExecutor(max_workers=min(4, len(named))) as pool:
-        results = list(pool.map(lambda entity: _look_up_one(entity, search), named))
+        results = list(pool.map(one, named))
     return [lookup for lookup, _ in results], [warning for _, warning in results if warning]
+
+
+# ---------------------------------------------------------------- names first
+
+# Looking the question's names up before the table is filled: one short model
+# call lists the named diseases, targets and drugs with English names, the
+# program looks them up with the same exact-name rule, and the table call gets
+# what was verified. Verified names are then used as they are. Unverified
+# names get no closest hits: when near hits went back to the model, 胰臟癌
+# drifted onto three different diseases (outputs/plans/slot_lookup_all18_v1).
+
+
+class NameCandidate(BaseModel):
+    mention: str = Field(min_length=1)
+    type: Literal["disease", "target", "drug"]
+    # Other names the question writes for the same entity (an abbreviation,
+    # a name in another language, a bracketed name).
+    aliases: list[str] = Field(default_factory=list)
+    english_names: list[str] = Field(default_factory=list)
+
+
+class NamesFirstStep(BaseModel):
+    duration_seconds: float = 0.0
+    raw_response: str | None = None
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+    names: list[NameCandidate] = Field(default_factory=list)
+    # Names not looked up, with the reason: not in the question, or written
+    # only as part of a group name ("KRAS pathway").
+    dropped: list[str] = Field(default_factory=list)
+    lookups: list[EntityLookup] = Field(default_factory=list)
+    lookup_seconds: float | None = None
+    # One more call when a name did not pick out exactly one entry: the model
+    # is told which names failed and how (several entries share the name, or
+    # none has it), never the entries themselves, and gives other names.
+    retried: list[str] = Field(default_factory=list)
+    retry_raw_response: str | None = None
+    retry_seconds: float | None = None
+    # When a disease's first English name is shared by several Open Targets
+    # diseases (on unless SLOT_SHARED_NAME_CHOICE=off), the model sees what
+    # each one is and picks the one the question means, instead of the lookup
+    # moving on to its other, often narrower, names. A name the question
+    # itself writes that only one disease carries ("PDAC") is taken instead.
+    shared_names: list[str] = Field(default_factory=list)
+    choice_raw_response: str | None = None
+    choice_seconds: float | None = None
+    # Short Open Targets profiles of the verified entities, by mention
+    # (on unless SLOT_ENTITY_PROFILES=off): background for the model, not a
+    # condition.
+    profiles: dict[str, str] = Field(default_factory=dict)
+    profile_seconds: float | None = None
+    note: str = ""
+    errors: list[str] = Field(default_factory=list)
+
+
+def names_first_enabled() -> bool:
+    """On unless SLOT_NAMES_FIRST=off. With an injected agent and no name
+    agent (tests) the step is skipped, so tests make no extra calls."""
+    return os.getenv("SLOT_NAMES_FIRST", "on").strip().lower() not in {"off", "0", "false", "no"}
+
+
+def build_name_prompt() -> str:
+    return """You read one biomedical research question and list the diseases, targets
+(genes/proteins) and drugs it names, so a program can look them up in Open
+Targets before the question is planned. Do not answer or plan the question.
+
+Return exactly one JSON object and nothing else:
+{"names": [{"mention": "<copied exactly from the question>", "type": "disease"|"target"|"drug", "aliases": [], "english_names": ["<name>", ...]}]}
+- english_names: up to three English names Open Targets may use for it, most
+  likely first: the English disease name (胃癌 -> gastric carcinoma, gastric
+  cancer), the official gene symbol of a target (HER2 -> ERBB2), the generic
+  name of a drug. The first names the entity as the question does, not a
+  subtype of it or a broader group.
+- A gene written with mutations is the gene only: "BRAF V600E" is mention "BRAF".
+- An isoform keeps its mention ("CLDN18.2"); its gene symbol is CLDN18.
+- List each entity once. If the question writes the same entity with more
+  than one name (an abbreviation, a name in another language, a bracketed
+  name), mention is the first name and aliases holds the others, each copied
+  exactly from the question.
+- Leave out families, pathways, tissues and other groups, and a name written
+  only as part of a group name ("the X pathway", "the X family").
+"""
+
+# Words that make a name part of a group name when they follow it.
+GROUP_WORDS = (
+    "pathway", "family", "families", "signaling", "signalling",
+    "通路", "路徑", "途徑", "家族", "訊號", "信號",
+)
+
+
+def only_in_group_name(question: str, mention: str) -> bool:
+    """True when every place the question writes `mention` is followed by a
+    group word ("KRAS pathway", "kinase 家族"): the question names the group,
+    not the entity, so the entity is not looked up on its own."""
+    text, name = _norm(question), _norm(mention)
+    if not name:
+        return False
+    starts = [m.start() for m in re.finditer(re.escape(name), text)]
+    if not starts:
+        return False
+    for start in starts:
+        after = text[start + len(name):].lstrip(" -‐–")
+        if not after.startswith(GROUP_WORDS):
+            return False
+    return True
+
+
+def _parse_names(text: str) -> list[NameCandidate]:
+    decoder = json.JSONDecoder()
+    for index in (i for i, ch in enumerate(text) if ch == "{"):
+        try:
+            value, _ = decoder.raw_decode(text[index:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(value, dict) and isinstance(value.get("names"), list):
+            names = []
+            for item in value["names"]:
+                try:
+                    names.append(NameCandidate.model_validate(item))
+                except ValidationError:
+                    continue
+            return names
+    raise ValueError("model response did not contain a names JSON object")
+
+
+_RETRY_STATUSES = {"ambiguous", "not_found"}
+
+
+def _retry_request(lookups: list[EntityLookup]) -> str:
+    lines = ["These names did not pick out exactly one Open Targets entry:"]
+    for lookup in lookups:
+        tried = ", ".join(repr(name) for name in lookup.tried) or "no English name"
+        why = (
+            f"several {lookup.entity_type}s share the name"
+            if lookup.status == "ambiguous"
+            else f"no {lookup.entity_type} has the name"
+        )
+        lines.append(f"- {lookup.mention} ({lookup.entity_type}): tried {tried}; {why}")
+    lines.append(
+        "For each, give up to three other English names Open Targets may use, "
+        "the most precise first, in the same JSON format. Do not repeat a name "
+        "already tried."
+    )
+    return "\n".join(lines)
+
+
+def _chosen_lookup(lookup: EntityLookup, name: str, hit: dict[str, str]) -> EntityLookup:
+    """The lookup verified on one disease that carries `name`."""
+    same = _normalized_entity_name(hit["name"]) == _normalized_entity_name(name)
+    return EntityLookup(
+        mention=lookup.mention, entity_type="disease", status="verified",
+        tried=[name], entity_id=hit["id"], canonical_name=hit["name"],
+        matched_on="name" if same else "synonym",
+    )
+
+
+def _choice_request(shared: list[tuple[str, str, list[str]]], aliases: dict[str, list[str]]) -> str:
+    """shared: (mention, the shared name, one line per disease carrying it)."""
+    lines = [
+        "Several Open Targets diseases carry the same name. For each name below, "
+        "choose the disease the question means."
+    ]
+    for mention, name, described in shared:
+        also = aliases.get(mention) or []
+        written = f" (also written {', '.join(also)})" if also else ""
+        lines.append(f"- {mention}{written}: {name!r} is the name of")
+        lines += [f"  - {line}" for line in described]
+    lines.append(
+        "Choose only from the diseases listed. Return exactly one JSON object and "
+        'nothing else: {"choice": [{"mention": "<mention>", "id": "<chosen id>"}]}'
+    )
+    return "\n".join(lines)
+
+
+def _parse_choice(text: str) -> dict[str, str]:
+    """normalized mention -> chosen id, from the choice reply."""
+    decoder = json.JSONDecoder()
+    for index in (i for i, ch in enumerate(text) if ch == "{"):
+        try:
+            value, _ = decoder.raw_decode(text[index:])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(value, dict) and isinstance(value.get("choice"), list):
+            return {
+                _norm(str(item["mention"])): str(item["id"]).strip()
+                for item in value["choice"]
+                if isinstance(item, dict) and item.get("mention") and item.get("id")
+            }
+    raise ValueError("model response did not contain a choice JSON object")
+
+
+def _name_note(lookups: list[EntityLookup], aliases: dict[str, list[str]] | None = None) -> str:
+    if not lookups:
+        return ""
+    lines = ["Names in this question, looked up in Open Targets before this table:"]
+    for lookup in lookups:
+        also = (aliases or {}).get(lookup.mention) or []
+        written = f"; also written {', '.join(also)}" if also else ""
+        head = f"- {lookup.mention} ({lookup.entity_type}{written}): "
+        if lookup.status == "verified":
+            lines.append(
+                head + f"verified as {lookup.canonical_name} ({lookup.entity_id}); "
+                f"write english_name \"{lookup.canonical_name}\""
+            )
+        else:
+            tried = ", ".join(repr(name) for name in lookup.tried) or "no English name"
+            lines.append(head + f"not verified (tried {tried}); write your own english_name")
+    lines.append(
+        "Write each mention exactly as the question does; names listed together "
+        "are one entity. This list covers only named diseases, targets and drugs: "
+        "still add the context entities the instructions ask for."
+    )
+    return "\n".join(lines)
+
+
+class CachedSearch:
+    """One Open Targets search per (name, type) for a planner's lifetime."""
+
+    def __init__(self, search: EntitySearch) -> None:
+        self._search = search
+        self._cache: dict[tuple[str, str], list[dict[str, str]]] = {}
+
+    def __call__(self, name: str, entity_type: str) -> list[dict[str, str]]:
+        key = (name.strip().lower(), entity_type)
+        if key not in self._cache:
+            self._cache[key] = self._search(name, entity_type)
+        return self._cache[key]
 
 
 def default_entity_search() -> EntitySearch | None:
@@ -1990,6 +2229,17 @@ class DirectJsonSlotAgent:
         return {"text": _message_text(response), "messages": [response]}
 
 
+class DirectJsonNameAgent(DirectJsonSlotAgent):
+    """The names-first call: lists the question's named entities."""
+
+    def invoke(self, request: dict[str, Any], config: dict | None = None) -> dict:
+        from natural_language_planner import _message_text
+
+        messages = [{"role": "system", "content": build_name_prompt()}, *request.get("messages", [])]
+        response = self._model.invoke(messages, config=config)
+        return {"text": _message_text(response), "messages": [response]}
+
+
 class SlotAttempt(BaseModel):
     attempt: int
     duration_seconds: float
@@ -2012,6 +2262,8 @@ class SlotPlannerReport(BaseModel):
     model: str
     status: Literal["passed", "failed"]
     attempts: list[SlotAttempt] = Field(default_factory=list)
+    # Names looked up before the table (on unless SLOT_NAMES_FIRST=off), else None.
+    names_first: NamesFirstStep | None = None
     slots: QuerySlots | None = None
     # Name lookups of the accepted table; entities not verified stay
     # unresolved in the plan, with the reason in lookup_warnings.
@@ -2135,10 +2387,35 @@ class SlotPlanner:
         timeout_cleanup=None,
         model_label: str | None = None,
         entity_search: EntitySearch | None = _DEFAULT_SEARCH,
+        names_first: bool | None = None,
+        name_agent=None,
+        entity_profiles: bool | None = None,
+        profile_fetch=None,
+        shared_name_choice: bool | None = None,
+        choice_fetch=None,
     ):
         if entity_search is _DEFAULT_SEARCH:
             entity_search = default_entity_search() if agent is None else None
-        self.entity_search = entity_search
+        self.entity_search = CachedSearch(entity_search) if entity_search is not None else None
+        self.names_first = names_first_enabled() if names_first is None else names_first
+        self.name_agent = name_agent
+        from entity_profiles import (
+            fetch_disease_choice,
+            fetch_profile,
+            profiles_enabled,
+            shared_name_choice_enabled,
+        )
+
+        self.entity_profiles = profiles_enabled() if entity_profiles is None else entity_profiles
+        if profile_fetch is None and agent is None:
+            profile_fetch = fetch_profile
+        self.profile_fetch = profile_fetch
+        self.shared_name_choice = (
+            shared_name_choice_enabled() if shared_name_choice is None else shared_name_choice
+        )
+        if choice_fetch is None and agent is None:
+            choice_fetch = fetch_disease_choice
+        self.choice_fetch = choice_fetch
         effort = budget = None
         if agent is None:
             from model_factory import get_chat_model
@@ -2154,6 +2431,8 @@ class SlotPlanner:
             if settings:
                 model = model.bind(**settings)
             agent = DirectJsonSlotAgent(model)
+            if self.name_agent is None:
+                self.name_agent = DirectJsonNameAgent(model)
             if timeout_cleanup is None and os.getenv("LLM_PROVIDER", "ollama").strip().lower() == "ollama":
                 from natural_language_planner import _cleanup_ollama_after_timeout
 
@@ -2167,11 +2446,277 @@ class SlotPlanner:
             configured_model_label() + (f" ({', '.join(notes)})" if notes else "")
         )
 
-    def _look_up(self, attempt: SlotAttempt, slots: QuerySlots) -> list[str]:
+    def _names_first(self, question: str, timeout: float) -> NamesFirstStep:
+        """List, look up and describe the question's names before the table."""
+        from natural_language_planner import (
+            ModelAttemptTimeout,
+            _invoke_with_deadline,
+            _usage_from_result,
+        )
+
+        step = NamesFirstStep()
+        started = perf_counter()
+        try:
+            result = _invoke_with_deadline(
+                self.name_agent,
+                {"messages": [{"role": "user", "content": question}]},
+                timeout,
+                self.timeout_cleanup,
+            )
+            usage = _usage_from_result(result)
+            step.input_tokens = usage["input_tokens"]
+            step.output_tokens = usage["output_tokens"]
+            step.raw_response = result.get("text")
+            names = _parse_names(step.raw_response or "")
+        except (ModelAttemptTimeout, ValueError) as exc:
+            step.errors.append(f"{type(exc).__name__}: {exc}")
+            step.duration_seconds = perf_counter() - started
+            return step
+        step.duration_seconds = perf_counter() - started
+        in_question = _norm(question)
+        seen: set[tuple[str, str]] = set()
+        for name in names:
+            key = (_norm(name.mention), name.type)
+            if key[0] not in in_question:
+                step.dropped.append(f"{name.mention}: not in the question")
+                continue
+            if only_in_group_name(question, name.mention):
+                step.dropped.append(f"{name.mention}: written only as part of a group name")
+                continue
+            if key in seen:
+                continue
+            seen.add(key)
+            name.aliases = [
+                alias for alias in dict.fromkeys(name.aliases)
+                if _norm(alias) in in_question and _norm(alias) != key[0]
+            ]
+            step.names.append(name)
+        entities = [
+            SlotEntity(
+                mention=name.mention,
+                type=name.type,
+                english_name=(name.english_names or [""])[0],
+                # The model's other English names first, then the question's
+                # own other names (only Latin-letter names are searched).
+                aliases=[*name.english_names[1:3], *name.aliases],
+            )
+            for name in step.names
+        ]
+        if not entities:
+            return step
+        lookup_started = perf_counter()
+        try:
+            step.lookups, _ = lookup_entities(
+                QuerySlots(entities=entities, paths=[]), self.entity_search
+            )
+        except OpenTargetsError as exc:
+            step.errors.append(f"lookup skipped: {type(exc).__name__}: {exc}")
+        step.lookup_seconds = perf_counter() - lookup_started
+        if self.shared_name_choice and self.choice_fetch is not None:
+            self._choose_shared_names(question, step, timeout)
+        failed = [lookup for lookup in step.lookups if lookup.status in _RETRY_STATUSES]
+        if failed:
+            self._retry_names(question, step, failed, timeout)
+        step.note = _name_note(step.lookups, {name.mention: name.aliases for name in step.names})
+        if self.entity_profiles and self.profile_fetch is not None:
+            self._profiles(step)
+        return step
+
+    def _profiles(self, step: NamesFirstStep) -> None:
+        """Fetch and describe the verified entities; add them to the note."""
+        from entity_profiles import describe
+
+        started = perf_counter()
+        verified = [lookup for lookup in step.lookups if lookup.status == "verified"]
+
+        def one(lookup: EntityLookup) -> tuple[str, str | None, str | None]:
+            try:
+                record = self.profile_fetch(lookup.entity_type, lookup.entity_id)
+                return lookup.mention, describe(lookup.entity_type, record), None
+            except Exception as exc:  # a missing profile never stops planning
+                return lookup.mention, None, f"profile {lookup.mention}: {type(exc).__name__}: {exc}"
+
+        if verified:
+            with ThreadPoolExecutor(max_workers=min(4, len(verified))) as pool:
+                for mention, text, error in pool.map(one, verified):
+                    if text:
+                        step.profiles[mention] = text
+                    if error:
+                        step.errors.append(error)
+        step.profile_seconds = perf_counter() - started
+        if step.profiles:
+            lines = [
+                "Background on these entities from Open Targets, to read the "
+                "question with. It adds no condition: fill the table only with "
+                "what the question asks."
+            ]
+            lines += [f"- {mention}: {text}" for mention, text in step.profiles.items()]
+            step.note = f"{step.note}\n\n" + "\n".join(lines)
+
+    def _choose_shared_names(self, question: str, step: NamesFirstStep, timeout: float) -> None:
+        """When the first English name of a disease is carried by several
+        Open Targets diseases, show the model what each one is and take the
+        one it picks. Only a disease that carries the name can be taken; a
+        bad reply or a failed fetch keeps the lookup as it was. When the
+        question itself also writes a name that only one disease carries
+        ("PDAC"), that disease is taken and no choice is asked."""
+        from entity_profiles import describe_choice
+        from natural_language_planner import ModelAttemptTimeout, _invoke_with_deadline
+
+        started = perf_counter()
+        by_key = {(_norm(lookup.mention), lookup.entity_type): lookup for lookup in step.lookups}
+        shared: list[tuple[str, str, list[dict[str, str]], list[str]]] = []
+        for name in step.names:
+            first = (name.english_names or [""])[0].strip()
+            if name.type != "disease" or not first:
+                continue
+            try:
+                carriers = _named_exactly(self.entity_search(first, "disease"), first)
+            except OpenTargetsError as exc:
+                step.errors.append(f"shared name {name.mention}: {type(exc).__name__}: {exc}")
+                continue
+            if len(carriers) < 2:
+                continue
+            written = self._written_name_alone(name, step)
+            if written is not None:
+                variant, hit = written
+                lookup = by_key.get((_norm(name.mention), "disease"))
+                if lookup is not None:
+                    step.lookups[step.lookups.index(lookup)] = _chosen_lookup(lookup, variant, hit)
+                step.shared_names.append(
+                    f"{name.mention}: {first!r} is shared by {_describe_hits(carriers)}; "
+                    f"the question writes {variant!r}, which names only {hit['name']} ({hit['id']})"
+                )
+                continue
+            try:
+                with ThreadPoolExecutor(max_workers=min(4, len(carriers))) as pool:
+                    records = list(pool.map(lambda hit: self.choice_fetch(hit["id"]), carriers))
+            except Exception as exc:  # a failed fetch keeps the lookup
+                step.errors.append(f"shared name {name.mention}: {type(exc).__name__}: {exc}")
+                continue
+            described = [
+                describe_choice(record) if record else f"{hit['name']} ({hit['id']})"
+                for hit, record in zip(carriers, records)
+            ]
+            shared.append((name.mention, first, carriers, described))
+        if not shared:
+            return
+        aliases = {name.mention: name.aliases for name in step.names}
+        messages = [
+            {"role": "user", "content": question},
+            {"role": "assistant", "content": step.raw_response or ""},
+            {"role": "user", "content": _choice_request(
+                [(mention, first, described) for mention, first, _, described in shared], aliases
+            )},
+        ]
+        try:
+            result = _invoke_with_deadline(
+                self.name_agent, {"messages": messages}, timeout, self.timeout_cleanup
+            )
+            step.choice_raw_response = result.get("text")
+            picks = _parse_choice(step.choice_raw_response or "")
+        except (ModelAttemptTimeout, ValueError) as exc:
+            step.errors.append(f"shared name choice: {type(exc).__name__}: {exc}")
+            step.choice_seconds = perf_counter() - started
+            return
+        for mention, first, carriers, _ in shared:
+            listed = ", ".join(f"{hit['name']} ({hit['id']})" for hit in carriers)
+            chosen = next((hit for hit in carriers if hit["id"] == picks.get(_norm(mention))), None)
+            lookup = by_key.get((_norm(mention), "disease"))
+            if chosen is None or lookup is None:
+                step.shared_names.append(f"{mention}: {first!r} is shared by {listed}; none chosen")
+                continue
+            step.lookups[step.lookups.index(lookup)] = _chosen_lookup(lookup, first, chosen)
+            step.shared_names.append(
+                f"{mention}: {first!r} is shared by {listed}; chose {chosen['name']} ({chosen['id']})"
+            )
+        step.choice_seconds = perf_counter() - started
+
+    def _written_name_alone(
+        self, name: NameCandidate, step: NamesFirstStep
+    ) -> tuple[str, dict[str, str]] | None:
+        """A name the question itself writes for this disease (searchable,
+        so in Latin letters) that only one Open Targets disease carries."""
+        for written in [name.mention, *name.aliases]:
+            for variant in mention_variants(written):
+                if not any(character.isascii() and character.isalnum() for character in variant):
+                    continue
+                try:
+                    carriers = _named_exactly(self.entity_search(variant, "disease"), variant)
+                except OpenTargetsError as exc:
+                    step.errors.append(f"written name {name.mention}: {type(exc).__name__}: {exc}")
+                    continue
+                if len(carriers) == 1:
+                    return variant, carriers[0]
+        return None
+
+    def _retry_names(
+        self,
+        question: str,
+        step: NamesFirstStep,
+        failed: list[EntityLookup],
+        timeout: float,
+    ) -> None:
+        """Ask once for other names of the entities that did not resolve, and
+        look those up. A verified result replaces the first lookup; otherwise
+        the first lookup stays, with the new names added to what was tried."""
+        from natural_language_planner import ModelAttemptTimeout, _invoke_with_deadline
+
+        started = perf_counter()
+        step.retried = [lookup.mention for lookup in failed]
+        messages = [
+            {"role": "user", "content": question},
+            {"role": "assistant", "content": step.raw_response or ""},
+            {"role": "user", "content": _retry_request(failed)},
+        ]
+        try:
+            result = _invoke_with_deadline(
+                self.name_agent, {"messages": messages}, timeout, self.timeout_cleanup
+            )
+            step.retry_raw_response = result.get("text")
+            offered = _parse_names(step.retry_raw_response or "")
+        except (ModelAttemptTimeout, ValueError) as exc:
+            step.errors.append(f"retry: {type(exc).__name__}: {exc}")
+            step.retry_seconds = perf_counter() - started
+            return
+        by_key = {(_norm(lookup.mention), lookup.entity_type): lookup for lookup in failed}
+        for name in offered:
+            first = by_key.get((_norm(name.mention), name.type))
+            if first is None:
+                continue
+            tried = {_norm(n) for n in first.tried}
+            fresh = [n for n in dict.fromkeys(name.english_names) if n and _norm(n) not in tried][:3]
+            if not fresh:
+                continue
+            entity = SlotEntity(
+                mention=first.mention, type=first.entity_type,
+                english_name=fresh[0], aliases=fresh[1:],
+            )
+            try:
+                again, _ = _look_up_one(entity, self.entity_search)
+            except OpenTargetsError as exc:
+                step.errors.append(f"retry lookup skipped: {type(exc).__name__}: {exc}")
+                break
+            index = step.lookups.index(first)
+            if again.status == "verified":
+                again.tried = [*first.tried, *[n for n in again.tried if _norm(n) not in tried]]
+                step.lookups[index] = again
+            else:
+                first.tried.extend(n for n in again.tried if _norm(n) not in tried)
+        step.retry_seconds = perf_counter() - started
+
+    def _look_up(
+        self,
+        attempt: SlotAttempt,
+        slots: QuerySlots,
+        known: dict[tuple[str, str], EntityLookup] | None = None,
+    ) -> list[str]:
         """Run the name lookup on the accepted table; a failed search skips it."""
         started = perf_counter()
         try:
-            attempt.entity_lookups, warnings = lookup_entities(slots, self.entity_search)
+            attempt.entity_lookups, warnings = lookup_entities(
+                slots, self.entity_search, known
+            )
         except OpenTargetsError as exc:
             attempt.lookup_error = f"{type(exc).__name__}: {exc}"
             warnings = [f"entity lookup skipped: {attempt.lookup_error}"]
@@ -2197,7 +2742,23 @@ class SlotPlanner:
         timeout = float(os.getenv("SLOT_PLANNER_ATTEMPT_TIMEOUT_SECONDS", "600"))
         started = perf_counter()
         attempts: list[SlotAttempt] = []
-        messages: list[dict[str, str]] = [{"role": "user", "content": question}]
+        names_step: NamesFirstStep | None = None
+        known: dict[tuple[str, str], EntityLookup] = {}
+        asked = question
+        if self.names_first and self.entity_search is not None and self.name_agent is not None:
+            names_step = self._names_first(question, timeout)
+            # A verified name is used for its mention and for the other
+            # names the question writes for the same entity.
+            aliases = {name.mention: name.aliases for name in names_step.names}
+            known = {
+                (_norm(written), lookup.entity_type): lookup
+                for lookup in names_step.lookups
+                if lookup.status == "verified"
+                for written in [lookup.mention, *aliases.get(lookup.mention, [])]
+            }
+            if names_step.note:
+                asked = f"{question}\n\n{names_step.note}"
+        messages: list[dict[str, str]] = [{"role": "user", "content": asked}]
         slots: QuerySlots | None = None
         errors: list[str] = []
         lookups: list[EntityLookup] = []
@@ -2213,6 +2774,7 @@ class SlotPlanner:
                 model=self.model_label,
                 status=status,
                 attempts=attempts,
+                names_first=names_step,
                 slots=slots,
                 entity_lookups=lookups,
                 lookup_warnings=lookup_warnings,
@@ -2258,7 +2820,7 @@ class SlotPlanner:
                 found: list[EntityLookup] = []
                 warnings: list[str] = []
                 if self.entity_search is not None:
-                    warnings = self._look_up(attempt, candidate)
+                    warnings = self._look_up(attempt, candidate, known)
                     found = attempt.entity_lookups
                 try:
                     assembled = assemble_plan(question, candidate, found)
@@ -2281,7 +2843,7 @@ class SlotPlanner:
                         break
             attempt.errors.extend(problems)
             messages = [
-                {"role": "user", "content": question},
+                {"role": "user", "content": asked},
                 {"role": "assistant", "content": attempt.raw_response or ""},
                 {
                     "role": "user",

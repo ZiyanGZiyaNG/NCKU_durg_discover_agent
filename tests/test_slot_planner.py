@@ -1198,3 +1198,351 @@ def test_labelled_questions_never_walk_through_clinical_trials():
         used = {step.operation for step in plan.plan_steps} & TRIAL_OPERATIONS
         assert used == set(), case_id
 
+
+
+# ------------------------------------------------------------ names first
+
+def test_names_first_looks_up_before_the_table_and_uses_what_it_found():
+    case = _cases()["kras_pdac_datasource_contribution"]
+    names = {"names": [
+        {"mention": "KRAS", "type": "target", "english_names": ["KRAS"]},
+        {"mention": "PDAC", "type": "disease",
+         "english_names": ["pancreatic cancer", "pancreatic ductal adenocarcinoma"]},
+        {"mention": "BRCA1", "type": "target", "english_names": ["BRCA1"]},  # not in the question
+    ]}
+    name_agent = _FakeAgent([json.dumps(names)])
+    agent = _FakeAgent([json.dumps(case.expected_slots, ensure_ascii=False)])
+    search = _FakeSearch()
+    report = SlotPlanner(
+        agent=agent, model_label="fake", entity_search=search,
+        names_first=True, name_agent=name_agent,
+    ).run_with_report(case.question, acceptance_case=case)
+
+    assert report.status == "passed", report.errors
+    step = report.names_first
+    assert step.dropped == ["BRCA1: not in the question"]
+    by_mention = {lookup.mention: lookup for lookup in step.lookups}
+    # The model's other names are tried until one verifies.
+    assert by_mention["PDAC"].tried == ["pancreatic cancer", "PDAC", "pancreatic ductal adenocarcinoma"]
+    assert by_mention["PDAC"].entity_id == PDAC_ID
+    sent = agent.requests[0]["messages"][0]["content"]
+    assert sent.startswith(case.question)
+    assert f"verified as pancreatic ductal adenocarcinoma ({PDAC_ID})" in sent
+    assert "BRCA1" not in sent
+    # The table's entities take the verified lookups; nothing is searched twice.
+    assert len(search.calls) == len(set(search.calls))
+    ids = {e.mention: e.entity_id for e in report.final_plan.entities}
+    assert ids == {"KRAS": KRAS_ID, "PDAC": PDAC_ID}
+
+
+def test_names_first_is_on_by_default_and_a_bad_reply_skips_it(monkeypatch):
+    monkeypatch.delenv("SLOT_NAMES_FIRST", raising=False)
+    case = _cases()["kras_pdac_datasource_contribution"]
+    assert SlotPlanner(agent=_FakeAgent([]), model_label="fake").names_first is True
+    monkeypatch.setenv("SLOT_NAMES_FIRST", "off")
+    assert SlotPlanner(agent=_FakeAgent([]), model_label="fake").names_first is False
+
+    # An injected agent with no name agent skips the step: no extra calls.
+    monkeypatch.delenv("SLOT_NAMES_FIRST", raising=False)
+    plain = _FakeAgent([json.dumps(case.expected_slots, ensure_ascii=False)])
+    plain_report = SlotPlanner(
+        agent=plain, model_label="fake", entity_search=_FakeSearch(),
+    ).run_with_report(case.question, acceptance_case=case)
+    assert plain_report.names_first is None
+    assert plain.requests[0]["messages"][0]["content"] == case.question
+
+    name_agent = _FakeAgent(["no table here"])
+    agent = _FakeAgent([json.dumps(case.expected_slots, ensure_ascii=False)])
+    report = SlotPlanner(
+        agent=agent, model_label="fake", entity_search=_FakeSearch(),
+        names_first=True, name_agent=name_agent,
+    ).run_with_report(case.question, acceptance_case=case)
+
+    assert report.status == "passed", report.errors
+    assert report.names_first.errors and report.names_first.note == ""
+    assert agent.requests[0]["messages"][0]["content"] == case.question
+
+
+def test_names_first_merges_two_names_of_one_entity():
+    question = "有哪些現有藥物可能對胰臟癌有效？依據是它們的標的與 PDAC 的關聯。"
+    names = {"names": [{
+        "mention": "胰臟癌", "type": "disease", "aliases": ["PDAC", "PC"],  # PC is not written
+        "english_names": ["pancreatic cancer", "pancreatic ductal adenocarcinoma"],
+    }]}
+    table = {"entities": [{"mention": "胰臟癌", "type": "disease", "aliases": ["PDAC"]}],
+             "paths": [{"start": "胰臟癌", "types": ["disease", "target", "drug"]}],
+             "combine": [{"kind": "join_path", "paths": [0]}]}
+    agent = _FakeAgent([json.dumps(table, ensure_ascii=False)])
+    report = SlotPlanner(
+        agent=agent, model_label="fake", entity_search=_FakeSearch(),
+        names_first=True, name_agent=_FakeAgent([json.dumps(names, ensure_ascii=False)]),
+    ).run_with_report(question)
+
+    step = report.names_first
+    assert step.names[0].aliases == ["PDAC"]
+    # One lookup for the entity, which covers both of its names.
+    assert len(step.lookups) == 1 and step.lookups[0].entity_id == PDAC_ID
+    assert step.lookups[0].tried == ["pancreatic cancer", "pancreatic ductal adenocarcinoma"]
+    assert "胰臟癌 (disease; also written PDAC)" in step.note
+    assert {e.entity_id for e in report.final_plan.entities} == {PDAC_ID}
+
+
+def test_a_name_written_only_inside_a_group_name_is_not_looked_up():
+    from slot_planner import only_in_group_name
+
+    question = "抑制 SHP2 或 FAK 這類 KRAS pathway 上游／旁路標的，有什麼已知的安全風險？"
+    assert only_in_group_name(question, "KRAS")
+    assert not only_in_group_name(question, "SHP2")
+    assert only_in_group_name("統計 kinase 家族的覆蓋率", "kinase")
+    assert not only_in_group_name("KRAS 與 KRAS pathway 的關聯", "KRAS")
+    assert not only_in_group_name("抑制 JAK1 或 TYK2 這類發炎訊號路徑上的標的", "TYK2")
+
+
+def test_names_first_asks_once_more_when_a_name_is_shared_and_never_shows_the_hits():
+    question = "列出與胰臟癌關聯分數 > 0.7 的標的。"
+    shared = [{"id": "MONDO_0009831", "name": "pancreatic cancer"},
+              {"id": "EFO_0002618", "name": "pancreatic cancer"}]
+    hits = {**OT_HITS, ("pancreatic cancer", "disease"): shared}
+    first = {"names": [{"mention": "胰臟癌", "type": "disease", "english_names": ["pancreatic cancer"]}]}
+    second = {"names": [{"mention": "胰臟癌", "type": "disease",
+                         "english_names": ["pancreatic cancer", "pancreatic ductal adenocarcinoma"]}]}
+    name_agent = _FakeAgent([json.dumps(first, ensure_ascii=False), json.dumps(second, ensure_ascii=False)])
+    planner = SlotPlanner(
+        agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(hits),
+        names_first=True, name_agent=name_agent,
+    )
+    step = planner._names_first(question, timeout=5)
+
+    assert step.retried == ["胰臟癌"]
+    retry = name_agent.requests[1]["messages"][-1]["content"]
+    assert "several diseases share the name" in retry
+    assert "MONDO_0009831" not in retry and "EFO_0002618" not in retry
+    lookup = step.lookups[0]
+    assert (lookup.status, lookup.entity_id) == ("verified", PDAC_ID)
+    # The repeated name is not searched again; the new one is.
+    assert lookup.tried == ["pancreatic cancer", "pancreatic ductal adenocarcinoma"]
+
+
+def test_names_first_keeps_the_first_lookup_when_the_retry_finds_nothing():
+    question = "列出與胰臟癌關聯分數 > 0.7 的標的。"
+    first = {"names": [{"mention": "胰臟癌", "type": "disease", "english_names": ["pancreas thing"]}]}
+    second = {"names": [{"mention": "胰臟癌", "type": "disease", "english_names": ["pancreas other"]}]}
+    name_agent = _FakeAgent([json.dumps(first, ensure_ascii=False), json.dumps(second, ensure_ascii=False)])
+    planner = SlotPlanner(
+        agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(),
+        names_first=True, name_agent=name_agent,
+    )
+    step = planner._names_first(question, timeout=5)
+
+    assert step.lookups[0].status == "not_found"
+    assert step.lookups[0].tried == ["pancreas thing", "pancreas other"]
+    assert "not verified" in step.note
+
+
+# ------------------------------------------------------------ shared names
+
+MALIGNANT_ID, NEOPLASM_ID = "MONDO_0009831", "MONDO_0021040"
+SHARED_HITS = {
+    **OT_HITS,
+    ("pancreatic cancer", "disease"): [
+        {"id": NEOPLASM_ID, "name": "pancreatic cancer"},
+        {"id": MALIGNANT_ID, "name": "pancreatic cancer"},
+    ],
+}
+CHOICE_RECORDS = {
+    NEOPLASM_ID: {"id": NEOPLASM_ID, "name": "pancreatic neoplasm",
+                  "description": "A benign or malignant neoplasm involving the pancreas.",
+                  "parents": [{"name": "pancreas disorder"}], "associatedTargets": {"count": 11527}},
+    MALIGNANT_ID: {"id": MALIGNANT_ID, "name": "malignant pancreatic neoplasm",
+                   "description": "A malignant neoplasm involving the pancreas.",
+                   "parents": [{"name": "pancreatic neoplasm"}], "associatedTargets": {"count": 11252}},
+}
+
+
+def _choice_planner(choice_reply, fetch=None, agent=None):
+    # The first name is shared; the second would verify a narrower disease.
+    first = {"names": [{"mention": "胰臟癌", "type": "disease",
+                        "english_names": ["pancreatic cancer", "pancreatic ductal adenocarcinoma"]}]}
+    name_agent = _FakeAgent([json.dumps(first, ensure_ascii=False), choice_reply])
+    planner = SlotPlanner(
+        agent=agent or _FakeAgent([]), model_label="fake", entity_search=_FakeSearch(SHARED_HITS),
+        names_first=True, name_agent=name_agent, entity_profiles=False,
+        shared_name_choice=True, choice_fetch=fetch or CHOICE_RECORDS.get,
+    )
+    return planner, name_agent
+
+
+def test_a_shared_first_name_is_chosen_from_what_each_disease_is():
+    question = "列出與胰臟癌有關聯的標的。"
+    reply = json.dumps({"choice": [{"mention": "胰臟癌", "id": MALIGNANT_ID}]}, ensure_ascii=False)
+    table = {"entities": [{"mention": "胰臟癌", "type": "disease"}],
+             "paths": [{"start": "胰臟癌", "types": ["disease", "target"]}]}
+    agent = _FakeAgent([json.dumps(table, ensure_ascii=False)])
+    planner, name_agent = _choice_planner(reply, agent=agent)
+    report = planner.run_with_report(question)
+
+    shown = name_agent.requests[1]["messages"][-1]["content"]
+    assert "'pancreatic cancer' is the name of" in shown
+    assert f"pancreatic neoplasm ({NEOPLASM_ID}): A benign or malignant neoplasm" in shown
+    assert "11252 associated targets" in shown
+    step = report.names_first
+    lookup = step.lookups[0]
+    assert (lookup.status, lookup.entity_id, lookup.tried) == ("verified", MALIGNANT_ID, ["pancreatic cancer"])
+    assert step.shared_names == [
+        f"胰臟癌: 'pancreatic cancer' is shared by pancreatic cancer ({NEOPLASM_ID}), "
+        f"pancreatic cancer ({MALIGNANT_ID}); chose pancreatic cancer ({MALIGNANT_ID})"
+    ]
+    assert f"({MALIGNANT_ID})" in step.note
+    assert {e.entity_id for e in report.final_plan.entities} == {MALIGNANT_ID}
+
+
+def test_a_bad_choice_keeps_the_lookup_as_it_was():
+    question = "列出與胰臟癌有關聯的標的。"
+    for reply in (
+        json.dumps({"choice": [{"mention": "胰臟癌", "id": "MONDO_0009999"}]}),  # not a carrier
+        "no json",
+    ):
+        planner, _ = _choice_planner(reply)
+        step = planner._names_first(question, timeout=5)
+        # The lookup moved on to the second name, as without the choice.
+        assert step.lookups[0].entity_id == PDAC_ID, reply
+    assert any("none chosen" in s for s in _choice_planner(
+        json.dumps({"choice": [{"mention": "胰臟癌", "id": "MONDO_0009999"}]})
+    )[0]._names_first(question, timeout=5).shared_names)
+
+
+def test_a_failed_choice_fetch_keeps_the_lookup_and_makes_no_call():
+    def fetch(disease_id):
+        raise OpenTargetsError("timeout")
+
+    planner, name_agent = _choice_planner("unused", fetch=fetch)
+    step = planner._names_first("列出與胰臟癌有關聯的標的。", timeout=5)
+
+    assert step.lookups[0].entity_id == PDAC_ID
+    assert any(e.startswith("shared name 胰臟癌: OpenTargetsError") for e in step.errors)
+    assert len(name_agent.requests) == 1
+
+
+def test_a_unique_name_the_question_writes_is_taken_without_a_choice():
+    question = "有哪些現有藥物可能對胰臟癌有效？依據是它們的標的與 PDAC 的關聯。"
+    names = {"names": [{"mention": "胰臟癌", "type": "disease", "aliases": ["PDAC"],
+                        "english_names": ["pancreatic cancer", "pancreatic carcinoma"]}]}
+    name_agent = _FakeAgent([json.dumps(names, ensure_ascii=False)])
+    hits = {**SHARED_HITS, ("PDAC", "disease"): [
+        {"id": PDAC_ID, "name": "pancreatic ductal adenocarcinoma", "synonyms": ["PDAC"]},
+    ]}
+    planner = SlotPlanner(
+        agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(hits),
+        names_first=True, name_agent=name_agent, entity_profiles=False,
+        shared_name_choice=True, choice_fetch=CHOICE_RECORDS.get,
+    )
+    step = planner._names_first(question, timeout=5)
+
+    lookup = step.lookups[0]
+    assert (lookup.status, lookup.entity_id, lookup.tried) == ("verified", PDAC_ID, ["PDAC"])
+    assert lookup.matched_on == "synonym"
+    assert step.shared_names == [
+        f"胰臟癌: 'pancreatic cancer' is shared by pancreatic cancer ({NEOPLASM_ID}), "
+        f"pancreatic cancer ({MALIGNANT_ID}); the question writes 'PDAC', which names only "
+        f"pancreatic ductal adenocarcinoma ({PDAC_ID})"
+    ]
+    assert len(name_agent.requests) == 1  # no choice call
+
+
+def test_a_written_name_shared_by_several_diseases_still_leads_to_the_choice():
+    # "pancreatic cancer" written in the question is itself shared, so it
+    # pins nothing down and the model still chooses.
+    question = "列出與胰臟癌（pancreatic cancer）有關聯的標的。"
+    names = {"names": [{"mention": "胰臟癌", "type": "disease", "aliases": ["pancreatic cancer"],
+                        "english_names": ["pancreatic cancer"]}]}
+    reply = json.dumps({"choice": [{"mention": "胰臟癌", "id": MALIGNANT_ID}]}, ensure_ascii=False)
+    name_agent = _FakeAgent([json.dumps(names, ensure_ascii=False), reply])
+    planner = SlotPlanner(
+        agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(SHARED_HITS),
+        names_first=True, name_agent=name_agent, entity_profiles=False,
+        shared_name_choice=True, choice_fetch=CHOICE_RECORDS.get,
+    )
+    step = planner._names_first(question, timeout=5)
+
+    assert step.lookups[0].entity_id == MALIGNANT_ID
+    assert len(name_agent.requests) == 2
+
+
+def test_shared_name_choice_is_on_by_default(monkeypatch):
+    monkeypatch.delenv("SLOT_SHARED_NAME_CHOICE", raising=False)
+    assert SlotPlanner(agent=_FakeAgent([]), model_label="fake").shared_name_choice is True
+    monkeypatch.setenv("SLOT_SHARED_NAME_CHOICE", "off")
+    assert SlotPlanner(agent=_FakeAgent([]), model_label="fake").shared_name_choice is False
+
+
+# ------------------------------------------------------------ entity profiles
+
+def test_profiles_describe_verified_entities_before_the_table():
+    from entity_profiles import describe
+
+    case = _cases()["kras_pdac_datasource_contribution"]
+    names = {"names": [
+        {"mention": "KRAS", "type": "target", "english_names": ["KRAS"]},
+        {"mention": "PDAC", "type": "disease", "english_names": ["pancreatic ductal adenocarcinoma"]},
+    ]}
+    records = {
+        ("target", KRAS_ID): {
+            "approvedSymbol": "KRAS", "approvedName": "KRas proto-oncogene, GTPase",
+            "functionDescriptions": ["Signal transducer in the Ras-MAPK pathway (PubMed:1). More text."],
+            "tractability": [{"label": "Approved Drug", "modality": "SM", "value": True},
+                             {"label": "GO CC high conf", "modality": "AB", "value": True}],
+            "safetyLiabilities": [], "drugAndClinicalCandidates": {"count": 3},
+        },
+        ("disease", PDAC_ID): {
+            "name": "pancreatic ductal adenocarcinoma", "description": "An adenocarcinoma.",
+            "therapeuticAreas": [{"name": "cancer or benign tumor"}], "parents": [],
+        },
+    }
+    calls = []
+
+    def fetch(entity_type, entity_id):
+        calls.append((entity_type, entity_id))
+        return records[(entity_type, entity_id)]
+
+    agent = _FakeAgent([json.dumps(case.expected_slots, ensure_ascii=False)])
+    report = SlotPlanner(
+        agent=agent, model_label="fake", entity_search=_FakeSearch(),
+        names_first=True, name_agent=_FakeAgent([json.dumps(names)]),
+        entity_profiles=True, profile_fetch=fetch,
+    ).run_with_report(case.question, acceptance_case=case)
+
+    assert report.status == "passed", report.errors
+    assert sorted(calls) == [("disease", PDAC_ID), ("target", KRAS_ID)]
+    kras = report.names_first.profiles["KRAS"]
+    assert "Ras-MAPK pathway" in kras and "PubMed" not in kras
+    assert "small molecule: Approved Drug" in kras and "GO CC" not in kras
+    sent = agent.requests[0]["messages"][0]["content"]
+    assert "It adds no condition" in sent and "- KRAS: KRAS (KRas" in sent
+    assert describe("drug", None) == "no Open Targets record"
+
+
+def test_a_failed_profile_never_stops_planning():
+    case = _cases()["kras_pdac_datasource_contribution"]
+    names = {"names": [{"mention": "KRAS", "type": "target", "english_names": ["KRAS"]}]}
+
+    def fetch(entity_type, entity_id):
+        raise OpenTargetsError("timeout")
+
+    agent = _FakeAgent([json.dumps(case.expected_slots, ensure_ascii=False)])
+    report = SlotPlanner(
+        agent=agent, model_label="fake", entity_search=_FakeSearch(),
+        names_first=True, name_agent=_FakeAgent([json.dumps(names)]),
+        entity_profiles=True, profile_fetch=fetch,
+    ).run_with_report(case.question, acceptance_case=case)
+
+    assert report.status == "passed", report.errors
+    assert report.names_first.profiles == {}
+    assert any("profile KRAS" in error for error in report.names_first.errors)
+    assert "Background on these entities" not in agent.requests[0]["messages"][0]["content"]
+
+
+def test_profiles_are_on_by_default(monkeypatch):
+    monkeypatch.delenv("SLOT_ENTITY_PROFILES", raising=False)
+    assert SlotPlanner(agent=_FakeAgent([]), model_label="fake").entity_profiles is True
+    monkeypatch.setenv("SLOT_ENTITY_PROFILES", "off")
+    assert SlotPlanner(agent=_FakeAgent([]), model_label="fake").entity_profiles is False

@@ -1238,6 +1238,16 @@ def test_supported_without_drug_separates_none_from_unknown():
     OUTPUT_MODELS["filter_supported_without_clinical_drug"].model_validate(result.payload)
 
 
+def test_supported_without_drug_excludes_a_zero_genetic_score():
+    board = _genetic_and_stage_board()
+    board["genetic_evidence"]["targets"][0]["genetic_evidence_score"] = 0  # T1
+    result = ADAPTERS["filter_supported_without_clinical_drug"].run(
+        _ctx("filter_supported_without_clinical_drug", board=board)
+    )
+    assert [t["target_id"] for t in result.payload["targets"]] == ["T5"]
+    assert sorted(result.payload["excluded_target_ids"]) == ["T1", "T2", "T3"]
+
+
 def test_supported_without_drug_applies_an_extra_score_filter():
     result = ADAPTERS["filter_supported_without_clinical_drug"].run(
         _ctx(
