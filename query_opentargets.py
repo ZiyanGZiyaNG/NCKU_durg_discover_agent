@@ -37,16 +37,21 @@ query TargetIdentity($ensemblId: String!) {
 """
 
 DISEASE_TARGET_ASSOCIATION_QUERY = """
-query DiseaseAssociatedTargets($efoId: String!, $pageSize: Int!, $indirect: Boolean) {
+query DiseaseAssociatedTargets(
+  $efoId: String!, $pageSize: Int!, $indirect: Boolean, $pageIndex: Int = 0, $orderBy: String = "score"
+) {
   disease(efoId: $efoId) {
     id
     name
-    associatedTargets(enableIndirect: $indirect, page: {index: 0, size: $pageSize}) {
+    associatedTargets(
+      enableIndirect: $indirect, orderByScore: $orderBy, page: {index: $pageIndex, size: $pageSize}
+    ) {
       count
       rows {
         target { id approvedSymbol approvedName }
         score
         datasourceScores { id score }
+        datatypeScores { id score }
       }
     }
   }
@@ -181,6 +186,16 @@ query DrugTargets($chemblId: String!) {
         actionType
         mechanismOfAction
         targets { id approvedSymbol approvedName }
+      }
+    }
+    parentMolecule {
+      id
+      mechanismsOfAction {
+        rows {
+          actionType
+          mechanismOfAction
+          targets { id approvedSymbol approvedName }
+        }
       }
     }
   }
@@ -479,6 +494,29 @@ def candidate_synonyms(entity: str, ids: list[str]) -> dict[str, list[str]]:
     return found
 
 
+def broad_synonym_carriers(hits: list[dict], name: str) -> list[dict]:
+    """The diseases among search hits that list `name` as a broad synonym:
+    narrower diseases the name is commonly used for. Exocrine pancreatic
+    carcinoma lists "pancreatic cancer" this way, while "pancreatic cancer"
+    is not its name or an exact synonym."""
+    ids = [hit["id"] for hit in hits if hit.get("id")]
+    if not ids:
+        return []
+    data = _graphql(CANDIDATE_SYNONYM_QUERIES["disease"], {"ids": ids})
+    key = _normalized_entity_name(name)
+    broad = {
+        record["id"]
+        for record in data.get("diseases") or []
+        if key in {
+            _normalized_entity_name(term)
+            for group in record.get("synonyms") or []
+            if group.get("relation") == "hasBroadSynonym"
+            for term in group.get("terms") or []
+        }
+    }
+    return [{"id": hit["id"], "name": hit["name"]} for hit in hits if hit.get("id") in broad]
+
+
 def search_entity_candidates(name: str, entity: str, limit: int = 5) -> list[dict]:
     """Search hits for a name, best first: {"id", "name"}, plus "synonyms" (the
     hits' exact synonyms) when no hit carries the name itself."""
@@ -630,12 +668,63 @@ def _scope(indirect: bool) -> str:
     return "indirect" if indirect else "direct"
 
 
+# With score floors, targets are also read page by page in each floor's score
+# order until the first one below it, up to MAX_FLOOR_TARGETS in all.
+MAX_FLOOR_TARGETS = 500
+FLOOR_PAGE_SIZE = 100
+# The overall association score; any other floor key is an Open Targets
+# datatype id (genetic_association, somatic_mutation, ...).
+OVERALL_SCORE = "score"
+
+
+def _by_score(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return sorted(
+        rows,
+        key=lambda row: (
+            -(row.get("score") or 0.0),
+            (row.get("target") or {}).get("id") or "",
+        ),
+    )
+
+
+def _passes_floor(score: float, floor: dict[str, float]) -> bool:
+    return all(
+        (op == "gt" and score > value) or (op == "gte" and score >= value)
+        for op, value in floor.items()
+    )
+
+
+def _row_score(row: dict[str, Any], score_id: str) -> float:
+    if score_id == OVERALL_SCORE:
+        return row.get("score") or 0.0
+    return next(
+        (item.get("score") or 0.0 for item in row.get("datatypeScores") or []
+         if item.get("id") == score_id),
+        0.0,
+    )
+
+
 def discover_disease_targets(
-    disease_name: str, top_n: int = 10, disease_id: str | None = None, indirect: bool = True
+    disease_name: str,
+    top_n: int = 10,
+    disease_id: str | None = None,
+    indirect: bool = True,
+    score_floor: dict[str, dict[str, float]] | None = None,
 ) -> dict[str, Any]:
-    """Resolve a disease and return its top targets by Open Targets score."""
+    """Resolve a disease and return its top targets by Open Targets score.
+
+    score_floor maps a score ("score" for the overall association score, or a
+    datatype id such as genetic_association) to a lower bound ({"gt": 0.6} or
+    {"gte": 0.5}). The top_n targets are returned, and also every target whose
+    score passes the bound for any of them, read in that score's order, at most
+    MAX_FLOOR_TARGETS in all, so a later threshold filter sees every row it can
+    keep. Targets are listed by overall score.
+    """
     if not 1 <= top_n <= 100:
         raise ValueError("top_n must be between 1 and 100")
+    for bound in (score_floor or {}).values():
+        if not bound or set(bound) - {"gt", "gte"}:
+            raise ValueError("score_floor bounds take gt or gte")
     disease_hit = (
         resolve_entity(disease_name, "disease", disease_id)
         if disease_id
@@ -643,22 +732,44 @@ def discover_disease_targets(
     )
     if not disease_hit:
         raise OpenTargetsError(f"Disease not found: {disease_name}")
-    data = _graphql(
-        DISEASE_TARGET_ASSOCIATION_QUERY,
-        {"efoId": disease_hit["id"], "pageSize": top_n, "indirect": indirect},
-    )
-    disease = data.get("disease")
-    if not disease:
-        raise OpenTargetsError(f"Disease record unavailable: {disease_hit['id']}")
-    association = disease.get("associatedTargets") or {}
-    rows = association.get("rows") or []
-    rows = sorted(
-        rows,
-        key=lambda row: (
-            -(row.get("score") or 0.0),
-            (row.get("target") or {}).get("id") or "",
-        ),
-    )[:top_n]
+
+    def page(index: int, size: int, order: str) -> tuple[dict[str, Any], dict[str, Any]]:
+        data = _graphql(
+            DISEASE_TARGET_ASSOCIATION_QUERY,
+            {"efoId": disease_hit["id"], "pageSize": size, "indirect": indirect,
+             "pageIndex": index, "orderBy": order},
+        )
+        disease = data.get("disease")
+        if not disease:
+            raise OpenTargetsError(f"Disease record unavailable: {disease_hit['id']}")
+        return disease, disease.get("associatedTargets") or {}
+
+    disease, association = page(0, top_n, OVERALL_SCORE)
+    rows = _by_score(association.get("rows") or [])[:top_n]
+    floor_complete = None
+    if score_floor:
+        floor_complete = True
+        seen = {(row.get("target") or {}).get("id") for row in rows}
+        for score_id, bound in score_floor.items():
+            index, done = 0, False
+            while not done:
+                _, block = page(index, FLOOR_PAGE_SIZE, score_id)
+                fetched = block.get("rows") or []
+                for row in fetched:
+                    if not _passes_floor(_row_score(row, score_id), bound):
+                        done = True
+                        break
+                    target_id = (row.get("target") or {}).get("id")
+                    if target_id in seen:
+                        continue
+                    if len(rows) >= MAX_FLOOR_TARGETS:
+                        floor_complete, done = False, True
+                        break
+                    seen.add(target_id)
+                    rows.append(row)
+                done = done or len(fetched) < FLOOR_PAGE_SIZE
+                index += 1
+        rows = _by_score(rows)
     targets = []
     for rank, row in enumerate(rows, start=1):
         target = row.get("target") or {}
@@ -676,7 +787,19 @@ def discover_disease_targets(
             }
         )
     total = int(association.get("count") or len(targets))
-    return {
+    if not score_floor:
+        selection = f"Only the top {top_n} targets were selected for v1 discovery."
+    else:
+        floors = " or ".join(
+            f"{'overall score' if score_id == OVERALL_SCORE else score_id + ' score'} "
+            + " and ".join(f"{'>' if op == 'gt' else '>='} {value:g}" for op, value in bound.items())
+            for score_id, bound in score_floor.items()
+        )
+        selection = (
+            f"The top {top_n} targets and every target with {floors} were selected"
+            + ("." if floor_complete else f"; the fetch stopped at {MAX_FLOOR_TARGETS} targets.")
+        )
+    found = {
         "disease_query": disease_name,
         "disease_id": disease["id"],
         "disease_name": disease["name"],
@@ -687,11 +810,15 @@ def discover_disease_targets(
         "targets": targets,
         "limitations": [
             SCOPE_NOTES[_scope(indirect)],
-            f"Only the top {top_n} targets were selected for v1 discovery.",
+            selection,
             "No underlying evidence records were downloaded in discovery mode.",
             "The project has not yet defined its own target-selection score or threshold.",
         ],
     }
+    if score_floor:
+        found["score_floor"] = {score_id: dict(bound) for score_id, bound in score_floor.items()}
+        found["score_floor_complete"] = floor_complete
+    return found
 
 
 def get_disease_target_evidence_by_ids(
@@ -1197,6 +1324,13 @@ def get_drug_targets_by_id(chembl_id: str) -> dict[str, Any]:
     if not drug:
         raise OpenTargetsError(f"Drug record unavailable: {chembl_id}")
     rows = (drug.get("mechanismsOfAction") or {}).get("rows") or []
+    # A salt or hydrate often has no mechanism record of its own; its parent
+    # molecule (the active ingredient) holds it.
+    parent = drug.get("parentMolecule") or {}
+    from_parent = None
+    if not rows and parent.get("id"):
+        rows = (parent.get("mechanismsOfAction") or {}).get("rows") or []
+        from_parent = parent["id"] if rows else None
     mechanisms = []
     targets: dict[str, dict[str, str]] = {}
     for row in rows:
@@ -1214,7 +1348,7 @@ def get_drug_targets_by_id(chembl_id: str) -> dict[str, Any]:
                 "target_symbol": target.get("approvedSymbol") or "",
                 "target_name": target.get("approvedName") or "",
             }
-    return {
+    record = {
         "drug_id": drug["id"],
         "drug_name": drug.get("name") or "",
         "drug_type": drug.get("drugType"),
@@ -1226,6 +1360,34 @@ def get_drug_targets_by_id(chembl_id: str) -> dict[str, Any]:
             "no record does not mean the drug has no target."
         ],
     }
+    if from_parent:
+        record["mechanisms_from"] = from_parent
+        record["limitations"].append(
+            f"The drug has no mechanism record of its own; these are its parent "
+            f"molecule's ({from_parent})."
+        )
+    return record
+
+
+DISEASE_SYNONYMS_QUERY = """
+query DiseaseSynonyms($efoId: String!) {
+  disease(efoId: $efoId) { id synonyms { relation terms } }
+}
+"""
+
+
+def get_disease_exact_synonyms(efo_id: str) -> list[str]:
+    """The disease's exact synonyms: other names for the same disease, not
+    broader or related ones."""
+    data = _graphql(DISEASE_SYNONYMS_QUERY, {"efoId": efo_id})
+    disease = data.get("disease")
+    if not disease:
+        raise OpenTargetsError(f"Disease record unavailable: {efo_id}")
+    terms: list[str] = []
+    for group in disease.get("synonyms") or []:
+        if group.get("relation") == "hasExactSynonym":
+            terms.extend(t for t in group.get("terms") or [] if t)
+    return terms
 
 
 DISEASE_LINEAGE_QUERY = """
@@ -1261,9 +1423,30 @@ def get_disease_lineage(efo_id: str) -> dict[str, Any]:
     }
 
 
-def get_disease_drug_records(efo_id: str) -> dict[str, Any]:
-    """Drug records Open Targets holds for exactly this disease id."""
-    data = _graphql(DISEASE_DRUGS_QUERY, {"efoId": efo_id})
+DISEASE_DRUG_TRIALS_QUERY = """
+query DiseaseDrugTrials($efoId: String!) {
+  disease(efoId: $efoId) {
+    id
+    name
+    drugAndClinicalCandidates {
+      count
+      rows {
+        maxClinicalStage
+        drug { id name drugType }
+        clinicalReports { id trialOverallStatus trialStudyType }
+      }
+    }
+  }
+}
+"""
+
+
+def get_disease_drug_records(efo_id: str, with_trials: bool = False) -> dict[str, Any]:
+    """Drug records Open Targets holds for exactly this disease id. With
+    with_trials, each drug also lists its clinical reports for this disease
+    (trials: id, status, study_type)."""
+    query = DISEASE_DRUG_TRIALS_QUERY if with_trials else DISEASE_DRUGS_QUERY
+    data = _graphql(query, {"efoId": efo_id})
     disease = data.get("disease")
     if not disease:
         raise OpenTargetsError(f"Disease record unavailable: {efo_id}")
@@ -1280,6 +1463,20 @@ def get_disease_drug_records(efo_id: str) -> dict[str, Any]:
                 "drug_name": row["drug"].get("name") or "",
                 "drug_type": row["drug"].get("drugType"),
                 "max_clinical_stage": row.get("maxClinicalStage"),
+                **(
+                    {
+                        "trials": [
+                            {
+                                "id": report.get("id"),
+                                "status": report.get("trialOverallStatus"),
+                                "study_type": report.get("trialStudyType"),
+                            }
+                            for report in row.get("clinicalReports") or []
+                        ]
+                    }
+                    if with_trials
+                    else {}
+                ),
             }
             for row in rows
             if row.get("drug")

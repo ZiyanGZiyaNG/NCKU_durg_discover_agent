@@ -5,8 +5,20 @@ from typing import Any, Dict, List, Optional
 from source_http import get_json
 
 CT_BASE_URL = "https://clinicaltrials.gov/api/v2/studies"
-CT_PAGE_SIZE = 50
+CT_PAGE_SIZE = 1000
 CT_MAX_RESULTS = 100
+# Only the modules _parse_study reads: a fifth of the full record's size.
+CT_FIELDS = ",".join(
+    f"protocolSection.{module}"
+    for module in (
+        "identificationModule",
+        "statusModule",
+        "designModule",
+        "conditionsModule",
+        "armsInterventionsModule",
+        "sponsorCollaboratorsModule",
+    )
+)
 
 
 def _parse_study(study: Dict[str, Any]) -> Dict[str, Any]:
@@ -60,6 +72,7 @@ def search_trials(
         "format": "json",
         "countTotal": "true",
         "pageSize": min(CT_PAGE_SIZE, max_results),
+        "fields": CT_FIELDS,
     }
     if condition:
         params["query.cond"] = condition

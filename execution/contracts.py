@@ -37,6 +37,10 @@ class StepContext(BaseModel):
     ranking: dict[str, Any] | None = None
     aggregation: dict[str, Any] | None = None
     inputs: dict[str, Any] = Field(default_factory=dict)
+    # Later steps that use this step's rows, directly or through other steps:
+    # step id -> its filters (empty when it has none), so a fetch can reach
+    # every row they could keep.
+    downstream_filters: dict[str, dict[str, Any]] = Field(default_factory=dict)
 
 
 class Adapter(Protocol):

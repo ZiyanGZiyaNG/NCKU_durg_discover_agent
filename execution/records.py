@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, RootModel
+from pydantic import BaseModel, ConfigDict, RootModel, model_validator
 
 
 class _Record(BaseModel):
@@ -314,9 +314,19 @@ class TargetClinicalStage(_Record):
 
 
 class ClinicalStageEvidence(_Record):
-    by_target: dict[str, TargetClinicalStage]
-    failed_targets: dict[str, str]
+    """Grouped as the drug list it read: by target or by disease."""
+
+    by_target: dict[str, TargetClinicalStage] | None = None
+    failed_targets: dict[str, str] | None = None
+    by_disease: dict[str, TargetClinicalStage] | None = None
+    failed_diseases: dict[str, str] | None = None
     limitations: list[str]
+
+    @model_validator(mode="after")
+    def _one_grouping(self) -> "ClinicalStageEvidence":
+        if (self.by_target is None) == (self.by_disease is None):
+            raise ValueError("needs exactly one of by_target or by_disease")
+        return self
 
 
 class RankedDisease(_Record):
@@ -852,14 +862,19 @@ class MechanismClassificationRecord(BaseModel):
     drug_id: str
     drug_name: str | None = None
     modality: str
+    category: str
     mechanism_categories: list[str]
+    basis: str
     action_types: list[str]
     mechanism_count: int
-    multi_label: bool
 
 
 class MechanismClassification(BaseModel):
     rule_version: str
+    priority: list[str]
+    categories: dict[str, str]
+    drug_count: int
+    category_counts: dict[str, int]
     records: list[MechanismClassificationRecord]
     limitations: list[str]
 

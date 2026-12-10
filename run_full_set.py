@@ -27,6 +27,9 @@ FIXTURE = Path(__file__).parent / "tests" / "fixtures" / "planner_acceptance_cas
 # Questions beyond the test set: other diseases, targets, drugs and wording.
 # They have no answer sheet, so they are planned and executed but not scored.
 GENERAL = Path(__file__).parent / "tests" / "fixtures" / "generalization_questions_v1.json"
+# The advisor's question set, worded as the advisor wrote it. A question worded
+# as in the test set keeps its answer sheet; a reworded one is not scored.
+ADVISOR = Path(__file__).parent / "tests" / "fixtures" / "advisor_question_set_v1.json"
 
 
 class Question:
@@ -40,6 +43,15 @@ def load_questions(which: str) -> list[Question]:
         from planner_acceptance import load_acceptance_cases
 
         return [Question(c.case_id, c.question, c.scored, c) for c in load_acceptance_cases(FIXTURE)]
+    if which == "advisor":
+        from planner_acceptance import load_acceptance_cases
+
+        sheets = {c.case_id: c for c in load_acceptance_cases(FIXTURE)}
+        questions = []
+        for c in json.loads(ADVISOR.read_text(encoding="utf-8"))["cases"]:
+            sheet = sheets[c["id"]] if c["same_as_test_set"] else None
+            questions.append(Question(c["id"], c["question"], bool(sheet and sheet.scored), sheet))
+        return questions
     cases = json.loads(GENERAL.read_text(encoding="utf-8"))["cases"]
     return [Question(c["id"], c["question"], False) for c in cases]
 
@@ -113,11 +125,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--output", required=True)
     parser.add_argument("--names-first", choices=["on", "off"], default="on")
-    parser.add_argument("--questions", choices=["test", "general"], default="test")
+    parser.add_argument("--questions", choices=["test", "general", "advisor"], default="test")
     parser.add_argument("--profiles", choices=["on", "off"], default="on",
                         help="describe the found entities before the table (needs --names-first on)")
     parser.add_argument("--shared-name-choice", choices=["on", "off"], default="on",
-                        help="let the model pick among diseases sharing a name (SLOT_SHARED_NAME_CHOICE)")
+                        help="let the model pick among the diseases a name can mean, with their data (SLOT_SHARED_NAME_CHOICE)")
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--attempts", type=int, default=3)
     parser.add_argument("--cases", nargs="+", help="case ids (default: all)")

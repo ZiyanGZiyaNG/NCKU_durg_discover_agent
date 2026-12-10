@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import time
+from concurrent.futures import ThreadPoolExecutor
 
-from execution.common import _resolved_for_step, error_result
+from execution.common import FETCH_WORKERS, _resolved_for_step, error_result
 from execution.contracts import StepContext, StepResult
 from execution.more_adapters import _filter_values
 from query_clinicaltrials import search_trials
@@ -13,12 +14,16 @@ from query_opentargets import (
     OpenTargetsError,
     _normalized_entity_name,
     exact_name_matches,
+    get_disease_exact_synonyms,
     search_entity_candidates,
 )
 from source_http import SourceError
 
 MAX_QUERIES = 20
-MAX_TRIALS_PER_QUERY = 50
+# Every trial a query finds, up to this many; more is reported as truncated.
+MAX_TRIALS_PER_QUERY = 2000
+# Exact synonyms added to a disease's search terms.
+MAX_DISEASE_SYNONYMS = 10
 
 
 class RetrieveClinicalTrialsAdapter:
@@ -132,7 +137,10 @@ class RetrieveClinicalTrialsAdapter:
 
 
 def _disease_term_groups(ctx: StepContext) -> list[list[str]]:
-    """每個已解析的疾病一組搜尋詞：標準名在前，加上使用者原話（僅限純英文）。"""
+    """每個已解析的疾病一組搜尋詞：標準名在前，加上使用者原話（僅限純英文）
+    與 Open Targets 的 exact synonyms。全文搜尋只認字面，標準名常是少用的寫法
+    （exocrine pancreatic carcinoma 只找到 14 個進行中試驗，加上 pancreatic
+    carcinoma 等同義詞有 1422 個）。同義詞查不到時只用前兩者。"""
     resolved = ctx.board.get("resolved_disease", {})
     refs = [
         ref for ref, entity in ctx.entities.items() if entity.get("entity_type") == "disease"
@@ -146,6 +154,15 @@ def _disease_term_groups(ctx: StepContext) -> list[list[str]]:
         candidates = [entry.get("name")]
         if mention and mention.isascii() and not set('()"') & set(mention):
             candidates.append(mention)
+        if entry.get("id"):
+            try:
+                synonyms = get_disease_exact_synonyms(entry["id"])
+            except OpenTargetsError:
+                synonyms = []
+            candidates.extend(
+                t for t in synonyms if t.isascii() and not set('()"') & set(t)
+            )
+        candidates = candidates[: 2 + MAX_DISEASE_SYNONYMS]
         terms: list[str] = []
         for name in candidates:
             if name and name.lower() not in [t.lower() for t in terms]:
@@ -279,7 +296,10 @@ COMBINATION_TYPES = {"DRUG", "BIOLOGICAL", "COMBINATION_PRODUCT"}
 # Intervention types looked up as drugs, and how many distinct names one step
 # looks up (most-used first); the rest are listed as not searched.
 DRUG_INTERVENTION_TYPES = {"DRUG", "BIOLOGICAL"}
-MAX_INTERVENTION_LOOKUPS = 100
+MAX_INTERVENTION_LOOKUPS = 2000
+# Roles of a drug the trial tests; "unspecified" (no arm linked) is not
+# known to be a comparator, so it counts.
+TESTED_ROLES = {"experimental", "unspecified"}
 COMPARATOR_ARM_TYPES = {
     "ACTIVE_COMPARATOR",
     "PLACEBO_COMPARATOR",
@@ -305,7 +325,11 @@ def _intervention_roles(trial: dict) -> list[dict]:
     for item in trial.get("interventions") or []:
         labels = item.get("arm_group_labels") or []
         types = {arm_types.get(label) for label in labels} - {None}
-        if "EXPERIMENTAL" in types:
+        if "EXPERIMENTAL" in types and types & COMPARATOR_ARM_TYPES:
+            # Given in the experimental and the control arm alike: background
+            # therapy the trial does not test.
+            role = "background"
+        elif "EXPERIMENTAL" in types:
             role = "experimental"
         elif types and types <= COMPARATOR_ARM_TYPES:
             role = "comparator"
@@ -345,6 +369,7 @@ def _resolve_intervention_drugs(rows: list[dict]) -> dict:
     Names are looked up most-used first, up to MAX_INTERVENTION_LOOKUPS.
     """
     trials_by_key: dict[str, set[str]] = {}
+    tested_by_key: dict[str, set[str]] = {}
     spelled: dict[str, str] = {}
     for row in rows:
         for item in row["interventions"]:
@@ -354,19 +379,29 @@ def _resolve_intervention_drugs(rows: list[dict]) -> dict:
                 continue
             spelled.setdefault(key, name)
             trials_by_key.setdefault(key, set()).add(row["nct_id"])
+            if item.get("role") in TESTED_ROLES:
+                tested_by_key.setdefault(key, set()).add(row["nct_id"])
     order = sorted(trials_by_key, key=lambda k: (-len(trials_by_key[k]), spelled[k]))
     searched, not_searched = order[:MAX_INTERVENTION_LOOKUPS], order[MAX_INTERVENTION_LOOKUPS:]
 
     drugs: dict[str, dict] = {}
     trials_by_drug: dict[str, set[str]] = {}
+    tested_by_drug: dict[str, set[str]] = {}
     unresolved: list[str] = []
     failed: dict[str, str] = {}
-    for key in searched:
+    def lookup(key: str):
         name = spelled[key]
         try:
-            matches = exact_name_matches(search_entity_candidates(name, "drug"), name)
+            return exact_name_matches(search_entity_candidates(name, "drug"), name)
         except OpenTargetsError as exc:
-            failed[name] = str(exc)
+            return exc
+
+    with ThreadPoolExecutor(max_workers=FETCH_WORKERS) as pool:
+        found = list(pool.map(lookup, searched))
+    for key, matches in zip(searched, found):
+        name = spelled[key]
+        if isinstance(matches, OpenTargetsError):
+            failed[name] = str(matches)
             continue
         if len({hit["id"] for hit in matches}) != 1:
             unresolved.append(name)
@@ -377,10 +412,16 @@ def _resolve_intervention_drugs(rows: list[dict]) -> dict:
         )
         drug["intervention_names"].append(name)
         trials_by_drug.setdefault(hit["id"], set()).update(trials_by_key[key])
+        tested_by_drug.setdefault(hit["id"], set()).update(tested_by_key.get(key, set()))
     for drug_id, drug in drugs.items():
         drug["trial_count"] = len(trials_by_drug[drug_id])
+        drug["tested_trial_count"] = len(tested_by_drug[drug_id])
+    ordered = sorted(drugs.values(), key=lambda d: (-d["trial_count"], d["name"]))
     return {
-        "drugs": sorted(drugs.values(), key=lambda d: (-d["trial_count"], d["name"])),
+        # The drugs the trials test; a drug only ever given as comparator or as
+        # background therapy shared with the control arm is listed apart.
+        "drugs": [d for d in ordered if d["tested_trial_count"]],
+        "comparator_only_drugs": [d for d in ordered if not d["tested_trial_count"]],
         "drug_lookup": {
             "rule": "Open Targets drug search; exactly one hit whose name or exact "
             "synonym is the intervention name",
@@ -465,9 +506,13 @@ class RetrieveInterventionsAdapter:
                 "limitations": [
                     "Interventions come from the retrieved ClinicalTrials.gov records only; "
                     "trials that were truncated or not retrieved are not covered.",
-                    "role is derived from the recorded arm group types; it is "
+                    "role is derived from the recorded arm group types: 'background' when "
+                    "the intervention is in an experimental and a control arm alike, "
                     "'unspecified' when the record links no arm. is_combination is null "
                     "when no arm information is recorded.",
+                    "drugs lists the drugs the trials test (an experimental or unspecified "
+                    "role in at least one trial); comparator_only_drugs lists drugs only "
+                    "ever given as comparator or as background therapy.",
                     "drugs lists the drug and biological interventions whose name "
                     "resolves to exactly one Open Targets drug; names listed in "
                     "drug_lookup.unresolved (regimens, doses in the name, placebo) or "

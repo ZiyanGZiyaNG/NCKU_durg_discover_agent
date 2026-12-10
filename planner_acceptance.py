@@ -388,23 +388,24 @@ _OPERATION_CONTRACTS: dict[str, dict] = {
     "retrieve_drug_targets": {"requires_all": ["resolved_drug"], "provides": ["target_drug_evidence"]},
     "check_indication": {"requires_all": ["approval_evidence"], "provides": ["indication_check"], "required_safeguards": ["approval_requires_explicit_source", "database_approval_requires_official_confirmation", "missing_not_negative", "formulation_specific_approval"]},
     "retrieve_tractability": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["tractability_evidence"], "required_safeguards": ["tractability_not_efficacy"]},
-    "retrieve_approved_indications": {"requires_any": ["resolved_drug", "target_drug_evidence"], "provides": ["approval_evidence"], "supported_filters": ["approval_status"]},
-    "retrieve_clinical_trials": {"requires_any": ["resolved_disease", "resolved_target", "resolved_drug"], "provides": ["clinical_trial_evidence"]},
+    "retrieve_approved_indications": {"requires_any": ["resolved_drug", "target_drug_evidence", "disease_drug_evidence"], "provides": ["approval_evidence"], "supported_filters": ["approval_status"]},
+    "retrieve_clinical_trials": {"requires_any": ["resolved_disease", "resolved_target", "resolved_drug"], "provides": ["clinical_trial_evidence"], "supported_filters": ["trial_status"]},
     # The trials' drug and biological interventions, with drug IDs where the
     # name resolves to exactly one drug (2026-12-02).
     "retrieve_interventions": {"requires_all": ["clinical_trial_evidence"], "provides": ["intervention_evidence"]},
-    # Mechanisms need drug IDs: a resolved drug, the target-drug records, or
-    # the drugs resolved from trial interventions.
-    "retrieve_mechanisms_and_modalities": {"requires_any": ["resolved_drug", "target_drug_evidence", "intervention_evidence"], "provides": ["mechanism_evidence"]},
-    "retrieve_trial_status_and_stop_reasons": {"requires_any": ["resolved_disease", "resolved_target", "resolved_drug"], "provides": ["trial_status_evidence"], "required_safeguards": ["termination_reason_required"]},
+    # Per-drug operations take drug IDs from any drug list: a resolved drug,
+    # a target's or a disease's drug records, or the drugs resolved from trial
+    # interventions (execution.common._drugs_for_step reads them all).
+    "retrieve_mechanisms_and_modalities": {"requires_any": ["resolved_drug", "target_drug_evidence", "disease_drug_evidence", "intervention_evidence"], "provides": ["mechanism_evidence"]},
+    "retrieve_trial_status_and_stop_reasons": {"requires_any": ["resolved_disease", "resolved_target", "resolved_drug"], "provides": ["trial_status_evidence"], "supported_filters": ["trial_status"], "required_safeguards": ["termination_reason_required"]},
     "classify_mechanism_categories": {"requires_all": ["mechanism_evidence"], "provides": ["mechanism_classification"]},
     "classify_termination_reasons": {"requires_any": ["trial_termination_evidence", "trial_status_evidence", "clinical_trial_evidence"], "provides": ["termination_classification"], "required_safeguards": ["termination_reason_required"]},
     "aggregate_failed_programs": {"requires_all": ["termination_classification"], "provides": ["failed_program_summary"]},
     "rank_mechanism_categories": {"requires_all": ["category_distribution"]},
-    "retrieve_clinical_stage": {"requires_all": ["target_drug_evidence"], "provides": ["clinical_stage_evidence"]},
+    "retrieve_clinical_stage": {"requires_any": ["target_drug_evidence", "disease_drug_evidence"], "provides": ["clinical_stage_evidence"]},
     "retrieve_safety_evidence": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["safety_evidence"]},
     "retrieve_normal_tissue_expression": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["normal_tissue_expression"], "required_safeguards": ["expression_not_toxicity", "specialized_expression_source_confirmation_required"]},
-    "retrieve_trial_terminations": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["trial_termination_evidence"], "required_safeguards": ["termination_reason_required"]},
+    "retrieve_trial_terminations": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["trial_termination_evidence"], "supported_filters": ["trial_status"], "required_safeguards": ["termination_reason_required"]},
     "integrate_safety_and_expression": {"requires_any": ["safety_evidence", "trial_termination_evidence", "normal_tissue_expression"], "provides": ["safety_expression_integration"], "required_safeguards": ["separate_fact_interpretation"]},
     "stratify_target_evidence_layers": {"requires_all": ["disease_target_association", "target_drug_evidence", "tractability_evidence"], "provides": ["stratified_target_evidence"], "requires_aggregation": True, "reserved_outputs": ["target_translation_layer"]},
     "aggregate_category_distribution": {"requires_any": ["mechanism_classification", "termination_classification"], "requires_aggregation": True, "provides": ["category_distribution"]},
@@ -426,7 +427,7 @@ _OPERATION_CONTRACTS: dict[str, dict] = {
     "compare_evidence_types": {"requires_any": ["datasource_evidence", "evidence_by_type"], "provides": ["evidence_type_comparison"], "required_safeguards": ["datasource_score_not_record_count"]},
     "normalize_comparison_dimensions": {"requires_any": ["evidence_by_type", "datasource_evidence"], "provides": ["normalized_comparison"], "required_safeguards": ["same_comparison_denominator"]},
     "compare_targets": {"requires_all": ["normalized_comparison"], "provides": ["target_comparison"]},
-    "retrieve_disease_drugs": {"requires_all": ["resolved_disease"], "provides": ["disease_drug_evidence"], "supported_filters": ["approved_for_index_disease"], "required_safeguards": ["approval_requires_explicit_source"]},
+    "retrieve_disease_drugs": {"requires_all": ["resolved_disease"], "provides": ["disease_drug_evidence"], "supported_filters": ["approved_for_index_disease", "trial_status"], "required_safeguards": ["approval_requires_explicit_source"]},
     "join_disease_target_drug": {"requires_all": ["disease_target_association", "target_drug_evidence"], "provides": ["disease_target_drug_edges"], "supported_filters": ["existing_drug"], "required_safeguards": ["association_does_not_imply_efficacy"]},
     "rank_candidates": {"requires_any": ["disease_target_drug_edges", "stratified_target_evidence", "target_candidates"]},
     "intersect_targets": {"requires_all": ["disease_target_association"], "provides": ["target_intersection"]},

@@ -2,7 +2,7 @@
 
 ## 1. Natural-language plans are only partly executable
 
-**Current state:** An execution compiler now exists (`execution/`). Approved plans are checked before any retrieval (operation approved, adapter exists, filter/ranking fields exist, required data is provided by an earlier step), compiled to an ordered tool-call list (`python -m execution PLAN.json --dry-run`), and run with typed output. Entity resolution and step-to-step data flow work. Adapters cover all 64 operations, and all 18 acceptance cases have every required operation implemented (a static check that adapters exist, not proof that the Planner produces a runnable plan). The Planner does not yet emit `inputs` references.
+**Current state:** An execution compiler now exists (`execution/`). Approved plans are checked before any retrieval (operation approved, adapter exists, filter/ranking fields exist, required data is provided by an earlier step), compiled to an ordered tool-call list (`python -m execution PLAN.json --dry-run`), and run with typed output. Entity resolution and step-to-step data flow work. Adapters cover all 64 operations, and all 18 acceptance cases have every required operation implemented. The slot planner assembles `inputs` and `depends_on` from `OPERATION_TABLE`, so its plans compile. On the advisor's 18 questions (2026-12-11), all 54 lookup runs planned and executed. In recent rounds, 0–2 runs of 54 end with no plan because the model filled the table wrongly (see problem 4). `plan-query`, where the model writes the whole manifest, still does not emit `inputs` references.
 
 **Solution:** Add adapters by capability, only when the Planner proposes an operation that needs one (generic, not drug- or disease-specific), and update the Planner examples to emit `inputs` references.
 
@@ -42,12 +42,17 @@
 
 All rows are met, so P1 is closed. The thresholds were set from these runs: they record the level reached, not a target fixed beforehand. They are the floor for later changes: a change to the slot planner meets them on three runs before it is kept.
 
-**Known limits, carried forward (not P1):**
+**Known limits, carried forward.** Updated 2026-12-11 after the name-lookup work; the details are in `PROJECT_STATUS.md`, "Names looked up first".
 
-- **Reading errors.** About one plan in 45 reads the question wrongly and still runs (`pdac_drugs_other_cancers` without `cancer_only`), and about one ends with no valid table after three attempts (`compare_kras_cldn182_pdac`). The checks match words, and they were written while looking at these 18 questions, so these numbers do not measure new questions. This belongs to phase 2 (quality): for example, showing the assembled steps to the researcher before execution.
-- **胰臟癌 lookup.** About three lookups in four resolve to one ID; the rest are ambiguous, and execution stops at the resolve step. Which node it reaches depends on the English name the model writes (MONDO_0005192 exocrine pancreatic carcinoma, or PDAC). The research team decides which node it should mean.
-- **Unscored questions.** `pdac_clinical_mechanism_distribution` was refused at compile time because trial interventions carried drug names only. Since 2026-12-02 the names are resolved to drug IDs and the chain runs, but its answer does not yet follow the question set's rules: the executor still classifies by `mechanism_category_rules_v1` instead of `mechanism_priority_v1`, and the `clinical_development` rule (trial status, experimental arm only) is not applied (problem 1). `pdac_withdrawn_terminated_drugs` and `shp2_fak_safety_expression` are not scored.
-- **NIM latency** varies from run to run. Part of any difference in seconds between two versions can come from NIM.
+- **Reading errors.** In 0–2 runs of 54 per round, the model still fills the table wrongly: either no valid table after three attempts, or a path stopped short (disease → target, where disease → target → drug was asked). The question it happens on changes from round to round. The checks match words, and they were written while looking at these 18 questions, so these numbers do not measure new questions.
+- **胰臟癌 lookup.** This is solved with the name lookup on (the default): 0 of 54 runs stopped at the resolve step, against 5 of 54 without it. The disease node is chosen by data, not by a fixed table. The rules: a name the question writes (PDAC) wins; terms outside "cancer" are left out; a term with less of the asked data is left out; the model picks among what is left. Which node is right for which question stays a research-team decision. Approval scope for broader terms is reviewed only for PDAC (`APPROVAL_SCOPES`).
+- **Formerly unscored questions.**
+  - `pdac_clinical_mechanism_distribution` now runs `mechanism_priority_v1` (one category per drug) and the `clinical_development` rule: active trial statuses, and experimental-arm drugs on the trial path. Judges call its answer complete. Chemotherapy combinations are still counted drug by drug.
+  - `pdac_withdrawn_terminated_drugs` fetches the stopped trials the question names and sorts them by reason. It still covers trials only, not market withdrawals.
+  - `shp2_fak_safety_expression` puts safety and expression side by side only when the model adds the integrating analysis, about 1 run in 3.
+- **Quality is judged by AI comparison.** Two versions (lookup and no lookup) run the 18 questions 3 times each, and a blind Opus judge compares the pairs. Outages are counted first. On 2026-12-11, lookup won 12 pairs (11 clear) and lost 1 slight. Judged "answers the question": 33 of 36 against 23 of 36.
+- **External outages.** ChEMBL returned HTTP 500 for mechanism and molecule calls on several days. Runs hit by an outage are re-executed or held out before a comparison.
+- **Wall time.** With the lookup, the 18 questions take 204–300 s to plan and execute, against 86–269 s without. NIM latency varies from run to run, and stages after P1 will add to the 10-minute budget.
 
 ## 5. Planner acceptance is not scientific acceptance
 

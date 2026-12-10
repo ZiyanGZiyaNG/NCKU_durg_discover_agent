@@ -1,0 +1,97 @@
+{
+  "version": "1",
+  "source": "Questions_set.rtf from the advisor (KID_Lab), 2026-12-07; questions copied verbatim, the notes after each question left out",
+  "purpose": "The question set P1 is evaluated on. Ids are the matching test-set cases; same_as_test_set says whether the wording matches the test set apart from punctuation.",
+  "cases": [
+    {
+      "id": "pdac_known_targets",
+      "question": "胰臟癌(pancreatic ductal adenocarcinoma, PDAC)目前有哪些已知的治療標的?",
+      "same_as_test_set": false
+    },
+    {
+      "id": "kras_associated_diseases",
+      "question": "KRAS 與哪些疾病有關聯?證據強度如何?胰臟癌是不是關聯最強的?",
+      "same_as_test_set": true
+    },
+    {
+      "id": "kras_variant_drugs",
+      "question": "有哪些藥物作用在 KRAS G12C / G12D 上?各自的作用機制是什麼?",
+      "same_as_test_set": true
+    },
+    {
+      "id": "olaparib_targets_indications",
+      "question": "Olaparib 的標的是什麼?目前核准了哪些適應症?胰臟癌是其中之一嗎?",
+      "same_as_test_set": true
+    },
+    {
+      "id": "pdac_drug_repurposing",
+      "question": "有哪些現有藥物可能對胰臟癌有效?依據是它們的標的與 PDAC 的關聯。",
+      "same_as_test_set": true
+    },
+    {
+      "id": "pdac_drugs_other_cancers",
+      "question": "目前用於治療胰臟癌的藥物(如 erlotinib、olaparib),它們的標的還牽涉哪些其他癌別?",
+      "same_as_test_set": false
+    },
+    {
+      "id": "pdac_nsclc_shared_targets",
+      "question": "胰臟癌和非小細胞肺癌共享哪些標的?",
+      "same_as_test_set": true
+    },
+    {
+      "id": "cldn182_pdac_evidence_types",
+      "question": "CLDN18.2 與胰臟癌的關聯,主要來自哪類證據?體細胞突變、表現量資料還是文獻?",
+      "same_as_test_set": true
+    },
+    {
+      "id": "kras_pdac_datasource_contribution",
+      "question": "KRAS 與 PDAC 這條 target-disease 關聯的 association score 是多少?哪個資料來源(Cancer Gene Census、IntOGen、EVA)貢獻最大?",
+      "same_as_test_set": false
+    },
+    {
+      "id": "pdac_genetic_supported_without_clinical_drug",
+      "question": "胰臟癌有沒有 genetic evidence 支持、但還沒有藥物進入臨床的標的?",
+      "same_as_test_set": true
+    },
+    {
+      "id": "pdac_score_tractability_filter",
+      "question": "列出與胰臟癌關聯分數 > 0.7、且具有已知小分子結合口袋(tractability)的標的。",
+      "same_as_test_set": true
+    },
+    {
+      "id": "pdac_phase2_not_approved",
+      "question": "哪些胰臟癌相關標的已有 Phase 2 以上的臨床藥物,但這些藥物尚未核准用於胰臟癌?",
+      "same_as_test_set": true
+    },
+    {
+      "id": "pdac_first_in_class_opportunity",
+      "question": "幫我找 first-in-class 的機會:與 PDAC 有強遺傳/體細胞突變證據、但目前沒有任何藥物作用在上面的標的。",
+      "same_as_test_set": false
+    },
+    {
+      "id": "compare_kras_cldn182_pdac",
+      "question": "比較 KRAS 和 CLDN18.2 在胰臟癌上的證據概況——一個是驅動突變、一個是表面抗原,證據類型分布有何不同?",
+      "same_as_test_set": true
+    },
+    {
+      "id": "pdac_clinical_mechanism_distribution",
+      "question": "胰臟癌臨床開發中的藥物,哪一種機制類別佔多數?標靶小分子、免疫療法(CAR-T / ADC)還是化療組合?",
+      "same_as_test_set": false
+    },
+    {
+      "id": "kinase_drug_coverage_pdac_vs_lung",
+      "question": "統計 kinase 家族在胰臟癌相關標的中被藥物覆蓋的比例,並與其在肺癌中的覆蓋率比較。",
+      "same_as_test_set": true
+    },
+    {
+      "id": "shp2_fak_safety_expression",
+      "question": "抑制 SHP2 或 FAK 這類 KRAS pathway 上游/旁路標的,有什麼已知的安全風險?它們在哪些正常組織高表現?",
+      "same_as_test_set": true
+    },
+    {
+      "id": "pdac_withdrawn_terminated_drugs",
+      "question": "作用在胰臟癌相關標的的藥物,有沒有因安全性或療效問題被撤回或終止開發的紀錄?",
+      "same_as_test_set": true
+    }
+  ]
+}

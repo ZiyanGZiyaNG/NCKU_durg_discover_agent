@@ -21,3 +21,17 @@ def no_live_chembl_variants(monkeypatch):
     import execution.adapters as adapters
 
     monkeypatch.setattr(adapters, "get_mechanism_variants", lambda ids: {i: [] for i in ids})
+
+
+@pytest.fixture(autouse=True)
+def no_live_chembl_classes(monkeypatch):
+    """Modality steps read ChEMBL ATC codes; tests never reach the API."""
+    monkeypatch.setattr(more, "get_drug_classes", lambda ids: {})
+
+
+@pytest.fixture(autouse=True)
+def no_live_disease_synonyms(monkeypatch):
+    """Trial and literature searches add a disease's synonyms; tests never reach the API."""
+    import execution.external_source_adapters as external
+
+    monkeypatch.setattr(external, "get_disease_exact_synonyms", lambda efo_id: [])

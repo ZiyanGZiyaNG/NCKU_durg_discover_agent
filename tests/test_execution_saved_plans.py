@@ -76,16 +76,23 @@ def test_representative_manifest_produces_the_expected_tool_calls():
         get_target_tractability_by_id=tools.get_target_tractability_by_id,
     ):
         run_plan(plan)
-    assert tools.mock_calls == [
+    calls = tools.mock_calls
+    assert calls[:2] == [
         call.resolve_entity(
             "胰臟癌（pancreatic ductal adenocarcinoma, PDAC）", "disease", None
         ),
+        # Later steps use the targets, so the pool is 50.
         call.discover_disease_targets(
-            "pancreatic carcinoma", top_n=10, disease_id="EFO_1", indirect=True
+            "pancreatic carcinoma", top_n=50, disease_id="EFO_1", indirect=True
         ),
+    ]
+    # Each step fetches its targets in parallel, so only the order of steps is fixed.
+    assert sorted(calls[2:5], key=str) == [
         call.get_target_drug_evidence_by_ids("T1", "EFO_1"),
         call.get_target_drug_evidence_by_ids("T2", "EFO_1"),
         call.get_target_drug_evidence_by_ids("T3", "EFO_1"),
+    ]
+    assert sorted(calls[5:], key=str) == [
         call.get_target_tractability_by_id("T1"),
         call.get_target_tractability_by_id("T2"),
         call.get_target_tractability_by_id("T3"),

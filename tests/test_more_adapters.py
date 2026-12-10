@@ -716,6 +716,23 @@ def test_clinical_stage_needs_drug_evidence():
     assert result.status == "error"
 
 
+def test_clinical_stage_reads_a_diseases_drugs_grouped_by_disease():
+    disease_drugs = {
+        "by_disease": {"MONDO_1": {"drugs": [
+            {"drug_id": "D7", "drug_name": "seven", "max_clinical_stage": "PHASE_2"},
+        ]}},
+        "failed_diseases": {},
+    }
+    board = {**_drug_board(), "disease_drug_evidence": disease_drugs}
+    # The drug list connected to the step is read, however the plan reached it.
+    result = ADAPTERS["retrieve_clinical_stage"].run(
+        _ctx("retrieve_clinical_stage", board=board, inputs={"retrieve_disease_drugs_2": disease_drugs})
+    )
+    assert result.status == "success"
+    assert result.payload["by_disease"]["MONDO_1"]["stages_present"] == ["PHASE_2"]
+    assert "by_target" not in result.payload
+
+
 # ---------- a whole plan through run_plan ----------
 
 def _entity(ref, mention):
@@ -2865,3 +2882,43 @@ def test_datasource_types_fall_back_to_the_checked_2609_mapping(monkeypatch):
     assert types["europepmc"] == "literature"
     assert types["cancer_biomarkers"] == "affected_pathway"
     assert "cancer_biomarkers" not in qot.SOMATIC_DATASOURCES
+
+
+def test_disease_drugs_in_trials_still_under_way(monkeypatch):
+    rows = [
+        {**_drug_row("CHEMBL1", "ACTIVE", "PHASE_2"), "trials": [
+            {"id": "NCT1", "status": "COMPLETED", "study_type": "INTERVENTIONAL"},
+            {"id": "NCT2", "status": "RECRUITING", "study_type": "INTERVENTIONAL"},
+        ]},
+        {**_drug_row("CHEMBL2", "FINISHED", "APPROVAL"), "trials": [
+            {"id": "NCT3", "status": "COMPLETED", "study_type": "INTERVENTIONAL"},
+        ]},
+        # A registry or expanded-access program is not a trial of the drug.
+        {**_drug_row("CHEMBL3", "OBSERVED", "PHASE_2"), "trials": [
+            {"id": "NCT4", "status": "RECRUITING", "study_type": "OBSERVATIONAL"},
+        ]},
+        {**_drug_row("CHEMBL4", "NO STATUS", "PHASE_1"), "trials": [
+            {"id": "X1", "status": None, "study_type": None},
+        ]},
+    ]
+    asked = {}
+
+    def fake(efo_id, with_trials=False):
+        asked["with_trials"] = with_trials
+        return {"disease_id": PDAC["id"], "disease_name": PDAC["name"], "total_drug_count": 4,
+                "fetched_drug_count": 4, "drugs": [dict(r) for r in rows]}
+
+    monkeypatch.setattr(more, "get_disease_drug_records", fake)
+    result = ADAPTERS["retrieve_disease_drugs"].run(
+        _ctx("retrieve_disease_drugs", board=_disease_drug_board(with_drugs=False),
+             filters={"trial_status": {"in": ["RECRUITING", "ACTIVE_NOT_RECRUITING"]}})
+    )
+    found = result.payload["by_disease"][PDAC["id"]]
+    assert asked["with_trials"] is True
+    assert found["drugs"] == [{**_drug_row("CHEMBL1", "ACTIVE", "PHASE_2"), "trials_in_status": 1}]
+    assert found["trial_status_filter"] == {
+        "statuses": ["ACTIVE_NOT_RECRUITING", "RECRUITING"], "kept": 1, "dropped": 3,
+        "no_status": ["NO STATUS"],
+    }
+    assert any("comparator" in note for note in result.payload["limitations"])
+    OUTPUT_MODELS["retrieve_disease_drugs"].model_validate(result.payload)

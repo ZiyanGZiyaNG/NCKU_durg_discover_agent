@@ -17,6 +17,16 @@
 - Finalize `Stage1EvidencePackage`.
 - Implement bounded Agent 2 supplemental requests.
 
+### P1 open items after the name lookup (2026-12-11)
+
+Each fix is one general rule, measured with 3 runs per side against no lookup.
+
+- **Table-filling failures.** In 0–2 runs of 54 per round, there is no plan after three attempts, or a path stops short. Lower this rate without per-question rules.
+- **The KRAS rank check** says a disease is not in the fetched top 10, but does not give that disease's own score and rank.
+- **Withdrawn/terminated drugs.** Only stopped trials are covered, not market withdrawals. The answer ends with counts, not named drugs.
+- **The tractability filter** reads small-molecule pockets only, so KRAS, which has approved small-molecule drugs, is dropped.
+- **Integrating safety and expression** for named targets depends on the model adding the analysis, about 1 run in 3. An automatic rule was tried on 2026-12-11 and removed: no gain over noise.
+
 ## P2 — Evidence persistence
 
 - Add Parquet and DuckDB.

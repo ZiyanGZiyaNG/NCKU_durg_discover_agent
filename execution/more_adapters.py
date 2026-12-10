@@ -14,6 +14,8 @@ from typing import Any
 
 from concurrent.futures import ThreadPoolExecutor
 
+import requests
+
 from execution.analysis import (
     APPROVAL_SCOPES,
     APPROVED_STATES,
@@ -26,13 +28,16 @@ from execution.analysis import (
 from execution.reviewed_labels import labels_for_disease
 from execution.common import (
     _collect_per_target,
+    _drugs_for_step,
     _resolved_for_step,
     _targets_for_step,
     association_rows,
     association_scope,
     error_result,
+    default_top_n,
 )
 from execution.contracts import StepContext, StepResult
+from query_chembl import get_drug_classes
 from query_opentargets import (
     OpenTargetsError,
     discover_disease_targets,
@@ -124,7 +129,7 @@ class DiscoverTargetsPerDiseaseAdapter:
             return error_result(
                 ctx, self.source, start, "discover_targets_per_disease needs at least one resolved disease"
             )
-        top_n = ctx.filters.get("top_n", 10)
+        top_n = ctx.filters.get("top_n", default_top_n(ctx))
         try:
             indirect = association_scope(ctx, "indirect") == "indirect"
         except ValueError as exc:
@@ -657,31 +662,17 @@ class RankCandidatesAdapter:
 
 
 class RetrieveMechanismsAdapter:
-    """Mechanisms of action for the resolved drugs, for the drugs found for
-    the targets in an earlier step, or for the drugs resolved from trial
-    interventions (most-used first)."""
+    """Mechanisms of action for the resolved drugs, or for the drugs of the
+    drug list an earlier step gives: a target's drugs, a disease's drugs, or
+    the drugs resolved from trial interventions (most-used first)."""
 
     source = "open_targets"
-    default_max_drugs = 50
 
     def __init__(self, with_modality: bool = False) -> None:
         self.with_modality = with_modality
 
     def _drugs(self, ctx: StepContext) -> list[dict]:
-        explicit = _resolved_for_step(ctx, "drug", "resolved_drug")
-        if explicit:
-            return explicit
-        by_target = (ctx.board.get("target_drug_evidence") or {}).get("by_target") or {}
-        drugs: dict[str, dict] = {}
-        for record in by_target.values():
-            for drug in record.get("drugs") or []:
-                drugs.setdefault(
-                    drug["drug_id"], {"id": drug["drug_id"], "name": drug.get("drug_name", "")}
-                )
-        if drugs:
-            return list(drugs.values())
-        interventions = (ctx.board.get("intervention_evidence") or {}).get("drugs") or []
-        return [{"id": drug["id"], "name": drug.get("name") or ""} for drug in interventions]
+        return _drugs_for_step(ctx)
 
     @staticmethod
     def _variant_payload(ctx: StepContext) -> dict[str, Any]:
@@ -689,6 +680,27 @@ class RetrieveMechanismsAdapter:
             return {}
         inherited = (ctx.board.get("target_drug_evidence") or {}).get("variant_context")
         return {"variant_context": inherited} if inherited else {}
+
+    @staticmethod
+    def _with_classes(by_drug: dict[str, dict]) -> tuple[dict[str, dict], str | None]:
+        """Each record with its modality (the Open Targets drug type) and its
+        ChEMBL ATC codes (atc_codes, left out when ChEMBL does not list the
+        drug or cannot be reached; atc_from names the parent molecule when the
+        codes are its)."""
+        try:
+            classes, error = get_drug_classes(list(by_drug)), None
+        except requests.RequestException as exc:
+            classes, error = {}, f"ChEMBL ATC lookup failed ({exc})"
+        out = {}
+        for drug_id, record in by_drug.items():
+            record = {**record, "modality": record.get("drug_type")}
+            found = classes.get(drug_id)
+            if found is not None:
+                record["atc_codes"] = found["atc_codes"]
+                if found["atc_from"] != drug_id:
+                    record["atc_from"] = found["atc_from"]
+            out[drug_id] = record
+        return out, error
 
     def run(self, ctx: StepContext) -> StepResult:
         start = time.monotonic()
@@ -701,19 +713,24 @@ class RetrieveMechanismsAdapter:
                 f"{ctx.operation} needs a resolved drug, target_drug_evidence or drugs resolved "
                 "from trial interventions in an earlier step",
             )
-        limit = ctx.filters.get("max_drugs", self.default_max_drugs)
-        skipped = drugs[limit:]
-        drugs = drugs[:limit]
+        # Every drug is read unless the plan sets max_drugs.
+        limit = ctx.filters.get("max_drugs")
+        skipped = drugs[limit:] if limit is not None else []
+        drugs = drugs[:limit] if limit is not None else drugs
         by_drug, failed = _collect_per_target(drugs, lambda drug: get_drug_targets_by_id(drug["id"]))
-        if self.with_modality:
-            by_drug = {
-                drug_id: {**record, "modality": record.get("drug_type")}
-                for drug_id, record in by_drug.items()
-            }
+        extra: dict[str, Any] = {}
+        atc_error = None
+        if self.with_modality and by_drug:
+            by_drug, atc_error = self._with_classes(by_drug)
+            if atc_error:
+                extra["limitations"] = [
+                    f"ATC codes are missing: {atc_error}. Without them chemotherapy and "
+                    "non-cancer use can only be told from recorded targets."
+                ]
         errors = "; ".join(f"{did}: {msg}" for did, msg in failed.items())
         if not by_drug:
             return error_result(ctx, self.source, start, errors)
-        if failed:
+        if failed or atc_error:
             status = "partial_error"
         elif skipped:
             status = "partial_truncated"
@@ -728,31 +745,44 @@ class RetrieveMechanismsAdapter:
                 "by_drug": by_drug,
                 "failed_drugs": failed,
                 **self._variant_payload(ctx),
+                **extra,
             },
             provides=["mechanism_evidence"],
             total_count=len(drugs) + len(skipped),
             fetched_count=len(by_drug),
             truncated=bool(skipped),
-            error=errors or None,
+            error="; ".join(e for e in (errors, atc_error) if e) or None,
             elapsed_seconds=time.monotonic() - start,
         )
 
 
 class RetrieveClinicalStageAdapter:
-    """Development stage of the drugs already found for each target."""
+    """Development stage of the drugs an earlier step listed, grouped as that
+    list is: by target (a target's drugs) or by disease (a disease's drugs)."""
 
     source = "local_analysis"
 
     def run(self, ctx: StepContext) -> StepResult:
         start = time.monotonic()
-        drug_evidence = ctx.board.get("target_drug_evidence") or {}
-        by_target = drug_evidence.get("by_target")
-        if by_target is None:
+        lists = [
+            (capability, ctx.board.get(capability))
+            for capability in ("target_drug_evidence", "disease_drug_evidence")
+            if ctx.board.get(capability)
+        ]
+        inputs = list(ctx.inputs.values())
+        connected = [
+            (capability, payload) for capability, payload in lists
+            if any(payload is item or payload == item for item in inputs)
+        ]
+        if not lists:
             return error_result(
-                ctx, self.source, start, "retrieve_clinical_stage needs target_drug_evidence"
+                ctx, self.source, start,
+                "retrieve_clinical_stage needs target_drug_evidence or disease_drug_evidence",
             )
+        capability, drug_evidence = (connected or lists)[0]
+        group = "by_target" if capability == "target_drug_evidence" else "by_disease"
         result = {}
-        for target_id, record in by_target.items():
+        for key, record in (drug_evidence.get(group) or {}).items():
             drugs = [
                 {
                     "drug_id": drug["drug_id"],
@@ -762,14 +792,14 @@ class RetrieveClinicalStageAdapter:
                 }
                 for drug in record.get("drugs") or []
             ]
-            result[target_id] = {
+            result[key] = {
                 "drug_record_count": len(drugs),
                 "stages_present": sorted(
                     {d["max_clinical_stage"] for d in drugs if d["max_clinical_stage"]}
                 ),
                 "drugs": drugs,
             }
-        failed = drug_evidence.get("failed_targets", {})
+        failed = drug_evidence.get("failed_targets") or drug_evidence.get("failed_diseases") or {}
         total = sum(entry["drug_record_count"] for entry in result.values())
         if failed:
             status = "partial_error"
@@ -781,8 +811,8 @@ class RetrieveClinicalStageAdapter:
             status=status,
             source=self.source,
             payload={
-                "by_target": result,
-                "failed_targets": failed,
+                group: result,
+                "failed_targets" if group == "by_target" else "failed_diseases": failed,
                 "limitations": [
                     "A clinical stage is a development stage, not an approval.",
                     "No drug record is missing evidence, not proof that no drug exists.",
@@ -1830,11 +1860,15 @@ class RetrieveDiseaseDrugsAdapter:
 
     def run(self, ctx: StepContext) -> StepResult:
         start = time.monotonic()
-        unsupported = sorted(set(ctx.filters) - {APPROVAL_FILTER})
+        unsupported = sorted(set(ctx.filters) - {APPROVAL_FILTER, "trial_status"})
         if unsupported:
             return error_result(
                 ctx, self.source, start, f"unsupported filter(s): {unsupported}"
             )
+        try:
+            statuses = _filter_values(ctx.filters, "trial_status", upper=True)
+        except ValueError as exc:
+            return error_result(ctx, self.source, start, str(exc))
         diseases = _resolved_for_step(ctx, "disease", "resolved_disease")
         if not diseases:
             return error_result(
@@ -1845,7 +1879,12 @@ class RetrieveDiseaseDrugsAdapter:
             )
         named = _resolved_for_step(ctx, "drug", "resolved_drug")
         by_disease, failed = _collect_per_target(
-            diseases, lambda disease: get_disease_drug_records(disease["id"])
+            diseases,
+            lambda disease: (
+                get_disease_drug_records(disease["id"], with_trials=True)
+                if statuses
+                else get_disease_drug_records(disease["id"])
+            ),
         )
         errors = "; ".join(f"{did}: {msg}" for did, msg in failed.items())
         if not by_disease:
@@ -1865,6 +1904,21 @@ class RetrieveDiseaseDrugsAdapter:
                 ]
             else:
                 found["named_drugs_not_found"] = []
+        status_notes: list[str] = []
+        if statuses:
+            for found in by_disease.values():
+                found["drugs"], found["trial_status_filter"] = _keep_drugs_in_trials(
+                    found["drugs"], statuses
+                )
+            status_notes = [
+                f"trial_status keeps a drug with at least one interventional trial for this "
+                f"disease whose status is one of {sorted(statuses)} (Open Targets clinical "
+                "reports); trial_status_filter.dropped counts the others.",
+                "A clinical report does not say which arm a drug is in, so a drug given only "
+                "as comparator or as background therapy in such a trial still counts.",
+                "A drug whose trials for this disease have no recorded status is dropped "
+                "(trial_status_filter.no_status), which is missing data, not a finished trial.",
+            ]
         approval_notes: list[str] = []
         if ctx.filters.get(APPROVAL_FILTER):
             for disease_id, found in by_disease.items():
@@ -1913,6 +1967,7 @@ class RetrieveDiseaseDrugsAdapter:
                     "is not evidence that it is unused or unapproved.",
                     "A stage is the Open Targets record for this drug and disease, not an "
                     "approval conclusion; approval needs an explicit source.",
+                    *status_notes,
                     *approval_notes,
                 ],
             },
@@ -1923,6 +1978,38 @@ class RetrieveDiseaseDrugsAdapter:
             error=errors or None,
             elapsed_seconds=time.monotonic() - start,
         )
+
+
+# Trials that are not tests of a treatment in patients.
+_NOT_INTERVENTIONAL = {"OBSERVATIONAL", "EXPANDED_ACCESS"}
+
+
+def _keep_drugs_in_trials(drugs: list[dict], statuses: set[str]) -> tuple[list[dict], dict]:
+    """The drugs with at least one interventional trial in one of the statuses;
+    each kept drug says how many, and the trial list itself is dropped."""
+    kept: list[dict] = []
+    dropped = 0
+    no_status: list[str] = []
+    for drug in drugs:
+        trials = [
+            t for t in drug.get("trials") or []
+            if (t.get("study_type") or "").upper() not in _NOT_INTERVENTIONAL
+        ]
+        matching = [t for t in trials if (t.get("status") or "").upper() in statuses]
+        record = {k: v for k, v in drug.items() if k != "trials"}
+        if matching:
+            record["trials_in_status"] = len(matching)
+            kept.append(record)
+        else:
+            dropped += 1
+            if trials and not any(t.get("status") for t in trials):
+                no_status.append(drug.get("drug_name") or drug["drug_id"])
+    return kept, {
+        "statuses": sorted(statuses),
+        "kept": len(kept),
+        "dropped": dropped,
+        "no_status": no_status,
+    }
 
 
 def _targets_from_drugs(board: dict[str, Any]) -> list[dict[str, str]]:
@@ -2810,7 +2897,8 @@ class RetrieveSafetyEvidenceAdapter:
 
 
 class RetrieveTrialTerminationsAdapter:
-    """Terminated trials linked to the target's drugs, with the recorded reason."""
+    """Stopped trials linked to the target's drugs, with the recorded reason:
+    TERMINATED by default, or the statuses the step's trial_status names."""
 
     source = "open_targets"
     default_statuses = ("TERMINATED",)
@@ -2889,6 +2977,10 @@ class RetrieveTrialTerminationsAdapter:
                     "stop_reason_categories are Open Targets' own grouping of that text.",
                     "Only reports linked to a drug or clinical candidate of the target are "
                     "covered; finding none is not proof that no trial was terminated.",
+                    "Only trials whose status is in status_filter are kept (TERMINATED "
+                    "unless the step names others, such as WITHDRAWN or SUSPENDED); a "
+                    "WITHDRAWN trial was stopped before enrolling and is not a drug "
+                    "withdrawn from the market.",
                 ],
             },
             provides=["trial_termination_evidence"],

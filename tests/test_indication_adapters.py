@@ -78,6 +78,32 @@ def test_retrieve_collects_per_drug_and_keeps_failures(monkeypatch):
     OUTPUT_MODELS["retrieve_approved_indications"].model_validate(result.payload)
 
 
+def test_retrieve_checks_every_drug_however_many(monkeypatch):
+    asked = []
+
+    def fake(chembl_id):
+        asked.append(chembl_id)
+        return {**_entry(), "drug_id": chembl_id}
+
+    monkeypatch.setattr(adapters, "get_drug_indications_by_id", fake)
+    ids = [f"CHEMBL{n}" for n in range(120)]
+    board = {
+        "target_drug_evidence": {
+            "by_target": {
+                "T1": {"drugs": [{"drug_id": i, "drug_name": i} for i in ids[:70]]},
+                "T2": {"drugs": [{"drug_id": i, "drug_name": i} for i in ids[50:]]},
+            }
+        }
+    }
+    result = RetrieveApprovedIndicationsAdapter().run(
+        _ctx("retrieve_approved_indications", board)
+    )
+    assert sorted(asked) == sorted(ids)
+    assert list(result.payload["by_drug"]) == ids
+    assert result.status == "success"
+    assert not result.truncated and result.error is None
+
+
 def test_retrieve_without_a_resolved_drug_is_an_error():
     result = RetrieveApprovedIndicationsAdapter().run(
         _ctx("retrieve_approved_indications", {})

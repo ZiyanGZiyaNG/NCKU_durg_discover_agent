@@ -186,28 +186,86 @@ class RankMechanismCategoriesAdapter:
             elapsed_seconds=time.monotonic() - start,
         )
 
-MECHANISM_RULE_VERSION = "mechanism_category_rules_v1"
+MECHANISM_RULE_VERSION = "mechanism_priority_v1"
+
+# mechanism_priority_v1 (project owner, 2026-11-23): one category per drug, the
+# first that fits in this order.
+MECHANISM_PRIORITY = {
+    "cell_therapy": "cell therapy (CAR-T and other cell products)",
+    "immune_mechanism": "immune mechanism: immune checkpoint inhibitors and CD3 bispecific T-cell engagers",
+    "adc": "antibody-drug conjugate (ADC)",
+    "other_antibody": "other antibody (monoclonal antibodies, non-CD3 bispecifics)",
+    "targeted_small_molecule": "targeted small molecule (acts on a recorded human protein target)",
+    "chemotherapy": "cytotoxic chemotherapy",
+}
+OUTSIDE_PRIORITY = {
+    "other": "fits none of the six: drugs approved only outside cancer and immunology, "
+    "proteins, enzymes, nucleic acids, genes and vaccines without an immune mechanism, "
+    "small molecules acting only on non-human targets",
+    "unclassified": "no mechanism record and no ATC code; missing data, not a negative",
+}
+# Immune checkpoint receptors and ligands, and the CD3 chains T-cell engagers bind.
+IMMUNE_TARGETS = frozenset(
+    {"PDCD1", "CD274", "PDCD1LG2", "CTLA4", "LAG3", "HAVCR2", "TIGIT", "VSIR", "BTLA",
+     "CD3E", "CD3D", "CD3G"}
+)
+IMMUNE_ATC = ("L01FF",)  # PD-1/PD-L1 inhibitors
+# WHO ATC classes of cytotoxic drugs: alkylating agents, antimetabolites, plant
+# alkaloids and other natural products, cytotoxic antibiotics, platinum compounds.
+CYTOTOXIC_ATC = ("L01A", "L01B", "L01C", "L01D", "L01XA")
+# The targets those classes act through, for drugs without such an ATC code:
+# microtubules, topoisomerases, and nucleotide and DNA synthesis.
+CYTOTOXIC_TARGETS = ("TUBA", "TUBB", "TOP1", "TOP2", "TYMS", "DHFR", "RRM1", "RRM2",
+                     "POLA", "POLD", "POLE", "PRIM")
 
 
-def _mechanism_category(action_type: str | None) -> str:
-    text = (action_type or "").upper()
-    if not text:
-        return "unspecified"
-    if "INHIBITOR" in text:
-        return "inhibition"
-    if "DEGRADER" in text:
-        return "degradation"
-    if "ANTAGONIST" in text or "BLOCKER" in text or "INVERSE AGONIST" in text:
-        return "antagonism_or_blockade"
-    if "AGONIST" in text or "ACTIVATOR" in text or "OPENER" in text:
-        return "activation"
-    if "MODULATOR" in text:
-        return "modulation"
-    return "other"
+def _drug_category(drug: dict) -> tuple[str, str]:
+    """(category, basis): the drug's mechanism_priority_v1 category and the
+    data that decided it. A drug's own ATC code, when it has one, decides
+    chemotherapy and non-cancer use before its targets do."""
+    modality = str(drug.get("modality") or drug.get("drug_type") or "").strip().lower()
+    symbols = sorted(
+        {t.get("target_symbol") for t in drug.get("targets") or [] if t.get("target_symbol")}
+    )
+    atc = drug.get("atc_codes")  # None when the codes were not retrieved
+    codes = list(atc or [])
+    mechanisms = drug.get("mechanisms") or []
+
+    if modality == "cell":
+        return "cell_therapy", "modality: Cell"
+    immune = [s for s in symbols if s in IMMUNE_TARGETS]
+    if immune:
+        return "immune_mechanism", "targets: " + ", ".join(immune)
+    immune_codes = [c for c in codes if c.startswith(IMMUNE_ATC)]
+    if immune_codes:
+        return "immune_mechanism", "ATC " + ", ".join(immune_codes)
+    if modality == "antibody drug conjugate":
+        return "adc", "modality: Antibody drug conjugate"
+    if modality == "antibody":
+        if not mechanisms:
+            return "other_antibody", "modality: Antibody (no mechanism record)"
+        return "other_antibody", "modality: Antibody; targets: " + (", ".join(symbols) or "none recorded")
+    cytotoxic_codes = [c for c in codes if c.startswith(CYTOTOXIC_ATC)]
+    if cytotoxic_codes:
+        return "chemotherapy", "ATC " + ", ".join(cytotoxic_codes)
+    if modality != "small molecule":
+        if modality in ("", "unknown") and not mechanisms and not codes:
+            return "unclassified", "drug type unknown; no mechanism record or ATC code"
+        return "other", f"modality: {drug.get('modality') or drug.get('drug_type') or 'unknown'}"
+    if codes and not any(c.startswith("L") for c in codes):
+        return "other", "ATC " + ", ".join(codes) + " (approved only outside cancer and immunology)"
+    if symbols and all(s.startswith(CYTOTOXIC_TARGETS) for s in symbols):
+        return "chemotherapy", "targets: " + ", ".join(symbols)
+    if symbols:
+        return "targeted_small_molecule", "targets: " + ", ".join(symbols)
+    if mechanisms:
+        return "other", "mechanism on a non-human target"
+    return "unclassified", "small molecule; no mechanism record or ATC code"
 
 
 class ClassifyMechanismCategoriesAdapter:
-    """Rule-based mechanism categories per drug; one drug can carry several categories."""
+    """One mechanism_priority_v1 category per drug, from its modality, its ATC
+    code and its recorded targets."""
 
     source = "local_analysis"
 
@@ -237,21 +295,57 @@ class ClassifyMechanismCategoriesAdapter:
         records = []
         for drug_id, drug in by_drug.items():
             mechanisms = drug.get("mechanisms") or []
-            categories = sorted(
-                {_mechanism_category(m.get("action_type")) for m in mechanisms}
-            )
+            category, basis = _drug_category(drug)
             records.append(
                 {
                     "drug_id": drug.get("drug_id") or drug_id,
                     "drug_name": drug.get("drug_name"),
-                    "modality": drug.get("modality") or "unknown",
-                    "mechanism_categories": categories or ["unspecified"],
+                    "modality": drug.get("modality") or drug.get("drug_type") or "unknown",
+                    "category": category,
+                    "mechanism_categories": [category],
+                    "basis": basis,
                     "action_types": sorted(
                         {m.get("action_type") for m in mechanisms if m.get("action_type")}
                     ),
                     "mechanism_count": len(mechanisms),
-                    "multi_label": len(categories) > 1,
                 }
+            )
+
+        order = list(MECHANISM_PRIORITY) + list(OUTSIDE_PRIORITY)
+        counts = {name: 0 for name in order}
+        for record in records:
+            counts[record["category"]] += 1
+        ranked = sorted(
+            ((name, n) for name, n in counts.items() if n), key=lambda item: (-item[1], order.index(item[0]))
+        )
+        bare_antibodies = sum(1 for r in records if r["basis"].endswith("(no mechanism record)"))
+        limitations = [
+            "One category per drug: the first that fits in the order of 'priority' "
+            f"({MECHANISM_RULE_VERSION}). A drug's ATC code, when it has one, decides "
+            "chemotherapy and non-cancer use; otherwise its recorded targets decide.",
+            "chemotherapy means cytotoxic drugs: ATC classes L01A-L01D and L01XA, or, "
+            "without such a code, drugs whose recorded targets are all microtubule, "
+            "topoisomerase or nucleotide/DNA-synthesis proteins. A regimen is not a drug: "
+            "in a combination each drug is classified on its own.",
+            "targeted_small_molecule covers every small molecule with a recorded human "
+            "protein target, including supportive-care drugs given beside cancer treatment.",
+            f"drug_count is the {len(records)} drugs with a mechanism record fetched; "
+            "category_counts add up to it.",
+        ]
+        if bare_antibodies:
+            limitations.append(
+                f"{bare_antibodies} antibodies have no mechanism record and are other_antibody "
+                "on modality alone; some of them may act on immune checkpoints."
+            )
+        if counts["unclassified"]:
+            limitations.append(
+                f"{counts['unclassified']} drugs have neither a mechanism record nor an ATC "
+                "code and are unclassified: missing data, not a negative."
+            )
+        if not any("atc_codes" in drug for drug in by_drug.values()):
+            limitations.append(
+                "ATC codes were not retrieved, so chemotherapy and non-cancer use are decided "
+                "from recorded targets only."
             )
 
         return StepResult(
@@ -262,15 +356,12 @@ class ClassifyMechanismCategoriesAdapter:
             provides=["mechanism_classification"],
             payload={
                 "rule_version": MECHANISM_RULE_VERSION,
+                "priority": list(MECHANISM_PRIORITY),
+                "categories": {**MECHANISM_PRIORITY, **OUTSIDE_PRIORITY},
+                "drug_count": len(records),
+                "category_counts": dict(ranked),
                 "records": records,
-                "limitations": [
-                    "Categories come from a fixed keyword rule on the Open Targets "
-                    "action_type (see rule_version); they describe the recorded "
-                    "mechanism, not efficacy.",
-                    "A drug with several recorded mechanisms keeps every category "
-                    "(multi-label), so category counts can exceed the number of drugs.",
-                    "modality is 'unknown' unless modality evidence was retrieved.",
-                ],
+                "limitations": limitations,
             },
             total_count=len(records),
             fetched_count=len(records),

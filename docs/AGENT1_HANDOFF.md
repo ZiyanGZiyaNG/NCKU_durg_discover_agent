@@ -17,18 +17,21 @@ Agent 1 is the project's evidence-acquisition boundary. It plans research, resol
 - Tool-free Natural-language Planner with hidden semantic acceptance.
 - Operation contracts, dependency and metric validation, bounded repairs, timeouts, checkpoints, and diagnostic reports.
 - Historical Planner regression catalog.
+- Slot planner (`plan-query-slots`): the model fills a small table and Python assembles the plan from `OPERATION_TABLE`. This is the route used for the question set.
+- Name lookup before the table: named entities are searched in Open Targets. A disease name several diseases share is chosen by data: cancer terms only when the question names a cancer, and terms with less of the asked data left out.
+- Execution of the advisor's 18 questions end to end (`run_full_set.py --questions advisor`), with blind AI comparison of two versions (`compare_outputs.py`).
 
-Offline baseline on 2026-09-15: **150 tests passed**.
+Offline baseline on 2026-12-11: **653 tests passed** (150 on 2026-09-15).
 
 ### Experimental
 
-- Real-model Qwen/Ollama planning and local repair.
+- Real-model Qwen/Ollama planning and local repair. Slot-planner runs use NVIDIA NIM `nvidia/nemotron-3.5-super-vl-120b-a12b` (see `docs/MODEL_CONFIGURATION.md`).
 - `plan-query-staged`.
 - Resume-from-report repair.
 
 ### Designed but incomplete
 
-- Planner support for the execution compiler: the compiler and adapters for all 64 operations exist, but the Planner does not yet emit `inputs` references.
+- `plan-query` support for the execution compiler: the slot planner's plans carry their inputs and compile, but `plan-query`, where the model writes the whole manifest, does not yet emit `inputs` references.
 - Offline tests for the Europe PMC and ClinicalTrials.gov query modules, and a production-ready ChEMBL adapter (`query_chembl.py` is partial/legacy).
 - Per-source bounded collection policies.
 - Final `Stage1EvidencePackage`.

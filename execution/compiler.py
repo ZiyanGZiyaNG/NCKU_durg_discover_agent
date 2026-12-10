@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from execution.adapters import ADAPTERS
+from execution.labels import with_id_names
 from execution.contracts import StepContext, StepResult
 from execution.records import OUTPUT_MODELS, AssociationRow, StratifiedRow
 from execution.board import Board, MissingInput
@@ -249,10 +250,30 @@ def _inherit_truncation(step, result: StepResult, done: dict[str, StepResult]) -
     return result.model_copy(update={"status": "partial_truncated", "truncated": True})
 
 
+def _downstream_filters(plan: QueryManifestV2) -> dict[str, dict[str, dict]]:
+    """step id -> {later step id: its filters} for every later step that
+    depends on it, directly or through other steps (steps come in dependency
+    order)."""
+    children: dict[str, list] = {step.step_id: [] for step in plan.plan_steps}
+    for step in plan.plan_steps:
+        for parent in step.depends_on:
+            if parent in children:
+                children[parent].append(step)
+    later: dict[str, dict[str, dict]] = {}
+    for step in reversed(plan.plan_steps):
+        found: dict[str, dict] = {}
+        for child in children[step.step_id]:
+            found[child.step_id] = dict(child.filters or {})
+            found.update(later.get(child.step_id, {}))
+        later[step.step_id] = found
+    return later
+
+
 def run_plan(plan: QueryManifestV2) -> list[StepResult]:
     problems = check_plan(plan)
     if problems:
         raise PlanRefusedError(problems)
+    downstream = _downstream_filters(plan)
 
     step_board = Board()
     entities = {entity.entity_ref: entity.model_dump() for entity in plan.entities}
@@ -294,6 +315,7 @@ def run_plan(plan: QueryManifestV2) -> list[StepResult]:
                 ranking=step.ranking.model_dump() if step.ranking else None,
                 aggregation=step.aggregation,
                 inputs=inputs,
+                downstream_filters=downstream[step.step_id],
             )
             result = _inherit_truncation(
                 step, _check_output(ADAPTERS[step.operation].run(ctx)), done
@@ -302,6 +324,11 @@ def run_plan(plan: QueryManifestV2) -> list[StepResult]:
             if result.status in HAS_PAYLOAD:
                 for output in step.outputs:
                     step_board.put(step.step_id, output, result.payload)
+                # The reader's copy names the IDs it lists; later steps read
+                # the payload as the adapter made it.
+                result = result.model_copy(
+                    update={"payload": with_id_names(result.payload, board, entities)}
+                )
 
         done[step.step_id] = result
         trace.append(result)

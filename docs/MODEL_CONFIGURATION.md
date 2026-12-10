@@ -88,6 +88,35 @@ Other providers are not currently supported by configuration alone. A contributo
 
 Do not give retrieval tools to the Natural-language Planner when adding a provider.
 
+## Option E — NVIDIA NIM (used for the slot-planner runs)
+
+NIM is supported through its OpenAI-compatible endpoint. Install the extra
+requirement with `pip install -r requirements-nim.txt`, then set these in
+`.env`:
+
+```text
+LLM_PROVIDER=nim
+NIM_API_KEY=<your key>
+NIM_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b
+# NIM_BASE_URL defaults to https://integrate.api.nvidia.com/v1
+```
+
+All P1 measurements on the advisor's 18 questions used
+`nvidia/nemotron-3.5-super-vl-120b-a12b`. Without `NIM_MODEL`, the code
+default is `meta/llama-3.1-70b-instruct`.
+
+On NIM the slot table call uses `reasoning_effort=low` and caps hidden
+reasoning at 1000 tokens (`chat_template_kwargs.reasoning_budget`). Without
+the cap, one call wrote up to 27k reasoning tokens. Two variables change this:
+- `SLOT_PLANNER_REASONING_EFFORT=default` turns the effort setting off.
+- `SLOT_PLANNER_REASONING_BUDGET` sets another cap; `default` sends none.
+
+NIM latency varies from run to run, so compare wall times only within the
+same run.
+
+The slot planner's name lookup can be turned off for comparison with
+`SLOT_NAMES_FIRST=off`, or `run_full_set.py --names-first off`.
+
 ## Minimum practical model capabilities
 
 A replacement model should:

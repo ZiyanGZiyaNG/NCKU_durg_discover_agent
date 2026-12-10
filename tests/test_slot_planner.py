@@ -7,13 +7,16 @@ from execution.compiler import compile_plan
 from operation_rules import _grounding_text, evaluate_operation_rules, mention_is_grounded
 from planner_acceptance import DEFAULT_HOPS, OPERATION_TABLE, evaluate_plan, load_acceptance_cases
 from slot_planner import (
+    ACTIVE_TRIAL_STATUSES,
     QuerySlots,
     SlotError,
     SlotPlanner,
+    _less_data,
     assemble_plan,
     build_slot_prompt,
     evaluate_slots,
     expected_slots,
+    states_active_trials,
     validate_slots,
 )
 
@@ -1040,6 +1043,106 @@ def test_a_threshold_the_question_does_not_write_is_flagged():
     assert any("states a threshold (gt 0.7)" in p for p in problems)
 
 
+@pytest.mark.parametrize(
+    "question, expected",
+    [
+        ("找出跟大腸直腸癌關聯分數高於 0.6，而且有小分子結合口袋的標的。", {("gt", 0.6)}),
+        ("遺傳證據分數至少 0.5 的標的", {("gte", 0.5)}),
+        ("關聯分數不低於0.4", {("gte", 0.4)}),
+        ("關聯分數 0.3 以上", {("gte", 0.3)}),
+        ("targets with an overall score above 0.6", {("gt", 0.6)}),
+        ("a score of 0.3 or more", {("gte", 0.3)}),
+        ("關聯分數 > 0.7 以上", {("gt", 0.7)}),  # the symbol decides
+        # Counts, phases and names are not score thresholds.
+        ("哪些胰臟癌相關標的已有 Phase 2 以上的臨床藥物？", set()),
+        ("至少 3 個藥物", set()),
+        ("CLDN18.2 與 PDAC", set()),
+        ("Moreover 0.5", set()),
+    ],
+)
+def test_thresholds_written_in_words_are_read(question, expected):
+    from slot_planner import stated_thresholds
+
+    assert stated_thresholds(question) == expected
+
+
+def test_a_threshold_written_in_words_is_accepted():
+    from slot_planner import question_grounding_problems
+
+    question = "找出跟大腸直腸癌關聯分數高於 0.6，而且有小分子結合口袋的標的。"
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "大腸直腸癌", "type": "disease"}],
+        "paths": [{"start": "大腸直腸癌", "types": ["disease", "target"]}],
+        "filters": [
+            {"name": "overall_association_score", "on_type": "target", "value": {"gt": 0.6}},
+            {"name": "small_molecule_pocket", "on_type": "target", "value": True},
+        ],
+    })
+    assert question_grounding_problems(question, slots) == []
+    slots.filters.pop(0)
+    assert any("states a threshold (gt 0.6)" in p
+               for p in question_grounding_problems(question, slots))
+
+
+OSIMERTINIB_QUESTION = "FDA 已核可治療非小細胞肺癌的 osimertinib，它的標的還和哪些其他腫瘤類型有關？"
+
+
+def _osimertinib(entities, combine=()):
+    return QuerySlots.model_validate({
+        "entities": entities,
+        "paths": [{"start": "osimertinib", "types": ["drug", "target", "disease"]}],
+        "combine": list(combine),
+        "filters": [
+            {"name": "exclude_index_disease", "on_type": "disease", "value": True},
+            {"name": "cancer_only", "on_type": "disease", "value": True},
+        ],
+    })
+
+
+NSCLC = {"mention": "非小細胞肺癌", "type": "disease"}
+OSIMERTINIB = {"mention": "osimertinib", "type": "drug"}
+
+
+def test_a_path_no_join_can_keep_is_reshaped_from_a_named_entity():
+    # drug -> target -> disease has no join_path; asking for one and then
+    # rejecting it sent the table back and forth until the attempts ran out.
+    advice = ("make one path that starts at '非小細胞肺癌' and walks disease -> drug -> "
+              "target -> disease, list 'osimertinib' in its via, and add combine "
+              "join_path for it")
+    unjoined = validate_slots(OSIMERTINIB_QUESTION, _osimertinib([NSCLC, OSIMERTINIB]))
+    assert any(advice in p for p in unjoined)
+    assert not any("add combine join_path for it so each row" in p for p in unjoined)
+    joined = validate_slots(OSIMERTINIB_QUESTION, _osimertinib(
+        [NSCLC, OSIMERTINIB], combine=[{"kind": "join_path", "paths": [0]}]))
+    assert any("no operation joins drug -> target -> disease" in p and advice in p for p in joined)
+
+
+def test_several_drugs_are_told_to_share_one_path():
+    # Advice per path split the drugs into one path each, and the plan then
+    # followed only one of them.
+    question = "已核准用於治療非小細胞肺癌的 osimertinib 和 gefitinib，它們的標的還牽涉哪些其他癌別？"
+    slots = QuerySlots.model_validate({
+        "entities": [NSCLC, OSIMERTINIB, {"mention": "gefitinib", "type": "drug"}],
+        "paths": [{"start": "osimertinib", "types": ["drug", "target", "disease"]},
+                  {"start": "gefitinib", "types": ["drug", "target", "disease"]}],
+        "combine": [{"kind": "join_path", "paths": [0]}, {"kind": "join_path", "paths": [1]}],
+    })
+    advice = "list all of ['osimertinib', 'gefitinib'] in its via"
+    joined = [p for p in validate_slots(question, slots) if "no operation joins" in p]
+    assert len(joined) == 1 and advice in joined[0]
+    slots.combine = []
+    unjoined = [p for p in validate_slots(question, slots) if "join_path cannot join" in p]
+    assert len(unjoined) == 1 and unjoined[0].startswith("combine: paths [0, 1] walk")
+    assert advice in unjoined[0]
+
+
+def test_a_path_no_join_can_keep_stands_when_nothing_can_start_it():
+    slots = _osimertinib([OSIMERTINIB])
+    assert not any(p.startswith("combine:") for p in validate_slots(OSIMERTINIB_QUESTION, slots))
+    joined = _osimertinib([OSIMERTINIB], combine=[{"kind": "join_path", "paths": [0]}])
+    assert any("remove this join_path" in p for p in validate_slots(OSIMERTINIB_QUESTION, joined))
+
+
 def test_approved_for_index_disease_must_follow_the_question():
     # Stated (「已核准用於」) but left out: the erlotinib/olaparib misreading.
     problems = _grounding("pdac_drugs_other_cancers", filters=[
@@ -1157,6 +1260,238 @@ def test_stopped_trials_are_built_from_general_tools():
         "aggregate_failed_programs",
     ]
     assert evaluate_operation_rules(plan).passed and compile_plan(plan)
+
+
+from slot_planner import missing_classify_problems
+
+STOPPED_QUESTION = "作用在胰臟癌相關標的的藥物，有沒有因安全性或療效問題被撤回或終止開發的紀錄？"
+
+
+def _stopped_table(**extra):
+    return QuerySlots.model_validate({
+        "entities": [{"mention": "胰臟癌", "type": "disease"}],
+        "paths": [{"start": "胰臟癌", "types": ["disease", "target", "drug"]}],
+        "combine": [{"kind": "join_path", "paths": [0]}],
+        "evidence": [
+            {"attribute": "trial_terminations", "of_type": "target"},
+            {"attribute": "safety_risk", "of_type": "target"},
+        ],
+        **extra,
+    })
+
+
+def test_a_classification_the_question_asks_for_must_be_in_the_plan():
+    slots = _stopped_table()
+    plan, _ = assemble_plan(STOPPED_QUESTION, slots)
+    problems = missing_classify_problems(STOPPED_QUESTION, slots, plan)
+    assert len(problems) == 1 and '"rule": "termination_reason"' in problems[0]
+
+
+def test_records_an_evidence_attribute_fetched_can_be_classified():
+    slots = _stopped_table(classify=[{"on_type": "clinical_trial", "rule": "termination_reason"}])
+    assert validate_slots(STOPPED_QUESTION, slots) == []
+    plan, _ = assemble_plan(STOPPED_QUESTION, slots)
+    by_id = {step.step_id: step for step in plan.plan_steps}
+    classify = next(s for s in plan.plan_steps if s.operation == "classify_termination_reasons")
+    assert [by_id[d].operation for d in classify.depends_on] == ["retrieve_trial_terminations"]
+    assert missing_classify_problems(STOPPED_QUESTION, slots, plan) == []
+    assert evaluate_operation_rules(plan).passed and compile_plan(plan)
+
+
+def test_classified_records_can_be_counted():
+    slots = _stopped_table(
+        classify=[{"on_type": "clinical_trial", "rule": "termination_reason"}],
+        count=[{"on_type": "clinical_trial", "by": "drug_program"}],
+    )
+    assert validate_slots(STOPPED_QUESTION, slots) == []
+    plan, _ = assemble_plan(STOPPED_QUESTION, slots)
+    assert plan.plan_steps[-1].operation == "aggregate_failed_programs"
+    assert compile_plan(plan)
+
+
+def test_records_nothing_fetched_cannot_be_classified():
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "胰臟癌", "type": "disease"}],
+        "paths": [{"start": "胰臟癌", "types": ["disease", "target"]}],
+        "classify": [{"on_type": "clinical_trial", "rule": "termination_reason"}],
+    })
+    problem = next(
+        p for p in validate_slots(STOPPED_QUESTION, slots) if "no path reaches 'clinical_trial'" in p
+    )
+    # The message names the evidence that would fetch the records, among
+    # those the question asks for.
+    assert '{"attribute": "trial_terminations", "of_type": "target"}' in problem
+    assert "status_and_stop_reason" not in problem  # no clinical_trial rows to put it on
+
+
+def test_the_same_step_is_fetched_once():
+    # safety_risk brings the stopped trials along; the table also asks for them.
+    plan, _ = assemble_plan(STOPPED_QUESTION, _stopped_table())
+    operations = [step.operation for step in plan.plan_steps]
+    assert operations.count("retrieve_trial_terminations") == 1
+
+
+def test_an_analysis_that_classifies_already_answers_the_classification():
+    question = "統計 kinase 家族在胰臟癌相關標的中被藥物覆蓋的比例，並與其在肺癌中的覆蓋率比較。"
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "胰臟癌", "type": "disease"}, {"mention": "肺癌", "type": "disease"}],
+        "paths": [
+            {"start": "胰臟癌", "types": ["disease", "target"]},
+            {"start": "肺癌", "types": ["disease", "target"]},
+        ],
+        "analyses": [{"name": "compare_kinase_drug_coverage"}],
+    })
+    plan, _ = assemble_plan(question, slots)
+    assert "classify_kinase_targets" in [step.operation for step in plan.plan_steps]
+    assert missing_classify_problems(question, slots, plan) == []
+
+
+def test_asking_what_a_mechanism_is_does_not_ask_for_categories():
+    question = "有哪些藥物作用在 KRAS 上？各自的作用機制是什麼？"
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "KRAS", "type": "target"}],
+        "paths": [{"start": "KRAS", "types": ["target", "drug"]}],
+        "evidence": [{"attribute": "mechanism_of_action", "of_type": "drug"}],
+    })
+    plan, _ = assemble_plan(question, slots)
+    assert missing_classify_problems(question, slots, plan) == []
+
+
+from slot_planner import stated_trial_statuses
+
+
+def test_the_trial_statuses_follow_the_words_the_question_writes():
+    assert stated_trial_statuses(STOPPED_QUESTION) == ["TERMINATED", "WITHDRAWN"]
+    assert stated_trial_statuses("哪些試驗被暫停？") == ["SUSPENDED"]
+    assert stated_trial_statuses("Which trials were withdrawn?") == ["WITHDRAWN"]
+    # A general stop word names every stop status; no stop word names none.
+    assert stated_trial_statuses("有哪些試驗停止了？") == ["SUSPENDED", "TERMINATED", "WITHDRAWN"]
+    assert stated_trial_statuses("抑制 SHP2 有什麼已知的安全風險？") == []
+
+
+def test_stop_records_are_fetched_for_the_statuses_the_question_names():
+    slots = _stopped_table(classify=[{"on_type": "clinical_trial", "rule": "termination_reason"}])
+    plan, _ = assemble_plan(STOPPED_QUESTION, slots)
+    stops = [s for s in plan.plan_steps if s.operation == "retrieve_trial_terminations"]
+    assert [s.filters for s in stops] == [{"trial_status": {"in": ["TERMINATED", "WITHDRAWN"]}}]
+    assert evaluate_operation_rules(plan).passed and compile_plan(plan)
+
+
+def test_the_same_rule_sets_the_statuses_of_every_stop_record_step():
+    question = "胰臟癌有哪些臨床試驗被撤回？原因是什麼？"
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "胰臟癌", "type": "disease"}],
+        "paths": [{"start": "胰臟癌", "types": ["disease", "clinical_trial"]}],
+        "evidence": [{"attribute": "status_and_stop_reason", "of_type": "clinical_trial"}],
+    })
+    plan, _ = assemble_plan(question, slots)
+    filters = {s.operation: s.filters for s in plan.plan_steps}
+    assert filters["retrieve_trial_status_and_stop_reasons"] == {"trial_status": {"in": ["WITHDRAWN"]}}
+    # The trials themselves are not stop records and keep every status.
+    assert "trial_status" not in filters["retrieve_clinical_trials"]
+    assert evaluate_operation_rules(plan).passed and compile_plan(plan)
+
+
+def test_a_question_that_names_no_stop_keeps_the_default_statuses():
+    question = "抑制 SHP2 或 FAK 這類標的，有什麼已知的安全風險？"
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "SHP2", "type": "target"}, {"mention": "FAK", "type": "target"}],
+        "evidence": [{"attribute": "safety_risk", "of_type": "target"}],
+    })
+    plan, _ = assemble_plan(question, slots)
+    assert all("trial_status" not in s.filters for s in plan.plan_steps)
+
+
+def test_the_clinical_stage_of_a_diseases_own_drugs_builds_and_compiles():
+    question = "胰臟癌臨床開發中的藥物,哪一種機制類別佔多數?"
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "胰臟癌", "type": "disease"}],
+        "paths": [{"start": "胰臟癌", "types": ["disease", "drug"]}],
+        "evidence": [
+            {"attribute": "clinical_stage", "of_type": "drug"},
+            {"attribute": "mechanism_and_modality", "of_type": "drug"},
+        ],
+        "classify": [{"on_type": "drug", "rule": "mechanism_category"}],
+        "count": [{"on_type": "drug", "by": "mechanism_categories"}],
+    })
+    plan, _ = assemble_plan(question, slots)
+    by_id = {step.step_id: step for step in plan.plan_steps}
+    stage = next(s for s in plan.plan_steps if s.operation == "retrieve_clinical_stage")
+    assert [by_id[d].operation for d in stage.depends_on] == ["retrieve_disease_drugs"]
+    assert evaluate_operation_rules(plan).passed and compile_plan(plan)
+
+
+def test_a_ranking_is_never_told_to_join_a_path_no_join_exists_for():
+    question = "胰臟癌臨床開發中的藥物,哪一種機制類別佔多數?"
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "胰臟癌", "type": "disease"}],
+        "paths": [{"start": "胰臟癌", "types": ["disease", "clinical_trial", "drug"]}],
+        "classify": [{"on_type": "drug", "rule": "mechanism_category"}],
+        "count": [{"on_type": "drug", "by": "mechanism_categories"}],
+        "ranking": [{"on_type": "drug", "metric": "drug_count", "direction": "descending"}],
+    })
+    problems = [p for p in validate_slots(question, slots) if p.startswith("ranking:")]
+    assert problems == [
+        "ranking: drug rows do not carry drug_count, and no join_path brings it to them; "
+        "remove this ranking"
+    ]
+
+
+def test_mechanisms_of_a_diseases_own_drugs_build_and_compile():
+    # The disease -> drug hop lists the disease's drugs; per-drug steps take them
+    # like any other drug list (four of six runs had no plan before).
+    question = "胰臟癌臨床開發中的藥物,哪一種機制類別佔多數?標靶小分子、免疫療法(CAR-T / ADC)還是化療組合?"
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "胰臟癌", "type": "disease"}],
+        "paths": [{"start": "胰臟癌", "types": ["disease", "drug"]}],
+        "evidence": [{"attribute": "mechanism_and_modality", "of_type": "drug"}],
+        "classify": [{"on_type": "drug", "rule": "mechanism_category"}],
+        "count": [{"on_type": "drug", "by": "mechanism_categories"}],
+    })
+    assert validate_slots(question, slots) == []
+    plan, _ = assemble_plan(question, slots)
+    by_id = {step.step_id: step for step in plan.plan_steps}
+    mechanisms = next(s for s in plan.plan_steps if s.operation == "retrieve_mechanisms_and_modalities")
+    assert [by_id[d].operation for d in mechanisms.depends_on] == ["retrieve_disease_drugs"]
+    assert evaluate_operation_rules(plan).passed and compile_plan(plan)
+    # 臨床開發中: the disease's drugs are those in trials still under way.
+    drugs = next(s for s in plan.plan_steps if s.operation == "retrieve_disease_drugs")
+    assert drugs.filters["trial_status"] == {"in": ACTIVE_TRIAL_STATUSES}
+
+
+@pytest.mark.parametrize(
+    "question, active",
+    [
+        ("胰臟癌臨床開發中的藥物有哪些?", True),
+        ("哪些試驗仍在進行中?", True),
+        ("Which drugs are in development for pancreatic cancer?", True),
+        ("Which ongoing trials test KRAS inhibitors?", True),
+        ("哪些胰臟癌相關標的已有 Phase 2 以上的臨床藥物?", False),
+        ("胰臟癌有沒有 genetic evidence 支持、但還沒有藥物進入臨床的標的?", False),
+    ],
+)
+def test_drugs_in_development_means_trials_still_under_way(question, active):
+    assert states_active_trials(question) is active
+
+
+def test_trials_under_way_go_on_the_trial_step_and_not_elsewhere():
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "胰臟癌", "type": "disease"}],
+        "paths": [{"start": "胰臟癌", "types": ["disease", "clinical_trial", "drug"]}],
+        "evidence": [{"attribute": "mechanism_and_modality", "of_type": "drug"}],
+    })
+    ongoing, _ = assemble_plan("胰臟癌臨床開發中的藥物有哪些機制?", slots)
+    any_time, _ = assemble_plan("胰臟癌臨床試驗中的藥物有哪些機制?", slots)
+    trials = lambda plan: next(s for s in plan.plan_steps if s.operation == "retrieve_clinical_trials")
+    assert trials(ongoing).filters["trial_status"] == {"in": ACTIVE_TRIAL_STATUSES}
+    assert "trial_status" not in (trials(any_time).filters or {})
+    for plan in (ongoing, any_time):
+        assert all(
+            "trial_status" not in (s.filters or {})
+            for s in plan.plan_steps
+            if s.operation not in ("retrieve_clinical_trials", "retrieve_disease_drugs")
+        )
+        assert compile_plan(plan)
 
 
 def test_a_mechanism_distribution_builds_and_compiles():
@@ -1339,7 +1674,7 @@ def test_names_first_keeps_the_first_lookup_when_the_retry_finds_nothing():
     assert "not verified" in step.note
 
 
-# ------------------------------------------------------------ shared names
+# ------------------------------------------------------- disease term choice
 
 MALIGNANT_ID, NEOPLASM_ID = "MONDO_0009831", "MONDO_0021040"
 SHARED_HITS = {
@@ -1352,27 +1687,43 @@ SHARED_HITS = {
 CHOICE_RECORDS = {
     NEOPLASM_ID: {"id": NEOPLASM_ID, "name": "pancreatic neoplasm",
                   "description": "A benign or malignant neoplasm involving the pancreas.",
-                  "parents": [{"name": "pancreas disorder"}], "associatedTargets": {"count": 11527}},
+                  "parents": [{"name": "pancreas disorder"}],
+                  "associatedTargets": {"count": 11527, "rows": [
+                      {"target": {"approvedSymbol": "KRAS"}, "score": 0.83}]},
+                  "direct": {"count": 7893}, "drugAndClinicalCandidates": {"count": 465}},
     MALIGNANT_ID: {"id": MALIGNANT_ID, "name": "malignant pancreatic neoplasm",
                    "description": "A malignant neoplasm involving the pancreas.",
-                   "parents": [{"name": "pancreatic neoplasm"}], "associatedTargets": {"count": 11252}},
+                   "parents": [{"name": "pancreatic neoplasm"}],
+                   "associatedTargets": {"count": 11252}, "direct": {"count": 484},
+                   "drugAndClinicalCandidates": {"count": 461}},
+    PDAC_ID: {"id": PDAC_ID, "name": "pancreatic ductal adenocarcinoma",
+              "description": "An adenocarcinoma of the pancreatic ducts.",
+              "parents": [], "associatedTargets": {"count": 7656}, "direct": {"count": 7651},
+              "drugAndClinicalCandidates": {"count": 240}},
 }
 
 
+def _choice_fetch(disease_id, target_ids=None):
+    return CHOICE_RECORDS.get(disease_id)
+
+
 def _choice_planner(choice_reply, fetch=None, agent=None):
-    # The first name is shared; the second would verify a narrower disease.
+    # Two names, three diseases: "pancreatic cancer" is shared by two, the
+    # second name verifies a narrower one.
     first = {"names": [{"mention": "胰臟癌", "type": "disease",
                         "english_names": ["pancreatic cancer", "pancreatic ductal adenocarcinoma"]}]}
     name_agent = _FakeAgent([json.dumps(first, ensure_ascii=False), choice_reply])
+    hits = {**SHARED_HITS, ("pancreatic ductal adenocarcinoma", "disease"): [
+        {"id": PDAC_ID, "name": "pancreatic ductal adenocarcinoma"}]}
     planner = SlotPlanner(
-        agent=agent or _FakeAgent([]), model_label="fake", entity_search=_FakeSearch(SHARED_HITS),
+        agent=agent or _FakeAgent([]), model_label="fake", entity_search=_FakeSearch(hits),
         names_first=True, name_agent=name_agent, entity_profiles=False,
-        shared_name_choice=True, choice_fetch=fetch or CHOICE_RECORDS.get,
+        shared_name_choice=True, choice_fetch=fetch or _choice_fetch,
     )
     return planner, name_agent
 
 
-def test_a_shared_first_name_is_chosen_from_what_each_disease_is():
+def test_the_diseases_a_name_can_mean_are_chosen_with_their_data():
     question = "列出與胰臟癌有關聯的標的。"
     reply = json.dumps({"choice": [{"mention": "胰臟癌", "id": MALIGNANT_ID}]}, ensure_ascii=False)
     table = {"entities": [{"mention": "胰臟癌", "type": "disease"}],
@@ -1382,24 +1733,84 @@ def test_a_shared_first_name_is_chosen_from_what_each_disease_is():
     report = planner.run_with_report(question)
 
     shown = name_agent.requests[1]["messages"][-1]["content"]
-    assert "'pancreatic cancer' is the name of" in shown
+    assert "'pancreatic cancer', 'pancreatic ductal adenocarcinoma' name these diseases:" in shown
     assert f"pancreatic neoplasm ({NEOPLASM_ID}): A benign or malignant neoplasm" in shown
-    assert "11252 associated targets" in shown
+    assert "11527 associated targets (7893 with direct evidence), strongest: KRAS 0.83" in shown
+    assert "461 drug records" in shown
+    assert f"pancreatic ductal adenocarcinoma ({PDAC_ID})" in shown
     step = report.names_first
     lookup = step.lookups[0]
     assert (lookup.status, lookup.entity_id, lookup.tried) == ("verified", MALIGNANT_ID, ["pancreatic cancer"])
     assert step.shared_names == [
-        f"胰臟癌: 'pancreatic cancer' is shared by pancreatic cancer ({NEOPLASM_ID}), "
-        f"pancreatic cancer ({MALIGNANT_ID}); chose pancreatic cancer ({MALIGNANT_ID})"
+        f"胰臟癌: its names fit pancreatic cancer ({NEOPLASM_ID}), pancreatic cancer "
+        f"({MALIGNANT_ID}), pancreatic ductal adenocarcinoma ({PDAC_ID}); "
+        f"chose pancreatic cancer ({MALIGNANT_ID})"
     ]
     assert f"({MALIGNANT_ID})" in step.note
     assert {e.entity_id for e in report.final_plan.entities} == {MALIGNANT_ID}
 
 
+def test_a_name_that_reaches_one_disease_asks_no_choice():
+    names = {"names": [{"mention": "胰臟癌", "type": "disease",
+                        "english_names": ["pancreatic ductal adenocarcinoma", "PDAC"]}]}
+    name_agent = _FakeAgent([json.dumps(names, ensure_ascii=False)])
+    hits = {**OT_HITS, ("pancreatic ductal adenocarcinoma", "disease"): [
+        {"id": PDAC_ID, "name": "pancreatic ductal adenocarcinoma"}]}
+    step = SlotPlanner(
+        agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(hits),
+        names_first=True, name_agent=name_agent, entity_profiles=False,
+        shared_name_choice=True, choice_fetch=_choice_fetch,
+    )._names_first("列出與胰臟癌有關聯的標的。", timeout=5)
+    assert step.lookups[0].entity_id == PDAC_ID and step.shared_names == []
+    assert len(name_agent.requests) == 1
+
+
+def test_the_choice_shows_named_targets_and_drugs_on_each_disease():
+    question = "olaparib 與 CLDN18 在胰臟癌的資料？"
+    names = {"names": [
+        {"mention": "olaparib", "type": "drug", "english_names": ["olaparib"]},
+        {"mention": "CLDN18", "type": "target", "english_names": ["CLDN18"]},
+        {"mention": "胰臟癌", "type": "disease", "english_names": ["pancreatic cancer"]},
+    ]}
+    reply = json.dumps({"choice": [{"mention": "胰臟癌", "id": NEOPLASM_ID}]})
+    name_agent = _FakeAgent([json.dumps(names, ensure_ascii=False), reply])
+    hits = {**SHARED_HITS, ("olaparib", "drug"): [{"id": "CHEMBL521686", "name": "OLAPARIB"}]}
+    seen = []
+
+    def fetch(disease_id, target_ids=None):
+        seen.append((disease_id, target_ids))
+        record = dict(CHOICE_RECORDS[disease_id])
+        if disease_id == NEOPLASM_ID:
+            record["named"] = {"rows": [{"target": {"id": "ENSG00000066405", "approvedSymbol": "CLDN18"},
+                                         "score": 0.1, "datatypeScores": [
+                                             {"id": "literature", "score": 0.1},
+                                             {"id": "rna_expression", "score": 0.05},
+                                             {"id": "animal_model", "score": 0}]}]}
+        else:
+            # Data the other term lacks, so neither holds all the other's data.
+            record["named"] = {"rows": [{"target": {"id": "ENSG00000066405", "approvedSymbol": "CLDN18"},
+                                         "score": 0.2, "datatypeScores": [
+                                             {"id": "somatic_mutation", "score": 0.2}]}]}
+        return record
+
+    step = SlotPlanner(
+        agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(hits),
+        names_first=True, name_agent=name_agent, entity_profiles=False,
+        shared_name_choice=True, choice_fetch=fetch,
+        stage_fetch=lambda chembl_id: {NEOPLASM_ID: "APPROVAL"},
+    )._names_first(question, timeout=5)
+
+    shown = name_agent.requests[1]["messages"][-1]["content"]
+    assert "named targets: CLDN18 0.10 (literature, rna_expression); named drugs: OLAPARIB APPROVAL" in shown
+    assert "named targets: CLDN18 0.20 (somatic_mutation); named drugs: OLAPARIB no record" in shown
+    assert sorted(seen) == sorted([(NEOPLASM_ID, ["ENSG00000066405"]), (MALIGNANT_ID, ["ENSG00000066405"])])
+    assert step.lookups[2].entity_id == NEOPLASM_ID
+
+
 def test_a_bad_choice_keeps_the_lookup_as_it_was():
     question = "列出與胰臟癌有關聯的標的。"
     for reply in (
-        json.dumps({"choice": [{"mention": "胰臟癌", "id": "MONDO_0009999"}]}),  # not a carrier
+        json.dumps({"choice": [{"mention": "胰臟癌", "id": "MONDO_0009999"}]}),  # not a candidate
         "no json",
     ):
         planner, _ = _choice_planner(reply)
@@ -1412,14 +1823,14 @@ def test_a_bad_choice_keeps_the_lookup_as_it_was():
 
 
 def test_a_failed_choice_fetch_keeps_the_lookup_and_makes_no_call():
-    def fetch(disease_id):
+    def fetch(disease_id, target_ids=None):
         raise OpenTargetsError("timeout")
 
     planner, name_agent = _choice_planner("unused", fetch=fetch)
     step = planner._names_first("列出與胰臟癌有關聯的標的。", timeout=5)
 
     assert step.lookups[0].entity_id == PDAC_ID
-    assert any(e.startswith("shared name 胰臟癌: OpenTargetsError") for e in step.errors)
+    assert any(e.startswith("disease terms 胰臟癌: OpenTargetsError") for e in step.errors)
     assert len(name_agent.requests) == 1
 
 
@@ -1434,7 +1845,7 @@ def test_a_unique_name_the_question_writes_is_taken_without_a_choice():
     planner = SlotPlanner(
         agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(hits),
         names_first=True, name_agent=name_agent, entity_profiles=False,
-        shared_name_choice=True, choice_fetch=CHOICE_RECORDS.get,
+        shared_name_choice=True, choice_fetch=_choice_fetch,
     )
     step = planner._names_first(question, timeout=5)
 
@@ -1442,9 +1853,9 @@ def test_a_unique_name_the_question_writes_is_taken_without_a_choice():
     assert (lookup.status, lookup.entity_id, lookup.tried) == ("verified", PDAC_ID, ["PDAC"])
     assert lookup.matched_on == "synonym"
     assert step.shared_names == [
-        f"胰臟癌: 'pancreatic cancer' is shared by pancreatic cancer ({NEOPLASM_ID}), "
-        f"pancreatic cancer ({MALIGNANT_ID}); the question writes 'PDAC', which names only "
-        f"pancreatic ductal adenocarcinoma ({PDAC_ID})"
+        f"胰臟癌: its names fit pancreatic cancer ({NEOPLASM_ID}), pancreatic cancer "
+        f"({MALIGNANT_ID}), pancreatic ductal adenocarcinoma ({PDAC_ID}); the question "
+        f"writes 'PDAC', which names only pancreatic ductal adenocarcinoma ({PDAC_ID})"
     ]
     assert len(name_agent.requests) == 1  # no choice call
 
@@ -1460,12 +1871,285 @@ def test_a_written_name_shared_by_several_diseases_still_leads_to_the_choice():
     planner = SlotPlanner(
         agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(SHARED_HITS),
         names_first=True, name_agent=name_agent, entity_profiles=False,
-        shared_name_choice=True, choice_fetch=CHOICE_RECORDS.get,
+        shared_name_choice=True, choice_fetch=_choice_fetch,
     )
     step = planner._names_first(question, timeout=5)
 
     assert step.lookups[0].entity_id == MALIGNANT_ID
     assert len(name_agent.requests) == 2
+
+
+CANCER_ID = "MONDO_0004992"
+
+
+def _with_ancestors(fetch_ids_under_cancer):
+    """A choice fetch whose records carry ancestor ids; the ids given are under cancer."""
+    def fetch(disease_id, target_ids=None):
+        record = dict(CHOICE_RECORDS[disease_id])
+        record["ancestors"] = ["MONDO_0005070"] + ([CANCER_ID] if disease_id in fetch_ids_under_cancer else [])
+        return record
+    return fetch
+
+
+EXOCRINE_ID = "MONDO_0005192"
+
+
+def _broad_planner(question_names, fetch, broad_fetch, replies=()):
+    name_agent = _FakeAgent([json.dumps(question_names, ensure_ascii=False), *replies])
+    hits = {**SHARED_HITS, ("pancreatic cancer", "disease"): [
+        *SHARED_HITS[("pancreatic cancer", "disease")],
+        {"id": EXOCRINE_ID, "name": "exocrine pancreatic carcinoma"},
+    ]}
+    planner = SlotPlanner(
+        agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(hits),
+        names_first=True, name_agent=name_agent, entity_profiles=False,
+        shared_name_choice=True, choice_fetch=fetch, broad_fetch=broad_fetch,
+    )
+    return planner, name_agent
+
+
+def _exocrine_broad(hits, name):
+    return [h for h in hits if h["id"] == EXOCRINE_ID] if name == "pancreatic cancer" else []
+
+
+def test_a_narrower_disease_the_name_is_a_broad_synonym_of_becomes_a_candidate():
+    # The model gave only "pancreatic cancer"; exocrine pancreatic carcinoma
+    # lists it as a broad synonym, so it is a candidate too, and as the only
+    # cancer term with CLDN18's expression data it is taken.
+    names = {"names": [
+        {"mention": "CLDN18", "type": "target", "english_names": ["CLDN18"]},
+        {"mention": "胰臟癌", "type": "disease", "english_names": ["pancreatic cancer"]},
+    ]}
+    records = {
+        **CHOICE_RECORDS,
+        EXOCRINE_ID: {"id": EXOCRINE_ID, "name": "exocrine pancreatic carcinoma",
+                      "description": "A carcinoma of the exocrine pancreas.", "parents": [],
+                      "associatedTargets": {"count": 9000}, "direct": {"count": 900},
+                      "drugAndClinicalCandidates": {"count": 253}},
+    }
+
+    def fetch(disease_id, target_ids=None, types=None):
+        record = dict(records[disease_id])
+        record["ancestors"] = [CANCER_ID] if disease_id != NEOPLASM_ID else ["MONDO_0005070"]
+        record["named"] = _named_rows(
+            ["literature", "rna_expression"] if disease_id == EXOCRINE_ID else ["literature"]
+        )
+        return record
+
+    planner, name_agent = _broad_planner(names, fetch, _exocrine_broad)
+    step = planner._names_first("CLDN18 與胰臟癌的關聯，主要來自表現量資料還是文獻？", timeout=5)
+
+    assert step.lookups[1].entity_id == EXOCRINE_ID
+    assert len(name_agent.requests) == 1  # no choice call
+    assert step.shared_names[0].startswith(
+        f"胰臟癌: its names fit pancreatic cancer ({NEOPLASM_ID}), pancreatic cancer ({MALIGNANT_ID}), "
+        f"exocrine pancreatic carcinoma ({EXOCRINE_ID})"
+    )
+
+
+def test_a_failed_broad_synonym_fetch_keeps_the_exact_candidates():
+    def broken(hits, name):
+        raise OpenTargetsError("timeout")
+
+    reply = json.dumps({"choice": [{"mention": "胰臟癌", "id": MALIGNANT_ID}]}, ensure_ascii=False)
+    names = {"names": [{"mention": "胰臟癌", "type": "disease", "english_names": ["pancreatic cancer"]}]}
+    planner, name_agent = _broad_planner(names, _choice_fetch, broken, replies=[reply])
+    step = planner._names_first("列出與胰臟癌有關聯的標的。", timeout=5)
+
+    assert step.lookups[0].entity_id == MALIGNANT_ID
+    assert f"({EXOCRINE_ID})" not in name_agent.requests[1]["messages"][-1]["content"]
+    assert any(e.startswith("broad synonyms 胰臟癌: OpenTargetsError") for e in step.errors)
+
+
+def test_broad_synonym_carriers_reads_only_broad_synonyms(monkeypatch):
+    import query_opentargets
+
+    def fake_graphql(query, variables):
+        assert variables == {"ids": [NEOPLASM_ID, EXOCRINE_ID, MALIGNANT_ID]}
+        return {"diseases": [
+            {"id": EXOCRINE_ID, "synonyms": [
+                {"relation": "hasExactSynonym", "terms": ["pancreatic carcinoma"]},
+                {"relation": "hasBroadSynonym", "terms": ["Pancreatic Cancer"]}]},
+            {"id": MALIGNANT_ID, "synonyms": [
+                {"relation": "hasExactSynonym", "terms": ["pancreatic cancer"]}]},
+            {"id": NEOPLASM_ID, "synonyms": [
+                {"relation": "hasRelatedSynonym", "terms": ["pancreatic cancer"]}]},
+        ]}
+
+    monkeypatch.setattr(query_opentargets, "_graphql", fake_graphql)
+    hits = [{"id": NEOPLASM_ID, "name": "pancreatic neoplasm"},
+            {"id": EXOCRINE_ID, "name": "exocrine pancreatic carcinoma"},
+            {"id": MALIGNANT_ID, "name": "malignant pancreatic neoplasm"}]
+    assert query_opentargets.broad_synonym_carriers(hits, "pancreatic cancer") == [
+        {"id": EXOCRINE_ID, "name": "exocrine pancreatic carcinoma"}]
+    assert query_opentargets.broad_synonym_carriers([], "pancreatic cancer") == []
+
+
+def test_a_cancer_name_leaves_out_terms_outside_cancer_before_the_choice():
+    # 胰臟癌 is a cancer: "pancreatic neoplasm" (benign tumours too) is not
+    # offered; the model chooses between the two cancers.
+    reply = json.dumps({"choice": [{"mention": "胰臟癌", "id": MALIGNANT_ID}]}, ensure_ascii=False)
+    planner, name_agent = _choice_planner(reply, fetch=_with_ancestors({MALIGNANT_ID, PDAC_ID}))
+    step = planner._names_first("列出與胰臟癌有關聯的標的。", timeout=5)
+
+    shown = name_agent.requests[1]["messages"][-1]["content"]
+    assert f"({NEOPLASM_ID})" not in shown
+    assert f"({MALIGNANT_ID})" in shown and f"({PDAC_ID})" in shown
+    assert step.lookups[0].entity_id == MALIGNANT_ID
+    assert step.shared_names == [
+        f"胰臟癌: its names fit pancreatic cancer ({NEOPLASM_ID}), pancreatic cancer "
+        f"({MALIGNANT_ID}), pancreatic ductal adenocarcinoma ({PDAC_ID}); the question "
+        f"names a cancer, so pancreatic cancer ({NEOPLASM_ID}) (not under cancer in the "
+        f"ontology) was left out; chose pancreatic cancer ({MALIGNANT_ID})"
+    ]
+
+
+def test_the_one_cancer_term_left_is_taken_without_a_choice():
+    names = {"names": [{"mention": "胰臟癌", "type": "disease", "english_names": ["pancreatic cancer"]}]}
+    name_agent = _FakeAgent([json.dumps(names, ensure_ascii=False)])
+    step = SlotPlanner(
+        agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(SHARED_HITS),
+        names_first=True, name_agent=name_agent, entity_profiles=False,
+        shared_name_choice=True, choice_fetch=_with_ancestors({MALIGNANT_ID}),
+    )._names_first("列出與胰臟癌有關聯的標的。", timeout=5)
+
+    lookup = step.lookups[0]
+    assert (lookup.status, lookup.entity_id) == ("verified", MALIGNANT_ID)
+    assert step.shared_names[0].endswith(f"was left out; took pancreatic cancer ({MALIGNANT_ID})")
+    assert len(name_agent.requests) == 1  # no choice call
+
+
+def test_a_name_that_is_not_a_cancer_keeps_every_term():
+    # 胰臟腫瘤 (pancreatic tumour) may be benign, so the wide term stays offered.
+    names = {"names": [{"mention": "胰臟腫瘤", "type": "disease", "english_names": ["pancreatic cancer"]}]}
+    reply = json.dumps({"choice": [{"mention": "胰臟腫瘤", "id": NEOPLASM_ID}]}, ensure_ascii=False)
+    name_agent = _FakeAgent([json.dumps(names, ensure_ascii=False), reply])
+    step = SlotPlanner(
+        agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(SHARED_HITS),
+        names_first=True, name_agent=name_agent, entity_profiles=False,
+        shared_name_choice=True, choice_fetch=_with_ancestors({MALIGNANT_ID}),
+    )._names_first("列出與胰臟腫瘤有關聯的標的。", timeout=5)
+
+    assert f"({NEOPLASM_ID})" in name_agent.requests[1]["messages"][-1]["content"]
+    assert step.lookups[0].entity_id == NEOPLASM_ID
+
+
+def test_terms_are_kept_when_none_is_under_cancer():
+    # The rule only narrows: with no candidate under cancer, all stay offered.
+    reply = json.dumps({"choice": [{"mention": "胰臟癌", "id": NEOPLASM_ID}]}, ensure_ascii=False)
+    planner, name_agent = _choice_planner(reply, fetch=_with_ancestors(set()))
+    step = planner._names_first("列出與胰臟癌有關聯的標的。", timeout=5)
+
+    shown = name_agent.requests[1]["messages"][-1]["content"]
+    assert all(f"({i})" in shown for i in (NEOPLASM_ID, MALIGNANT_ID, PDAC_ID))
+    assert step.lookups[0].entity_id == NEOPLASM_ID
+
+
+def _named_rows(types):
+    return {"rows": [{"target": {"id": "ENSG00000066405", "approvedSymbol": "CLDN18"}, "score": 0.4,
+                      "datatypeScores": [{"id": t, "score": 0.1} for t in types]}]}
+
+
+def test_a_term_without_the_asked_evidence_is_left_out_without_a_choice():
+    # The question asks where CLDN18's association comes from; only the
+    # ductal term has its expression data, so it is taken and no choice asked.
+    question = "CLDN18 與胰臟癌的關聯，主要來自表現量資料還是文獻？"
+    names = {"names": [
+        {"mention": "CLDN18", "type": "target", "english_names": ["CLDN18"]},
+        {"mention": "胰臟癌", "type": "disease",
+         "english_names": ["pancreatic cancer", "pancreatic ductal adenocarcinoma"]},
+    ]}
+    name_agent = _FakeAgent([json.dumps(names, ensure_ascii=False)])
+    hits = {**SHARED_HITS, ("pancreatic ductal adenocarcinoma", "disease"): [
+        {"id": PDAC_ID, "name": "pancreatic ductal adenocarcinoma"}]}
+    asked = []
+
+    def fetch(disease_id, target_ids=None, types=None):
+        asked.append(types)
+        record = dict(CHOICE_RECORDS[disease_id])
+        record["named"] = _named_rows(
+            ["literature", "rna_expression", "clinical"] if disease_id == PDAC_ID else ["literature", "clinical"]
+        )
+        return record
+
+    step = SlotPlanner(
+        agent=_FakeAgent([]), model_label="fake", entity_search=_FakeSearch(hits),
+        names_first=True, name_agent=name_agent, entity_profiles=False,
+        shared_name_choice=True, choice_fetch=fetch,
+    )._names_first(question, timeout=5)
+
+    assert step.lookups[1].entity_id == PDAC_ID
+    assert len(name_agent.requests) == 1  # no choice call
+    assert asked and all(types == ["rna_expression", "literature"] for types in asked)
+    assert "held less of the data the question asks about than another term" in step.shared_names[0]
+    assert step.shared_names[0].endswith(f"took pancreatic ductal adenocarcinoma ({PDAC_ID})")
+
+
+def test_a_term_with_few_targets_on_the_asked_type_is_left_out_before_the_choice():
+    # The question asks for genetic evidence and names no target: a term whose
+    # strongest targets have no genetic score is left out; the two with it are
+    # both offered, and the model chooses.
+    question = "胰臟癌有沒有 genetic evidence 支持、但還沒有藥物進入臨床的標的？"
+    counts = {NEOPLASM_ID: 50, MALIGNANT_ID: 50, PDAC_ID: 0}
+
+    def fetch(disease_id, target_ids=None, types=None):
+        assert types == ["genetic_association"]
+        return {**CHOICE_RECORDS[disease_id], "type_counts": {"genetic_association": counts[disease_id]}}
+
+    reply = json.dumps({"choice": [{"mention": "胰臟癌", "id": MALIGNANT_ID}]}, ensure_ascii=False)
+    planner, name_agent = _choice_planner(reply, fetch=fetch)
+    step = planner._names_first(question, timeout=5)
+
+    shown = name_agent.requests[1]["messages"][-1]["content"]
+    assert f"({PDAC_ID})" not in shown
+    assert f"({NEOPLASM_ID})" in shown and f"({MALIGNANT_ID})" in shown
+    assert step.lookups[0].entity_id == MALIGNANT_ID
+
+
+def test_terms_with_different_data_are_all_offered():
+    # Neither term holds all the other's data, so the program rules none out.
+    profiles = [[frozenset({"literature"}), 0], [frozenset({"rna_expression"}), 1]]
+    assert not any(_less_data(p, [q for q in profiles if q is not p]) for p in profiles)
+
+
+def test_less_data_compares_only_what_is_known():
+    from slot_planner import _data_profile
+
+    assert _data_profile(None, [], [], []) is None
+    assert _less_data(None, [[1]]) is False
+    assert _less_data([0], [None, [0]]) is False  # equal data is not less
+    assert _less_data([0], [[3]]) is True
+    assert _less_data([frozenset({"literature"})], [[frozenset({"literature", "rna_expression"})]]) is True
+    # A question that asks for no particular data gives empty profiles: nothing is left out.
+    assert _data_profile({"id": "X"}, [], [], []) == []
+    assert _less_data([], [[]]) is False
+
+
+def test_which_evidence_types_a_question_asks_about():
+    from slot_planner import asked_evidence_types
+
+    assert asked_evidence_types("與 PDAC 有強遺傳/體細胞突變證據的標的") == [
+        "genetic_association", "somatic_mutation"]
+    assert asked_evidence_types("主要來自體細胞突變、表現量資料還是文獻？") == [
+        "somatic_mutation", "rna_expression", "literature"]
+    assert asked_evidence_types("胰臟癌和非小細胞肺癌共享哪些標的？") == []
+
+
+@pytest.mark.parametrize("mention, aliases, says", [
+    ("胰臟癌", [], True),
+    ("pancreatic cancer", [], True),
+    ("肺腺癌", [], True),
+    ("惡性黑色素瘤", [], True),
+    ("胰臟腫瘤", [], False),
+    ("胰臟腫瘤", ["pancreatic carcinoma"], True),
+    ("癌前病變", [], False),
+    ("precancerous lesion", [], False),
+    ("第二型糖尿病", [], False),
+])
+def test_which_names_say_cancer(mention, aliases, says):
+    from slot_planner import NameCandidate, _says_cancer
+
+    assert _says_cancer(NameCandidate(mention=mention, type="disease", aliases=aliases)) is says
 
 
 def test_shared_name_choice_is_on_by_default(monkeypatch):
@@ -1546,3 +2230,4 @@ def test_profiles_are_on_by_default(monkeypatch):
     assert SlotPlanner(agent=_FakeAgent([]), model_label="fake").entity_profiles is True
     monkeypatch.setenv("SLOT_ENTITY_PROFILES", "off")
     assert SlotPlanner(agent=_FakeAgent([]), model_label="fake").entity_profiles is False
+

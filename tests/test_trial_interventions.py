@@ -80,6 +80,7 @@ def test_interventions_are_resolved_to_drug_ids(monkeypatch):
         "name": "GEMCITABINE",
         "intervention_names": ["Gemcitabine", "Gemcitabine Hydrochloride"],
         "trial_count": 3,
+        "tested_trial_count": 3,
     }
     assert [d["id"] for d in drugs] == ["CHEMBL888", "CHEMBL3545252"]
     lookup = result.payload["drug_lookup"]
@@ -146,3 +147,34 @@ def test_target_drug_records_still_come_first(monkeypatch):
         _ctx("retrieve_mechanisms_and_modalities", board=board)
     )
     assert asked == ["CHEMBL25"]
+
+
+def _arm_trial(nct_id, arms, interventions):
+    return {
+        "nct_id": nct_id,
+        "title": nct_id,
+        "status": "RECRUITING",
+        "phases": ["PHASE2"],
+        "arm_groups": [{"label": label, "type": kind} for label, kind in arms],
+        "interventions": [
+            {"name": name, "type": "DRUG", "arm_group_labels": labels} for name, labels in interventions
+        ],
+    }
+
+
+def test_comparator_and_background_drugs_are_not_drugs_the_trial_tests(monkeypatch):
+    trials = {"queries": {"disease": {"items": [
+        # Nab-paclitaxel plus gemcitabine against gemcitabine alone: gemcitabine
+        # is background therapy, nab-paclitaxel is tested.
+        _arm_trial("NCT9", [("A", "EXPERIMENTAL"), ("B", "ACTIVE_COMPARATOR")],
+                   [("Nab-paclitaxel", ["A"]), ("Gemcitabine", ["A", "B"])]),
+    ]}}, "truncated": False}
+    monkeypatch.setattr(trials_module, "search_entity_candidates", _search)
+    result = ADAPTERS["retrieve_interventions"].run(
+        _ctx("retrieve_interventions", inputs={"trials": trials})
+    )
+    roles = {i["name"]: i["role"] for i in result.payload["trials"][0]["interventions"]}
+    assert roles == {"Nab-paclitaxel": "experimental", "Gemcitabine": "background"}
+    assert [d["name"] for d in result.payload["drugs"]] == ["PACLITAXEL ALBUMIN-BOUND"]
+    assert [d["name"] for d in result.payload["comparator_only_drugs"]] == ["GEMCITABINE"]
+    OUTPUT_MODELS["retrieve_interventions"].model_validate(result.payload)

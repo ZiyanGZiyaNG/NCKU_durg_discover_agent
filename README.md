@@ -433,16 +433,36 @@ it by ID. A near hit or a synonym several hits share is never taken, and
 nothing goes back to the model: such an entity stays unresolved, and the report
 says why in `lookup_warnings`. A failed search skips the lookup.
 `SLOT_ENTITY_LOOKUP=off` turns it off; tests that inject an agent run without it.
-The node a disease name reaches depends on the English name the model writes:
-胰臟癌 written as "pancreatic carcinoma" reaches exocrine pancreatic carcinoma
-(MONDO_0005192), not PDAC; written as "pancreatic cancer" it stays
-unresolved (question set v1.7).
 
-A few names are fixed by a reviewed table (`REVIEWED_NAMES`) instead of a
-search: 胰臟癌 and PDAC → PDAC (MONDO_0005184), with the scope stated in the
-plan; 肺癌 and 非小細胞肺癌 → their own nodes. A target written as an isoform
-of its gene (CLDN18.2 → CLDN18) gets the safeguard
-`isoform_resolved_to_gene_level`. The acceptance set's version and changes are
+**Names first (2026-12-05).** Before the table, one model call lists the
+question's named entities, each with up to 3 English names and the aliases the
+question writes (`SLOT_NAMES_FIRST`, on by default). The names are looked up
+with the same one name rule. Each verified entity's short Open Targets profile
+then goes into the table prompt (`SLOT_ENTITY_PROFILES`, on).
+
+**A disease name several diseases share** (`SLOT_SHARED_NAME_CHOICE`, on), such
+as 胰臟癌 → "pancreatic cancer", is decided in this order:
+1. A name the question itself writes that names exactly one disease is
+   taken, e.g. PDAC.
+2. The candidates are the diseases the names name exactly, plus the search
+   hits that list a name as a broad synonym. For example, exocrine pancreatic
+   carcinoma lists "pancreatic cancer" as a broad synonym. At most 4
+   candidates are kept.
+3. When the question names a cancer, candidates outside "cancer"
+   (MONDO_0004992) in the ontology are left out.
+4. A candidate is left out when another holds all of its data the question
+   asks about, and more.
+5. If one candidate is left, it is taken. Otherwise the model picks from each
+   candidate's data: targets, drug records, and named targets' and drugs'
+   records.
+
+Each choice and its reasons are in the report's `names_first.shared_names`.
+The full rule and its measured effect are in `PROJECT_STATUS.md` ("Names looked
+up first", 2026-12-11).
+
+There is no reviewed name table: `REVIEWED_NAMES` was removed on 2026-11-27.
+A target written as an isoform of its gene (CLDN18.2 → CLDN18) gets the
+safeguard `isoform_resolved_to_gene_level`. The acceptance set's version and changes are
 in `tests/fixtures/planner_acceptance_cases.CHANGELOG.md`.
 
 Acceptance compares the table with `expected_slots`, the question set's own
@@ -487,6 +507,35 @@ python agent.py plan-query-slots `
 
 `compare_slot_planner.py --output DIR` runs the four questions through both
 `plan-query-slots` and `plan-query` and writes `summary.json`.
+
+### Whole question set and AI comparison (P1 quality)
+
+`run_full_set.py` plans every question with the slot planner and executes the
+plans that compile, timed as one set. `--questions advisor` uses the advisor's
+18 questions in the advisor's wording
+(`tests/fixtures/advisor_question_set_v1.json`). Quality is measured on this
+set.
+
+```bash
+python run_full_set.py --output outputs/plans/fullset_on_r1 --questions advisor
+python run_full_set.py --output outputs/plans/fullset_off_r1 --questions advisor --names-first off
+```
+
+`compare_outputs.py` makes blind packets for an AI judge. For each question
+the two runs answered, it puts both results in one packet as Output X and
+Output Y, in random order. Which run is which goes only to `key.json`.
+Identical results are marked `same`.
+
+```bash
+python compare_outputs.py --a fullset_off_r1 --b fullset_on_r1 --output outputs/plans/quality_r1 --seed 101
+python compare_outputs.py --unblind outputs/plans/quality_r1
+```
+
+The second command maps the verdicts back after the judge writes
+`verdicts.json`. The judge's prompt and the comparison procedure are in
+`PROJECT_STATUS.md` ("How two versions are compared"). In short: 3 runs per
+side, run one batch at a time, count outages before a verdict, and compare
+lookup against no lookup only.
 
 If a free-text disease or target does not have exactly one matching canonical
 name, planning stops before Qwen and prints candidate IDs. Review the intended
@@ -566,8 +615,10 @@ pip install pytest
 pytest
 ```
 
-Unit tests do not require Ollama or live biomedical APIs. A live end-to-end run
-requires Ollama plus internet access to Open Targets.
+On 2026-12-11, 653 tests passed (`python -m pytest -q`). Unit tests do not
+require a model or live biomedical APIs. A live end-to-end run needs the
+configured model (Ollama, or NVIDIA NIM for the slot planner runs) plus
+internet access to Open Targets, ChEMBL and ClinicalTrials.gov.
 
 ## Evidence and scoring policy
 

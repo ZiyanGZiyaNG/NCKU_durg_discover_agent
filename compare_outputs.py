@@ -41,6 +41,7 @@ DROP = {
 MAX_ITEMS = 15
 MAX_TEXT = 160
 MAX_DEPTH = 5
+MAX_KEYS = 20
 
 
 # The last ANSWER_STEPS steps hold the answer and keep more detail; earlier
@@ -58,10 +59,17 @@ def shorten(value, depth: int = 0, items: int = MAX_ITEMS, max_depth: int = MAX_
     if isinstance(value, dict):
         if depth >= max_depth:
             return "{…}"
-        return {
-            k: shorten(v, depth + 1, items, max_depth)
-            for k, v in value.items() if k not in DROP
+        kept_keys = [k for k in value if k not in DROP]
+        # A dict keyed by ID (by_drug, by_target) is cut like a list; a record's
+        # fields are kept.
+        cut = len(kept_keys) > MAX_KEYS
+        shortened = {
+            k: shorten(value[k], depth + 1, items, max_depth)
+            for k in (kept_keys[:items] if cut else kept_keys)
         }
+        if cut:
+            shortened["…"] = f"{len(kept_keys) - items} more"
+        return shortened
     if isinstance(value, list):
         if depth >= max_depth:
             return f"[{len(value)} items]"
@@ -121,6 +129,13 @@ def produced(run: str, case_id: str) -> dict:
     }
 
 
+def asked(run: str, case_id: str) -> str | None:
+    """The question as the run was asked it: a question set may word a case
+    differently from the fixture the case id comes from."""
+    report = PLANS / run / f"{case_id}.slots.report.json"
+    return json.loads(report.read_text(encoding="utf-8")).get("question") if report.exists() else None
+
+
 def build(a: str, b: str, output: Path, seed: int) -> None:
     cases = all_questions()
     rng = random.Random(seed)
@@ -135,6 +150,7 @@ def build(a: str, b: str, output: Path, seed: int) -> None:
         if json.dumps(out_a, sort_keys=True) == json.dumps(out_b, sort_keys=True):
             same.append(case_id)
             continue
+        question = asked(a, case_id) or asked(b, case_id) or question
         flip = rng.random() < 0.5
         x, y = (out_b, out_a) if flip else (out_a, out_b)
         key[case_id] = {"X": b if flip else a, "Y": a if flip else b}

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import time
+
 import requests
 
 
@@ -127,3 +129,69 @@ def get_mechanism_variants(chembl_ids: list[str]) -> dict[str, list[dict]]:
             }
         )
     return by_molecule
+
+
+ATC_BATCH_SIZE = 80
+ATC_ATTEMPTS = 3
+
+
+def _get_with_retries(path: str, params: dict) -> dict:
+    """ChEMBL is often slow; a batch is tried up to ATC_ATTEMPTS times."""
+    for attempt in range(ATC_ATTEMPTS):
+        try:
+            return _get(path, params)
+        except requests.RequestException:
+            if attempt == ATC_ATTEMPTS - 1:
+                raise
+            time.sleep(2 * (attempt + 1))
+    raise AssertionError("unreachable")
+
+
+def get_drug_classes(chembl_ids: list[str]) -> dict[str, dict]:
+    """ATC codes per molecule, in batches: {id: {"atc_codes": [...],
+    "atc_from": id}}. A salt or hydrate with no ATC code of its own takes its
+    parent molecule's, and atc_from then names the parent. Molecules ChEMBL
+    does not list are left out. Raises requests.RequestException when ChEMBL
+    cannot be reached."""
+
+    def molecules(ids: list[str]) -> dict[str, dict]:
+        found: dict[str, dict] = {}
+        for i in range(0, len(ids), ATC_BATCH_SIZE):
+            batch = ids[i : i + ATC_BATCH_SIZE]
+            rows = _get_with_retries(
+                "molecule.json",
+                {
+                    "molecule_chembl_id__in": ",".join(batch),
+                    "only": "molecule_chembl_id,atc_classifications,molecule_hierarchy",
+                    "limit": 1000,
+                },
+            ).get("molecules", [])
+            for row in rows:
+                found[row["molecule_chembl_id"]] = row
+        return found
+
+    ids = sorted(set(chembl_ids))
+    own = molecules(ids)
+    parent_of = {
+        chembl_id: ((row.get("molecule_hierarchy") or {}).get("parent_chembl_id") or chembl_id)
+        for chembl_id, row in own.items()
+    }
+    wanted = sorted(
+        {
+            parent
+            for chembl_id, parent in parent_of.items()
+            if parent != chembl_id
+            and not own[chembl_id].get("atc_classifications")
+            and parent not in own
+        }
+    )
+    parents = {**own, **molecules(wanted)} if wanted else own
+    classes: dict[str, dict] = {}
+    for chembl_id, row in own.items():
+        codes, source = list(row.get("atc_classifications") or []), chembl_id
+        parent = parent_of[chembl_id]
+        if not codes and parent != chembl_id:
+            codes = list((parents.get(parent) or {}).get("atc_classifications") or [])
+            source = parent
+        classes[chembl_id] = {"atc_codes": sorted(codes), "atc_from": source}
+    return classes

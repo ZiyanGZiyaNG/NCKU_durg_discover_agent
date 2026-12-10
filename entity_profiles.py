@@ -54,8 +54,10 @@ query DiseaseProfile($id: String!) {
 }
 """
 
-# The diseases that carry one shared name, described so the model can tell
-# them apart: what each is, where it sits, and how much data it has.
+# The diseases a question's disease name can mean, described so the model can
+# choose with the data in view: what each is, where it sits, how many targets
+# and drug records it holds, its strongest targets and, when the question
+# names targets, each one's association with it and the evidence behind it.
 DISEASE_CHOICE_QUERY = """
 query DiseaseChoice($id: String!) {
   disease(efoId: $id) {
@@ -63,7 +65,28 @@ query DiseaseChoice($id: String!) {
     name
     description
     parents { name }
-    associatedTargets(page: {index: 0, size: 1}) { count }
+    ancestors
+    associatedTargets(page: {index: 0, size: 5}) { count rows { target { approvedSymbol } score } }
+    direct: associatedTargets(enableIndirect: false, page: {index: 0, size: 1}) { count }
+    drugAndClinicalCandidates { count }
+  }
+}
+"""
+
+DISEASE_CHOICE_NAMED_QUERY = """
+query DiseaseChoiceNamed($id: String!, $targets: [String!]!) {
+  disease(efoId: $id) {
+    id
+    name
+    description
+    parents { name }
+    ancestors
+    associatedTargets(page: {index: 0, size: 5}) { count rows { target { approvedSymbol } score } }
+    direct: associatedTargets(enableIndirect: false, page: {index: 0, size: 1}) { count }
+    drugAndClinicalCandidates { count }
+    named: associatedTargets(Bs: $targets, page: {index: 0, size: 10}) {
+      rows { target { id approvedSymbol } score datatypeScores { id score } }
+    }
   }
 }
 """
@@ -97,9 +120,60 @@ def fetch_profile(entity_type: str, entity_id: str) -> dict[str, Any] | None:
     return data.get(ROOT[entity_type])
 
 
-def fetch_disease_choice(disease_id: str) -> dict[str, Any] | None:
-    """One disease that shares a name: what it is, its parents, its data."""
-    return _graphql(DISEASE_CHOICE_QUERY, {"id": disease_id}).get("disease")
+# Evidence types a question can ask about, as Open Targets datatype ids. For
+# each one the question names, the choice counts how many of the disease's
+# strongest TYPE_DEPTH targets on that type have any score on it.
+CHOICE_TYPES = (
+    "genetic_association", "somatic_mutation", "rna_expression", "literature",
+    "animal_model", "affected_pathway",
+)
+TYPE_DEPTH = 50
+
+
+def _with_type_counts(query: str, types: list[str]) -> str:
+    """The query with one ranked target list per evidence type added."""
+    fields = "".join(
+        f'    type_{t}: associatedTargets(orderByScore: "{t}", page: {{index: 0, size: {TYPE_DEPTH}}}) '
+        "{ rows { datatypeScores { id score } } }\n"
+        for t in types
+    )
+    head, tail = query.rsplit("  }\n}", 1)
+    return f"{head}{fields}  }}\n}}{tail}"
+
+
+def fetch_disease_choice(
+    disease_id: str, target_ids: list[str] | None = None, types: list[str] | None = None
+) -> dict[str, Any] | None:
+    """One disease a name can mean: what it is, its parents and ancestor ids,
+    its data, its association with each of target_ids (the targets the
+    question names) and, for each evidence type in types, how many of its
+    strongest targets on that type have a score on it (type_counts)."""
+    types = [t for t in (types or []) if t in CHOICE_TYPES]
+    query = DISEASE_CHOICE_NAMED_QUERY if target_ids else DISEASE_CHOICE_QUERY
+    variables: dict[str, Any] = {"id": disease_id}
+    if target_ids:
+        variables["targets"] = list(target_ids)
+    data = _graphql(_with_type_counts(query, types) if types else query, variables)
+    record = data.get("disease")
+    if record and types:
+        record["type_counts"] = {
+            t: sum(
+                1 for row in (record.pop(f"type_{t}") or {}).get("rows") or []
+                if any(s.get("id") == t and (s.get("score") or 0) > 0 for s in row.get("datatypeScores") or [])
+            )
+            for t in types
+        }
+    return record
+
+
+def fetch_drug_stages(chembl_id: str) -> dict[str, str]:
+    """disease id -> a drug's highest clinical stage on it (salt forms merged)."""
+    from query_opentargets import get_drug_indications_by_id
+
+    return {
+        row["disease_id"]: row.get("max_clinical_stage") or "unknown"
+        for row in get_drug_indications_by_id(chembl_id)["indications"]
+    }
 
 
 def _first_sentence(text: str, limit: int = 220) -> str:
@@ -168,15 +242,49 @@ def describe_disease(record: dict[str, Any]) -> list[str]:
 DESCRIBE = {"target": describe_target, "drug": describe_drug, "disease": describe_disease}
 
 
-def describe_choice(record: dict[str, Any]) -> str:
-    """One line on a disease that shares a name with others."""
-    targets = (record.get("associatedTargets") or {}).get("count", 0)
-    return (
-        f"{record.get('name')} ({record.get('id')}): "
-        f"{_first_sentence(record.get('description') or 'no description')}; "
-        f"parent terms: {_listed([p.get('name') for p in record.get('parents') or []], 4)}; "
-        f"{targets} associated targets"
+def describe_choice(
+    record: dict[str, Any],
+    named_targets: list[tuple[str, str]] = (),
+    named_drugs: list[tuple[str, dict[str, str]]] = (),
+) -> str:
+    """One line on a disease a name can mean, with the data it holds.
+
+    named_targets: (symbol, Ensembl id) of the targets the question names.
+    named_drugs: (name, disease id -> highest stage) of the drugs it names.
+    """
+    associated = record.get("associatedTargets") or {}
+    top = ", ".join(
+        f"{row['target']['approvedSymbol']} {row['score']:.2f}"
+        for row in associated.get("rows") or [] if row.get("target")
     )
+    parts = [
+        f"{record.get('name')} ({record.get('id')}): "
+        f"{_first_sentence(record.get('description') or 'no description')}",
+        f"parent terms: {_listed([p.get('name') for p in record.get('parents') or []], 4)}",
+        f"{associated.get('count', 0)} associated targets "
+        f"({(record.get('direct') or {}).get('count', 0)} with direct evidence)"
+        + (f", strongest: {top}" if top else ""),
+        f"{(record.get('drugAndClinicalCandidates') or {}).get('count', 0)} drug records",
+    ]
+    if named_targets:
+        rows = {
+            row["target"]["id"]: row
+            for row in (record.get("named") or {}).get("rows") or [] if row.get("target")
+        }
+        described = []
+        for symbol, target_id in named_targets:
+            row = rows.get(target_id)
+            if row is None:
+                described.append(f"{symbol} no association")
+                continue
+            kinds = [d["id"] for d in row.get("datatypeScores") or [] if (d.get("score") or 0) > 0]
+            described.append(f"{symbol} {row['score']:.2f} ({', '.join(kinds) or 'no evidence types'})")
+        parts.append("named targets: " + "; ".join(described))
+    if named_drugs:
+        parts.append("named drugs: " + "; ".join(
+            f"{name} {stages.get(record.get('id'), 'no record')}" for name, stages in named_drugs
+        ))
+    return "; ".join(parts)
 
 
 def describe(entity_type: str, record: dict[str, Any] | None) -> str:

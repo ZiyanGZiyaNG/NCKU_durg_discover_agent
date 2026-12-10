@@ -3,7 +3,9 @@ import time
 
 import requests
 from collections.abc import Callable
-from execution.common import _collect_per_target, _resolved_for_step, _targets_for_step
+from execution.common import (
+    _collect_per_target, _resolved_for_step, _targets_for_step, default_top_n, score_floors,
+)
 from execution.contracts import Adapter, StepContext, StepResult
 from execution.more_adapters import (
     CompareAssociationEvidenceAdapter,
@@ -70,6 +72,7 @@ from execution.analysis import (
 from execution.more_adapters import RankDiseasesAdapter
 from execution.common import (
     _collect_per_target,
+    _drugs_for_step,
     _resolved_for_step,
     _targets_for_step,
     association_scope,
@@ -228,12 +231,13 @@ class DiscoverTargetsAdapter:
                 elapsed_seconds=time.monotonic() - start,
             )
         disease = diseases[0]
-        top_n = ctx.filters.get("top_n", 10)
+        top_n = ctx.filters.get("top_n", default_top_n(ctx))
+        floor = score_floors(ctx.downstream_filters)
         try:
             indirect = association_scope(ctx, "indirect") == "indirect"
             found = discover_disease_targets(
                 disease.get("name", ""), top_n=top_n, disease_id=disease["id"],
-                indirect=indirect,
+                indirect=indirect, **({"score_floor": floor} if floor else {}),
             )
         except (OpenTargetsError, ValueError) as exc:
             return StepResult(
@@ -247,6 +251,8 @@ class DiscoverTargetsAdapter:
 
         returned = found["returned_target_count"]
         total = found["total_associated_target_count"]
+        # With a floor, every row a later threshold filter can keep was fetched.
+        truncated = returned < total and not found.get("score_floor_complete")
         return StepResult(
             step_id=ctx.step_id,
             operation=ctx.operation,
@@ -256,7 +262,7 @@ class DiscoverTargetsAdapter:
             provides=["disease_target_association", "target_candidates"],
             total_count=total,
             fetched_count=returned,
-            truncated=returned < total,
+            truncated=truncated,
             elapsed_seconds=time.monotonic() - start,
         )
 
@@ -524,14 +530,21 @@ NEAREST_ROWS = 5
 
 
 def threshold_report(
-    view: list[dict], filters: dict, base: dict
+    view: list[dict], filters: dict, base: dict, fetched_from: dict | None = None
 ) -> list[dict]:
     """How each numeric threshold met the data, so an empty result shows its work.
 
     For each threshold: rows scanned, the observed range, the rows closest to
     the threshold that did not pass, and whether the fetch reached below the
     threshold on a source sorted by that field (then nothing unfetched passes).
+    fetched_from is the target fetch; when it took every target above a score
+    floor (score_floor_complete), nothing unfetched passes either.
     """
+    fetch = fetched_from or base
+    # Only a floor on the overall score covers an overall-score threshold.
+    floor_complete = bool(fetch.get("score_floor_complete")) and "score" in (
+        fetch.get("score_floor") or {}
+    )
     fetched = base.get("returned_target_count")
     total = base.get("total_associated_target_count")
     reports = []
@@ -586,7 +599,10 @@ def threshold_report(
             ),
         }
         if field in SORTED_DESCENDING_FIELDS and lower_bound:
-            report["threshold_covered_by_fetch"] = bool(values) and min(values) <= limit
+            # The floor is the loosest such threshold, so it covers this one.
+            report["threshold_covered_by_fetch"] = floor_complete or (
+                bool(values) and min(values) <= limit
+            )
         reports.append(report)
     return reports
 
@@ -627,7 +643,9 @@ class FilterTargetsAdapter:
             else:
                 kept_ids = set(kept)
                 kept_rows = [row for row in rows if row["target_id"] in kept_ids]
-                thresholds = threshold_report(view, ctx.filters, base)
+                thresholds = threshold_report(
+                    view, ctx.filters, base, ctx.board.get("target_candidates")
+                )
         if problem is not None:
             return StepResult(
                 step_id=ctx.step_id,
@@ -657,22 +675,6 @@ class FilterTargetsAdapter:
         )
 
 
-MAX_APPROVAL_DRUGS = 50
-
-
-def _drugs_for_step(ctx: StepContext) -> list[dict]:
-    """Resolved drug entities, else the drugs found for the targets in an earlier step."""
-    explicit = _resolved_for_step(ctx, "drug", "resolved_drug")
-    if explicit:
-        return explicit
-    by_target = (ctx.board.get("target_drug_evidence") or {}).get("by_target") or {}
-    drugs: dict[str, dict] = {}
-    for record in by_target.values():
-        for drug in record.get("drugs") or []:
-            drugs.setdefault(
-                drug["drug_id"], {"id": drug["drug_id"], "name": drug.get("drug_name", "")}
-            )
-    return list(drugs.values())
 
 
 class RetrieveApprovedIndicationsAdapter:
@@ -680,8 +682,8 @@ class RetrieveApprovedIndicationsAdapter:
 
     def run(self, ctx: StepContext) -> StepResult:
         start = time.monotonic()
-        all_drugs = _drugs_for_step(ctx)
-        if not all_drugs:
+        drugs = _drugs_for_step(ctx)
+        if not drugs:
             return StepResult(
                 step_id=ctx.step_id,
                 operation=ctx.operation,
@@ -690,15 +692,12 @@ class RetrieveApprovedIndicationsAdapter:
                 error="retrieve_approved_indications needs at least one resolved drug",
                 elapsed_seconds=time.monotonic() - start,
             )
-        drugs = all_drugs[:MAX_APPROVAL_DRUGS]
-        not_queried = len(all_drugs) - len(drugs)
+        # Every drug is checked: a drug left unchecked would be listed as not
+        # approved.
         by_drug, failed_drugs = _collect_per_target(
             drugs, lambda drug: get_drug_indications_by_id(drug["id"])
         )
-        notes = [f"{did}: {msg}" for did, msg in failed_drugs.items()]
-        if not_queried:
-            notes.append(f"{not_queried} drug(s) not queried (limit {MAX_APPROVAL_DRUGS})")
-        errors = "; ".join(notes)
+        errors = "; ".join(f"{did}: {msg}" for did, msg in failed_drugs.items())
         if not by_drug:
             return StepResult(
                 step_id=ctx.step_id,
@@ -710,7 +709,7 @@ class RetrieveApprovedIndicationsAdapter:
             )
         total = sum(e["total_indication_count"] for e in by_drug.values())
         fetched = sum(e["fetched_indication_count"] for e in by_drug.values())
-        truncated = fetched < total or not_queried > 0
+        truncated = fetched < total
         if failed_drugs:
             status = "partial_error"
         elif total == 0:

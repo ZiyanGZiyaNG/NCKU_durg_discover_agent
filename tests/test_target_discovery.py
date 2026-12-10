@@ -109,3 +109,100 @@ def test_discovery_filename_uses_disease_even_with_old_filename(tmp_path):
 def test_discovery_existing_output_directory_is_not_replaced_by_parent(tmp_path):
     result = discovery_output_path("pancreatic cancer", 10, str(tmp_path))
     assert result == str(tmp_path / "pancreatic_cancer_top10_targets.json")
+
+def _fake_association(targets):
+    """A fake _graphql for the association query over targets given as
+    (id, overall, {datatype: score}); pages follow orderBy, like Open Targets."""
+
+    def score(target, order):
+        return target[1] if order == "score" else target[2].get(order, 0.0)
+
+    def graphql(query, variables):
+        order = variables.get("orderBy", "score")
+        ranked = sorted(targets, key=lambda target: -score(target, order))
+        size, index = variables["pageSize"], variables.get("pageIndex", 0)
+        return {
+            "disease": {
+                "id": "MONDO_1",
+                "name": "a disease",
+                "associatedTargets": {
+                    "count": len(targets),
+                    "rows": [
+                        {
+                            "target": {"id": tid, "approvedSymbol": tid, "approvedName": ""},
+                            "score": overall,
+                            "datasourceScores": [],
+                            "datatypeScores": [{"id": k, "score": v} for k, v in types.items()],
+                        }
+                        for tid, overall, types in ranked[index * size:(index + 1) * size]
+                    ],
+                },
+            }
+        }
+
+    return graphql
+
+
+@patch("query_opentargets.resolve_entity", return_value={"id": "MONDO_1", "name": "a disease"})
+@patch("query_opentargets._graphql")
+def test_a_score_floor_takes_every_target_above_it(graphql, _resolve):
+    targets = [(f"ENSG{n:04d}", 0.95 - 0.002 * n, {}) for n in range(250)]
+    graphql.side_effect = _fake_association(targets)
+    found = discover_disease_targets(
+        "a disease", top_n=10, disease_id="MONDO_1", score_floor={"score": {"gt": 0.6}}
+    )
+    above = sum(1 for _, overall, _ in targets if overall > 0.6)
+    assert found["returned_target_count"] == above > 100
+    assert found["score_floor_complete"] is True
+    assert all(t["overall_association_score"] > 0.6 for t in found["targets"])
+    assert [t["rank"] for t in found["targets"]] == list(range(1, above + 1))
+    assert "every target with overall score > 0.6" in found["limitations"][1]
+
+
+@patch("query_opentargets.resolve_entity", return_value={"id": "MONDO_1", "name": "a disease"})
+@patch("query_opentargets._graphql")
+def test_a_floor_still_keeps_the_top_targets(graphql, _resolve):
+    graphql.side_effect = _fake_association(
+        [(f"T{n}", score, {}) for n, score in enumerate([0.5, 0.4, 0.3, 0.2])]
+    )
+    found = discover_disease_targets(
+        "a disease", top_n=2, disease_id="MONDO_1", score_floor={"score": {"gte": 0.9}}
+    )
+    assert [t["overall_association_score"] for t in found["targets"]] == [0.5, 0.4]
+    assert found["score_floor_complete"] is True
+
+
+@patch("query_opentargets.resolve_entity", return_value={"id": "MONDO_1", "name": "a disease"})
+@patch("query_opentargets._graphql")
+def test_evidence_type_floors_take_targets_from_each_score_order(graphql, _resolve):
+    targets = [
+        ("TOP", 0.9, {}),
+        ("GEN", 0.2, {"genetic_association": 0.8}),
+        ("SOM", 0.1, {"somatic_mutation": 0.6}),
+        ("BOTH", 0.3, {"genetic_association": 0.7, "somatic_mutation": 0.9}),
+        ("LOW", 0.5, {"genetic_association": 0.4, "somatic_mutation": 0.3}),
+    ]
+    graphql.side_effect = _fake_association(targets)
+    found = discover_disease_targets(
+        "a disease", top_n=1, disease_id="MONDO_1",
+        score_floor={"genetic_association": {"gte": 0.5}, "somatic_mutation": {"gte": 0.5}},
+    )
+    # Listed by overall score; LOW passes neither floor and is not in the top 1.
+    assert [t["target_id"] for t in found["targets"]] == ["TOP", "BOTH", "GEN", "SOM"]
+    assert found["score_floor_complete"] is True
+    assert "genetic_association score >= 0.5 or somatic_mutation score >= 0.5" in (
+        found["limitations"][1]
+    )
+
+
+@patch("query_opentargets.MAX_FLOOR_TARGETS", 150)
+@patch("query_opentargets.resolve_entity", return_value={"id": "MONDO_1", "name": "a disease"})
+@patch("query_opentargets._graphql")
+def test_a_floor_that_passes_too_many_targets_stops_and_says_so(graphql, _resolve):
+    graphql.side_effect = _fake_association([(f"T{n:03d}", 0.9, {}) for n in range(400)])
+    found = discover_disease_targets(
+        "a disease", top_n=10, disease_id="MONDO_1", score_floor={"score": {"gt": 0.1}}
+    )
+    assert found["returned_target_count"] == 150
+    assert found["score_floor_complete"] is False
+    assert "stopped at 150" in found["limitations"][1]

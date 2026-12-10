@@ -286,6 +286,40 @@ def _group_resolver(path: SlotPath) -> tuple[str, str]:
     return (path.types[-1], "pairs") if path.end else (path.types[0], "many")
 
 
+def _join_shapes() -> list[tuple[str, ...]]:
+    return sorted(shape for kind, shape in COMBINE_INDEX if kind == "join_path")
+
+
+def _join_advice(slots: QuerySlots, path: SlotPath) -> str | None:
+    """How a path join_path cannot join becomes one it can: one path that
+    starts earlier, at another named entity, with the starts of every path of
+    this shape in its via (one path per entity loses all but one of them).
+    None when the table names no entity to start from, so no join can keep
+    the path's links."""
+    types = tuple(path.types)
+    middle = list(dict.fromkeys(
+        name for alike in slots.paths if tuple(alike.types) == types
+        for name in [alike.start, *alike.via]
+    ))
+    taken = {_find_entity(slots, name) for name in middle}
+    for shape in _join_shapes():
+        extra = len(shape) - len(types)
+        if extra <= 0 or shape[extra:] != types:
+            continue
+        starts = [
+            entity.mention for index, entity in enumerate(slots.entities)
+            if entity.type == shape[0] and index not in taken
+        ]
+        if starts:
+            at = repr(starts[0]) if len(starts) == 1 else f"one of {starts}"
+            via = repr(middle[0]) if len(middle) == 1 else f"all of {middle}"
+            return (
+                f"make one path that starts at {at} and walks {' -> '.join(shape)}, "
+                f"list {via} in its via, and add combine join_path for it"
+            )
+    return None
+
+
 def validate_slots(question: str, slots: QuerySlots) -> list[str]:
     """Deterministic checks on the small table; each problem names one row."""
 
@@ -434,7 +468,14 @@ def validate_slots(question: str, slots: QuerySlots) -> list[str]:
                 continue
             types = slots.paths[combine.paths[0]].types
             if ("join_path", tuple(types)) not in COMBINE_INDEX:
-                problems.append(f"combine: no operation joins {' -> '.join(types)}")
+                shapes = "; ".join(" -> ".join(shape) for shape in _join_shapes())
+                advice = _join_advice(slots, slots.paths[combine.paths[0]])
+                problem = (
+                    f"combine: no operation joins {' -> '.join(types)} (join_path "
+                    f"joins only {shapes}); {advice or 'remove this join_path'}"
+                )
+                if problem not in problems:
+                    problems.append(problem)
                 continue
             # A joined row keeps the evidence of every edge on its path.
             for before, after in zip(types, types[1:]):
@@ -498,6 +539,9 @@ def validate_slots(question: str, slots: QuerySlots) -> list[str]:
         if analysis.name not in ANALYSIS_INDEX:
             problems.append(f"analyses: {analysis.name!r} is not an analysis the table has")
 
+    # Records an evidence attribute fetched and a classification sorted are
+    # rows a count can group, like rows a path reaches.
+    classified: set[str] = set()
     for item in slots.classify:
         if (item.on_type, item.rule) not in CLASSIFY_INDEX:
             rules = sorted(rule for row_type, rule in CLASSIFY_INDEX if row_type == item.on_type)
@@ -505,8 +549,22 @@ def validate_slots(question: str, slots: QuerySlots) -> list[str]:
                 f"classify: {item.rule!r} is not a rule for {item.on_type} rows"
                 + (f"; one of {rules}" if rules else "")
             )
+        elif not _classify_fed(slots, item.on_type, item.rule, reached):
+            feeders = _classify_feeders(question, item.on_type, item.rule, reached | starts)
+            problems.append(
+                f"classify: no path reaches {item.on_type!r} rows to classify, and no "
+                "evidence in the table fetches them"
+                + (
+                    "; to sort them, add the evidence that fetches them, one of "
+                    + ", ".join(
+                        f'{{"attribute": "{attribute}", "of_type": "{of_type}"}}'
+                        for of_type, attribute in feeders
+                    )
+                    if feeders else ""
+                )
+            )
         elif item.on_type not in reached:
-            problems.append(f"classify: no path reaches {item.on_type!r} rows to classify")
+            classified.add(item.on_type)
     for item in slots.count:
         operation = COUNT_FIELDS.get((item.on_type, item.by))
         if operation is None:
@@ -516,7 +574,7 @@ def validate_slots(question: str, slots: QuerySlots) -> list[str]:
                 + (f"; one of {fields}" if fields else "")
             )
             continue
-        if item.on_type not in reached:
+        if item.on_type not in reached | classified:
             problems.append(f"count: no path reaches {item.on_type!r} rows to count")
         # The groups are rows of their own, which a ranking can order.
         groups = OPERATION_TABLE[operation].path_role.object_type
@@ -536,10 +594,34 @@ def validate_slots(question: str, slots: QuerySlots) -> list[str]:
             ranking.on_type in reached
             and _METRIC_REQUIREMENTS[ranking.metric] not in carried.get(ranking.on_type, set())
         ):
-            problems.append(
-                f"ranking: {ranking.on_type} rows do not carry {ranking.metric}; it "
-                "comes from an earlier hop, so the path must be joined (combine join_path)"
+            need = _METRIC_REQUIREMENTS[ranking.metric]
+            # Advise a join only where one exists and one of its edges gives the
+            # metric; advice the table cannot follow only sends it back and forth.
+            joinable = any(
+                path.types[-1] == ranking.on_type
+                and ("join_path", tuple(path.types)) in COMBINE_INDEX
+                and any(
+                    need in OPERATION_TABLE[DEFAULT_HOPS[(before, after)]].provides
+                    for before, after in zip(path.types, path.types[1:])
+                    if (before, after) in DEFAULT_HOPS
+                )
+                for path in slots.paths
             )
+            if joinable:
+                problems.append(
+                    f"ranking: {ranking.on_type} rows do not carry {ranking.metric}; it "
+                    "comes from an earlier hop, so the path must be joined (combine join_path)"
+                )
+            else:
+                holders = sorted(t for t, caps in carried.items() if need in caps)
+                problems.append(
+                    f"ranking: {ranking.on_type} rows do not carry {ranking.metric}, and no "
+                    "join_path brings it to them; "
+                    + (
+                        f"rank the rows that carry it ({', '.join(holders)}) or remove this ranking"
+                        if holders else "remove this ranking"
+                    )
+                )
 
     for check in slots.checks:
         index = _find_entity(slots, check.entity)
@@ -623,7 +705,9 @@ _TOPIC_WORDS.update({
     ("evidence", "clinical_stage"): ("臨床階段", "phase", "臨床開發", "clinical stage"),
     ("evidence", "genetic_evidence"): ("遺傳", "genetic", "germline"),
     ("evidence", "genetic_somatic_evidence"): ("遺傳", "體細胞", "突變", "genetic", "somatic", "mutation"),
-    ("evidence", "trial_terminations"): ("終止", "停止", "terminat"),
+    ("evidence", "trial_terminations"): (
+        "終止", "停止", "中止", "撤回", "撤銷", "暫停", "terminat", "withdr", "suspend", "stopped",
+    ),
     ("evidence", "negative_publications"): ("失敗", "負面", "negative", "failure"),
     ("evidence", "datasource_scores"): ("資料來源", "datasource", "data source"),
     ("evidence", "datasource_evidence"): ("資料來源", "證據", "datasource", "evidence"),
@@ -636,6 +720,55 @@ _TOPIC_WORDS.update({
     ("count", "drug_program"): ("彙整", "計畫", "藥物", "program", "drug"),
     ("count", "drug_coverage"): ("覆蓋", "比例", "coverage", "proportion", "rate"),
 })
+# Words that ask for a classification's categories. Stricter than the topic
+# words above, which only let a classification stay: when the question writes
+# one of these and the table already fetches the records the rule sorts, the
+# plan must sort them (missing_classify_problems).
+_SORT_WORDS: dict[str, tuple[str, ...]] = {
+    "termination_reason": ("原因", "理由", "安全", "療效", "reason", "why", "safety", "efficacy"),
+    "kinase_family": ("kinase", "激酶"),
+    "mechanism_category": ("類別", "分類", "歸類", "categor", "classif"),
+    "evidence_layer": ("分層", "層級", "layer", "tier"),
+}
+# Trial statuses a question names when it asks about stopped trials or drugs.
+# A general stop word names all of them.
+_STOP_STATUS_WORDS: dict[str, tuple[str, ...]] = {
+    "TERMINATED": ("終止", "中止", "terminat"),
+    "WITHDRAWN": ("撤回", "撤銷", "withdr"),
+    "SUSPENDED": ("暫停", "suspend"),
+}
+_ANY_STOP_WORDS = ("停止", "stopped", "halted")
+# Capabilities of steps that fetch stop records.
+_STOP_RECORDS = {"trial_termination_evidence", "trial_status_evidence"}
+
+
+def stated_trial_statuses(question: str) -> list[str]:
+    """The trial statuses the question names, e.g. 撤回或終止 -> WITHDRAWN and
+    TERMINATED; none when it names no stop."""
+    text = _norm(question)
+    if _says(text, _ANY_STOP_WORDS):
+        return sorted(_STOP_STATUS_WORDS)
+    return sorted(status for status, words in _STOP_STATUS_WORDS.items() if _says(text, words))
+
+
+# Trials still under way. A question about drugs in development (臨床開發中,
+# 進行中, ongoing) means trials in these statuses, on every step that lists
+# trials or a disease's drugs.
+ACTIVE_TRIAL_STATUSES = [
+    "ACTIVE_NOT_RECRUITING", "ENROLLING_BY_INVITATION", "NOT_YET_RECRUITING", "RECRUITING",
+]
+_ACTIVE_WORDS = (
+    "開發中", "進行中", "招募中", "正在進行", "尚在進行",
+    "ongoing", "in development", "under development", "currently recruiting", "active trial",
+)
+_TRIAL_LISTS = {"clinical_trial_evidence", "disease_drug_evidence"}
+
+
+def states_active_trials(question: str) -> bool:
+    """Whether the question asks about trials still under way."""
+    return _says(_norm(question), _ACTIVE_WORDS)
+
+
 # A path through clinical trials (「臨床」) needs the question to ask about them.
 _TRIAL_WORDS = (
     "臨床", "試驗", "終止", "撤回", "停止", "clinical", "trial", "terminat", "withdraw",
@@ -647,6 +780,57 @@ _ORDER_WORDS = (
 _COMPARE_WORDS = ("比較", "對比", "compare", "versus", " vs ")
 _STATED_THRESHOLD = re.compile(r"(>=|<=|≥|≤|>|<)\s*(\d+(?:\.\d+)?)")
 _OPERATOR_OF = {">": "gt", ">=": "gte", "≥": "gte", "<": "lt", "<=": "lte", "≤": "lte"}
+# Comparisons written in words ("關聯分數高於 0.6"). The same words also count
+# items (至少 3 個) and phases (Phase 2 以上), which are not filter thresholds;
+# the threshold filters are scores from 0 to 1, so a worded comparison is read
+# only for a number below 1.
+_WORD_BEFORE_NUMBER = {
+    "大於或等於": "gte", "大於等於": "gte", "不低於": "gte", "不小於": "gte", "至少": "gte",
+    "小於或等於": "lte", "小於等於": "lte", "不高於": "lte", "不大於": "lte", "不超過": "lte",
+    "至多": "lte", "高於": "gt", "大於": "gt", "超過": "gt", "低於": "lt", "小於": "lt",
+    "不到": "lt", "未滿": "lt",
+    "greater than or equal to": "gte", "at least": "gte", "no less than": "gte",
+    "less than or equal to": "lte", "at most": "lte", "no more than": "lte",
+    "greater than": "gt", "higher than": "gt", "more than": "gt", "above": "gt",
+    "over": "gt", "exceeding": "gt", "less than": "lt", "lower than": "lt",
+    "below": "lt", "under": "lt",
+}
+_WORD_AFTER_NUMBER = {
+    "以上": "gte", "以下": "lte", "or more": "gte", "or above": "gte", "or higher": "gte",
+    "or less": "lte", "or below": "lte", "or lower": "lte",
+}
+
+
+def _word_pattern(words: dict[str, str]) -> str:
+    """Longest first, so 不低於 is read before 低於; English words whole."""
+    parts = []
+    for word in sorted(words, key=len, reverse=True):
+        escaped = r"\s+".join(re.escape(part) for part in word.split())
+        parts.append(rf"(?<![a-z]){escaped}" if word.isascii() else escaped)
+    return "|".join(parts)
+
+
+_WORDED_THRESHOLD = re.compile(
+    rf"(?:({_word_pattern(_WORD_BEFORE_NUMBER)})\s*)?(\d+(?:\.\d+)?)"
+    rf"(?:\s*({_word_pattern(_WORD_AFTER_NUMBER)}))?",
+    re.IGNORECASE,
+)
+
+
+def stated_thresholds(question: str) -> set[tuple[str, float]]:
+    """The comparisons a question writes, with symbols or in words."""
+    text = unicodedata.normalize("NFKC", question)
+    stated = {
+        (_OPERATOR_OF[op], float(number)) for op, number in _STATED_THRESHOLD.findall(text)
+    }
+    with_symbols = {number for _, number in stated}
+    for before, number, after in _WORDED_THRESHOLD.findall(text):
+        value = float(number)
+        if not (before or after) or value >= 1 or value in with_symbols:
+            continue
+        word, table = (before, _WORD_BEFORE_NUMBER) if before else (after, _WORD_AFTER_NUMBER)
+        stated.add((table[" ".join(word.lower().split())], value))
+    return stated
 
 
 def _says(question: str, words: tuple[str, ...]) -> bool:
@@ -659,6 +843,80 @@ def _threshold_items(value: Any) -> list[tuple[str, float]]:
     return [(op, float(number)) for op, number in value.items()]
 
 
+def _classify_fed(slots: QuerySlots, on_type: str, rule: str, reached: set[str]) -> bool:
+    """A classification has records to sort when a path reaches its rows, or
+    when an evidence attribute in the table (with what it fetches along) gives
+    what the rule sorts, e.g. stopped trials fetched for target rows."""
+    if on_type in reached:
+        return True
+    entry = OPERATION_TABLE[CLASSIFY_INDEX[(on_type, rule)]]
+    fetched: set[str] = set()
+    for item in slots.evidence:
+        attribute = ATTRIBUTE_INDEX.get((item.of_type, item.attribute))
+        if attribute is None:
+            continue
+        role = OPERATION_TABLE[attribute].path_role
+        for operation in [attribute, *(role.then if role else [])]:
+            fetched.update(OPERATION_TABLE[operation].provides)
+    if entry.requires_all:
+        return set(entry.requires_all) <= fetched
+    return bool(fetched & set(entry.requires_any))
+
+
+def _classify_feeders(
+    question: str, on_type: str, rule: str, rows: set[str]
+) -> list[tuple[str, str]]:
+    """Evidence attributes on rows the table has that fetch what the rule
+    sorts, among those the question asks for (so the advice is never one the
+    topic check would then remove)."""
+    text = _norm(question)
+    entry = OPERATION_TABLE[CLASSIFY_INDEX[(on_type, rule)]]
+    needed = set(entry.requires_all) | set(entry.requires_any)
+    feeders = []
+    for (of_type, attribute), operation in sorted(ATTRIBUTE_INDEX.items()):
+        if of_type not in rows:
+            continue
+        words = _TOPIC_WORDS.get(("evidence", attribute))
+        if words and not _says(text, words):
+            continue
+        role = OPERATION_TABLE[operation].path_role
+        fetched = {
+            capability
+            for op in [operation, *(role.then if role else [])]
+            for capability in OPERATION_TABLE[op].provides
+        }
+        if fetched & needed:
+            feeders.append((of_type, attribute))
+    return feeders
+
+
+def missing_classify_problems(
+    question: str, slots: QuerySlots, plan: QueryManifestV2
+) -> list[str]:
+    """Classifications the question asks for that the assembled plan leaves out.
+
+    One rule for every classify operation: when the question writes the words
+    that ask for a rule's categories and the table already fetches the records
+    the rule sorts, the plan has to sort them. A rule an analysis already
+    brings in (kinase coverage classifies the targets itself) is in the plan.
+    """
+    text = _norm(question)
+    reached = {row_type for path in slots.paths for row_type in path.types[1:]}
+    in_plan = {step.operation for step in plan.plan_steps}
+    problems = []
+    for (on_type, rule), operation in sorted(CLASSIFY_INDEX.items()):
+        if operation in in_plan or not _says(text, _SORT_WORDS.get(rule, ())):
+            continue
+        if _classify_fed(slots, on_type, rule, reached):
+            meaning = OPERATION_TABLE[operation].path_role.meaning
+            problems.append(
+                f"classify: the question asks for {rule} ({meaning}) and the table "
+                f"already fetches those {on_type} records; add "
+                f'{{"on_type": "{on_type}", "rule": "{rule}"}} to classify'
+            )
+    return problems
+
+
 def question_grounding_problems(question: str, slots: QuerySlots) -> list[str]:
     """Conditions in the table the question does not state, and the reverse."""
     text = _norm(question)
@@ -666,10 +924,7 @@ def question_grounding_problems(question: str, slots: QuerySlots) -> list[str]:
 
     # Thresholds: every number in the table is written in the question with
     # the same comparison, and every stated comparison is in the table.
-    stated = {
-        (_OPERATOR_OF[op], float(number))
-        for op, number in _STATED_THRESHOLD.findall(unicodedata.normalize("NFKC", question))
-    }
+    stated = stated_thresholds(question)
     used_thresholds: set[tuple[str, float]] = set()
     for item in slots.filters:
         for op, number in _threshold_items(item.value):
@@ -777,15 +1032,30 @@ def question_grounding_problems(question: str, slots: QuerySlots) -> list[str]:
         )
 
     # A multi-hop answer must keep the links it came through: without an
-    # analysis on its rows, a path of two or more hops is joined.
+    # analysis on its rows, a path of two or more hops is joined. A shape no
+    # join_path joins is reshaped when the table names an entity to start the
+    # longer, joinable path from; otherwise it stands unjoined, since asking
+    # for a join that does not exist only sends the table back and forth.
     joined = {i for c in slots.combine if c.kind == "join_path" for i in c.paths}
     if not slots.analyses and not slots.classify and not slots.count:
+        advised: set[tuple[str, ...]] = set()
         for index, path in enumerate(slots.paths):
-            if len(path.types) > 2 and index not in joined:
+            if len(path.types) <= 2 or index in joined:
+                continue
+            walk = " -> ".join(path.types)
+            if ("join_path", tuple(path.types)) in COMBINE_INDEX:
                 problems.append(
-                    f"combine: path {index} walks {' -> '.join(path.types)} and no "
-                    "analysis uses its rows; add combine join_path for it so each row "
-                    "keeps the links it came through"
+                    f"combine: path {index} walks {walk} and no analysis uses its "
+                    "rows; add combine join_path for it so each row keeps the links "
+                    "it came through"
+                )
+            elif tuple(path.types) not in advised and (advice := _join_advice(slots, path)):
+                advised.add(tuple(path.types))
+                alike = [i for i, p in enumerate(slots.paths) if p.types == path.types]
+                which = f"path {alike[0]} walks" if len(alike) == 1 else f"paths {alike} walk"
+                problems.append(
+                    f"combine: {which} {walk}, which join_path cannot join, "
+                    f"and no analysis uses the rows; {advice}"
                 )
     return problems
 
@@ -825,6 +1095,16 @@ class _Builder:
         aggregation: dict[str, Any] | None = None,
     ) -> str:
         entry = OPERATION_TABLE[operation]
+        depends_on = list(dict.fromkeys(depends_on))
+        # The same operation on the same inputs and settings is fetched once
+        # (an evidence attribute can bring along a step the table also asks for).
+        same = (operation, depends_on, entity_refs, filters or {}, ranking, aggregation)
+        for step in self.steps:
+            if (
+                step["operation"], step["depends_on"], step["entity_refs"],
+                step["filters"], step["ranking"], step["aggregation"],
+            ) == same:
+                return step["step_id"]
         number = len(self.steps) + 1
         step_id = f"{operation}_{number}"
         output = (
@@ -1478,6 +1758,40 @@ def assemble_plan(
             else:
                 pending.extend(upstream["depends_on"])
 
+    # 11. Stop records keep the stop statuses the question names (撤回 is
+    #     WITHDRAWN, 暫停 SUSPENDED, 終止 TERMINATED, 停止 any of them); a
+    #     question that names none keeps the operation's default. The same
+    #     rule for every step that fetches stop records and takes trial_status.
+    named_statuses = stated_trial_statuses(question)
+    for step in builder.steps:
+        entry = OPERATION_TABLE[step["operation"]]
+        if (
+            named_statuses
+            and "trial_status" in entry.supported_filters
+            and set(entry.provides) & _STOP_RECORDS
+            and "trial_status" not in step["filters"]
+        ):
+            step["filters"]["trial_status"] = {"in": named_statuses}
+            builder.notes.append(
+                f"{step['step_id']}: trial statuses {named_statuses}, as the question names them"
+            )
+    # 11b. A question about drugs in development (臨床開發中, 進行中, ongoing)
+    #     keeps trials still under way: the same statuses on every step that
+    #     lists trials or a disease's drugs and takes trial_status.
+    if states_active_trials(question):
+        for step in builder.steps:
+            entry = OPERATION_TABLE[step["operation"]]
+            if (
+                "trial_status" in entry.supported_filters
+                and set(entry.provides) & _TRIAL_LISTS
+                and "trial_status" not in step["filters"]
+            ):
+                step["filters"]["trial_status"] = {"in": list(ACTIVE_TRIAL_STATUSES)}
+                builder.notes.append(
+                    f"{step['step_id']}: trials still under way, as the question asks about "
+                    "drugs in development"
+                )
+
     steps = [ResearchPlanStepV2.model_validate(step) for step in builder.steps]
     safeguards = sorted({item for step in steps for item in step.safeguards})
     multi_hop = any(len(path.types) > 2 for path in slots.paths) or any(
@@ -1786,11 +2100,11 @@ class NamesFirstStep(BaseModel):
     retried: list[str] = Field(default_factory=list)
     retry_raw_response: str | None = None
     retry_seconds: float | None = None
-    # When a disease's first English name is shared by several Open Targets
-    # diseases (on unless SLOT_SHARED_NAME_CHOICE=off), the model sees what
-    # each one is and picks the one the question means, instead of the lookup
-    # moving on to its other, often narrower, names. A name the question
-    # itself writes that only one disease carries ("PDAC") is taken instead.
+    # When a disease's English names name more than one Open Targets disease
+    # (on unless SLOT_SHARED_NAME_CHOICE=off), the model sees what each one
+    # is and what data it holds for the question, and picks one. A name the
+    # question itself writes that only one disease carries ("PDAC") is taken
+    # instead.
     shared_names: list[str] = Field(default_factory=list)
     choice_raw_response: str | None = None
     choice_seconds: float | None = None
@@ -1874,6 +2188,98 @@ def _parse_names(text: str) -> list[NameCandidate]:
 
 
 _RETRY_STATUSES = {"ambiguous", "not_found"}
+# Diseases a name can mean that are looked up and shown for the choice.
+_MOST_CANDIDATES = 4
+# The ontology term every cancer sits under in Open Targets (MONDO "cancer").
+# "pancreatic neoplasm" covers benign tumours too and is not under it;
+# "malignant pancreatic neoplasm" and the carcinomas are.
+CANCER_TERM_ID = "MONDO_0004992"
+_CANCER_WORDS = ("癌", "惡性", "cancer", "carcinoma", "malignan")
+_PRECANCER_WORDS = ("癌前", "precancer", "pre-cancer", "premalignan")
+
+
+def _says_cancer(name: NameCandidate) -> bool:
+    """The question's own words for this disease name a cancer, not any
+    tumour (胰臟癌, pancreatic cancer, carcinoma); a precancerous condition
+    does not count."""
+    for written in [name.mention, *name.aliases]:
+        text = written.lower()
+        for word in _PRECANCER_WORDS:
+            text = text.replace(word, "")
+        if any(word in text for word in _CANCER_WORDS):
+            return True
+    return False
+
+
+# Evidence types a question asks about, for the disease term choice. Wider
+# than _EVIDENCE_TYPE_WORDS (a condition the table must state): here a word
+# only says which data a term should hold.
+_CHOICE_TYPE_WORDS: dict[str, tuple[str, ...]] = {
+    "genetic_association": _EVIDENCE_TYPE_WORDS["genetic_association"] + ("遺傳", "genetic"),
+    "somatic_mutation": _EVIDENCE_TYPE_WORDS["somatic_mutation"],
+    "rna_expression": _EVIDENCE_TYPE_WORDS["rna_expression"] + ("表現資料",),
+    "literature": _EVIDENCE_TYPE_WORDS["literature"],
+    "animal_model": _EVIDENCE_TYPE_WORDS["animal_model"],
+    "affected_pathway": _EVIDENCE_TYPE_WORDS["affected_pathway"],
+}
+
+
+def asked_evidence_types(question: str) -> list[str]:
+    text = _norm(question)
+    return [t for t, words in _CHOICE_TYPE_WORDS.items() if _says(text, words)]
+
+
+def _data_profile(
+    record: dict | None,
+    named_targets: list[tuple[str, str]],
+    named_drugs: list[tuple[str, dict[str, str]]],
+    types: list[str],
+) -> list | None:
+    """What a candidate term holds of the data the question asks about, one
+    entry per thing asked: for each named target, the evidence types it has
+    a score on (only the types the question names, when it names any); for
+    each type the question names without naming a target, how many of the
+    term's strongest targets on it have a score; for each named drug,
+    whether the term has its record. None when the record is missing."""
+    if not record:
+        return None
+    profile: list = []
+    rows = {
+        row["target"]["id"]: row
+        for row in (record.get("named") or {}).get("rows") or [] if row.get("target")
+    }
+    for _, target_id in named_targets:
+        scored = {
+            s["id"] for s in (rows.get(target_id) or {}).get("datatypeScores") or []
+            if (s.get("score") or 0) > 0
+        }
+        profile.append(frozenset(scored & set(types)) if types else frozenset(scored))
+    if not named_targets:
+        counts = record.get("type_counts") or {}
+        profile += [counts.get(t, 0) for t in types]
+    profile += [1 if record.get("id") in stages else 0 for _, stages in named_drugs]
+    return profile
+
+
+def _less_data(profile: list | None, others: list[list | None]) -> bool:
+    """Another term holds all of this one's asked data and more: a superset
+    of evidence types for every named target, at least as many targets per
+    asked type and every named drug's record, with more somewhere."""
+    if not profile:
+        return False
+    return any(
+        other is not None and other != profile
+        and all(mine <= theirs for mine, theirs in zip(profile, other))
+        for other in others
+    )
+
+
+def _outside_cancer(record: dict | None) -> bool:
+    """A candidate the ontology places outside cancer. A record without
+    ancestor ids cannot tell, and is kept."""
+    if not record or "ancestors" not in record:
+        return False
+    return record.get("id") != CANCER_TERM_ID and CANCER_TERM_ID not in (record.get("ancestors") or [])
 
 
 def _retry_request(lookups: list[EntityLookup]) -> str:
@@ -1904,16 +2310,24 @@ def _chosen_lookup(lookup: EntityLookup, name: str, hit: dict[str, str]) -> Enti
     )
 
 
-def _choice_request(shared: list[tuple[str, str, list[str]]], aliases: dict[str, list[str]]) -> str:
-    """shared: (mention, the shared name, one line per disease carrying it)."""
+def _choice_request(shared: list[tuple[str, list[str], list[str]]], aliases: dict[str, list[str]]) -> str:
+    """shared: (mention, the English names tried, one line per disease they name)."""
     lines = [
-        "Several Open Targets diseases carry the same name. For each name below, "
-        "choose the disease the question means."
+        "The English names of these diseases name more than one Open Targets "
+        "disease. Each is listed with what it is and the data Open Targets holds "
+        "on it for this question. For each, choose the disease to plan with.",
+        "Take a disease that is what the question means. Among those, the data "
+        "decide first: when only some of them have data on what the question "
+        "asks about (a target or drug it names, a kind of evidence it names such "
+        "as expression, somatic mutation or literature, drug records when it asks "
+        "about drugs), take one of those. Only when their data on it are alike, "
+        "take the one as wide as the question's own word.",
     ]
-    for mention, name, described in shared:
+    for mention, names, described in shared:
         also = aliases.get(mention) or []
         written = f" (also written {', '.join(also)})" if also else ""
-        lines.append(f"- {mention}{written}: {name!r} is the name of")
+        tried = ", ".join(repr(name) for name in names)
+        lines.append(f"- {mention}{written}: {tried} name these diseases:")
         lines += [f"  - {line}" for line in described]
     lines.append(
         "Choose only from the diseases listed. Return exactly one JSON object and "
@@ -2119,8 +2533,9 @@ evidence: extra facts the question asks for about result rows. How strong the
   Attributes:
 {attributes}
 classify: sort rows into categories, only when the question asks for
-  categories, types or reasons.
-  {{"on_type": "<type of the rows>", "rule": "<rule>"}}
+  categories, types or reasons. The rows may also be records an evidence
+  attribute fetches for result rows.
+  {{"on_type": "<type of the rows or records>", "rule": "<rule>"}}
   Rules:
 {classifies}
 count: count rows per value, only when the question asks how many, a
@@ -2393,6 +2808,8 @@ class SlotPlanner:
         profile_fetch=None,
         shared_name_choice: bool | None = None,
         choice_fetch=None,
+        stage_fetch=None,
+        broad_fetch=None,
     ):
         if entity_search is _DEFAULT_SEARCH:
             entity_search = default_entity_search() if agent is None else None
@@ -2401,6 +2818,7 @@ class SlotPlanner:
         self.name_agent = name_agent
         from entity_profiles import (
             fetch_disease_choice,
+            fetch_drug_stages,
             fetch_profile,
             profiles_enabled,
             shared_name_choice_enabled,
@@ -2416,6 +2834,14 @@ class SlotPlanner:
         if choice_fetch is None and agent is None:
             choice_fetch = fetch_disease_choice
         self.choice_fetch = choice_fetch
+        if stage_fetch is None and agent is None:
+            stage_fetch = fetch_drug_stages
+        self.stage_fetch = stage_fetch
+        if broad_fetch is None and agent is None:
+            from query_opentargets import broad_synonym_carriers
+
+            broad_fetch = broad_synonym_carriers
+        self.broad_fetch = broad_fetch
         effort = budget = None
         if agent is None:
             from model_factory import get_chat_model
@@ -2513,7 +2939,7 @@ class SlotPlanner:
             step.errors.append(f"lookup skipped: {type(exc).__name__}: {exc}")
         step.lookup_seconds = perf_counter() - lookup_started
         if self.shared_name_choice and self.choice_fetch is not None:
-            self._choose_shared_names(question, step, timeout)
+            self._choose_disease_terms(question, step, timeout)
         failed = [lookup for lookup in step.lookups if lookup.status in _RETRY_STATUSES]
         if failed:
             self._retry_names(question, step, failed, timeout)
@@ -2553,30 +2979,80 @@ class SlotPlanner:
             lines += [f"- {mention}: {text}" for mention, text in step.profiles.items()]
             step.note = f"{step.note}\n\n" + "\n".join(lines)
 
-    def _choose_shared_names(self, question: str, step: NamesFirstStep, timeout: float) -> None:
-        """When the first English name of a disease is carried by several
-        Open Targets diseases, show the model what each one is and take the
-        one it picks. Only a disease that carries the name can be taken; a
-        bad reply or a failed fetch keeps the lookup as it was. When the
-        question itself also writes a name that only one disease carries
-        ("PDAC"), that disease is taken and no choice is asked."""
+    def _disease_candidates(
+        self, name: NameCandidate, step: NamesFirstStep
+    ) -> tuple[list[str], list[tuple[str, dict[str, str]]]]:
+        """The English names tried and the diseases they name, each with the
+        name that reached it, at most _MOST_CANDIDATES: first the diseases a
+        name names exactly, then the narrower diseases that list a name as a
+        broad synonym (exocrine pancreatic carcinoma for "pancreatic cancer"),
+        so a term the model gave no name for can still be chosen."""
+        written = [alias for alias in name.aliases if any(c.isascii() and c.isalpha() for c in alias)]
+        names = list(dict.fromkeys(n.strip() for n in [*name.english_names[:3], *written] if n.strip()))
+        found: dict[str, tuple[str, dict[str, str]]] = {}
+        hits_by_name: dict[str, list[dict]] = {}
+        for english in names:
+            try:
+                hits_by_name[english] = self.entity_search(english, "disease")
+            except OpenTargetsError as exc:
+                step.errors.append(f"disease terms {name.mention}: {type(exc).__name__}: {exc}")
+                continue
+            for hit in _named_exactly(hits_by_name[english], english):
+                found.setdefault(hit["id"], (english, hit))
+        if self.broad_fetch is not None:
+            for english, hits in hits_by_name.items():
+                try:
+                    narrower = self.broad_fetch(hits, english)
+                except OpenTargetsError as exc:
+                    step.errors.append(f"broad synonyms {name.mention}: {type(exc).__name__}: {exc}")
+                    continue
+                for hit in narrower:
+                    found.setdefault(hit["id"], (english, _brief(hit)))
+        return names, list(found.values())[:_MOST_CANDIDATES]
+
+    def _choose_disease_terms(self, question: str, step: NamesFirstStep, timeout: float) -> None:
+        """When a disease's English names name more than one Open Targets
+        disease (胰臟癌: "pancreatic cancer" is two diseases, "pancreatic
+        carcinoma" a third), look up what each one holds for this question
+        and let the model choose with that in view: its associated targets
+        and drug records, its strongest targets, its association with each
+        target the question names and the stage of each drug it names. The
+        candidates differ in exactly that: breast cancer has fifteen times
+        the drug records of breast carcinoma, and only exocrine pancreatic
+        carcinoma has expression evidence for CLDN18.
+
+        When the question itself writes a name that only one disease carries
+        ("PDAC"), that disease is taken and no choice is asked. When the
+        question's word names a cancer (癌, cancer, carcinoma), a candidate
+        the ontology places outside cancer ("pancreatic neoplasm", which
+        covers benign tumours too) is dropped. Then a candidate is dropped
+        when another holds all the data it holds on what the question asks
+        and more (_data_profile): the program, not the model, rules out terms
+        without the data, and the model only picks among the rest. If one
+        candidate is left it is taken without a choice. Only a candidate can
+        be taken; a bad reply or a failed fetch keeps the lookup as it was."""
         from entity_profiles import describe_choice
         from natural_language_planner import ModelAttemptTimeout, _invoke_with_deadline
 
         started = perf_counter()
         by_key = {(_norm(lookup.mention), lookup.entity_type): lookup for lookup in step.lookups}
-        shared: list[tuple[str, str, list[dict[str, str]], list[str]]] = []
+        verified = [lookup for lookup in step.lookups if lookup.status == "verified"]
+        named_targets = [
+            (lookup.canonical_name or lookup.mention, lookup.entity_id)
+            for lookup in verified if lookup.entity_type == "target"
+        ]
+        target_ids = [target_id for _, target_id in named_targets]
+        drugs = [lookup for lookup in verified if lookup.entity_type == "drug"]
+        types = asked_evidence_types(question)
+        named_drugs: list[tuple[str, dict[str, str]]] | None = None
+        shared: list[tuple[str, list[str], list[tuple[str, dict[str, str]]], list[str], str]] = []
         for name in step.names:
-            first = (name.english_names or [""])[0].strip()
-            if name.type != "disease" or not first:
+            if name.type != "disease":
                 continue
-            try:
-                carriers = _named_exactly(self.entity_search(first, "disease"), first)
-            except OpenTargetsError as exc:
-                step.errors.append(f"shared name {name.mention}: {type(exc).__name__}: {exc}")
+            names, candidates = self._disease_candidates(name, step)
+            if len(candidates) < 2:
                 continue
-            if len(carriers) < 2:
-                continue
+            listed = _describe_hits([hit for _, hit in candidates])
             written = self._written_name_alone(name, step)
             if written is not None:
                 variant, hit = written
@@ -2584,21 +3060,66 @@ class SlotPlanner:
                 if lookup is not None:
                     step.lookups[step.lookups.index(lookup)] = _chosen_lookup(lookup, variant, hit)
                 step.shared_names.append(
-                    f"{name.mention}: {first!r} is shared by {_describe_hits(carriers)}; "
-                    f"the question writes {variant!r}, which names only {hit['name']} ({hit['id']})"
+                    f"{name.mention}: its names fit {listed}; the question writes "
+                    f"{variant!r}, which names only {hit['name']} ({hit['id']})"
                 )
                 continue
+            if named_drugs is None:
+                named_drugs = self._drug_stages(drugs, step)
             try:
-                with ThreadPoolExecutor(max_workers=min(4, len(carriers))) as pool:
-                    records = list(pool.map(lambda hit: self.choice_fetch(hit["id"]), carriers))
+                with ThreadPoolExecutor(max_workers=min(4, len(candidates))) as pool:
+                    records = list(pool.map(
+                        lambda found: (
+                            self.choice_fetch(found[1]["id"], target_ids, types=types)
+                            if types else self.choice_fetch(found[1]["id"], target_ids)
+                        ),
+                        candidates,
+                    ))
             except Exception as exc:  # a failed fetch keeps the lookup
-                step.errors.append(f"shared name {name.mention}: {type(exc).__name__}: {exc}")
+                step.errors.append(f"disease terms {name.mention}: {type(exc).__name__}: {exc}")
+                continue
+            dropped_note = ""
+            if _says_cancer(name):
+                outside = [found[1] for found, record in zip(candidates, records) if _outside_cancer(record)]
+                if outside and len(outside) < len(candidates):
+                    kept = [
+                        (found, record) for found, record in zip(candidates, records)
+                        if not _outside_cancer(record)
+                    ]
+                    candidates, records = [k[0] for k in kept], [k[1] for k in kept]
+                    dropped_note = (
+                        f"; the question names a cancer, so {_describe_hits(outside)} "
+                        "(not under cancer in the ontology) was left out"
+                    )
+            if len(candidates) > 1:
+                profiles = [_data_profile(r, named_targets, named_drugs, types) for r in records]
+                thinner = [
+                    i for i, profile in enumerate(profiles)
+                    if _less_data(profile, profiles[:i] + profiles[i + 1:])
+                ]
+                if thinner:
+                    dropped_note += (
+                        f"; {_describe_hits([candidates[i][1] for i in thinner])} held less of the "
+                        "data the question asks about than another term and was left out"
+                    )
+                    candidates = [c for i, c in enumerate(candidates) if i not in thinner]
+                    records = [r for i, r in enumerate(records) if i not in thinner]
+            if len(candidates) == 1:
+                english, hit = candidates[0]
+                lookup = by_key.get((_norm(name.mention), "disease"))
+                if lookup is not None:
+                    step.lookups[step.lookups.index(lookup)] = _chosen_lookup(lookup, english, hit)
+                step.shared_names.append(
+                    f"{name.mention}: its names fit {listed}{dropped_note}; "
+                    f"took {hit['name']} ({hit['id']})"
+                )
                 continue
             described = [
-                describe_choice(record) if record else f"{hit['name']} ({hit['id']})"
-                for hit, record in zip(carriers, records)
+                describe_choice(record, named_targets, named_drugs)
+                if record else f"{hit['name']} ({hit['id']})"
+                for (_, hit), record in zip(candidates, records)
             ]
-            shared.append((name.mention, first, carriers, described))
+            shared.append((name.mention, names, candidates, described, listed + dropped_note))
         if not shared:
             return
         aliases = {name.mention: name.aliases for name in step.names}
@@ -2606,7 +3127,7 @@ class SlotPlanner:
             {"role": "user", "content": question},
             {"role": "assistant", "content": step.raw_response or ""},
             {"role": "user", "content": _choice_request(
-                [(mention, first, described) for mention, first, _, described in shared], aliases
+                [(mention, names, described) for mention, names, _, described, _ in shared], aliases
             )},
         ]
         try:
@@ -2616,21 +3137,41 @@ class SlotPlanner:
             step.choice_raw_response = result.get("text")
             picks = _parse_choice(step.choice_raw_response or "")
         except (ModelAttemptTimeout, ValueError) as exc:
-            step.errors.append(f"shared name choice: {type(exc).__name__}: {exc}")
+            step.errors.append(f"disease term choice: {type(exc).__name__}: {exc}")
             step.choice_seconds = perf_counter() - started
             return
-        for mention, first, carriers, _ in shared:
-            listed = ", ".join(f"{hit['name']} ({hit['id']})" for hit in carriers)
-            chosen = next((hit for hit in carriers if hit["id"] == picks.get(_norm(mention))), None)
+        for mention, _, candidates, _, listed in shared:
+            chosen = next(
+                (found for found in candidates if found[1]["id"] == picks.get(_norm(mention))), None
+            )
             lookup = by_key.get((_norm(mention), "disease"))
             if chosen is None or lookup is None:
-                step.shared_names.append(f"{mention}: {first!r} is shared by {listed}; none chosen")
+                step.shared_names.append(f"{mention}: its names fit {listed}; none chosen")
                 continue
-            step.lookups[step.lookups.index(lookup)] = _chosen_lookup(lookup, first, chosen)
+            english, hit = chosen
+            step.lookups[step.lookups.index(lookup)] = _chosen_lookup(lookup, english, hit)
             step.shared_names.append(
-                f"{mention}: {first!r} is shared by {listed}; chose {chosen['name']} ({chosen['id']})"
+                f"{mention}: its names fit {listed}; chose {hit['name']} ({hit['id']})"
             )
         step.choice_seconds = perf_counter() - started
+
+    def _drug_stages(
+        self, drugs: list[EntityLookup], step: NamesFirstStep
+    ) -> list[tuple[str, dict[str, str]]]:
+        """(name, disease id -> highest stage) for each named drug; a drug
+        whose indications cannot be fetched is left out."""
+        if not drugs or self.stage_fetch is None:
+            return []
+
+        def one(lookup: EntityLookup) -> tuple[str, dict[str, str] | None]:
+            try:
+                return lookup.canonical_name or lookup.mention, self.stage_fetch(lookup.entity_id)
+            except Exception as exc:  # a missing record never stops planning
+                step.errors.append(f"drug stages {lookup.mention}: {type(exc).__name__}: {exc}")
+                return lookup.mention, None
+
+        with ThreadPoolExecutor(max_workers=min(4, len(drugs))) as pool:
+            return [(name, stages) for name, stages in pool.map(one, drugs) if stages is not None]
 
     def _written_name_alone(
         self, name: NameCandidate, step: NamesFirstStep
@@ -2836,6 +3377,9 @@ class SlotPlanner:
                     # not contain) gets a fix-up. The last attempt is kept, as
                     # before, so the refused plan stays inspectable.
                     plan_problems = _plan_rule_problems(assembled[0])
+                    plan_problems += missing_classify_problems(
+                        question, candidate, assembled[0]
+                    )
                     if plan_problems and number < max_attempts:
                         problems = plan_problems
                     else:

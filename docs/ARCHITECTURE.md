@@ -4,8 +4,9 @@
 
 ```text
 Research question
-  -> deterministic or complex planning route
-  -> Query Manifest
+  -> name call + Open Targets lookup of the named entities (slot planner)
+  -> slot table filled by the model, checked against the question
+  -> Query Manifest assembled by Python from OPERATION_TABLE
   -> structural and semantic validation
   -> deterministic entity resolution
   -> execution compiler
@@ -23,7 +24,9 @@ The Natural-language Planner has no retrieval tools. It creates a plan and Pytho
 | Layer | Main files | Status |
 | --- | --- | --- |
 | CLI | `agent.py` | Implemented |
-| Natural-language planning | `natural_language_planner.py` | Implemented; real-model experimental |
+| Slot planning (main route) | `slot_planner.py`, `entity_profiles.py` | Implemented. The model fills a small table and Python assembles the plan. Named entities are looked up first, and a shared disease name is chosen by data (2026-12-11) |
+| Whole-set runs and AI comparison | `run_full_set.py`, `compare_outputs.py` | Implemented: the 18 advisor questions are planned and executed, then blind packets go to an AI judge |
+| Natural-language planning | `natural_language_planner.py` | Implemented; real-model experimental; superseded by slot planning for the question set |
 | Staged planning | `staged_planner.py` | Experimental |
 | Operation contracts | `operation_rules.py` | Implemented |
 | Acceptance | `planner_acceptance.py` | Implemented |
@@ -32,7 +35,7 @@ The Natural-language Planner has no retrieval tools. It creates a plan and Pytho
 | Europe PMC adapter | `query_europepmc.py`, `execution/external_source_adapters.py` | Implemented and live-tested; offline tests still to be written |
 | ClinicalTrials.gov adapter | `query_clinicaltrials.py`, `execution/external_source_adapters.py` | Implemented and live-tested; offline tests still to be written |
 | Validation/review | `expert_review.py`, `evidence_pipeline.py` | Partial |
-| V2 execution compiler | 2026-10-31 | Done: pre-execution checks, compile/dry-run, execution trace and adapters for all 64 operations; the Planner does not yet emit `inputs` references |
+| V2 execution compiler | `execution/` | Done: pre-execution checks, compile/dry-run, execution trace and adapters for all 64 operations. Slot-planner plans carry their inputs. Later steps' filters are passed down, so target lists reach every target above a later threshold (2026-12-07) |
 | Stage 1 handoff | schemas in progress | Not finalized |
 
 ## Execution policy

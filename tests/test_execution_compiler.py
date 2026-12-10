@@ -329,3 +329,127 @@ def test_ranking_and_aggregation_reach_the_adapter():
     assert spy.ctx.ranking["primary_metric"] == "overall_association_score"
     assert spy.ctx.ranking["direction"] == "descending"
     assert spy.ctx.aggregation == {"target_translation_layer": "group"}
+
+
+def _target_row(n, score):
+    return {
+        "rank": n,
+        "target_id": f"T{n}",
+        "target_symbol": f"S{n}",
+        "target_name": f"target {n}",
+        "overall_association_score": score,
+        "datasource_scores": [],
+    }
+
+
+def test_a_later_score_threshold_reaches_the_target_fetch():
+    filtered = _step("s3", "filter_targets", [], ["s2"])
+    filtered["filters"] = {"overall_association_score": {"gt": 0.6}}
+    plan = _plan(
+        [
+            _step("s1", "resolve_disease", ["d"]),
+            _step("s2", "discover_targets", ["d"], ["s1"]),
+            filtered,
+        ]
+    )
+    rows = [_target_row(n, 0.95 - 0.02 * n) for n in range(1, 18)]
+    found = {
+        "returned_target_count": len(rows),
+        "total_associated_target_count": 250,
+        "targets": rows,
+        "score_floor": {"score": {"gt": 0.6}},
+        "score_floor_complete": True,
+    }
+    with (
+        patch("execution.adapters.resolve_entity", side_effect=_fake_resolve),
+        patch(
+            "execution.adapters.discover_disease_targets", return_value=found
+        ) as discover,
+    ):
+        trace = run_plan(plan)
+
+    # Later steps use the targets, so the pool is 50, plus all above the floor.
+    discover.assert_called_once_with(
+        "pancreatic cancer", top_n=50, disease_id="disease_ID", indirect=True,
+        score_floor={"score": {"gt": 0.6}},
+    )
+    # Every row the threshold can keep was fetched, so nothing is cut off.
+    assert not trace[1].truncated
+    assert trace[2].status == "success"
+    assert len(trace[2].payload["targets"]) == 17
+    assert trace[2].payload["threshold_report"][0]["threshold_covered_by_fetch"] is True
+
+
+def test_the_loosest_later_threshold_sets_each_floor():
+    from execution.common import score_floors
+
+    assert score_floors({}) is None
+    assert score_floors({"s": {"small_molecule_pocket": {"eq": True}}}) is None
+    assert score_floors({"s": {"overall_association_score": {"lt": 0.3}}}) is None
+    assert score_floors({
+        "a": {"overall_association_score": {"gt": 0.7}},
+        "b": {"overall_association_score": {"gte": 0.5}},
+    }) == {"score": {"gte": 0.5}}
+    assert score_floors({
+        "a": {"overall_association_score": {"gt": 0.5}},
+        "b": {"overall_association_score": {"gte": 0.5}},
+    }) == {"score": {"gte": 0.5}}
+    # max(genetic, somatic) >= 0.5 passes when either score does.
+    assert score_floors({"f": {"max_genetic_somatic_score": {"gte": 0.5}}}) == {
+        "genetic_association": {"gte": 0.5},
+        "somatic_mutation": {"gte": 0.5},
+    }
+
+
+def test_a_list_question_keeps_ten_targets_and_a_pool_takes_fifty():
+    from execution.common import default_top_n
+    from execution.contracts import StepContext
+
+    alone = StepContext(step_id="s", operation="discover_targets", entities={})
+    used = alone.model_copy(update={"downstream_filters": {"s2": {}}})
+    assert default_top_n(alone) == 10
+    assert default_top_n(used) == 50
+
+
+def test_later_filters_include_steps_reached_through_other_steps():
+    from execution.compiler import _downstream_filters
+
+    filtered = _step("s4", "filter_targets", [], ["s3"])
+    filtered["filters"] = {"overall_association_score": {"gt": 0.6}}
+    plan = _plan(
+        [
+            _step("s1", "resolve_disease", ["d"]),
+            _step("s2", "discover_targets", ["d"], ["s1"]),
+            _step("s3", "retrieve_tractability", [], ["s2"]),
+            filtered,
+        ]
+    )
+    later = _downstream_filters(plan)
+    assert later["s2"] == {"s3": {}, "s4": {"overall_association_score": {"gt": 0.6}}}
+    assert later["s4"] == {}
+
+
+def test_ids_a_step_lists_bare_are_named_for_the_reader():
+    filtered = _step("s3", "filter_targets", [], ["s2"])
+    filtered["filters"] = {"overall_association_score": {"gt": 0.6}}
+    plan = _plan(
+        [
+            _step("s1", "resolve_disease", ["d"]),
+            _step("s2", "discover_targets", ["d"], ["s1"]),
+            filtered,
+        ]
+    )
+    rows = [_target_row(1, 0.9), _target_row(2, 0.3)]
+    found = {
+        "returned_target_count": 2,
+        "total_associated_target_count": 2,
+        "targets": rows,
+    }
+    with (
+        patch("execution.adapters.resolve_entity", side_effect=_fake_resolve),
+        patch("execution.adapters.discover_disease_targets", return_value=found),
+    ):
+        trace = run_plan(plan)
+
+    assert trace[2].payload["excluded_target_ids"] == ["T2"]
+    assert trace[2].payload["id_names"]["T2"] == "S2"

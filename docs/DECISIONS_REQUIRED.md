@@ -33,6 +33,25 @@ Engineering contributors must not silently decide these items.
   `chembl` as a source, but the adapter currently queries Open Targets only.
   - `tractability_score` (registered ranking metric): define it, or map it to `tractable_bucket_count`. Until then rank_targets refuses it.
 
+## Raised by the P1 question set (2026-12-11)
+
+- **Which disease node a question means.** The lookup now picks a node by
+  data: when 胰臟癌 is asked, the choice is among malignant pancreatic neoplasm,
+  exocrine pancreatic carcinoma and PDAC. The node changes some answers. For
+  the mechanism question, chemotherapy comes first on one node and targeted
+  small molecules on the other. Confirm or override the data-based choice.
+- **Approval on a broader term.** Whether an approval recorded on a broader
+  term (e.g. "neoplasm") counts for the asked disease is decided only inside a
+  reviewed scope. `APPROVAL_SCOPES` (`execution/analysis.py`) has one, for
+  PDAC. A general rule is needed.
+- **The unit for chemotherapy combinations.** `mechanism_priority_v1` counts
+  drugs, one category per drug. A regimen count was tried and removed. Drug
+  and regimen counts disagree on which class leads, so the unit needs
+  deciding.
+- **Withdrawn versus terminated.** The withdrawn/terminated question is
+  answered from stopped trials. Decide whether market withdrawals must be
+  included, and from which source.
+
 ## Data governance
 
 - Required source release/API/schema metadata.

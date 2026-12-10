@@ -2060,3 +2060,178 @@ Executor (19 plans): every step ran; no error or refusal. Checked by hand:
   (`no_records`, stated as not evidence of safety).
 - `g14_t2d_first_in_class`: no candidate among the top 10 targets
   (`no_records`).
+
+### Names looked up first; quality judged by AI comparison (2026-12-05 to 2026-12-11)
+
+The advisor's notes on P1 (2026-12-05):
+- Look the question's names up before the slot table is filled. The data lookup stays.
+- Judge quality by comparing what two versions produce, with an AI judge.
+- Keep the whole set, planning plus execution, near 10 minutes. This budget
+  covers the finished pipeline, stages after P1 included, so P1 wall time is
+  reported but is not a pass/fail bar for now.
+
+Every fix is one general rule, with no per-question or per-name exception.
+Since 2026-12-07 quality is measured only on the advisor's 18 questions,
+worded as in the advisor's file (`tests/fixtures/advisor_question_set_v1.json`,
+`run_full_set.py --questions advisor`).
+
+`5d9792f` (2026-12-06) holds the name lookup and the shared-name choice. The
+changes made after it are listed below.
+
+#### How two versions are compared
+
+- **The two sides.** Lookup is `--names-first on`, the default; no lookup is
+  `--names-first off`. Only these two are compared, never a third version.
+- **Runs.** Each side runs 3 times with `run_full_set.py --questions advisor`
+  (plan, then execute what compiles). The 3 batches run one at a time: six at
+  once caused Open Targets "Max retries" failures.
+- **Same sources on both sides.** When only the lookup side's code changes,
+  the no-lookup side re-executes saved plans from an earlier run, at the same
+  time, so both sides meet the same live sources.
+- **Blind packets.** `compare_outputs.py --a OFF --b ON --output DIR --seed N`
+  shortens each question's executed results and puts the two outputs in one
+  packet as Output X and Output Y, in random order. Which is which goes only to
+  `key.json`. Identical outputs are marked `same` and are not judged.
+- **Judge.** A Claude Opus subagent judges each packet with a fixed prompt. It
+  judges in this order:
+  1. Was an answer produced?
+  2. Are the named entities resolved? A broader or a narrower ontology term is
+     equally acceptable, unless it changes whether the result answers the
+     question.
+  3. Does it answer what was asked?
+  4. Is there unasked or misleading content?
+
+  Length is not rewarded. The judge writes `better`, `margin`, `reason`,
+  `answers_question` (for each side) and `gaps`. `compare_outputs.py --unblind
+  DIR` maps the verdicts back to the two sides.
+- **Outages first.** Before a verdict, external failures are counted per side
+  (`server error|HTTPError|timed out|Too Many Requests|request failed|Max
+  retries` in the execution files). Questions hit by an outage are
+  re-executed once the source is back, or held out. ChEMBL returned HTTP 500
+  for mechanism and molecule calls on several days.
+- **Keep or drop.** The owner decides whether a change is kept. A gain of one
+  question or less over 3 runs counts as noise.
+
+#### What the lookup does now
+
+1. **Name call** (`SLOT_NAMES_FIRST`, on). The model lists each named entity,
+   with up to 3 English names and the aliases the question writes.
+2. **Search.** Each name is searched in Open Targets with the one name rule
+   (`resolve_entity`): a hit named exactly that, or else one listing it as an
+   exact synonym, taken only when exactly one hit matches.
+3. **A disease name several diseases share** (`SLOT_SHARED_NAME_CHOICE`, on;
+   `_choose_disease_terms` in `slot_planner.py`). The steps run in this order:
+   1. A name the question itself writes that names exactly one disease is
+      taken. For example, PDAC gives pancreatic ductal adenocarcinoma.
+   2. Candidates, at most 4: the diseases a name names exactly, plus the
+      search hits that list a name as a broad synonym
+      (`broad_synonym_carriers` in `query_opentargets.py`). For example,
+      exocrine pancreatic carcinoma lists "pancreatic cancer" this way.
+   3. When the question names a cancer (癌, 惡性, cancer, carcinoma,
+      malignan; not 癌前 or precancer), candidates outside MONDO_0004992
+      "cancer" in the ontology are left out. Pancreatic neoplasm, for
+      example, also covers benign tumours.
+   4. A candidate is left out when another holds all of its data the question
+      asks about, and more (`_data_profile`, `_less_data`). This follows Pangu
+      ("Don't Generate, Discriminate", ACL 2023): the program rules
+      candidates out by data, and the model picks only among the rest. The
+      data compared:
+      - for each named target, the evidence types with a score;
+      - when no target is named, how many of the term's top 50 targets have a
+        score on each asked evidence type (`fetch_disease_choice(...,
+        types=)`);
+      - for each named drug, whether it has a record.
+   5. If one candidate is left, it is taken without a model call. Otherwise
+      the model picks from each candidate's data: its targets, strongest
+      targets, drug records, the named targets' scores and evidence types, and
+      the named drugs' stages.
+4. **Profiles** (`SLOT_ENTITY_PROFILES`, on; `entity_profiles.py`). Short Open
+   Targets profiles of each verified entity are added to the table prompt.
+   Measured on 2026-12-06, they added nothing over names only. They stay
+   because the data lookup stays.
+
+The report shows each choice in `names_first.shared_names`: the candidates,
+which ones were left out and why, and which one was taken or chosen.
+
+#### Table checks and assembly, after `5d9792f`
+
+- **Thresholds written in words** (高於, 至少, 以上, above …) count as
+  thresholds (`stated_thresholds`). This applies only to numbers below 1, so
+  "Phase 2 以上" is not a threshold.
+- **Join advice** is given only for a path shape some join exists for
+  (`_join_advice`). Ranking advice is given only when a join gives the metric.
+- **Required classification.** When the question writes a rule's sort words
+  and the table already fetches the records it sorts, the plan must classify
+  them (`missing_classify_problems`). Identical steps are reused.
+- **Stop words set trial statuses** (`stated_trial_statuses`): 終止 or 中止
+  gives TERMINATED, 撤回 gives WITHDRAWN, 暫停 gives SUSPENDED, and 停止 gives
+  all three.
+- **Ongoing trials.** 臨床開發中, 進行中 and ongoing set the active trial
+  statuses (`states_active_trials`, `ACTIVE_TRIAL_STATUSES`) on every step that
+  lists trials or a disease's drugs.
+
+#### Executor, after `5d9792f`
+
+- **Genetic support.** A genetic score of 0 is not genetic support.
+- **Approval check.** An approval on a broader term without a reviewed scope
+  no longer hides an approval on a subtype (`classify_indication`).
+- **No 50-drug caps.** Approvals and mechanisms check every drug, and
+  per-target fetches run 8 at a time.
+- **Score floors.** Each step gets the filters of the later steps that use its
+  rows (`StepContext.downstream_filters`). `discover_targets` fetches the top N
+  plus every target above the loosest later threshold, on the overall or a
+  datatype score, up to `MAX_FLOOR_TARGETS` (500). A target list that feeds
+  later steps takes the top 50 (`POOL_TOP_N`); a list that is itself the answer
+  keeps 10 (`ANSWER_TOP_N`).
+- **Names beside IDs.** `id_names` is added beside bare IDs in step outputs
+  (`execution/labels.py`).
+- **One drug reader.** Per-drug steps read drugs from the plan through one
+  reader (`_drugs_for_step`). Clinical stage groups by target or by disease.
+- **Mechanism categories.** `classify_mechanism_categories` runs the set's
+  `mechanism_priority_v1`: one category per drug, the first that fits in the
+  order cell_therapy > immune_mechanism > adc > other_antibody >
+  targeted_small_molecule > chemotherapy, then other and unclassified. It uses
+  ChEMBL ATC codes (`get_drug_classes`).
+- **Drugs in clinical development.**
+  - On the disease path, a disease's drugs are kept only with an
+    interventional trial in an active status (`_keep_drugs_in_trials`).
+  - On the trial path, interventions used in control arms only go to
+    `comparator_only_drugs`.
+- **Trial search.** The search adds the disease's Open Targets exact synonyms
+  (up to 10). Up to 2000 trials are kept per query (`MAX_TRIALS_PER_QUERY`).
+  Intervention names are looked up 8 at a time, up to 2000.
+
+#### Tried and removed
+
+- Counting chemotherapy regimens beside drugs (`regimen_view`, 2026-12-09). It
+  brought no measurable gain.
+- Adding a side-by-side analysis such as `integrate_safety_and_expression`
+  automatically (2026-12-11). It fixed one question, and the whole set
+  stayed within noise.
+
+#### Latest full run (2026-12-11)
+
+Over 18 questions × 3 runs (54 pairs), with 0 outage errors and 653 tests
+passing:
+
+| | Lookup | No lookup |
+|---|---|---|
+| Won (clear) | 12 (11) | 1 (0) |
+| Ties / identical | 23 / 18 | |
+| Answers the question (judged) | 33 of 36 | 23 of 36 |
+| Runs stopped at the first step (胰臟癌 not resolved) | 0 | 5 |
+| Wall time for 18 questions | 204–300 s | 86–269 s |
+
+- **Losses from a wrong disease term:** 3 before the term rules (2026-12-10),
+  0 now. Exocrine pancreatic carcinoma is taken for both CLDN18 questions,
+  since only it carries CLDN18's expression data.
+- **Most clear wins** are no-lookup runs that fail to resolve 胰臟癌.
+- **Planning variance stays.** In 0–2 runs out of 54 per round, a table is
+  still filled wrongly: no plan after three attempts, or a path stopped short. The
+  question it happens on changes each round.
+- **Gaps the judges name on both sides:**
+  - The KRAS rank check does not give the named disease's own score and rank.
+  - The withdrawn/terminated question checks stopped trials only and ends
+    with counts.
+  - The pocket-only tractability filter drops KRAS.
+  - Chemotherapy combinations are counted drug by drug.
