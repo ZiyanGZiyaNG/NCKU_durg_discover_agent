@@ -535,24 +535,44 @@ def test_first_in_class_needs_the_threshold_its_question_states():
     # The question states the number, so a table without it is rejected.
     with pytest.raises(SlotError, match="states a threshold"):
         assemble_plan(case.question, QuerySlots.model_validate(unstated))
-    # Without a stated number the same table still cannot assemble.
-    with pytest.raises(SlotError, match="max_genetic_somatic_score threshold"):
-        assemble_plan(_without_threshold(case.question), QuerySlots.model_validate(unstated))
 
 
-def test_reading_is_scored_even_when_assembly_is_blocked():
+def test_first_in_class_without_a_number_orders_instead_of_cutting():
+    # "Strong" with no number: no cutoff on the candidates; the named analysis
+    # orders them by the same score, strongest first.
     case = _cases()["pdac_first_in_class_opportunity"]
     unstated = {k: v for k, v in case.expected_slots.items() if k != "filters"}
-    blocked_case = case.model_copy(update={"expected_slots": unstated})
+    question = _without_threshold(case.question)
+    plan, notes = assemble_plan(question, QuerySlots.model_validate(unstated))
+    by_operation = {s.operation: s for s in plan.plan_steps}
+    assert by_operation["filter_first_in_class_candidates"].filters == {}
+    rank = plan.plan_steps[-1]
+    assert rank.operation == "rank_opportunities"
+    assert rank.ranking.primary_metric == "max_genetic_somatic_score"
+    assert rank.ranking.direction == "descending"
+    assert any("no cutoff" in note for note in notes)
+    assert evaluate_operation_rules(plan).passed
+    assert compile_plan(plan)
+
+
+def test_reading_is_scored_even_when_assembly_is_blocked(monkeypatch):
+    import slot_planner
+
+    case = _cases()["pdac_first_in_class_opportunity"]
+
+    def blocked(*args, **kwargs):
+        raise SlotError(["analyses: assembly blocked for this test"])
+
+    monkeypatch.setattr(slot_planner, "assemble_plan", blocked)
     # The assembly failure goes back to the model; it repeats the same table.
-    agent = _FakeAgent([json.dumps(unstated, ensure_ascii=False)] * 3)
+    agent = _FakeAgent([json.dumps(case.expected_slots, ensure_ascii=False)] * 3)
     report = SlotPlanner(agent=agent, model_label="fake").run_with_report(
-        _without_threshold(case.question), acceptance_case=blocked_case
+        case.question, acceptance_case=case
     )
     assert report.status == "failed"
     assert len(report.attempts) == 3
     assert report.slot_acceptance.passed
-    assert any("threshold" in error for error in report.errors)
+    assert any("assembly blocked" in error for error in report.errors)
 
 
 def test_a_table_missing_the_stated_threshold_gets_a_fix_up():
@@ -792,20 +812,54 @@ def test_prompt_asks_for_the_english_name():
 from execution.analysis import stratify_targets
 
 
-def test_pocket_filter_counts_only_pocket_buckets():
+def test_pocket_filter_counts_buckets_that_show_a_known_binding_site():
     def assessed(*buckets):
         return {"assessments": [{"modality": m, "label": label, "value": True} for m, label in buckets]}
 
-    rows = [{"target_id": t, "rank": 1, "overall_association_score": 0.9} for t in ("P", "D", "N")]
+    rows = [{"target_id": t, "rank": 1, "overall_association_score": 0.9} for t in ("P", "D", "F", "N")]
     tractability = {"by_target": {
         "P": assessed(("SM", "Med-Quality Pocket")),
-        "D": assessed(("SM", "Approved Drug"), ("SM", "Druggable Family")),  # SM, no pocket
+        # A small-molecule drug binds it (KRAS: approved drug, ligand structure).
+        "D": assessed(("SM", "Approved Drug"), ("SM", "Structure with Ligand")),
+        "F": assessed(("SM", "Druggable Family"), ("AB", "UniProt loc high conf")),  # family only
     }}
     view = {row["target_id"]: row for row in stratify_targets(rows, {}, tractability)}
 
     assert view["P"]["small_molecule_pocket"] is True
-    assert view["D"]["small_molecule_pocket"] is False
+    assert view["D"]["small_molecule_pocket"] is True
+    assert view["F"]["small_molecule_pocket"] is False
     assert view["N"]["small_molecule_pocket"] is None  # not assessed is not "no pocket"
+
+
+def test_a_pocket_filter_shows_why_each_target_was_kept_or_left_out():
+    # A target with only a druggable-family bucket is left out, and the reader
+    # sees its buckets beside "excluded".
+    from execution.adapters import ADAPTERS
+    from execution.contracts import StepContext
+
+    def assessed(*buckets):
+        return {"assessments": [{"modality": m, "label": label, "value": True} for m, label in buckets]}
+
+    rows = [
+        {"target_id": t, "target_symbol": t, "rank": i, "overall_association_score": 0.9}
+        for i, t in enumerate(("SMAD4", "KRAS", "N"), 1)
+    ]
+    board = {
+        "target_candidates": {"targets": rows},
+        "tractability_evidence": {"by_target": {
+            "SMAD4": assessed(("SM", "High-Quality Pocket")),
+            "KRAS": assessed(("SM", "Druggable Family"), ("AB", "GO CC high conf")),
+        }},
+    }
+    ctx = StepContext(step_id="f", operation="filter_targets", entities={}, board=board,
+                      filters={"small_molecule_pocket": {"eq": True}}, ranking=None)
+    result = ADAPTERS["filter_targets"].run(ctx)
+    judged = {row["target_id"]: row for row in result.payload["judged"]}
+    assert judged["SMAD4"]["outcome"] == "kept"
+    assert judged["KRAS"]["outcome"] == "excluded"
+    assert judged["KRAS"]["values"] == {"small_molecule_pocket": False}
+    assert judged["KRAS"]["tractable_buckets"] == ["SM: Druggable Family", "AB: GO CC high conf"]
+    assert judged["N"]["outcome"] == "unevaluable" and judged["N"]["tractable_buckets"] is None
 
 
 def test_score_and_pocket_question_assembles_the_pocket_filter():
@@ -1858,6 +1912,15 @@ def test_a_unique_name_the_question_writes_is_taken_without_a_choice():
         f"writes 'PDAC', which names only pancreatic ductal adenocarcinoma ({PDAC_ID})"
     ]
     assert len(name_agent.requests) == 1  # no choice call
+    # Every disease the names fit stays with the lookup and goes into the plan.
+    assert lookup.same_name_ids == [NEOPLASM_ID, MALIGNANT_ID, PDAC_ID]
+    slots = QuerySlots.model_validate({
+        "entities": [{"mention": "胰臟癌", "type": "disease"}],
+        "paths": [{"start": "胰臟癌", "types": ["disease", "target"]}],
+    })
+    plan, _ = assemble_plan(question, slots, [lookup])
+    assert plan.entities[0].entity_id == PDAC_ID
+    assert plan.entities[0].same_name_ids == [NEOPLASM_ID, MALIGNANT_ID, PDAC_ID]
 
 
 def test_a_written_name_shared_by_several_diseases_still_leads_to_the_choice():

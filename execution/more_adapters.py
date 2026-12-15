@@ -57,6 +57,7 @@ from query_opentargets import (
     harmonic_contributions,
     SOMATIC_DATASOURCES,
     get_disease_lineage,
+    stage_order,
     get_target_classes,
     get_target_safety_liabilities,
     get_target_clinical_reports,
@@ -67,6 +68,13 @@ from datetime import datetime, timezone
 
 def _pair_key(disease_id: str | None, target_id: str) -> str:
     return f"{disease_id}|{target_id}"
+
+
+def same_names(entity: dict) -> dict:
+    """The diseases the question's names for this disease fit, carried from
+    the plan entity onto the resolved record so later steps can read them."""
+    ids = entity.get("same_name_ids") or []
+    return {"same_name_ids": list(ids)} if ids else {}
 
 
 class ResolveEntitiesAdapter:
@@ -101,6 +109,7 @@ class ResolveEntitiesAdapter:
                         resolver=resolve_entity,
                     ),
                     "entity_type": entity["entity_type"],
+                    **same_names(entity),
                 }
         except OpenTargetsError as exc:
             return error_result(ctx, self.source, start, str(exc))
@@ -529,6 +538,117 @@ class CompareAssociationEvidenceAdapter:
         )
 
 
+TARGETS_NAMED_PER_DRUG = 3
+BROADER_TERMS_NAMED = 4
+
+
+def _named(items: list[str], limit: int) -> str:
+    shown = ", ".join(items[:limit])
+    return shown + (f" +{len(items) - limit} more" if len(items) > limit else "")
+
+
+def drugs_by_basis(
+    edges: list[dict],
+    drugs: dict[str, dict],
+    lineages: dict[str, dict | None],
+    named_here: dict[str, set[str]] | None = None,
+) -> tuple[list[str], list[str]]:
+    """One line per drug (per disease when there are several), in the order of
+    the join's basis: the strongest association of the drug's targets with the
+    disease, then the drug's highest clinical stage.
+
+    A drug with a clinical record on the disease or one of its subtypes is
+    returned apart (second list): it is not a new use. So is a record on a
+    term in named_here (disease id -> the broader terms the question's own
+    name for the disease fits, and the terms between them and the disease).
+    A record only on another broader term ("cancer") is named on the drug's
+    line.
+    """
+    grouped: dict[tuple[str, str], dict] = {}
+    for edge in edges:
+        key = (edge.get("disease_id") or "", edge["drug_id"])
+        row = grouped.setdefault(key, {"edge": edge, "targets": {}})
+        symbol = edge.get("target_symbol") or edge["target_id"]
+        score = edge.get("overall_association_score")
+        if symbol not in row["targets"] or (score or 0) > (row["targets"][symbol] or 0):
+            row["targets"][symbol] = score
+    several = len({disease_id for disease_id, _ in grouped}) > 1
+    new_use: list[tuple[tuple, str]] = []
+    here: list[tuple[tuple, str]] = []
+    for (disease_id, drug_id), row in grouped.items():
+        edge = row["edge"]
+        drug = drugs.get(drug_id) or {}
+        names_by_id = drug.get("disease_names_by_id")
+        lineage = lineages.get(disease_id)
+        if names_by_id is None:
+            here_names = (
+                [edge.get("disease_name") or disease_id]
+                if drug.get("exact_disease_match") else []
+            )
+            broader: list[str] = []
+        else:
+            here_ids = {
+                disease_id,
+                *((lineage or {}).get("descendant_ids") or []),
+                *(named_here or {}).get(disease_id, ()),
+            }
+            broader_ids = set((lineage or {}).get("ancestor_ids") or []) - here_ids
+            here_names = [name or i for i, name in names_by_id.items() if i in here_ids]
+            broader = [name or i for i, name in names_by_id.items() if i in broader_ids]
+        targets = sorted(row["targets"].items(), key=lambda kv: (-(kv[1] or 0), kv[0]))
+        best = targets[0][1] if targets else None
+        stage = drug.get("drug_max_clinical_stage") or edge.get("max_clinical_stage")
+        name = edge.get("drug_name") or drug_id
+        via = _named(
+            [f"{s} {v:.2f}" if v is not None else f"{s} (no score)" for s, v in targets],
+            TARGETS_NAMED_PER_DRUG,
+        )
+        prefix = f"{edge.get('disease_name') or disease_id}: " if several else ""
+        line = f"{prefix}{name} ({stage or 'stage unknown'}) via {via}"
+        order = (-(best or 0), -stage_order(stage), name)
+        if here_names:
+            here.append((order, f"{line}; record here: {_named(here_names, BROADER_TERMS_NAMED)}"))
+        else:
+            if broader:
+                line += f"; record on a broader term: {_named(broader, BROADER_TERMS_NAMED)}"
+            new_use.append((order, line))
+    return (
+        [line for _, line in sorted(new_use)],
+        [line for _, line in sorted(here)],
+    )
+
+
+def names_fit_here(
+    board: dict, lineages: dict[str, dict | None]
+) -> tuple[dict[str, set[str]], list[str]]:
+    """disease id -> the other terms that count as the disease: those the
+    question's own name for it fits (same_name_ids on the resolved disease),
+    and the broader terms between the disease and one of them (胰臟癌 fits
+    exocrine pancreatic carcinoma; pancreatic adenocarcinoma lies between it
+    and PDAC). Also the errors of lineages that could not be read."""
+    fits_by_id: dict[str, set[str]] = {}
+    for record in (board.get("resolved_disease") or {}).values():
+        if isinstance(record, dict) and record.get("id") and record.get("same_name_ids"):
+            fits_by_id[record["id"]] = set(record["same_name_ids"]) - {record["id"]}
+    here: dict[str, set[str]] = {}
+    errors: list[str] = []
+    for disease_id, lineage in lineages.items():
+        fits = fits_by_id.get(disease_id)
+        if not fits:
+            continue
+        ancestors = set((lineage or {}).get("ancestor_ids") or [])
+        found = set(fits)
+        for fit_id in sorted(fits & ancestors):
+            try:
+                below = set(get_disease_lineage(fit_id).get("descendant_ids") or [])
+            except OpenTargetsError as exc:
+                errors.append(f"{fit_id} lineage: {exc}")
+                continue
+            found |= ancestors & below
+        here[disease_id] = found
+    return here, errors
+
+
 class JoinDiseaseTargetDrugAdapter:
     """Join disease-target associations with target-drug records."""
 
@@ -548,6 +668,7 @@ class JoinDiseaseTargetDrugAdapter:
             )
         failed_targets = drug_evidence.get("failed_targets", {})
         edges: list[dict] = []
+        drugs: dict[str, dict] = {}
         without_drugs: list[str] = []
         not_queried: list[str] = []
         for pair in pair_rows:
@@ -560,6 +681,7 @@ class JoinDiseaseTargetDrugAdapter:
             if not record.get("drugs"):
                 without_drugs.append(target_id)
             for drug in record.get("drugs") or []:
+                drugs.setdefault(drug["drug_id"], drug)
                 edges.append(
                     {
                         "disease_id": pair.get("disease_id"),
@@ -576,7 +698,19 @@ class JoinDiseaseTargetDrugAdapter:
                         "exact_disease_match": drug.get("exact_disease_match"),
                     }
                 )
-        if failed_targets:
+        # Subtypes count as this disease; broader terms are only named.
+        lineages: dict[str, dict | None] = {}
+        lineage_errors: list[str] = []
+        for disease_id in dict.fromkeys(e["disease_id"] for e in edges if e.get("disease_id")):
+            try:
+                lineages[disease_id] = get_disease_lineage(disease_id)
+            except OpenTargetsError as exc:
+                lineages[disease_id] = None
+                lineage_errors.append(f"{disease_id} lineage: {exc}")
+        named_here, between_errors = names_fit_here(ctx.board, lineages)
+        new_use, already_here = drugs_by_basis(edges, drugs, lineages, named_here)
+        lineage_errors += between_errors
+        if failed_targets or lineage_errors:
             status = "partial_error"
         else:
             status = "success" if edges else "no_records"
@@ -586,6 +720,8 @@ class JoinDiseaseTargetDrugAdapter:
             status=status,
             source=self.source,
             payload={
+                "new_use_candidates": new_use,
+                "already_tested_here": already_here,
                 "edges": edges,
                 "targets_without_drug_records": without_drugs,
                 "targets_not_queried": not_queried,
@@ -594,8 +730,33 @@ class JoinDiseaseTargetDrugAdapter:
                     "An edge shows that Open Targets has a drug record for the target; "
                     "it does not show that the drug works for the disease.",
                     "A target with no drug record is not shown to be undruggable.",
+                    "new_use_candidates and already_tested_here name each drug once, "
+                    "ordered by the strongest association of its targets with the disease, "
+                    "then by the drug's highest clinical stage; the order is not a ranking "
+                    "of efficacy.",
+                    "already_tested_here: the drug has a clinical record (trial or approval) "
+                    "in Open Targets on this disease or one of its subtypes, so it is not a "
+                    "new use. A record only on a broader term that includes the disease is "
+                    "named on the candidate's line instead.",
+                    *(
+                        ["A broader term counts as this disease when the question's own name "
+                         "for the disease fits it, as do the terms between it and the "
+                         "disease; a record on one of them is already tested here."]
+                        if any(named_here.values()) else []
+                    ),
+                    *(
+                        ["The disease's subtypes could not be read, so only records on the "
+                         "disease itself count as already tested here."]
+                        if len(lineage_errors) > len(between_errors) else []
+                    ),
+                    *(
+                        ["The terms between the disease and a broader term its name fits "
+                         "could not be read, so only the terms the name fits count."]
+                        if between_errors else []
+                    ),
                 ],
             },
+            error="; ".join(lineage_errors) or None,
             provides=["disease_target_drug_edges"],
             total_count=len(edges),
             fetched_count=len(edges),
@@ -1194,15 +1355,9 @@ class FilterFirstInClassCandidatesAdapter:
                 "filter_first_in_class_candidates needs genetic_somatic_evidence "
                 "and target_drug_evidence",
             )
-        if not ctx.filters:
-            return error_result(
-                ctx,
-                self.source,
-                start,
-                "filter_first_in_class_candidates needs an explicit evidence-strength "
-                "filter (for example max_genetic_somatic_score); the project has not "
-                "defined 'strong'",
-            )
+        # Without a stated cutoff every target with evidence above 0 is kept;
+        # the ranking that follows puts the strongest first.
+        cutoff_stated = bool(ctx.filters)
         by_drug = drugs["by_target"]
         failed = drugs.get("failed_targets") or {}
         candidates: list[dict] = []
@@ -1215,7 +1370,7 @@ class FilterFirstInClassCandidatesAdapter:
                 for field in ("genetic_evidence_score", "somatic_evidence_score")
                 if row.get(field) is not None
             ]
-            if not scores:
+            if not scores or (not cutoff_stated and max(scores) <= 0):
                 rejected.append(row["target_id"])
                 continue
             record = by_drug.get(row["target_id"])
@@ -1262,6 +1417,16 @@ class FilterFirstInClassCandidatesAdapter:
                 "filter_spec": ctx.filters,
                 "evaluated_on": datetime.now(timezone.utc).date().isoformat(),
                 "limitations": [
+                    *(
+                        []
+                        if cutoff_stated
+                        else [
+                            "The question states no evidence-strength number, so no cutoff "
+                            "was applied: every target with a genetic or somatic score above "
+                            "0 and no drug record is kept, and the ranking orders them by "
+                            "max_genetic_somatic_score, strongest first."
+                        ]
+                    ),
                     "A target whose recorded direction of effect is a loss of function "
                     "raising risk (tumour-suppressor-like) is not an inhibitor opportunity "
                     "even without a drug; it is listed in "
@@ -1804,7 +1969,9 @@ def _approval_filter(drugs: list[dict], disease_id: str, add_label_only: bool) -
             info["indications"], disease_id, lineage["ancestor_ids"],
             lineage["descendant_ids"], scope,
         )
-        state = approval_state(drug["drug_id"], drug.get("drug_name"), disease_id, verdict)
+        state = approval_state(
+            drug["drug_id"], drug.get("drug_name"), disease_id, verdict, lineage["descendant_ids"]
+        )
         return {
             **drug,
             "database_status": verdict["status"],
@@ -1829,11 +1996,11 @@ def _approval_filter(drugs: list[dict], disease_id: str, add_label_only: bool) -
         {
             "drug_id": row.drug_id,
             "drug_name": row.drug_name,
-            "approval_state": row.state,
+            "approval_state": row.state if row.disease_id == disease_id else "approved_with_conditions",
             "products": list(row.products),
             "note": row.note,
         }
-        for row in labels_for_disease(disease_id)
+        for row in labels_for_disease(disease_id, lineage["descendant_ids"])
         if add_label_only and row.state in APPROVED_STATES and row.drug_id not in listed
     ]
     report = {
@@ -2896,6 +3063,23 @@ class RetrieveSafetyEvidenceAdapter:
         )
 
 
+WITHDRAWAL_SOURCE_NOTE = (
+    "A market withdrawal is a drug taken off the market, read from the drug's own "
+    "Open Targets warnings (ChEMBL withdrawn records: country, year, toxicity class, "
+    "reason). It is separate from trial terminations, which stop one trial. A drug "
+    "without such a record is not shown never to have been withdrawn."
+)
+
+
+def withdrawal_check(checked: int, withdrawn: list[dict]) -> str:
+    """One line saying how many of the drugs were looked at for a market
+    withdrawal and which have one, so that none found reads as checked."""
+    if not withdrawn:
+        return f"{checked} drugs checked; none has a market withdrawal record"
+    names = ", ".join(sorted(w["drug_name"] or w["drug_id"] for w in withdrawn))
+    return f"{checked} drugs checked; {len(withdrawn)} withdrawn from the market: {names}"
+
+
 class RetrieveTrialTerminationsAdapter:
     """Stopped trials linked to the target's drugs, with the recorded reason:
     TERMINATED by default, or the statuses the step's trial_status names."""
@@ -2929,7 +3113,15 @@ class RetrieveTrialTerminationsAdapter:
             return error_result(ctx, self.source, start, errors)
         by_target = {}
         truncated = False
+        checked: set[str] = set()
+        withdrawn: dict[str, dict] = {}
         for target_id, found in fetched_by_target.items():
+            drug_ids = found.get("drug_ids_checked_for_withdrawal") or []
+            checked.update(drug_ids)
+            for item in found.get("market_withdrawals") or []:
+                entry = withdrawn.setdefault(item["drug_id"], {**item, "target_symbols": []})
+                if found["target_symbol"] not in entry["target_symbols"]:
+                    entry["target_symbols"].append(found["target_symbol"])
             terminations = []
             for report in found["reports"]:
                 if str(report.get("overall_status") or "").upper() not in statuses:
@@ -2945,6 +3137,8 @@ class RetrieveTrialTerminationsAdapter:
                 "terminated_count": len(terminations),
                 "without_reason_count": sum(1 for t in terminations if not t["reason_recorded"]),
                 "terminations": terminations,
+                "drugs_checked_for_withdrawal": len(drug_ids),
+                "market_withdrawal_count": len(found.get("market_withdrawals") or []),
             }
             truncated = truncated or (
                 found["fetched_drug_row_count"] < found["total_drug_row_count"]
@@ -2952,7 +3146,7 @@ class RetrieveTrialTerminationsAdapter:
         kept = sum(entry["terminated_count"] for entry in by_target.values())
         if failed:
             status = "partial_error"
-        elif not kept:
+        elif not kept and not withdrawn:
             status = "no_records"
         elif truncated:
             status = "partial_truncated"
@@ -2964,11 +3158,16 @@ class RetrieveTrialTerminationsAdapter:
             status=status,
             source=self.source,
             payload={
+                "market_withdrawal_check": withdrawal_check(len(checked), list(withdrawn.values())),
+                "market_withdrawals": sorted(
+                    withdrawn.values(), key=lambda w: (w["drug_name"], w["drug_id"])
+                ),
                 "by_target": by_target,
                 "failed_targets": failed,
                 "status_filter": sorted(statuses),
                 "truncated": truncated,
                 "limitations": [
+                    WITHDRAWAL_SOURCE_NOTE,
                     "Reports come from Open Targets clinical-report records; each report "
                     "names its own source, provider and URL. ClinicalTrials.gov is not "
                     "queried directly.",
@@ -2990,6 +3189,32 @@ class RetrieveTrialTerminationsAdapter:
             error=errors or None,
             elapsed_seconds=time.monotonic() - start,
         )
+
+
+# Tissues named per source in highest_tissues.
+HIGHEST_TISSUES_SHOWN = 5
+
+
+def highest_tissues(symbol: str, groups: dict[str, dict]) -> list[dict]:
+    """Where a target is most expressed, read at a glance: for every
+    tissue-level group (one source, data type and unit, never merged), its
+    first tissues in the group's order, each as "tissue (median unit)".
+    Cell-type groups stay in groups."""
+    summary = []
+    for group in groups.values():
+        if group.get("level") != "tissue":
+            continue
+        summary.append({
+            "target_symbol": symbol,
+            "source": f"{group['datasource_id']} {group['datatype_id']} ({group['unit']})",
+            "tissues": [
+                f"{row.get('tissue_name')} ({row.get('median'):.4g} {group['unit']})"
+                if isinstance(row.get("median"), (int, float))
+                else f"{row.get('tissue_name')} (no median)"
+                for row in group["top"][:HIGHEST_TISSUES_SHOWN]
+            ],
+        })
+    return summary
 
 
 class RetrieveNormalTissueExpressionAdapter:
@@ -3107,6 +3332,11 @@ class RetrieveNormalTissueExpressionAdapter:
             status=status,
             source=self.source,
             payload={
+                "highest_tissues": [
+                    line
+                    for entry in by_target.values()
+                    for line in highest_tissues(entry["target_symbol"], entry["groups"])
+                ],
                 "by_target": by_target,
                 "failed_targets": failed,
                 "ranking_spec": ctx.ranking,

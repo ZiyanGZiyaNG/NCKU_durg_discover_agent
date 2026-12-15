@@ -8,6 +8,7 @@ from execution.common import (
 )
 from execution.contracts import Adapter, StepContext, StepResult
 from execution.more_adapters import (
+    same_names,
     CompareAssociationEvidenceAdapter,
     DiscoverTargetsPerDiseaseAdapter,
     IntersectTargetsAdapter,
@@ -51,6 +52,7 @@ from query_opentargets import (
     get_disease_target_evidence_by_ids,
     get_drug_indications_by_id,
     get_drug_targets_by_id,
+    get_target_disease_position,
     get_target_drug_evidence_by_ids,
     get_target_tractability_by_id,
     resolve_entity,
@@ -64,6 +66,7 @@ from execution.analysis import (
     approval_state,
     classify_indication,
     filter_rows,
+    judged_rows,
     rank_rows,
     stratify_targets,
     variant_group,
@@ -123,12 +126,15 @@ class ResolveEntityAdapter:
         resolved: dict[str, dict] = {}
         try:
             for ref, entity in mentions.items():
-                resolved[ref] = resolve_mention(
-                    entity["mention"],
-                    self.entity_type,
-                    entity.get("entity_id"),
-                    resolver=resolve_entity,
-                )
+                resolved[ref] = {
+                    **resolve_mention(
+                        entity["mention"],
+                        self.entity_type,
+                        entity.get("entity_id"),
+                        resolver=resolve_entity,
+                    ),
+                    **same_names(entity),
+                }
         except OpenTargetsError as exc:
             return StepResult(
                 step_id=ctx.step_id,
@@ -625,6 +631,7 @@ class FilterTargetsAdapter:
         rejected: list[str] = []
         unevaluable: list[str] = []
         thresholds: list[dict] = []
+        judged: list[dict] = []
 
         if problem is None:
             rows = base.get("targets", [])
@@ -646,6 +653,7 @@ class FilterTargetsAdapter:
                 thresholds = threshold_report(
                     view, ctx.filters, base, ctx.board.get("target_candidates")
                 )
+                judged = judged_rows(view, ctx.filters, kept, rejected)
         if problem is not None:
             return StepResult(
                 step_id=ctx.step_id,
@@ -667,6 +675,7 @@ class FilterTargetsAdapter:
                 "excluded_target_ids": rejected,
                 "unevaluable_target_ids": unevaluable,
                 "threshold_report": thresholds,
+                "judged": judged,
             },
             provides=[capability],
             total_count=len(rows),
@@ -790,7 +799,10 @@ class CheckIndicationAdapter:
                     "disease_id": disease["id"],
                     "disease_name": disease.get("name", ""),
                     **verdict,
-                    **approval_state(drug_id, entry["drug_name"], disease["id"], verdict),
+                    **approval_state(
+                        drug_id, entry["drug_name"], disease["id"], verdict,
+                        lineage["descendant_ids"],
+                    ),
                     "indications_truncated": (
                         entry["fetched_indication_count"]
                         < entry["total_indication_count"]
@@ -816,7 +828,7 @@ class CheckIndicationAdapter:
                     "generic_approvals are approvals on broader terms outside the disease's reviewed approval scope (e.g. 'neoplasm'); they do not count as approval for this disease.",
                     "Approvals are recorded per molecule, not per product: a formulation-specific approval (nab-paclitaxel, liposomal irinotecan) can appear on the plain molecule.",
                     "not_found_in_source means unconfirmed in this source, not 'not approved'.",
-                    "approval_state is the four-state answer (approved, approved_with_conditions, not_approved, unknown). With state_source 'official_label' it comes from a reviewed label row matched at product level (biomarker and formulation limits are in conditions); with 'database' it is mapped from status and still needs official confirmation.",
+                    "approval_state is the four-state answer (approved, approved_with_conditions, not_approved, unknown). With state_source 'official_label' it comes from a reviewed label row matched at product level (biomarker and formulation limits are in conditions); a label row on a subtype of the disease gives approved_with_conditions with the subtype in conditions. With 'database' it is mapped from status and still needs official confirmation.",
                     "database_agrees compares the database status with the label; False marks a database that lags or over-reads the label.",
                 ],
             },
@@ -864,15 +876,45 @@ class CompareDiseaseRankAdapter:
             "Only an exact disease ID match counts; related or broader disease "
             "terms are not merged.",
         ]
+        own_positions: list[dict] = []
+        own_errors: list[str] = []
         if match is None:
             limitations.append(
                 "The disease is not in the fetched ranking; this is not evidence "
                 "of no association."
             )
+            # The reader still needs the disease's own score and where it
+            # stands among all of the target's diseases, in the same scope.
+            scope = (ctx.board.get("disease_target_association") or {}).get(
+                "association_scope", "direct"
+            )
+            target_ids = list(dict.fromkeys(
+                row.get("target_id") for row in ranked if row.get("target_id")
+            ))
+            for target_id in target_ids:
+                try:
+                    found = get_target_disease_position(
+                        target_id, disease["id"], indirect=scope == "indirect"
+                    )
+                except OpenTargetsError as exc:
+                    own_errors.append(f"{target_id}: {exc}")
+                    continue
+                found["score_gap_to_top"] = (
+                    round(top["overall_association_score"] - found["overall_association_score"], 4)
+                    if found["associated"] and isinstance(top.get("overall_association_score"), (int, float))
+                    else None
+                )
+                own_positions.append(found)
+            if own_positions:
+                limitations.append(
+                    "own_position gives the disease's own association and its rank among "
+                    "all of the target's associated diseases in the same scope "
+                    f"({scope}); only an exact disease ID counts."
+                )
         return StepResult(
             step_id=ctx.step_id,
             operation=ctx.operation,
-            status="success",
+            status="partial_error" if own_errors else "success",
             source=self.source,
             payload={
                 "disease_id": disease["id"],
@@ -886,9 +928,12 @@ class CompareDiseaseRankAdapter:
                 "top_disease_id": top.get("disease_id"),
                 "top_disease_name": top.get("disease_name"),
                 "is_top": match is not None and match["ranked_position"] == 1,
+                "top_overall_association_score": top.get("overall_association_score"),
+                "own_position": own_positions,
                 "limitations": limitations,
             },
             provides=["disease_rank_comparison"],
+            error="; ".join(own_errors) or None,
             elapsed_seconds=time.monotonic() - start,
         )
 

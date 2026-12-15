@@ -26,6 +26,8 @@ LABEL_SOURCE = "openFDA drug label (api.fda.gov), queried 2026-11-23"
 LABELS_REVIEWED_BY: str | None = "assistant, 2026-11-24 (owner waived human sign-off; rows checked against openFDA)"
 
 PDAC = "MONDO_0005184"
+# Names of the diseases label rows are keyed to, for readers of a subtype match.
+LABEL_DISEASE_NAMES = {PDAC: "pancreatic ductal adenocarcinoma"}
 
 LabelState = Literal["approved", "approved_with_conditions", "not_approved"]
 
@@ -188,6 +190,26 @@ def label_for(drug_id: str | None, drug_name: str | None, disease_id: str) -> La
     return None
 
 
-def labels_for_disease(disease_id: str) -> list[LabelApproval]:
-    """Every reviewed label row for one disease, once each."""
-    return [row for row in _ROWS if row.disease_id == disease_id]
+def subtype_label_for(
+    drug_id: str | None, drug_name: str | None, descendant_ids
+) -> LabelApproval | None:
+    """An approving label row on a subtype (descendant) of the asked disease.
+    Only approvals carry up: a label that approves a drug for PDAC approves it
+    for a subtype of "pancreatic cancer"; a not_approved row on one subtype
+    says nothing about the others (everolimus is approved for pNET)."""
+    for disease_id in descendant_ids:
+        row = label_for(drug_id, drug_name, disease_id)
+        if row is not None and row.state != "not_approved":
+            return row
+    return None
+
+
+def labels_for_disease(disease_id: str, descendant_ids=()) -> list[LabelApproval]:
+    """Every reviewed label row for one disease, once each; with
+    descendant_ids, also the approving rows on its subtypes."""
+    subtypes = set(descendant_ids)
+    return [
+        row for row in _ROWS
+        if row.disease_id == disease_id
+        or (row.disease_id in subtypes and row.state != "not_approved")
+    ]

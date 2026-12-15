@@ -94,6 +94,7 @@ class StratifiedRow(_Record):
     tractable_bucket_count: int | None
     tractable_modalities: list[str] | None
     small_molecule_pocket: bool | None = None
+    tractable_buckets: list[str] | None = None
     target_translation_layer: Literal[
         "translational_support", "disease_association_only", "undetermined"
     ]
@@ -121,6 +122,7 @@ class FilteredTargets(_Record):
     excluded_target_ids: list[str]
     unevaluable_target_ids: list[str]
     threshold_report: list[dict[str, Any]] = []
+    judged: list[dict[str, Any]] = []
 
 
 class IndicationRow(_Record):
@@ -276,6 +278,10 @@ class DiseaseTargetDrugEdge(_Record):
 
 
 class JoinedDiseaseTargetDrug(_Record):
+    # One line per drug, ordered by the join's basis; drugs already tested on
+    # the disease or a subtype are listed apart.
+    new_use_candidates: list[str]
+    already_tested_here: list[str]
     edges: list[DiseaseTargetDrugEdge]
     targets_without_drug_records: list[str]
     targets_not_queried: list[str]
@@ -356,12 +362,25 @@ class TargetAssociatedDiseases(_Record):
 
 
 
+class DiseasePosition(_Record):
+    target_id: str
+    disease_id: str
+    association_scope: str
+    associated: bool
+    overall_association_score: float | None
+    rank_among_all: int | None
+    total_associated_disease_count: int | None
+    rank_complete: bool
+    score_gap_to_top: float | None = None
+
+
 class DiseaseRankComparison(_Record):
     disease_id: str
     found_in_ranking: bool
     ranked_position: int | None
     ranked_disease_count: int
     is_top: bool
+    own_position: list[DiseasePosition] = []
     limitations: list[str]
 
 
@@ -707,6 +726,7 @@ class TargetExpression(_Record):
 
 
 class NormalTissueExpression(_Record):
+    highest_tissues: list[dict[str, Any]] = []
     by_target: dict[str, TargetExpression]
     failed_targets: dict[str, str]
     ranking_spec: dict[str, Any] | None
@@ -889,8 +909,16 @@ class TerminationClassificationRecord(BaseModel):
     source_stop_reason_categories: list[str] = []
 
 
+class StoppedDrug(BaseModel):
+    drug_name: str
+    record_count: int
+    statuses: str
+    record_ids: list[str]
+
+
 class TerminationClassification(BaseModel):
     rule_version: str
+    drugs_by_category: dict[str, list[StoppedDrug]] = {}
     records: list[TerminationClassificationRecord]
     category_counts: dict[str, int]
     limitations: list[str]
@@ -942,6 +970,7 @@ class PhaseFilterResult(BaseModel):
     min_stage_rank: int
     phase_definition: str = ""
     phase_1_2_only_count: int = 0
+    kept_by_target: list[dict] = []
     records: list[PhaseFilterRecord]
     kept_target_ids: list[str]
     excluded: list[PhaseFilterExclusion]

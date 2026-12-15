@@ -1218,6 +1218,7 @@ def assemble_plan(
                     entity_id=found.entity_id if found else None,
                     canonical_name=found.canonical_name if found else None,
                     resolution_status="verified" if found else "unresolved",
+                    same_name_ids=list(found.same_name_ids) if found else [],
                 )
             )
         refs_by_entity[index] = refs
@@ -1473,10 +1474,27 @@ def assemble_plan(
         if role is not None and role.needs_stated_filter and not any(
             item.name == role.needs_stated_filter for item in slots.filters
         ):
-            raise SlotError([
-                f"analyses: {operation} needs a stated {role.needs_stated_filter} "
-                "threshold; the question gives none and the project has not defined one"
-            ])
+            # A strength the question names without a number ("strong") becomes
+            # the order, not a cutoff: allowed when a named analysis orders the
+            # rows by that same field, strongest first.
+            ordering = next(
+                (
+                    analysis.name for analysis in slots.analyses
+                    if (named := OPERATION_TABLE[ANALYSIS_INDEX[analysis.name]].path_role)
+                    is not None
+                    and named.default_metric == role.needs_stated_filter
+                ),
+                None,
+            )
+            if ordering is None:
+                raise SlotError([
+                    f"analyses: {operation} needs a stated {role.needs_stated_filter} "
+                    "threshold; the question gives none and the project has not defined one"
+                ])
+            builder.notes.append(
+                f"{operation}: the question states no {role.needs_stated_filter} number, "
+                f"so no cutoff is applied; {ordering} orders the rows by it, strongest first"
+            )
         depends = [ensure(capability, operation) for capability in entry.requires_all]
         if entry.requires_any:
             have = [
@@ -1938,6 +1956,11 @@ class EntityLookup(BaseModel):
     source: Literal["open_targets_search"] = "open_targets_search"
     # How the verified hit matched: its name, or one of its exact synonyms.
     matched_on: Literal["name", "synonym"] | None = None
+    # A disease only: every Open Targets disease the question's names for it
+    # fit, the chosen one included (胰臟癌: pancreatic neoplasm, malignant
+    # pancreatic neoplasm, exocrine pancreatic carcinoma, PDAC). Empty when
+    # the names fit one disease or were not compared.
+    same_name_ids: list[str] = Field(default_factory=list)
 
 
 def _search_names(entity: SlotEntity) -> list[str]:
@@ -2106,6 +2129,9 @@ class NamesFirstStep(BaseModel):
     # question itself writes that only one disease carries ("PDAC") is taken
     # instead.
     shared_names: list[str] = Field(default_factory=list)
+    # mention -> the ids of every disease its names fit (before any is
+    # dropped or chosen); copied onto the mention's verified lookup.
+    same_name_ids: dict[str, list[str]] = Field(default_factory=dict)
     choice_raw_response: str | None = None
     choice_seconds: float | None = None
     # Short Open Targets profiles of the verified entities, by mention
@@ -2940,7 +2966,14 @@ class SlotPlanner:
         step.lookup_seconds = perf_counter() - lookup_started
         if self.shared_name_choice and self.choice_fetch is not None:
             self._choose_disease_terms(question, step, timeout)
-        failed = [lookup for lookup in step.lookups if lookup.status in _RETRY_STATUSES]
+            step.lookups = [
+                lookup.model_copy(update={"same_name_ids": step.same_name_ids[lookup.mention]})
+                if lookup.entity_type == "disease" and lookup.status == "verified"
+                and lookup.mention in step.same_name_ids
+                else lookup
+                for lookup in step.lookups
+            ]
+        failed =[lookup for lookup in step.lookups if lookup.status in _RETRY_STATUSES]
         if failed:
             self._retry_names(question, step, failed, timeout)
         step.note = _name_note(step.lookups, {name.mention: name.aliases for name in step.names})
@@ -3052,6 +3085,7 @@ class SlotPlanner:
             names, candidates = self._disease_candidates(name, step)
             if len(candidates) < 2:
                 continue
+            step.same_name_ids[name.mention] = [hit["id"] for _, hit in candidates]
             listed = _describe_hits([hit for _, hit in candidates])
             written = self._written_name_alone(name, step)
             if written is not None:

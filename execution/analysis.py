@@ -66,8 +66,17 @@ def translation_layer(
     return "disease_association_only"
 
 
-# Open Targets small-molecule tractability buckets that mean a binding pocket.
-SM_POCKET_LABELS = frozenset({"High-Quality Pocket", "Med-Quality Pocket"})
+# Open Targets small-molecule tractability buckets that show a known
+# small-molecule binding site (decision of 2026-12-12): a predicted pocket, a
+# solved structure with a ligand, high-quality ligands, or a small-molecule
+# drug in the clinic or approved (KRAS: sotorasib binds its switch-II pocket,
+# yet Open Targets gives KRAS no pocket bucket). "Druggable Family" is left
+# out: family membership alone shows no binding site on this target.
+SM_POCKET_LABELS = frozenset({
+    "High-Quality Pocket", "Med-Quality Pocket",
+    "Structure with Ligand", "High-Quality Ligand",
+    "Approved Drug", "Advanced Clinical", "Phase 1 Clinical",
+})
 
 
 def stratify_targets(
@@ -91,9 +100,10 @@ def stratify_targets(
             drug_truncated = drug["fetched_drug_count"] < drug["total_drug_count"]
 
         if tractability is None:
-            bucket_count = modalities = sm_pocket = None
+            bucket_count = modalities = sm_pocket = buckets = None
         else:
             positives = [a for a in tractability["assessments"] if a["value"]]
+            buckets = [f"{a['modality']}: {a.get('label') or ''}" for a in positives]
             bucket_count = len(positives)
             modalities = sorted({a["modality"] for a in positives})
             sm_pocket = any(
@@ -118,6 +128,7 @@ def stratify_targets(
                 "tractable_bucket_count": bucket_count,
                 "tractable_modalities": modalities,
                 "small_molecule_pocket": sm_pocket,
+                "tractable_buckets": buckets,
                 "target_translation_layer": translation_layer(
                     known_drug_count, bucket_count
                 ),
@@ -169,6 +180,39 @@ def _holds(value: Any, operator: str, expected: Any) -> bool:
     if operator == "lt":
         return value < expected
     return value <= expected
+
+
+# Filtered fields that are worked out from other evidence, and the field that
+# shows that evidence beside each judged target.
+FIELD_BASIS = {
+    "small_molecule_pocket": "tractable_buckets",
+    "tractable_bucket_count": "tractable_buckets",
+    "tractable_modalities": "tractable_buckets",
+}
+
+
+def judged_rows(
+    rows: list[dict[str, Any]], filters: dict[str, Any],
+    kept: list[str], rejected: list[str],
+) -> list[dict[str, Any]]:
+    """Every target the filter judged, with its outcome and the values the
+    filter read, plus the evidence behind any worked-out field (FIELD_BASIS):
+    a reader sees why a target was kept or left out, not only that it was."""
+    fields = sorted({field for field, _, _ in normalize_filters(filters)})
+    basis = sorted({FIELD_BASIS[f] for f in fields if f in FIELD_BASIS})
+    outcome = {**{t: "kept" for t in kept}, **{t: "excluded" for t in rejected}}
+    judged = []
+    for row in rows:
+        entry = {
+            "target_id": row["target_id"],
+            "target_symbol": row.get("target_symbol", ""),
+            "outcome": outcome.get(row["target_id"], "unevaluable"),
+            "values": {field: row.get(field) for field in fields},
+        }
+        for name in basis:
+            entry[name] = row.get(name)
+        judged.append(entry)
+    return judged
 
 
 def filter_rows(
@@ -323,7 +367,8 @@ APPROVED_STATES = frozenset({"approved", "approved_with_conditions"})
 
 
 def approval_state(
-    drug_id: str | None, drug_name: str | None, disease_id: str, verdict: dict[str, Any]
+    drug_id: str | None, drug_name: str | None, disease_id: str, verdict: dict[str, Any],
+    descendant_ids: list[str] = (),
 ) -> dict[str, Any]:
     """Four-state answer for one drug and disease, matched at product level.
 
@@ -331,14 +376,25 @@ def approval_state(
     database_agrees says whether it points the same way as the label. Without
     a reviewed approval scope, a broader-term approval may sit on a term as
     wide as "neoplasm", so it maps to unknown.
+
+    A reviewed label row on the disease decides. Without one, an approving
+    label row on a subtype (one of descendant_ids) decides as
+    approved_with_conditions, the subtype named in conditions: the same rule
+    as a database approval on a narrower term, read from the label.
     """
-    from execution.reviewed_labels import LABEL_SOURCE, label_for
+    from execution.reviewed_labels import (
+        LABEL_DISEASE_NAMES, LABEL_SOURCE, label_for, subtype_label_for,
+    )
 
     status = verdict["status"]
     database_state = _STATE_FROM_DATABASE[status]
     if status == "approved_on_broader_term" and disease_id not in APPROVAL_SCOPES:
         database_state = "unknown"
     label = label_for(drug_id, drug_name, disease_id)
+    on_subtype = False
+    if label is None:
+        label = subtype_label_for(drug_id, drug_name, descendant_ids)
+        on_subtype = label is not None
     if label is None:
         conditions = []
         if status == "approved_on_narrower_term":
@@ -352,20 +408,23 @@ def approval_state(
             "label": None,
             "database_agrees": None,
         }
+    label_disease = LABEL_DISEASE_NAMES.get(label.disease_id, label.disease_id)
     conditions = [
         text
         for text in (
+            on_subtype and f"subtype only: {label_disease} (official label)",
             label.biomarker and f"biomarker: {label.biomarker}",
             label.formulation and f"formulation: {label.formulation}",
         )
         if text
     ]
+    state = "approved_with_conditions" if on_subtype else label.state
     if database_state == "unknown":
         agrees = None
     else:
         agrees = (database_state in APPROVED_STATES) == (label.state in APPROVED_STATES)
     return {
-        "approval_state": label.state,
+        "approval_state": state,
         "state_source": "official_label",
         "conditions": conditions,
         "formulation": label.formulation,
@@ -377,6 +436,8 @@ def approval_state(
             "effective_time": label.effective_time,
             "source": LABEL_SOURCE,
             "note": label.note,
+            "label_disease_id": label.disease_id,
+            "label_disease_name": label_disease,
         },
         "database_agrees": agrees,
     }

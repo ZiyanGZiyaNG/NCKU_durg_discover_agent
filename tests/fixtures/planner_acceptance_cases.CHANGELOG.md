@@ -767,3 +767,20 @@ Still specific to PDAC (outside the set): the executor's approval scope
 (`APPROVAL_SCOPES` in `execution/analysis.py`) is written for MONDO_0005184
 only. When 胰臟癌 resolves to MONDO_0005192, approval checks use the default
 (every ancestor counts).
+
+## Definition change (2026-12-12)
+
+- `pdac_score_tractability_filter`: "已知小分子結合口袋" now counts every
+  small-molecule tractability bucket that shows a known binding site on the
+  target, not only the predicted High- and Med-Quality Pocket buckets:
+  - also counted: Structure with Ligand, High-Quality Ligand, Approved Drug,
+    Advanced Clinical, Phase 1 Clinical;
+  - still left out: Druggable Family, because membership in a family shows no
+    binding site on this target.
+- Why: KRAS has an approved small-molecule drug that binds its switch-II
+  pocket (sotorasib), but Open Targets gives KRAS no pocket bucket. Blind
+  judges in rounds 26–28 called its exclusion wrong.
+- The user approved the change on 2026-12-12 ("照你想的修").
+- Changed `research_intent`, the planner's filter text
+  (`FILTER_MEANINGS`) and `SM_POCKET_LABELS`. The answer sheet's filter
+  names did not change.

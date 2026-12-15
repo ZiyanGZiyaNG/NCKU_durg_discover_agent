@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from execution.labels import collect_names
 import time
 import re
 
@@ -461,6 +462,43 @@ def _drug_names(record: dict) -> list[str]:
     return sorted(set(names))
 
 
+# Reasons quoted per withdrawn drug; the same withdrawal is often described
+# several ways, once per source.
+MAX_WITHDRAWAL_REASONS = 3
+
+
+def classified_withdrawals(payloads: list) -> tuple[str | None, list[dict]]:
+    """The market withdrawals a trial-termination step read, each with the
+    same safety / efficacy / other rule as a stop reason. A recorded toxicity
+    class counts as safety. Also the step's line on how many drugs were checked."""
+    check = None
+    rows: dict[str, dict] = {}
+    for payload in payloads:
+        if not isinstance(payload, dict):
+            continue
+        check = check or payload.get("market_withdrawal_check")
+        for item in payload.get("market_withdrawals") or []:
+            key = item.get("drug_id") or item.get("drug_name")
+            if key in rows:
+                continue
+            reasons = list(item.get("reasons") or [])
+            categories, matched = _classify_reason(" ; ".join(reasons) or None)
+            categories = [c for c in categories if c != "no_reason_recorded"]
+            if item.get("toxicity_classes") and "safety" not in categories:
+                categories = ["safety", *[c for c in categories if c != "other"]]
+            rows[key] = {
+                "drug_name": item.get("drug_name") or item.get("drug_id"),
+                "years": list(item.get("years") or []),
+                "countries": list(item.get("countries") or []),
+                "categories": categories or ["no_reason_recorded"],
+                "toxicity_classes": list(item.get("toxicity_classes") or []),
+                "reasons": reasons[:MAX_WITHDRAWAL_REASONS],
+                "matched_terms": matched,
+                "target_symbols": list(item.get("target_symbols") or []),
+            }
+    return check, sorted(rows.values(), key=lambda r: r["drug_name"] or "")
+
+
 class ClassifyTerminationReasonsAdapter:
     """Rule-based safety / efficacy / other classification of recorded stop reasons."""
 
@@ -519,14 +557,20 @@ class ClassifyTerminationReasonsAdapter:
         for rec in records:
             for category in rec["categories"]:
                 counts[category] = counts.get(category, 0) + 1
+        check, withdrawals = classified_withdrawals(payloads)
 
         return StepResult(
             step_id=ctx.step_id,
             operation=ctx.operation,
-            status="success" if records else "no_records",
+            status="success" if records or withdrawals else "no_records",
             source=self.source,
             payload={
                 "rule_version": TERMINATION_RULE_VERSION,
+                **(
+                    {"market_withdrawal_check": check, "market_withdrawals": withdrawals}
+                    if check is not None else {}
+                ),
+                "drugs_by_category": drugs_by_category(records),
                 "records": records,
                 "category_counts": counts,
                 "limitations": [
@@ -537,6 +581,12 @@ class ClassifyTerminationReasonsAdapter:
                     "reason is inferred, and a missing reason is not evidence of failure.",
                     "Only records that are terminated, withdrawn or suspended, or that "
                     "carry a stop reason, are included.",
+                    *(
+                        ["market_withdrawals are drugs taken off the market, apart from the "
+                         "trial records; the same keyword rule labels their recorded reason, "
+                         "and a recorded toxicity class counts as safety."]
+                        if check is not None else []
+                    ),
                 ],
             },
             provides=["termination_classification"],
@@ -544,6 +594,62 @@ class ClassifyTerminationReasonsAdapter:
             fetched_count=len(records),
             elapsed_seconds=time.monotonic() - start,
         )
+
+
+def kept_by_target(records: list[dict], names: dict[str, str]) -> list[dict]:
+    """The kept pairs read per target: its symbol and each kept drug as one
+    line with its highest stage and approval answer, targets with the most
+    advanced drug first. The same pairs as records, laid out for a reader."""
+    grouped: dict[str, list[dict]] = {}
+    for rec in records:
+        grouped.setdefault(rec["target_id"], []).append((
+            rec.get("stage_rank") or 0,
+            str(rec.get("drug_name") or rec.get("drug_id")),
+            f"{rec.get('max_clinical_stage')}, approval here: {rec.get('approval_state')}",
+        ))
+    rows = []
+    for target_id, drugs in grouped.items():
+        drugs.sort(key=lambda d: (-d[0], d[1]))
+        rows.append({
+            "target_id": target_id,
+            "target_symbol": names.get(target_id, ""),
+            "drug_count": len(drugs),
+            "drugs": [f"{name} ({detail})" for _, name, detail in drugs],
+            "_best": drugs[0][0],
+        })
+    rows.sort(key=lambda r: (-r["_best"], -r["drug_count"], r["target_symbol"] or r["target_id"]))
+    for row in rows:
+        row.pop("_best")
+    return rows
+
+
+# record_ids per drug and category; record_count keeps the full number.
+MAX_IDS_PER_STOPPED_DRUG = 20
+
+
+def drugs_by_category(records: list[dict]) -> dict[str, list[dict]]:
+    """Which drugs were stopped for each reason category: per category, each
+    drug with its stopped records (count, statuses, record IDs), most records
+    first. A reader asking which drugs were stopped for safety or efficacy
+    finds the drugs here instead of only the counts."""
+    grouped: dict[str, dict[str, dict]] = {}
+    for rec in records:
+        for category in rec["categories"]:
+            for name in rec.get("drug_names") or ["(no drug named)"]:
+                row = grouped.setdefault(category, {}).setdefault(
+                    name, {"drug_name": name, "record_count": 0, "statuses": "", "record_ids": []}
+                )
+                row["record_count"] += 1
+                seen = row["statuses"].split(", ") if row["statuses"] else []
+                if rec.get("status") and rec["status"] not in seen:
+                    row["statuses"] = ", ".join(seen + [rec["status"]])
+                if rec.get("record_id") and len(row["record_ids"]) < MAX_IDS_PER_STOPPED_DRUG:
+                    row["record_ids"].append(rec["record_id"])
+    order = {"safety": 0, "efficacy": 1}
+    return {
+        category: sorted(drugs.values(), key=lambda d: (-d["record_count"], d["drug_name"]))
+        for category, drugs in sorted(grouped.items(), key=lambda kv: (order.get(kv[0], 2), kv[0]))
+    }
 
 
 class AggregateFailedProgramsAdapter:
@@ -599,9 +705,14 @@ class AggregateFailedProgramsAdapter:
         return StepResult(
             step_id=ctx.step_id,
             operation=ctx.operation,
-            status="success" if rows else "no_records",
+            status="success" if rows or classification.get("market_withdrawals") else "no_records",
             source=self.source,
             payload={
+                **{
+                    key: classification[key]
+                    for key in ("market_withdrawal_check", "market_withdrawals")
+                    if key in classification
+                },
                 "program_count": len(rows),
                 "record_count": len(classification["records"]),
                 "programs": rows,
@@ -730,7 +841,8 @@ class FilterPhase2NotApprovedAdapter:
                 scope,
             )
             states[drug_id] = approval_state(
-                drug_id, names[drug_id], disease.get("id"), verdicts[drug_id]
+                drug_id, names[drug_id], disease.get("id"), verdicts[drug_id],
+                lineage["descendant_ids"],
             )
 
         records: list[dict] = []
@@ -816,6 +928,7 @@ class FilterPhase2NotApprovedAdapter:
                 "phase_1_2_only_count": len(
                     {r["drug_id"] for r in excluded if r["reason"] == "phase_1_2_only"}
                 ),
+                "kept_by_target": kept_by_target(records, collect_names(ctx.board)),
                 "records": records,
                 "kept_target_ids": sorted({r["target_id"] for r in records}),
                 "excluded": excluded,
@@ -828,7 +941,9 @@ class FilterPhase2NotApprovedAdapter:
                     "approved_with_conditions. A reviewed official label row decides first "
                     "(state_source 'official_label', matched at product level, so a "
                     "formulation- or biomarker-limited approval still counts as approved, "
-                    "with the limit in conditions); otherwise the database status below.",
+                    "with the limit in conditions); an approving label row on a subtype "
+                    "of the disease counts as approved_with_conditions, the subtype named "
+                    "in conditions; otherwise the database status below.",
                     "Approval is checked across the disease's ontology: an approval on "
                     "the disease or on a narrower subtype (approved_on_narrower_term) "
                     "excludes the pair, and so does one on a broader term inside the "

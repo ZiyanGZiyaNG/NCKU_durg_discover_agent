@@ -24,6 +24,19 @@ def no_live_chembl_variants(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def no_live_join_lineage(monkeypatch):
+    """The disease-target-drug join reads the disease's subtypes; tests that
+    need a lineage set their own."""
+    monkeypatch.setattr(
+        more,
+        "get_disease_lineage",
+        lambda efo_id: {
+            "disease_id": efo_id, "disease_name": "", "ancestor_ids": [], "descendant_ids": [],
+        },
+    )
+
+
+@pytest.fixture(autouse=True)
 def no_live_chembl_classes(monkeypatch):
     """Modality steps read ChEMBL ATC codes; tests never reach the API."""
     monkeypatch.setattr(more, "get_drug_classes", lambda ids: {})

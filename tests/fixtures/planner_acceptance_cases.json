@@ -180,7 +180,7 @@
       "case_id": "pdac_score_tractability_filter",
       "evaluation_set": "development",
       "question": "列出與胰臟癌關聯分數 > 0.7、且具有已知小分子結合口袋（tractability）的標的。",
-      "research_intent": "以明確分數門檻（> 0.7）與已知小分子結合口袋（tractability 的 High／Med-Quality Pocket）篩選胰臟癌標靶。",
+      "research_intent": "以明確分數門檻（> 0.7）與已知小分子結合口袋（小分子 tractability 中顯示已知結合位的類別：口袋、含配體結構、高品質配體、臨床或核准小分子藥；不含只屬可成藥家族）篩選胰臟癌標靶。",
       "required_entities": [{"entity_type": "disease", "mention": "胰臟癌"}],
       "required_operations": ["resolve_disease", "discover_targets", "retrieve_tractability", "filter_targets"],
       "required_dependencies": [["resolve_disease", "discover_targets"], ["retrieve_tractability", "filter_targets"]],

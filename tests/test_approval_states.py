@@ -91,6 +91,49 @@ def test_salt_forms_use_the_parent_label_row():
     assert label_for(None, "DARAXONRASIB", PDAC).state == "approved"  # not in Open Targets
 
 
+# --- a label row on a subtype of the asked disease (2026-12-11) -------------
+
+MALIGNANT = "MONDO_0009831"  # malignant pancreatic neoplasm, a parent of PDAC
+
+
+def _broad_verdict(*rows):
+    return classify_indication(list(rows), MALIGNANT, ["MONDO_0021040"], [EXOCRINE, PDAC], None)
+
+
+def test_a_label_on_a_subtype_gives_approval_with_the_subtype_named():
+    # Erlotinib asked about "pancreatic cancer" read as malignant pancreatic
+    # neoplasm: the database has approval only on "pancreatic neoplasm"
+    # (mixed, unknown), but its label approves it for PDAC, a subtype.
+    verdict = _broad_verdict(_row("MONDO_0021040", "APPROVAL", "pancreatic neoplasm"))
+    state = approval_state("CHEMBL553", "ERLOTINIB", MALIGNANT, verdict, [EXOCRINE, PDAC])
+    assert state["approval_state"] == "approved_with_conditions"
+    assert state["state_source"] == "official_label"
+    assert state["conditions"][0].startswith("subtype only: pancreatic ductal adenocarcinoma")
+    assert state["label"]["label_disease_id"] == PDAC
+
+
+def test_a_subtype_label_keeps_its_biomarker_and_salt_forms_match():
+    verdict = _broad_verdict()
+    olaparib = approval_state("CHEMBL521686", "OLAPARIB", MALIGNANT, verdict, [PDAC])
+    assert olaparib["approval_state"] == "approved_with_conditions"
+    assert any(c.startswith("biomarker: ") for c in olaparib["conditions"])
+    salt = approval_state("CHEMBL_SALT", "ERLOTINIB HYDROCHLORIDE", MALIGNANT, verdict, [PDAC])
+    assert salt["approval_state"] == "approved_with_conditions"
+
+
+def test_a_not_approved_label_on_one_subtype_does_not_decide_the_broader_disease():
+    # Everolimus is not approved for PDAC but is approved for pNET, another
+    # subtype of malignant pancreatic neoplasm: the database decides.
+    verdict = _broad_verdict(_row("MONDO_PNET", "APPROVAL", "pancreatic NET"))
+    state = approval_state("CHEMBL1908360", "EVEROLIMUS", MALIGNANT, verdict, [PDAC])
+    assert state["state_source"] == "database"
+
+
+def test_without_subtypes_given_nothing_changes():
+    state = approval_state("CHEMBL553", "ERLOTINIB", MALIGNANT, _broad_verdict())
+    assert state["state_source"] == "database" and state["approval_state"] == "unknown"
+
+
 # --- the approved_for_index_disease filter on retrieve_disease_drugs ---------
 
 INDICATIONS = {

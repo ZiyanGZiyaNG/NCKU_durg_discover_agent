@@ -327,7 +327,9 @@ class PathRole(BaseModel):
     default_metric: str | None = None
     # check: aggregation key the step must declare.
     aggregation_key: str | None = None
-    # A filter the question must state before this operation can run.
+    # A filter the question must state before this operation can run, unless
+    # a named analysis orders the rows by that field: then a strength named
+    # without a number ("strong") becomes the order instead of a cutoff.
     needs_stated_filter: str | None = None
     # count: the fields whose values it can count rows by.
     count_fields: list[str] = Field(default_factory=list)
@@ -863,7 +865,7 @@ FILTER_MEANINGS: dict[str, str] = {
     "exclude_index_disease": "排除起點疾病本身（「其他」疾病）",
     "evidence_type": "只看題目點名的證據類型；value 是清單",
     "overall_association_score": '與疾病的關聯分數門檻；value 例如 {"gt": 0.7}，數字要寫在題目裡',
-    "small_molecule_pocket": "具已知小分子結合口袋（Open Targets tractability 的 High／Med-Quality Pocket；不含已核准藥、臨床藥、配體等其他小分子類別）",
+    "small_molecule_pocket": "具已知小分子結合口袋（Open Targets 小分子 tractability：預測口袋、含配體結構、高品質配體，或已有臨床／核准小分子藥；只屬可成藥家族不算）",
     "max_genetic_somatic_score": '遺傳或體細胞突變證據分數的門檻；value 例如 {"gte": 0.5}，數字要寫在題目裡',
     "approved_for_index_disease": "只保留在已查來源核准用於起點疾病的藥物（題目寫「已核准用於」時才用，藥物已點名時也要用；資料庫核准仍需官方確認）",
 }

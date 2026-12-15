@@ -147,6 +147,7 @@ query DrugIndications($chemblId: String!) {
   drug(chemblId: $chemblId) {
     id
     name
+    parentMolecule { id name }
     indications {
       count
       rows { maxClinicalStage disease { id name } }
@@ -952,6 +953,13 @@ def get_target_drug_evidence_by_ids(ensembl_id: str, efo_id: str) -> dict[str, A
                     if d.get("disease")
                 )
             ),
+            # The same diseases by ID, so a join can tell this disease and its
+            # subtypes from a broader term.
+            "disease_names_by_id": {
+                d["disease"]["id"]: d["disease"].get("name")
+                for d in row.get("diseases", [])
+                if d.get("disease") and d["disease"].get("id")
+            },
             "exact_disease_match": matched,
         }
 
@@ -1052,6 +1060,87 @@ def get_target_associated_diseases(
         "association_scope": _scope(indirect),
         "diseases": diseases,
     }
+
+
+TARGET_DISEASE_POSITION_QUERY = """
+query TargetDiseasePosition($ensemblId: String!, $efoId: String!, $indirect: Boolean, $index: Int!, $size: Int!) {
+    target(ensemblId: $ensemblId) {
+        id
+        approvedSymbol
+        named: associatedDiseases(Bs: [$efoId], enableIndirect: $indirect, page: {index: 0, size: 1}) {
+            rows { disease { id name } score datasourceScores { id score } }
+        }
+        associatedDiseases(enableIndirect: $indirect, page: {index: $index, size: $size}) {
+            count
+            rows { disease { id } score }
+        }
+    }
+}
+"""
+
+# Pages read to place one disease among all of a target's diseases.
+POSITION_PAGE_SIZE = 500
+MAX_POSITION_ROWS = 5000
+
+
+def get_target_disease_position(
+    ensembl_id: str, efo_id: str, indirect: bool = False
+) -> dict[str, Any]:
+    """One disease's own association with a target and its rank among all the
+    target's associated diseases, in the same scope (direct or indirect).
+
+    The rank is 1 plus the number of diseases with a higher score; diseases
+    are read in score order until the first one at or below this disease's
+    score, up to MAX_POSITION_ROWS. A disease with no association row has no
+    score and no rank.
+    """
+    position: dict[str, Any] = {
+        "target_id": ensembl_id,
+        "disease_id": efo_id,
+        "association_scope": _scope(indirect),
+        "associated": False,
+        "overall_association_score": None,
+        "datasource_scores": [],
+        "rank_among_all": None,
+        "total_associated_disease_count": None,
+        "rank_complete": True,
+    }
+    above = 0
+    for index in range(MAX_POSITION_ROWS // POSITION_PAGE_SIZE):
+        data = _graphql(
+            TARGET_DISEASE_POSITION_QUERY,
+            {"ensemblId": ensembl_id, "efoId": efo_id, "indirect": indirect,
+             "index": index, "size": POSITION_PAGE_SIZE},
+        )
+        target = data.get("target")
+        if not target:
+            raise OpenTargetsError(f"Target record unavailable: {ensembl_id}")
+        association = target.get("associatedDiseases") or {}
+        position["total_associated_disease_count"] = int(association.get("count") or 0)
+        if index == 0:
+            named = ((target.get("named") or {}).get("rows") or [])
+            row = next((r for r in named if (r.get("disease") or {}).get("id") == efo_id), None)
+            if row is None or row.get("score") is None:
+                return position
+            position.update(
+                associated=True,
+                disease_name=(row.get("disease") or {}).get("name") or "",
+                overall_association_score=row["score"],
+                datasource_scores=[
+                    {"datasource_id": item["id"], "score": item["score"]}
+                    for item in (row.get("datasourceScores") or [])
+                ],
+            )
+        score = position["overall_association_score"]
+        rows = association.get("rows") or []
+        higher = [r for r in rows if (r.get("score") or 0.0) > score]
+        above += len(higher)
+        if len(higher) < len(rows) or not rows:
+            position["rank_among_all"] = above + 1
+            return position
+    position["rank_among_all"] = above + 1
+    position["rank_complete"] = False
+    return position
 
 
 # Datasources per datatype in Open Targets 26.09 (from association
@@ -1237,7 +1326,7 @@ def get_association_datasource_types() -> dict[str, str]:
 
 
 
-def _stage_order(stage: str | None) -> int:
+def stage_order(stage: str | None) -> int:
     """Order clinical stages: APPROVAL > PREAPPROVAL > PHASE_3 > PHASE_2_3 > PHASE_2 > PHASE_1_2 ..."""
     text = str(stage or "").upper()
     if text.startswith("APPROV"):
@@ -1261,6 +1350,15 @@ def get_drug_indications_by_id(chembl_id: str) -> dict[str, Any]:
     drug = data.get("drug")
     if not drug:
         raise OpenTargetsError(f"Drug record unavailable: {chembl_id}")
+    asked = {"id": drug["id"], "name": drug.get("name") or ""}
+    # A salt asked for directly holds only its own records, so afatinib dimaleate
+    # would read "studied, not approved" while afatinib reads approved. One active
+    # moiety gets one answer: read the parent, whose child list includes the salt.
+    parent = drug.get("parentMolecule") or {}
+    if parent.get("id") and parent["id"] != drug["id"]:
+        drug = (_graphql(DRUG_INDICATIONS_QUERY, {"chemblId": parent["id"]})).get("drug")
+        if not drug:
+            raise OpenTargetsError(f"Drug record unavailable: {parent['id']}")
     molecules = [(None, drug)] + [
         ({"id": child["id"], "name": child.get("name") or ""}, child)
         for child in drug.get("childMolecules") or []
@@ -1283,13 +1381,13 @@ def get_drug_indications_by_id(chembl_id: str) -> dict[str, Any]:
             if via is not None:
                 candidate["via_molecule"] = via
             current = best.get(candidate["disease_id"])
-            if current is None or _stage_order(candidate["max_clinical_stage"]) > _stage_order(
+            if current is None or stage_order(candidate["max_clinical_stage"]) > stage_order(
                 current["max_clinical_stage"]
             ):
                 best[candidate["disease_id"]] = candidate
-    return {
-        "drug_id": drug["id"],
-        "drug_name": drug.get("name") or "",
+    result = {
+        "drug_id": asked["id"],
+        "drug_name": asked["name"],
         "child_molecules": [via for via, _ in molecules if via is not None],
         "total_indication_count": total,
         "fetched_indication_count": fetched,
@@ -1298,12 +1396,16 @@ def get_drug_indications_by_id(chembl_id: str) -> dict[str, Any]:
             "Stages are Open Targets database records, "
             "not an official approval conclusion.",
             "Salt forms (child molecules) are merged into the parent drug; a "
-            "row's via_molecule names the salt its stage came from.",
+            "row's via_molecule names the salt its stage came from. A salt "
+            "asked for directly reads its parent's records (parent_molecule).",
             "ChEMBL records approvals per molecule, not per product: a "
             "formulation-specific approval (nab-paclitaxel, liposomal "
             "irinotecan) can appear on the plain molecule.",
         ],
     }
+    if drug["id"] != asked["id"]:
+        result["parent_molecule"] = {"id": drug["id"], "name": drug.get("name") or ""}
+    return result
 
 
 def get_disease_ancestors(efo_id: str) -> dict[str, Any]:
@@ -1539,7 +1641,7 @@ query TargetClinicalReports($ensemblId: String!) {
     drugAndClinicalCandidates {
       count
       rows {
-        drug { id name }
+        drug { id name drugWarnings { warningType toxicityClass country year description } }
         clinicalReports {
           id type source provider url title year clinicalStage
           trialPhase trialOverallStatus trialWhyStopped trialStopReasonCategories
@@ -1552,11 +1654,11 @@ query TargetClinicalReports($ensemblId: String!) {
 """
 
 TARGET_BASELINE_EXPRESSION_QUERY = """
-query TargetBaselineExpression($ensemblId: String!, $size: Int!) {
+query TargetBaselineExpression($ensemblId: String!, $size: Int!, $index: Int!) {
   target(ensemblId: $ensemblId) {
     id
     approvedSymbol
-    baselineExpression(page: {index: 0, size: $size}) {
+    baselineExpression(page: {index: $index, size: $size}) {
       count
       rows {
         datasourceId datatypeId unit median min max q1 q3
@@ -1621,8 +1723,15 @@ def get_target_clinical_reports(ensembl_id: str) -> dict[str, Any]:
     block = target.get("drugAndClinicalCandidates") or {}
     rows = block.get("rows") or []
     reports: dict[str, dict[str, Any]] = {}
+    drugs_seen: dict[str, str] = {}
+    withdrawals: dict[str, dict[str, Any]] = {}
     for row in rows:
         drug = row.get("drug") or {}
+        if drug.get("id"):
+            drugs_seen.setdefault(drug["id"], drug.get("name") or "")
+            found = market_withdrawals(drug)
+            if found:
+                withdrawals.setdefault(drug["id"], found)
         for report in row.get("clinicalReports") or []:
             entry = reports.setdefault(
                 report["id"],
@@ -1661,16 +1770,64 @@ def get_target_clinical_reports(ensembl_id: str) -> dict[str, Any]:
         "total_drug_row_count": int(block.get("count") or len(rows)),
         "fetched_drug_row_count": len(rows),
         "reports": list(reports.values()),
+        "drug_ids_checked_for_withdrawal": list(drugs_seen),
+        "market_withdrawals": list(withdrawals.values()),
     }
 
 
-def get_target_baseline_expression(ensembl_id: str, page_size: int = 1000) -> dict[str, Any]:
-    target = _target_record(
-        _graphql(TARGET_BASELINE_EXPRESSION_QUERY, {"ensemblId": ensembl_id, "size": page_size}),
-        ensembl_id,
-    )
-    block = target.get("baselineExpression") or {}
-    rows = block.get("rows") or []
+def market_withdrawals(drug: dict[str, Any]) -> dict[str, Any] | None:
+    """A drug's withdrawals from the market, from its Open Targets drug
+    warnings (ChEMBL's withdrawn records), or None when it has none. The same
+    warning is often filed once per source; each distinct country, year,
+    toxicity class and reason is kept once."""
+    rows = [
+        w for w in drug.get("drugWarnings") or []
+        if str(w.get("warningType") or "").strip().lower() == "withdrawn"
+    ]
+    if not rows:
+        return None
+
+    def distinct(field: str) -> list:
+        return list(dict.fromkeys(w.get(field) for w in rows if w.get(field) not in (None, "")))
+
+    return {
+        "drug_id": drug.get("id"),
+        "drug_name": drug.get("name") or "",
+        "countries": distinct("country"),
+        "years": sorted(distinct("year")),
+        "toxicity_classes": distinct("toxicityClass"),
+        "reasons": distinct("description"),
+    }
+
+
+# Baseline expression rows are read 3000 at a time (the API's largest page),
+# up to MAX_EXPRESSION_ROWS per target. The field's page index is a row
+# offset, not a page number (checked 2026-12-11: index 1, size 1000 overlaps
+# index 0 by 999 rows), so each call starts where the last one ended.
+EXPRESSION_PAGE_SIZE = 3000
+MAX_EXPRESSION_ROWS = 30000
+
+
+def get_target_baseline_expression(ensembl_id: str) -> dict[str, Any]:
+    """Every baseline expression row of a target, up to MAX_EXPRESSION_ROWS."""
+    rows: list[dict] = []
+    total = 0
+    target: dict[str, Any] = {}
+    while len(rows) < MAX_EXPRESSION_ROWS:
+        target = _target_record(
+            _graphql(
+                TARGET_BASELINE_EXPRESSION_QUERY,
+                {"ensemblId": ensembl_id, "size": EXPRESSION_PAGE_SIZE, "index": len(rows)},
+            ),
+            ensembl_id,
+        )
+        block = target.get("baselineExpression") or {}
+        page = block.get("rows") or []
+        total = int(block.get("count") or 0)
+        rows.extend(page)
+        if not page or len(rows) >= total:
+            break
+    block = {"count": total or len(rows)}
     formatted = []
     for row in rows:
         tissue = row.get("tissueBiosample") or {}

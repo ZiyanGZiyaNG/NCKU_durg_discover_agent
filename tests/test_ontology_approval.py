@@ -226,6 +226,49 @@ def test_salt_form_indications_are_merged_into_the_parent(monkeypatch):
     assert result["total_indication_count"] == 3 and len(result["indications"]) == 2
 
 
+def test_a_salt_asked_for_directly_reads_its_parents_indications(monkeypatch):
+    # afatinib dimaleate holds no approval of its own; asked by its own id it
+    # used to read "studied, not approved" while afatinib read approved.
+    import query_opentargets as ot
+
+    def rows(*items):
+        return {"count": len(items), "rows": [
+            {"maxClinicalStage": stage, "disease": {"id": d, "name": d}} for d, stage in items]}
+
+    records = {
+        "CHEMBL1173655": {
+            "id": "CHEMBL1173655", "name": "AFATINIB", "parentMolecule": None,
+            "indications": rows(("EFO_0003060", "APPROVAL")),
+            "childMolecules": [{"id": "CHEMBL2105712", "name": "AFATINIB DIMALEATE",
+                                "indications": rows(("MONDO_0009831", "PHASE_2"))}],
+        },
+        "CHEMBL2105712": {
+            "id": "CHEMBL2105712", "name": "AFATINIB DIMALEATE",
+            "parentMolecule": {"id": "CHEMBL1173655", "name": "AFATINIB"},
+            "indications": rows(("MONDO_0009831", "PHASE_2")), "childMolecules": [],
+        },
+    }
+    asked = []
+
+    def fake(query, variables):
+        asked.append(variables["chemblId"])
+        return {"drug": records[variables["chemblId"]]}
+
+    monkeypatch.setattr(ot, "_graphql", fake)
+    salt = ot.get_drug_indications_by_id("CHEMBL2105712")
+    parent = ot.get_drug_indications_by_id("CHEMBL1173655")
+    assert asked == ["CHEMBL2105712", "CHEMBL1173655", "CHEMBL1173655"]
+    # same active moiety, same indications
+    assert {r["disease_id"]: r["max_clinical_stage"] for r in salt["indications"]} == {
+        r["disease_id"]: r["max_clinical_stage"] for r in parent["indications"]}
+    assert salt["indications"] and any(
+        r["max_clinical_stage"] == "APPROVAL" for r in salt["indications"])
+    # the drug asked for keeps its own identity; the parent is named
+    assert salt["drug_id"] == "CHEMBL2105712" and salt["drug_name"] == "AFATINIB DIMALEATE"
+    assert salt["parent_molecule"] == {"id": "CHEMBL1173655", "name": "AFATINIB"}
+    assert "parent_molecule" not in parent
+
+
 def test_phase2_uses_the_drug_maximum_and_lists_phase_1_2_apart(monkeypatch):
     # Decision of 2026-11-22: the drug's highest stage in any indication counts;
     # a drug whose highest stage is Phase 1/2 is not counted, but listed.

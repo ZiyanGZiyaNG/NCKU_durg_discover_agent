@@ -136,6 +136,10 @@ class PlannedEntityV2(BaseModel):
     entity_id: str | None = None
     canonical_name: str | None = None
     resolution_status: Literal["verified", "ambiguous", "unresolved"]
+    # A disease only: every disease the question's names for it fit, from
+    # the names-first lookup (the chosen entity_id included). Empty when the
+    # names fit one disease or were not looked up first.
+    same_name_ids: list[str] = Field(default_factory=list)
 
 
 class RankingSpecV2(BaseModel):

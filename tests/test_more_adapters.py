@@ -560,6 +560,237 @@ def test_join_needs_both_inputs():
     assert result.status == "error"
 
 
+# A disease with one subtype below it and one broader term above it.
+SUBTYPE = "MONDO_SUB"
+BROADER = "MONDO_BROAD"
+
+
+def _repurposing_board(drugs_by_target, rows=None):
+    rows = rows or [
+        _row("T1", "KRAS", 1, 0.9),
+        _row("T2", "TP53", 2, 0.6),
+        _row("T3", "MYC", 3, 0.6),
+    ]
+    return {
+        "disease_target_association": {
+            "by_disease": {PDAC["id"]: _found(PDAC, rows)},
+            "failed_diseases": {},
+        },
+        "target_drug_evidence": {
+            "by_target": {t: {"drugs": d} for t, d in drugs_by_target.items()},
+            "failed_targets": {},
+        },
+    }
+
+
+def _recorded(drug, *disease_ids, stage=None):
+    names = {PDAC["id"]: "PDAC", SUBTYPE: "PDAC subtype", BROADER: "pancreatic neoplasm"}
+    return {
+        **drug,
+        "drug_max_clinical_stage": stage or drug["max_clinical_stage"],
+        "disease_names_by_id": {i: names.get(i, i) for i in disease_ids},
+    }
+
+
+@pytest.fixture
+def pdac_lineage(monkeypatch):
+    monkeypatch.setattr(
+        more,
+        "get_disease_lineage",
+        lambda efo_id: {
+            "disease_id": efo_id, "disease_name": "",
+            "ancestor_ids": [BROADER], "descendant_ids": [SUBTYPE],
+        },
+    )
+
+
+def test_new_use_candidates_follow_the_strongest_target_then_the_stage(pdac_lineage):
+    board = _repurposing_board({
+        # D1 reaches T2 (0.6) and T1 (0.9): its best target decides.
+        "T1": [_recorded(_drug("D1", "ALPHA", "PHASE_1"))],
+        "T2": [
+            _recorded(_drug("D1", "ALPHA", "PHASE_1")),
+            _recorded(_drug("D2", "BETA", "PHASE_2")),
+        ],
+        # Same best score as D2 (0.6), higher stage: before it.
+        "T3": [_recorded(_drug("D3", "GAMMA", "APPROVAL"))],
+    })
+    result = ADAPTERS["join_disease_target_drug"].run(_ctx("join_disease_target_drug", board=board))
+    assert result.status == "success"
+    lines = result.payload["new_use_candidates"]
+    assert [line.split(" (")[0] for line in lines] == ["ALPHA", "GAMMA", "BETA"]
+    # One line per drug, its targets strongest first.
+    assert lines[0] == "ALPHA (PHASE_1) via KRAS 0.90, TP53 0.60"
+    assert result.payload["already_tested_here"] == []
+    assert any("not a ranking of efficacy" in text for text in result.payload["limitations"])
+
+
+def test_a_record_on_the_disease_or_a_subtype_is_not_a_new_use(pdac_lineage):
+    board = _repurposing_board({
+        "T1": [
+            _recorded(_drug("D1", "ON_DISEASE", "APPROVAL"), PDAC["id"]),
+            _recorded(_drug("D2", "ON_SUBTYPE", "PHASE_3"), SUBTYPE),
+            _recorded(_drug("D3", "ON_BROADER", "APPROVAL"), BROADER),
+            _recorded(_drug("D4", "ELSEWHERE", "APPROVAL"), "MONDO_LUNG"),
+        ],
+    })
+    result = ADAPTERS["join_disease_target_drug"].run(_ctx("join_disease_target_drug", board=board))
+    new_use = result.payload["new_use_candidates"]
+    here = result.payload["already_tested_here"]
+    assert [line.split(" (")[0] for line in here] == ["ON_DISEASE", "ON_SUBTYPE"]
+    assert here[0].endswith("record here: PDAC")
+    assert here[1].endswith("record here: PDAC subtype")
+    # Same score and stage: the name breaks the tie.
+    assert [line.split(" (")[0] for line in new_use] == ["ELSEWHERE", "ON_BROADER"]
+    # A broader term is named, never counted as this disease.
+    assert new_use[1].endswith("record on a broader term: pancreatic neoplasm")
+    assert "record" not in new_use[0]
+
+
+# 胰臟癌 fits FIT (exocrine pancreatic carcinoma) and SIBLING; BETWEEN
+# (pancreatic adenocarcinoma) lies between FIT and PDAC; GENERIC ("cancer")
+# is broader than all of them.
+FIT, BETWEEN, SIBLING, GENERIC = "MONDO_FIT", "MONDO_BETWEEN", "MONDO_SIBLING", "MONDO_GENERIC"
+NAMES = {FIT: "exocrine pancreatic carcinoma", BETWEEN: "pancreatic adenocarcinoma",
+         SIBLING: "pancreatic carcinoma", GENERIC: "cancer"}
+
+
+def _named_drug(drug_id, name, disease_id):
+    return {**_drug(drug_id, name, "APPROVAL"), "drug_max_clinical_stage": "APPROVAL",
+            "disease_names_by_id": {disease_id: NAMES[disease_id]}}
+
+
+def _same_name_board():
+    board = _repurposing_board({
+        "T1": [
+            _named_drug("D1", "ON_FIT", FIT),
+            _named_drug("D2", "ON_BETWEEN", BETWEEN),
+            _named_drug("D3", "ON_SIBLING", SIBLING),
+            _named_drug("D4", "ON_GENERIC", GENERIC),
+        ],
+    })
+    board["resolved_disease"] = {
+        "disease_1": {"id": PDAC["id"], "name": PDAC["name"],
+                      "same_name_ids": [FIT, SIBLING, PDAC["id"]]},
+    }
+    return board
+
+
+def _same_name_lineage(fit_down=False):
+    def lineage(efo_id):
+        if efo_id == FIT and fit_down:
+            raise OpenTargetsError("timed out")
+        below = {PDAC["id"]: [SUBTYPE], FIT: [BETWEEN, PDAC["id"], SUBTYPE]}
+        above = {PDAC["id"]: [BETWEEN, FIT, GENERIC]}
+        return {"disease_id": efo_id, "disease_name": "",
+                "ancestor_ids": above.get(efo_id, []), "descendant_ids": below.get(efo_id, [])}
+    return lineage
+
+
+def test_broader_terms_the_question_name_fits_count_as_this_disease(monkeypatch):
+    monkeypatch.setattr(more, "get_disease_lineage", _same_name_lineage())
+    result = ADAPTERS["join_disease_target_drug"].run(
+        _ctx("join_disease_target_drug", board=_same_name_board())
+    )
+    assert result.status == "success"
+    here = result.payload["already_tested_here"]
+    # A term the name fits, one between it and the disease, and a fitting
+    # term outside the lineage all count as this disease.
+    assert [line.split(" (")[0] for line in here] == ["ON_BETWEEN", "ON_FIT", "ON_SIBLING"]
+    assert here[0].endswith("record here: pancreatic adenocarcinoma")
+    # A broader term the name does not fit is still only named.
+    assert result.payload["new_use_candidates"] == [
+        "ON_GENERIC (APPROVAL) via KRAS 0.90; record on a broader term: cancer"
+    ]
+    assert any("question's own name" in text for text in result.payload["limitations"])
+
+
+def test_without_names_that_fit_broader_terms_are_only_named(monkeypatch):
+    monkeypatch.setattr(more, "get_disease_lineage", _same_name_lineage())
+    board = _same_name_board()
+    del board["resolved_disease"]["disease_1"]["same_name_ids"]
+    result = ADAPTERS["join_disease_target_drug"].run(_ctx("join_disease_target_drug", board=board))
+    assert result.payload["already_tested_here"] == []
+    assert [line.split(" (")[0] for line in result.payload["new_use_candidates"]] == [
+        "ON_BETWEEN", "ON_FIT", "ON_GENERIC", "ON_SIBLING",
+    ]
+    assert not any("question's own name" in text for text in result.payload["limitations"])
+
+
+def test_unread_terms_between_leave_only_the_terms_the_name_fits(monkeypatch):
+    monkeypatch.setattr(more, "get_disease_lineage", _same_name_lineage(fit_down=True))
+    result = ADAPTERS["join_disease_target_drug"].run(
+        _ctx("join_disease_target_drug", board=_same_name_board())
+    )
+    assert result.status == "partial_error" and f"{FIT} lineage" in result.error
+    assert [line.split(" (")[0] for line in result.payload["already_tested_here"]] == [
+        "ON_FIT", "ON_SIBLING",
+    ]
+    assert [line.split(" (")[0] for line in result.payload["new_use_candidates"]] == [
+        "ON_BETWEEN", "ON_GENERIC",
+    ]
+    limitations = result.payload["limitations"]
+    assert any("terms between the disease" in text for text in limitations)
+    assert not any("subtypes could not be read" in text for text in limitations)
+
+
+def test_resolved_disease_keeps_the_diseases_its_names_fit(monkeypatch):
+    import execution.adapters as adapters
+
+    monkeypatch.setattr(
+        adapters, "resolve_entity",
+        lambda name, kind, entity_id=None: {"id": entity_id, "name": name, "symbol": ""},
+    )
+    entity = {"entity_ref": "disease_1", "entity_type": "disease", "mention": "胰臟癌",
+              "entity_id": PDAC["id"], "same_name_ids": [FIT, PDAC["id"]]}
+    result = ADAPTERS["resolve_disease"].run(
+        _ctx("resolve_disease", entities={"disease_1": entity})
+    )
+    assert result.payload["disease_1"]["same_name_ids"] == [FIT, PDAC["id"]]
+    plain = {**entity, "same_name_ids": []}
+    result = ADAPTERS["resolve_disease"].run(_ctx("resolve_disease", entities={"disease_1": plain}))
+    assert "same_name_ids" not in result.payload["disease_1"]
+
+
+def test_without_disease_ids_the_exact_match_flag_decides():
+    plain = _drug("D1", "OLD_RECORD", "APPROVAL")
+    board = _repurposing_board({
+        "T1": [{**plain, "exact_disease_match": True}, _drug("D2", "NEW", "PHASE_2")],
+    })
+    result = ADAPTERS["join_disease_target_drug"].run(_ctx("join_disease_target_drug", board=board))
+    assert [line.split(" (")[0] for line in result.payload["already_tested_here"]] == ["OLD_RECORD"]
+    assert [line.split(" (")[0] for line in result.payload["new_use_candidates"]] == ["NEW"]
+
+
+def test_unread_subtypes_count_only_the_disease_itself(monkeypatch):
+    def down(efo_id):
+        raise OpenTargetsError("timed out")
+
+    monkeypatch.setattr(more, "get_disease_lineage", down)
+    board = _repurposing_board({
+        "T1": [
+            _recorded(_drug("D1", "ON_DISEASE", "APPROVAL"), PDAC["id"]),
+            _recorded(_drug("D2", "ON_SUBTYPE", "PHASE_3"), SUBTYPE),
+        ],
+    })
+    result = ADAPTERS["join_disease_target_drug"].run(_ctx("join_disease_target_drug", board=board))
+    assert result.status == "partial_error" and "lineage" in result.error
+    assert [line.split(" (")[0] for line in result.payload["already_tested_here"]] == ["ON_DISEASE"]
+    assert [line.split(" (")[0] for line in result.payload["new_use_candidates"]] == ["ON_SUBTYPE"]
+    assert any("subtypes could not be read" in text for text in result.payload["limitations"])
+
+
+def test_several_diseases_name_the_disease_on_each_line():
+    result = ADAPTERS["join_disease_target_drug"].run(
+        _ctx("join_disease_target_drug", board=_drug_board())
+    )
+    lines = result.payload["new_use_candidates"]
+    # SOTORASIB and ADAGRASIB reach KRAS in both diseases: one line per disease.
+    assert len(lines) == 4
+    assert lines[0] == f"{PDAC['name']}: SOTORASIB (APPROVAL) via KRAS 0.90"
+    assert {line.split(": ")[0] for line in lines} == {PDAC["name"], CRC["name"]}
+
+
 def test_candidates_are_ranked_by_the_requested_metric():
     joined = ADAPTERS["join_disease_target_drug"].run(
         _ctx("join_disease_target_drug", board=_drug_board())
@@ -1123,13 +1354,64 @@ def test_disease_rank_reports_a_lower_position():
     assert result.payload["top_disease_id"] == PDAC["id"]
 
 
-def test_disease_missing_from_the_ranking_is_not_called_unassociated():
+def _own_position(score, rank):
+    def position(target_id, disease_id, indirect=False):
+        return {
+            "target_id": target_id, "disease_id": disease_id,
+            "association_scope": "indirect" if indirect else "direct",
+            "associated": score is not None, "overall_association_score": score,
+            "datasource_scores": [], "rank_among_all": rank,
+            "total_associated_disease_count": 2262, "rank_complete": True,
+        }
+    return position
+
+
+def test_disease_missing_from_the_ranking_is_not_called_unassociated(monkeypatch):
+    import execution.adapters as adapters
+
+    monkeypatch.setattr(adapters, "get_target_disease_position", _own_position(None, None))
     other = {"id": "EFO_9999999", "name": "other", "symbol": "", "entity_type": "disease"}
     result = _compare({**_ranked_diseases_board(), "resolved_disease": {"e1": other}})
     assert result.status == "success"
     assert result.payload["found_in_ranking"] is False
     assert result.payload["ranked_position"] is None
+    assert result.payload["own_position"][0]["associated"] is False
     assert any("not evidence of no association" in t for t in result.payload["limitations"])
+
+
+def test_a_disease_outside_the_ranking_gets_its_own_score_and_rank(monkeypatch):
+    # KRAS and malignant pancreatic neoplasm: not in the fetched top 10, but
+    # the reader is told its own score, its rank among all diseases and how
+    # far it is from the top.
+    import execution.adapters as adapters
+
+    calls = []
+
+    def position(target_id, disease_id, indirect=False):
+        calls.append((target_id, disease_id, indirect))
+        return _own_position(0.45, 47)(target_id, disease_id, indirect)
+
+    monkeypatch.setattr(adapters, "get_target_disease_position", position)
+    other = {"id": "MONDO_0009831", "name": "malignant pancreatic neoplasm", "symbol": "", "entity_type": "disease"}
+    result = _compare({**_ranked_diseases_board(), "resolved_disease": {"e1": other}})
+    assert calls == [(KRAS["id"], "MONDO_0009831", False)]
+    own = result.payload["own_position"][0]
+    assert own["rank_among_all"] == 47 and own["overall_association_score"] == 0.45
+    assert own["score_gap_to_top"] == round(result.payload["top_overall_association_score"] - 0.45, 4)
+    OUTPUT_MODELS["compare_disease_rank"].model_validate(result.payload)
+
+
+def test_a_failed_own_position_lookup_is_a_partial_error(monkeypatch):
+    import execution.adapters as adapters
+
+    def boom(*args, **kwargs):
+        raise OpenTargetsError("timeout")
+
+    monkeypatch.setattr(adapters, "get_target_disease_position", boom)
+    other = {"id": "MONDO_0009831", "name": "malignant pancreatic neoplasm", "symbol": "", "entity_type": "disease"}
+    result = _compare({**_ranked_diseases_board(), "resolved_disease": {"e1": other}})
+    assert result.status == "partial_error"
+    assert result.payload["own_position"] == [] and "timeout" in result.error
 
 
 def test_disease_rank_needs_a_ranking():
@@ -1371,11 +1653,24 @@ def test_first_in_class_keeps_strong_evidence_with_no_drug_record():
     OUTPUT_MODELS["filter_first_in_class_candidates"].model_validate(result.payload)
 
 
-def test_first_in_class_needs_an_explicit_strength_filter():
-    result = ADAPTERS["filter_first_in_class_candidates"].run(
-        _ctx("filter_first_in_class_candidates", board=_first_in_class_board())
+def test_first_in_class_without_a_stated_number_keeps_all_evidence_above_zero():
+    # "Strong" with no number becomes the order (rank_opportunities), not a cutoff.
+    board = _first_in_class_board()
+    board["genetic_somatic_evidence"]["targets"].append(
+        {"target_id": "T7", "target_symbol": "T7", "target_name": "T7",
+         "genetic_evidence_score": 0.0, "somatic_evidence_score": 0.0}
     )
-    assert result.status == "error" and "evidence-strength" in result.error
+    board["target_drug_evidence"]["by_target"]["T7"] = {
+        "total_drug_count": 0, "fetched_drug_count": 0, "drugs": [],
+    }
+    result = ADAPTERS["filter_first_in_class_candidates"].run(
+        _ctx("filter_first_in_class_candidates", board=board)
+    )
+    assert [t["target_id"] for t in result.payload["targets"]] == ["T1", "T2", "T6"]
+    assert sorted(result.payload["excluded_target_ids"]) == ["T3", "T5", "T7"]
+    assert result.payload["unevaluable_target_ids"] == ["T4"]
+    assert any("no cutoff" in text for text in result.payload["limitations"])
+    OUTPUT_MODELS["filter_first_in_class_candidates"].model_validate(result.payload)
 
 
 def test_first_in_class_rejects_an_unknown_filter_field():
@@ -2587,6 +2882,134 @@ def test_terminations_with_none_found_or_bad_input(monkeypatch):
     ).status == "error"
 
 
+def _warning(kind, year=None, country=None, toxicity=None, why=None):
+    return {"warningType": kind, "year": year, "country": country,
+            "toxicityClass": toxicity, "description": why}
+
+
+def test_market_withdrawals_keep_each_distinct_record_once():
+    from query_opentargets import market_withdrawals
+
+    drug = {
+        "id": "CHEMBL122",
+        "name": "ROFECOXIB",
+        "drugWarnings": [
+            _warning("Black Box Warning", country="United States"),
+            _warning("Withdrawn", 2004, "Worldwide", "cardiotoxicity", "Risk for heart attack and stroke"),
+            _warning("Withdrawn", 2004, "Worldwide", "cardiotoxicity", "Risk for heart attack and stroke"),
+            _warning("Withdrawn", 2004, "Worldwide", "neurotoxicity", "Increased risk of strokes"),
+        ],
+    }
+    assert market_withdrawals(drug) == {
+        "drug_id": "CHEMBL122",
+        "drug_name": "ROFECOXIB",
+        "countries": ["Worldwide"],
+        "years": [2004],
+        "toxicity_classes": ["cardiotoxicity", "neurotoxicity"],
+        "reasons": ["Risk for heart attack and stroke", "Increased risk of strokes"],
+    }
+    # A black-box warning alone is not a withdrawal.
+    assert market_withdrawals({"id": "D", "name": "X", "drugWarnings": drug["drugWarnings"][:1]}) is None
+    assert market_withdrawals({"id": "D", "name": "X"}) is None
+
+
+def _withdrawn(drug_id, name, why, toxicity=()):
+    return {"drug_id": drug_id, "drug_name": name, "countries": ["Worldwide"], "years": [2004],
+            "toxicity_classes": list(toxicity), "reasons": [why] if why else []}
+
+
+def _stub_reports_with_withdrawals(monkeypatch, reports, drug_ids, withdrawals):
+    monkeypatch.setattr(
+        more,
+        "get_target_clinical_reports",
+        lambda target_id: {
+            "target_id": target_id, "target_symbol": "S" + target_id[1:],
+            "total_drug_row_count": 4, "fetched_drug_row_count": 4,
+            "reports": [dict(r) for r in reports],
+            "drug_ids_checked_for_withdrawal": list(drug_ids),
+            "market_withdrawals": [dict(w) for w in withdrawals],
+        },
+    )
+
+
+def test_terminations_also_say_which_drugs_left_the_market(monkeypatch):
+    _stub_reports_with_withdrawals(
+        monkeypatch, _REPORTS, ["D1", "D2", "D3"],
+        [_withdrawn("D2", "ROFECOXIB", "Risk for heart attack", ["cardiotoxicity"])],
+    )
+    result = ADAPTERS["retrieve_trial_terminations"].run(
+        _ctx("retrieve_trial_terminations", board={"resolved_target": {"t1": T1}})
+    )
+    payload = result.payload
+    assert payload["market_withdrawal_check"] == (
+        "3 drugs checked; 1 withdrawn from the market: ROFECOXIB"
+    )
+    assert payload["market_withdrawals"][0]["target_symbols"] == ["S1"]
+    assert payload["by_target"]["T1"]["drugs_checked_for_withdrawal"] == 3
+    assert any("separate from trial terminations" in t for t in payload["limitations"])
+    OUTPUT_MODELS["retrieve_trial_terminations"].model_validate(payload)
+
+    # None withdrawn still reads as checked; a withdrawal alone is a finding.
+    _stub_reports_with_withdrawals(monkeypatch, [_report("R3", "COMPLETED")], ["D1"], [])
+    none = ADAPTERS["retrieve_trial_terminations"].run(
+        _ctx("retrieve_trial_terminations", board={"resolved_target": {"t1": T1}})
+    )
+    assert none.status == "no_records"
+    assert none.payload["market_withdrawal_check"] == (
+        "1 drugs checked; none has a market withdrawal record"
+    )
+    _stub_reports_with_withdrawals(
+        monkeypatch, [_report("R3", "COMPLETED")], ["D1"], [_withdrawn("D1", "A", "x")],
+    )
+    alone = ADAPTERS["retrieve_trial_terminations"].run(
+        _ctx("retrieve_trial_terminations", board={"resolved_target": {"t1": T1}})
+    )
+    assert alone.status == "success"
+
+
+def test_withdrawals_are_classified_apart_from_trial_records(monkeypatch):
+    _stub_reports_with_withdrawals(
+        monkeypatch, _REPORTS, ["D1", "D2", "D3"],
+        [
+            _withdrawn("D2", "ROFECOXIB", "Risk for heart attack", ["cardiotoxicity"]),
+            _withdrawn("D3", "OLDDRUG", "Lack of efficacy in confirmatory trial"),
+            _withdrawn("D1", "QUIET", None),
+        ],
+    )
+    stopped = ADAPTERS["retrieve_trial_terminations"].run(
+        _ctx("retrieve_trial_terminations", board={"resolved_target": {"t1": T1}})
+    )
+    classified = ADAPTERS["classify_termination_reasons"].run(
+        _ctx("classify_termination_reasons", inputs={"stopped": stopped.payload})
+    )
+    payload = classified.payload
+    by_name = {w["drug_name"]: w for w in payload["market_withdrawals"]}
+    assert by_name["ROFECOXIB"]["categories"] == ["safety"]
+    assert by_name["OLDDRUG"]["categories"] == ["efficacy"]
+    assert by_name["QUIET"]["categories"] == ["no_reason_recorded"]
+    assert payload["market_withdrawal_check"].startswith("3 drugs checked; 3 withdrawn")
+    # Trial records are counted as before, without the withdrawals.
+    assert sum(payload["category_counts"].values()) == len(payload["records"]) == 2
+    OUTPUT_MODELS["classify_termination_reasons"].model_validate(payload)
+
+    programs = ADAPTERS["aggregate_failed_programs"].run(
+        _ctx("aggregate_failed_programs", inputs={"classified": payload})
+    )
+    assert programs.payload["market_withdrawal_check"] == payload["market_withdrawal_check"]
+    assert len(programs.payload["market_withdrawals"]) == 3
+
+
+def test_classification_without_a_withdrawal_check_is_unchanged():
+    payload = {"by_target": {"T1": {"terminations": [
+        {**_report("R1", "TERMINATED", "Toxicity"), "reason_recorded": True},
+    ]}}}
+    classified = ADAPTERS["classify_termination_reasons"].run(
+        _ctx("classify_termination_reasons", inputs={"stopped": payload})
+    )
+    assert "market_withdrawals" not in classified.payload
+    assert classified.payload["category_counts"] == {"safety": 1}
+
+
 def _expr_row(datasource, tissue_id, tissue, median, unit="TPM", datatype="rna", celltype=None):
     return {
         "datasource_id": datasource,
@@ -2922,3 +3345,80 @@ def test_disease_drugs_in_trials_still_under_way(monkeypatch):
     }
     assert any("comparator" in note for note in result.payload["limitations"])
     OUTPUT_MODELS["retrieve_disease_drugs"].model_validate(result.payload)
+
+
+# ---------- stopped drugs by reason ----------
+
+def test_stopped_drugs_are_listed_under_each_reason():
+    from execution.trial_analysis_adapters import drugs_by_category
+
+    records = [
+        {"record_id": "n1", "status": "TERMINATED", "drug_names": ["A", "B"], "categories": ["safety"]},
+        {"record_id": "n2", "status": "WITHDRAWN", "drug_names": ["A"], "categories": ["safety", "efficacy"]},
+        {"record_id": "n3", "status": "TERMINATED", "drug_names": [], "categories": ["other"]},
+    ]
+    grouped = drugs_by_category(records)
+    assert list(grouped) == ["safety", "efficacy", "other"]
+    assert grouped["safety"][0] == {
+        "drug_name": "A", "record_count": 2, "statuses": "TERMINATED, WITHDRAWN", "record_ids": ["n1", "n2"],
+    }
+    assert [d["drug_name"] for d in grouped["safety"]] == ["A", "B"]
+    assert grouped["other"][0]["drug_name"] == "(no drug named)"
+
+
+def test_phase2_pairs_are_also_laid_out_per_target():
+    from execution.trial_analysis_adapters import kept_by_target
+
+    records = [
+        {"target_id": "T1", "drug_id": "D1", "drug_name": "A", "max_clinical_stage": "PHASE_2", "stage_rank": 2, "approval_state": "not_approved"},
+        {"target_id": "T2", "drug_id": "D2", "drug_name": "B", "max_clinical_stage": "PHASE_3", "stage_rank": 3, "approval_state": "unknown"},
+        {"target_id": "T1", "drug_id": "D3", "drug_name": "C", "max_clinical_stage": "PHASE_3", "stage_rank": 3, "approval_state": "unknown"},
+    ]
+    rows = kept_by_target(records, {"T1": "KRAS", "T2": "TP53"})
+    assert [r["target_symbol"] for r in rows] == ["KRAS", "TP53"]
+    assert rows[0]["drugs"] == [
+        "C (PHASE_3, approval here: unknown)", "A (PHASE_2, approval here: not_approved)",
+    ]
+
+
+def test_highest_tissues_name_the_top_tissues_of_each_tissue_group():
+    from execution.more_adapters import highest_tissues
+
+    groups = {
+        "gtex|bulk rna-seq|TPM|tissue": {
+            "datasource_id": "gtex", "datatype_id": "bulk rna-seq", "unit": "TPM", "level": "tissue",
+            "top": [{"tissue_name": f"t{i}", "median": 10 - i} for i in range(8)],
+        },
+        "tabula|scrna|CPM|cell_type": {
+            "datasource_id": "tabula", "datatype_id": "scrna", "unit": "CPM", "level": "cell_type",
+            "top": [{"tissue_name": "x", "median": 1}],
+        },
+    }
+    summary = highest_tissues("PTPN11", groups)
+    assert len(summary) == 1 and summary[0]["source"] == "gtex bulk rna-seq (TPM)"
+    assert summary[0]["target_symbol"] == "PTPN11"
+    assert summary[0]["tissues"] == ["t0 (10 TPM)", "t1 (9 TPM)", "t2 (8 TPM)", "t3 (7 TPM)", "t4 (6 TPM)"]
+
+
+def test_baseline_expression_reads_every_row_by_offset(monkeypatch):
+    import query_opentargets as ot
+
+    total = 7
+    calls = []
+
+    def fake(query, variables):
+        calls.append(variables["index"])
+        start, size = variables["index"], variables["size"]
+        rows = [
+            {"datasourceId": "gtex", "datatypeId": "rna", "unit": "TPM", "median": i,
+             "tissueBiosample": {"biosampleId": f"T{i}", "biosampleName": f"t{i}"}}
+            for i in range(start, min(start + size, total))
+        ]
+        return {"target": {"id": "E1", "approvedSymbol": "X", "baselineExpression": {"count": total, "rows": rows}}}
+
+    monkeypatch.setattr(ot, "_graphql", fake)
+    monkeypatch.setattr(ot, "EXPRESSION_PAGE_SIZE", 3)
+    found = ot.get_target_baseline_expression("E1")
+    assert calls == [0, 3, 6]
+    assert found["fetched_row_count"] == found["total_row_count"] == 7
+    assert [r["tissue_id"] for r in found["rows"]] == [f"T{i}" for i in range(7)]

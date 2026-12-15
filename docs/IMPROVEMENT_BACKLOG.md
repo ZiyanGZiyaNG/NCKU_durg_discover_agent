@@ -22,9 +22,13 @@
 Each fix is one general rule, measured with 3 runs per side against no lookup.
 
 - **Table-filling failures.** In 0–2 runs of 54 per round, there is no plan after three attempts, or a path stops short. Lower this rate without per-question rules.
-- **The KRAS rank check** says a disease is not in the fetched top 10, but does not give that disease's own score and rank.
-- **Withdrawn/terminated drugs.** Only stopped trials are covered, not market withdrawals. The answer ends with counts, not named drugs.
-- **The tractability filter** reads small-molecule pockets only, so KRAS, which has approved small-molecule drugs, is dropped.
+- **The KRAS rank check** — done 2026-12-11: a disease outside the fetched top list gets its own score, its rank among all the target's diseases and its gap to the top (`own_position`).
+- **Withdrawn/terminated drugs.** Only stopped trials are covered, not market withdrawals. Since 2026-12-11 the answer names the drugs under each stop reason (`drugs_by_category`).
+- **The tractability filter** — decided 2026-12-12: "known small-molecule binding pocket" counts every SM bucket that shows a known binding site (pockets, ligand structures, high-quality ligands, clinical or approved SM drugs), not Druggable Family. KRAS is kept. Each judged target shows its buckets (`judged`).
+- **Approval on a broader term** — done 2026-12-12: an approving reviewed label row on a subtype of the asked disease gives approved_with_conditions with the subtype named (olaparib, erlotinib on "pancreatic cancer").
+- **first_in_class, repurposing, market withdrawals** — done 2026-12-12: with no number stated first_in_class keeps every target with evidence and no drug; repurposing is ordered and splits new-use drugs from `already_tested_here` (including drugs recorded on broader terms of the same name); withdrawn drugs now include Open Targets `drugWarnings` of type Withdrawn (`market_withdrawals`).
+- **Salt forms** — done 2026-12-15: a salt asked for directly (afatinib dimaleate) reads its parent's indications, so the salt and the parent get one approval answer (5 of 288 phase-2 rows changed). Still open: the lists show a salt and its parent as two drugs (29 pairs in 174 drugs on the phase-2 question).
+- **Approval "unknown" on a generic "neoplasm" row** — open, not fixable by data alone: ChEMBL records a generic "neoplasm" approval for drugs such as sotorasib and afatinib (an artifact), and for tumor-agnostic drugs (a real approval). Both look the same, so the check stays "unknown" unless a reviewed label decides. 243 of 255 drugs on the phase-2 question are in this state.
 - **Integrating safety and expression** for named targets depends on the model adding the analysis, about 1 run in 3. An automatic rule was tried on 2026-12-11 and removed: no gain over noise.
 
 ## P2 — Evidence persistence
