@@ -9,6 +9,11 @@ must not read.
 
     python compare_outputs.py --a fullset_off_r1 --b fullset_on_r1 --output outputs/plans/quality_r1
     python compare_outputs.py --unblind outputs/plans/quality_r1   # after verdicts.json is written
+
+--same-only builds packets for the identical pairs only (the same X/Y packet,
+the one output twice), so they go through the judge like every other pair and
+count in "does it answer the question". The pairs that differ are skipped; judge
+them with the default run.
 """
 
 from __future__ import annotations
@@ -136,7 +141,7 @@ def asked(run: str, case_id: str) -> str | None:
     return json.loads(report.read_text(encoding="utf-8")).get("question") if report.exists() else None
 
 
-def build(a: str, b: str, output: Path, seed: int) -> None:
+def build(a: str, b: str, output: Path, seed: int, same_only: bool = False) -> None:
     cases = all_questions()
     rng = random.Random(seed)
     packets = output / "packets"
@@ -147,8 +152,11 @@ def build(a: str, b: str, output: Path, seed: int) -> None:
             out_a, out_b = produced(a, case_id), produced(b, case_id)
         except FileNotFoundError:
             continue
-        if json.dumps(out_a, sort_keys=True) == json.dumps(out_b, sort_keys=True):
+        identical = json.dumps(out_a, sort_keys=True) == json.dumps(out_b, sort_keys=True)
+        if identical and not same_only:
             same.append(case_id)
+            continue
+        if same_only and not identical:
             continue
         question = asked(a, case_id) or asked(b, case_id) or question
         flip = rng.random() < 0.5
@@ -160,7 +168,10 @@ def build(a: str, b: str, output: Path, seed: int) -> None:
             f"## Output Y\n\n```json\n{json.dumps(y, ensure_ascii=False, separators=(",", ":"))}\n```\n"
         )
         (packets / f"{case_id}.md").write_text(text, encoding="utf-8")
-    (output / "key.json").write_text(json.dumps({"a": a, "b": b, "seed": seed, "key": key, "same": same}, indent=2), encoding="utf-8")
+    (output / "key.json").write_text(
+        json.dumps({"a": a, "b": b, "seed": seed, "same_only": same_only, "key": key, "same": same}, indent=2),
+        encoding="utf-8",
+    )
     print(json.dumps({"to_judge": sorted(key), "same": same}, ensure_ascii=False, indent=1))
 
 
@@ -186,11 +197,13 @@ def main() -> None:
     parser.add_argument("--output")
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--unblind", help="output folder holding key.json and verdicts.json")
+    parser.add_argument("--same-only", action="store_true",
+                        help="build packets for the identical pairs only, so they are judged too")
     args = parser.parse_args()
     if args.unblind:
         unblind(Path(args.unblind))
     else:
-        build(args.a, args.b, Path(args.output), args.seed)
+        build(args.a, args.b, Path(args.output), args.seed, same_only=args.same_only)
 
 
 if __name__ == "__main__":
