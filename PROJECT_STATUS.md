@@ -2235,3 +2235,47 @@ passing:
     with counts.
   - The pocket-only tractability filter drops KRAS.
   - Chemotherapy combinations are counted drug by drug.
+
+### Names-first on/off: per-question human review (2026-12-25)
+
+The owner reviewed the two 2026-12-12 18-question runs (`fixcheck32_on_r1`,
+`fixcheck32_off_r1`) one question at a time instead of relying only on the
+blind AI-judge tally in "Names looked up first; quality judged by AI
+comparison" above. For each question, both the lookup-on and lookup-off
+output were read directly (entities resolved, step statuses, final step's
+result), grouped by what was actually observed:
+
+- **A — identical (6 questions):** `cldn182_pdac_evidence_types`,
+  `kras_pdac_datasource_contribution`, `kras_variant_drugs`,
+  `pdac_first_in_class_opportunity`, `pdac_known_targets`,
+  `shp2_fak_safety_expression`. Both sides resolve to the same entity and the
+  same downstream numbers.
+- **B — lookup-off fails outright (5 questions):**
+  `compare_kras_cldn182_pdac`, `kinase_drug_coverage_pdac_vs_lung`,
+  `pdac_drugs_other_cancers`, `pdac_genetic_supported_without_clinical_drug`,
+  `pdac_score_tractability_filter`. 胰臟癌 resolves to `ambiguous` with lookup
+  off; the first step errors and every later step is `not_executed`.
+- **C — both run, but 胰臟癌 resolves to a different MONDO term (7
+  questions):** `kras_associated_diseases`, `olaparib_targets_indications`,
+  `pdac_nsclc_shared_targets`, `pdac_phase2_not_approved`,
+  `pdac_clinical_mechanism_distribution`, `pdac_withdrawn_terminated_drugs`,
+  `pdac_drug_repurposing`. Lookup-on mostly resolves to MONDO_0009831
+  (malignant pancreatic neoplasm); lookup-off mostly resolves to
+  MONDO_0005192 (exocrine pancreatic carcinoma). Three of the seven change the
+  actual answer: `pdac_clinical_mechanism_distribution` (top mechanism
+  category flips between targeted small molecule and chemotherapy),
+  `pdac_withdrawn_terminated_drugs` (2 market withdrawals found vs. 0),
+  `pdac_drug_repurposing` (TP53-mediated candidate scores differ by close to
+  2x). The other four keep the same qualitative conclusion with different
+  exact numbers or stage labels.
+
+Each question was then decided individually by the owner, not by the AI
+judge. Result: 10 of 18 favor lookup-on (the 5 group-B questions plus
+`olaparib_targets_indications`, `pdac_phase2_not_approved`,
+`pdac_clinical_mechanism_distribution`, `pdac_withdrawn_terminated_drugs`,
+`pdac_drug_repurposing`), 8 of 18 are ties (the 6 group-A questions plus
+`kras_associated_diseases` and `pdac_nsclc_shared_targets`), 0 of 18 favor
+lookup-off.
+
+**Decision:** names-first lookup stays on by default (`SLOT_NAMES_FIRST=on`),
+confirmed per-question rather than by the AI-judge tally alone.

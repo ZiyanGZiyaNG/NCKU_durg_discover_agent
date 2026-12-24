@@ -254,7 +254,7 @@ OPERATION_SEMANTICS: dict[str, str] = {
     "retrieve_datasource_evidence": "取得 exact pair 的 datasource-level 原始證據與證據類型。",
     "retrieve_datasource_scores": "取得 exact pair 的 datasource-level scores；score 不等於紀錄數或機率。",
     "retrieve_disease_drugs": "取得與疾病用途相關的藥物紀錄，並區分核准、試驗與關聯。",
-    "retrieve_drug_targets": "輸入已解析藥物，取得其已知作用標的與 mechanism evidence。",
+    "retrieve_drug_targets": "輸入已解析藥物或藥物清單，取得其已知作用標的與 mechanism evidence。",
     "retrieve_evidence_by_type": "依指定 evidence type 取得可比較的證據並保留 datasource。",
     "retrieve_exact_pair": "以已解析 disease ID 與 target ID 直接查詢單一關聯，不用排名窗口代替。",
     "retrieve_exact_pairs": "對多個已解析 disease-target 配對分別執行 exact-pair 查詢。",
@@ -387,7 +387,9 @@ _OPERATION_CONTRACTS: dict[str, dict] = {
     "retrieve_exact_pair": {"requires_all": ["resolved_disease", "resolved_target"], "provides": ["disease_target_association"], "required_safeguards": ["association_score_not_probability", "association_does_not_imply_efficacy"]},
     "retrieve_exact_pairs": {"requires_all": ["resolved_disease", "resolved_target"], "provides": ["disease_target_association"], "required_safeguards": ["association_score_not_probability", "association_does_not_imply_efficacy"]},
     "retrieve_target_drugs": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["target_drug_evidence"], "supported_filters": ["target_variant"]},
-    "retrieve_drug_targets": {"requires_all": ["resolved_drug"], "provides": ["target_drug_evidence"]},
+    # Takes drugs from any drug list, so a disease's drugs lead to their targets
+    # (the therapeutic targets of a disease, 2026-12-17).
+    "retrieve_drug_targets": {"requires_any": ["resolved_drug", "disease_drug_evidence", "intervention_evidence"], "provides": ["target_drug_evidence"]},
     "check_indication": {"requires_all": ["approval_evidence"], "provides": ["indication_check"], "required_safeguards": ["approval_requires_explicit_source", "database_approval_requires_official_confirmation", "missing_not_negative", "formulation_specific_approval"]},
     "retrieve_tractability": {"requires_any": ["resolved_target", "target_candidates"], "provides": ["tractability_evidence"], "required_safeguards": ["tractability_not_efficacy"]},
     "retrieve_approved_indications": {"requires_any": ["resolved_drug", "target_drug_evidence", "disease_drug_evidence"], "provides": ["approval_evidence"], "supported_filters": ["approval_status"]},

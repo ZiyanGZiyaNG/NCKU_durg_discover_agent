@@ -942,14 +942,14 @@ class RetrieveDrugTargetsAdapter:
 
     def run(self, ctx: StepContext) -> StepResult:
         start = time.monotonic()
-        drugs = _resolved_for_step(ctx, "drug", "resolved_drug")
+        drugs = _drugs_for_step(ctx)
         if not drugs:
             return StepResult(
                 step_id=ctx.step_id,
                 operation=ctx.operation,
                 status="error",
                 source=self.source,
-                error="retrieve_drug_targets needs at least one resolved drug",
+                error="retrieve_drug_targets needs at least one resolved or listed drug",
                 elapsed_seconds=time.monotonic() - start,
             )
         by_drug, failed_drugs = _collect_per_target(

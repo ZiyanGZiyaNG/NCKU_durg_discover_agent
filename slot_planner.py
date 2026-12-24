@@ -773,6 +773,11 @@ def states_active_trials(question: str) -> bool:
 _TRIAL_WORDS = (
     "臨床", "試驗", "終止", "撤回", "停止", "clinical", "trial", "terminat", "withdraw",
 )
+# "Therapeutic / drug targets" of a disease are the targets of drugs used or
+# tested for it, not the genes most associated with it.
+_THERAPEUTIC_TARGET_WORDS = (
+    "治療標的", "藥物標的", "治療靶點", "藥物靶點", "therapeutic target", "drug target",
+)
 _ORDER_WORDS = (
     "最", "排序", "排名", "排行", "強度", "強弱", "高低", "多寡", "多數",
     "由高到低", "由低到高", "top", "rank", "order", "most", "strongest", "highest",
@@ -974,6 +979,22 @@ def question_grounding_problems(question: str, slots: QuerySlots) -> list[str]:
             "paths: the question does not ask about clinical trials (臨床); "
             "remove the clinical_trial step"
         )
+    # Therapeutic targets: the targets of drugs for the disease, and beside
+    # them the most associated targets, so key genes with no drug yet are kept
+    # (decided 2026-12-17).
+    if _says(text, _THERAPEUTIC_TARGET_WORDS):
+        kinds = {tuple(path.types) for path in slots.paths if path.types[:1] == ["disease"]}
+        if ("disease", "drug", "target") not in kinds:
+            problems.append(
+                "paths: the question asks for therapeutic targets (治療標的); add a path "
+                "disease -> drug -> target for the targets of drugs for the disease"
+            )
+        if ("disease", "target") not in kinds:
+            problems.append(
+                "paths: the question asks for therapeutic targets (治療標的); also add a "
+                "path disease -> target for the most associated targets, so key genes "
+                "with no drug yet are listed"
+            )
     for item in slots.ranking:
         if not _says(text, _ORDER_WORDS):
             problems.append(

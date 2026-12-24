@@ -2294,3 +2294,31 @@ def test_profiles_are_on_by_default(monkeypatch):
     monkeypatch.setenv("SLOT_ENTITY_PROFILES", "off")
     assert SlotPlanner(agent=_FakeAgent([]), model_label="fake").entity_profiles is False
 
+
+
+ADVISOR_KNOWN_TARGETS = "胰臟癌(pancreatic ductal adenocarcinoma, PDAC)目前有哪些已知的治療標的?"
+
+
+def test_therapeutic_targets_list_drug_targets_and_associated_targets():
+    from slot_planner import question_grounding_problems
+
+    def problems(*types):
+        paths = [{"start": "胰臟癌", "types": list(t)} for t in types]
+        return [p for p in question_grounding_problems(ADVISOR_KNOWN_TARGETS, _slots(paths=paths))
+                if "therapeutic targets" in p]
+
+    assert len(problems(("disease", "target"))) == 1
+    assert len(problems(("disease", "drug", "target"))) == 1
+    assert problems(("disease", "drug", "target"), ("disease", "target")) == []
+    # "associated targets" keeps the association path alone
+    assert not any("therapeutic targets" in p for p in question_grounding_problems(QUESTION, _slots()))
+
+
+def test_therapeutic_target_paths_compile():
+    slots = _slots(paths=[{"start": "胰臟癌", "types": ["disease", "drug", "target"]},
+                          {"start": "胰臟癌", "types": ["disease", "target"]}])
+    plan, _ = assemble_plan(ADVISOR_KNOWN_TARGETS, slots)
+    ops = [s.operation for s in plan.plan_steps]
+    assert {"retrieve_disease_drugs", "retrieve_drug_targets", "discover_targets"} <= set(ops)
+    assert evaluate_operation_rules(plan).passed
+    assert compile_plan(plan)
