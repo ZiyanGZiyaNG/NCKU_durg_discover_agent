@@ -60,6 +60,8 @@ All rows are met, so P1 is closed. The thresholds were set from these runs: they
 
 **Solution:** Keep three gates: structural validation, execution validation, and domain-expert scientific review.
 
+**Progress (2026-12-17):** Correctness is measured against reference answers from sources a question does not read (`reference_check.py`, `tests/fixtures/reference_answers_v1.json`: FDA labels, the TCGA PDAC study). Data coverage is flagged separately (`scientific_check.py`), and items with no reference are left to experts. The reference check found two interpretation errors in the runs of 2026-12-07 (olaparib's pancreatic approval with no BRCA condition, and KRAS drugs with no G12C mechanism). Both are fixed in the runs of 2026-12-13/15. Across the 18-question set, 9 questions have 13 assertions; after the therapeutic-target rule of 2026-12-17 all 13 agree in 3 of 3 runs (before it, `pdac_known_targets` missed EGFR and PARP1). The other 9 questions have no independent reference and wait for expert definitions. See PROJECT_STATUS.md, "P2: scientific acceptance".
+
 ## 6. Output is still mostly standalone JSON
 
 **Problem:** Cross-run analysis, deduplication, and selective agent queries are awkward.

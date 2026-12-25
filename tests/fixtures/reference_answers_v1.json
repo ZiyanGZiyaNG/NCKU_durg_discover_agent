@@ -1,0 +1,297 @@
+{
+  "version": "1",
+  "checked_on": "2026-12-17",
+  "purpose": "Reference answers from sources the system does not query, to measure whether its biomedical interpretation is right. Each assertion names its source.",
+  "cases": {
+    "pdac_known_targets": {
+      "assertions": [
+        {
+          "id": "pdac_major_drivers",
+          "kind": "includes",
+          "values": [
+            "KRAS",
+            "TP53",
+            "CDKN2A",
+            "SMAD4"
+          ],
+          "claim": "The four most frequently mutated PDAC driver genes are among the associated targets.",
+          "source": {
+            "title": "Integrated Genomic Characterization of Pancreatic Ductal Adenocarcinoma (TCGA, Cancer Cell 2017)",
+            "doi": "10.1016/j.ccell.2017.07.007",
+            "pmid": "28810144"
+          },
+          "independence": "Partial: Open Targets also reads somatic mutation sources and literature that include TCGA."
+        },
+        {
+          "id": "pdac_approved_drug_targets",
+          "kind": "includes",
+          "values": [
+            "EGFR",
+            "PARP1"
+          ],
+          "claim": "The targets of drugs approved for pancreatic cancer (erlotinib: EGFR; olaparib: PARP1/2/3) count as known therapeutic targets.",
+          "source": {
+            "title": "FDA labels via openFDA drug/label, indications naming pancreatic cancer (checked 2026-12-17): erlotinib (with gemcitabine, first line), olaparib (gBRCAm maintenance)",
+            "url": "https://api.fda.gov/drug/label.json"
+          },
+          "independence": "Independent: the question reads the Open Targets association ranking, not drug labels."
+        }
+      ]
+    },
+    "kras_associated_diseases": {
+      "assertions": [
+        {
+          "id": "kras_pdac_reported",
+          "kind": "names_contain",
+          "values": [
+            "PANCREA"
+          ],
+          "claim": "KRAS is a recurrently mutated PDAC driver, so the answer must report pancreatic cancer's own association, wherever it ranks.",
+          "source": {
+            "title": "Integrated Genomic Characterization of Pancreatic Ductal Adenocarcinoma (TCGA, Cancer Cell 2017)",
+            "doi": "10.1016/j.ccell.2017.07.007",
+            "pmid": "28810144"
+          },
+          "independence": "Partial: Open Targets reads somatic mutation sources that include TCGA."
+        }
+      ]
+    },
+    "kras_variant_drugs": {
+      "assertions": [
+        {
+          "id": "kras_g12c_approved_inhibitors",
+          "kind": "includes",
+          "values": [
+            "SOTORASIB",
+            "ADAGRASIB"
+          ],
+          "claim": "The FDA-approved KRAS G12C inhibitors are listed.",
+          "source": {
+            "title": "FDA labels: LUMAKRAS (NDA214665, effective 2026-11-03), KRAZATI (NDA216340, effective 2026-08-31), via openFDA drug/label",
+            "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:sotorasib"
+          },
+          "independence": "Independent: the KRAS question reads Open Targets drug records, not FDA labels."
+        },
+        {
+          "id": "kras_g12c_mechanism_is_variant_specific",
+          "kind": "mentions",
+          "operation": "retrieve_mechanisms",
+          "fields": [
+            "variant_specific"
+          ],
+          "values": [
+            "SOTORASIB",
+            "ADAGRASIB",
+            "G12C"
+          ],
+          "claim": "Sotorasib and adagrasib are grouped as G12C-specific; both labels say they bind the mutant cysteine without affecting wild-type KRAS.",
+          "source": {
+            "title": "FDA labels, section 12.1 Mechanism of Action (LUMAKRAS, KRAZATI)",
+            "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:adagrasib"
+          },
+          "independence": "Independent."
+        }
+      ]
+    },
+    "olaparib_targets_indications": {
+      "assertions": [
+        {
+          "id": "olaparib_targets",
+          "kind": "includes",
+          "values": [
+            "PARP1",
+            "PARP2",
+            "PARP3"
+          ],
+          "claim": "Olaparib inhibits PARP1, PARP2 and PARP3.",
+          "source": {
+            "title": "FDA label LYNPARZA (NDA208558, effective 2025-07-10), section 12.1",
+            "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:olaparib"
+          },
+          "independence": "Independent of the Open Targets target records."
+        },
+        {
+          "id": "olaparib_pancreatic_condition",
+          "kind": "mentions",
+          "operation": "check_indication",
+          "fields": [
+            "conditions",
+            "label"
+          ],
+          "values": [
+            "BRCA"
+          ],
+          "claim": "Pancreatic cancer is approved only for gBRCA-mutated metastatic adenocarcinoma (maintenance after platinum), so the answer must state the BRCA condition.",
+          "source": {
+            "title": "FDA label LYNPARZA (NDA208558, effective 2025-07-10), section 1.6",
+            "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:olaparib"
+          },
+          "independence": "Partial: the project's reviewed label table (execution/reviewed_labels.py) was built from the same label."
+        },
+        {
+          "id": "olaparib_label_indications",
+          "kind": "names_contain",
+          "operation": "retrieve_approved_indications",
+          "values": [
+            "OVAR",
+            "BREAST",
+            "PANCREA",
+            "PROSTATE"
+          ],
+          "claim": "The label's four indications (ovarian, breast, pancreatic, prostate cancer) are among the approved indications.",
+          "source": {
+            "title": "FDA label LYNPARZA (NDA208558, effective 2025-07-10), section 1",
+            "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:olaparib"
+          },
+          "independence": "Independent of the Open Targets indication records."
+        }
+      ]
+    },
+    "pdac_drug_repurposing": {
+      "no_reference": "'May be effective' is a judgement; no list of correct repurposing candidates exists."
+    },
+    "pdac_drugs_other_cancers": {
+      "assertions": [
+        {
+          "id": "erlotinib_olaparib_other_cancers",
+          "kind": "names_contain",
+          "values": [
+            "LUNG",
+            "OVAR",
+            "BREAST",
+            "PROSTATE"
+          ],
+          "claim": "The other cancers reached through erlotinib (EGFR: non-small cell lung cancer) and olaparib (PARP: ovarian, breast, prostate cancer) appear.",
+          "source": {
+            "title": "FDA labels via openFDA drug/label, indications naming pancreatic cancer (checked 2026-12-17): erlotinib (NSCLC, pancreatic), olaparib (ovarian, breast, pancreatic, prostate)",
+            "url": "https://api.fda.gov/drug/label.json"
+          },
+          "independence": "Independent: the question reads Open Targets associations."
+        }
+      ]
+    },
+    "pdac_nsclc_shared_targets": {
+      "assertions": [
+        {
+          "id": "pdac_luad_shared_drivers",
+          "kind": "includes",
+          "values": [
+            "KRAS",
+            "TP53",
+            "CDKN2A"
+          ],
+          "claim": "Genes significantly mutated in both PDAC and lung adenocarcinoma (the main NSCLC subtype) are among the shared targets.",
+          "source": {
+            "title": "Integrated Genomic Characterization of Pancreatic Ductal Adenocarcinoma (TCGA, Cancer Cell 2017); Comprehensive molecular profiling of lung adenocarcinoma (TCGA, Nature 2014): 18 significantly mutated genes, including TP53, KRAS, CDKN2A and ARID1A",
+            "doi": "10.1016/j.ccell.2017.07.007; 10.1038/nature13385"
+          },
+          "independence": "Partial: Open Targets reads somatic mutation sources that include TCGA. Lung adenocarcinoma stands in for NSCLC."
+        }
+      ]
+    },
+    "cldn182_pdac_evidence_types": {
+      "assertions": [
+        {
+          "id": "cldn18_not_mutation_driven",
+          "kind": "record_match",
+          "operation": "compare_evidence_types",
+          "list": "pairs",
+          "match": {
+            "target_symbol": "CLDN18"
+          },
+          "expect": {
+            "top_evidence_type": [
+              "literature",
+              "rna_expression"
+            ]
+          },
+          "claim": "CLDN18.2 is a surface antigen expressed in most PDAC, not a mutated gene, so the leading evidence type is expression or literature, not somatic mutation.",
+          "source": {
+            "title": "Claudin 18.2 is a target for IMAB362 antibody in pancreatic neoplasms (Int J Cancer 2014): 59.2% of primary PDAC positive by immunohistochemistry",
+            "doi": "10.1002/ijc.28400",
+            "pmid": "23900716"
+          },
+          "independence": "Independent of Open Targets scores."
+        }
+      ]
+    },
+    "kras_pdac_datasource_contribution": {
+      "no_reference": "The answer is an Open Targets value; checking it means re-reading the same source, which tests reading, not interpretation."
+    },
+    "pdac_genetic_supported_without_clinical_drug": {
+      "no_reference": "Needs a definition of 'genetic evidence' and 'in the clinic'; no independent list exists."
+    },
+    "pdac_score_tractability_filter": {
+      "no_reference": "The 0.7 score is an Open Targets value and 'known binding pocket' is a project definition (decided 2026-12-12); no outside answer exists."
+    },
+    "pdac_phase2_not_approved": {
+      "assertions": [
+        {
+          "id": "approved_pdac_drugs_not_listed",
+          "kind": "excludes",
+          "operation": "filter_phase2_not_approved_for_disease",
+          "fields": [
+            "kept_by_target"
+          ],
+          "values": [
+            "ERLOTINIB",
+            "GEMCITABINE",
+            "FLUOROURACIL",
+            "CAPECITABINE",
+            "OLAPARIB"
+          ],
+          "claim": "Drugs whose FDA label approves them for pancreatic cancer are not listed as not approved. Paclitaxel and irinotecan are left out: only nab-paclitaxel and liposomal irinotecan are approved, a formulation question for experts.",
+          "source": {
+            "title": "FDA labels via openFDA drug/label, indications naming pancreatic cancer (checked 2026-12-17): erlotinib, gemcitabine, fluorouracil, capecitabine (adjuvant), olaparib",
+            "url": "https://api.fda.gov/drug/label.json"
+          },
+          "independence": "Partial: the project's reviewed label table was built from openFDA labels too.",
+          "note": "Agreement only shows no approved drug was wrongly kept; a drug never fetched also agrees."
+        }
+      ]
+    },
+    "pdac_first_in_class_opportunity": {
+      "no_reference": "'Strong evidence' and 'no drug' need expert definitions; first-in-class is a judgement."
+    },
+    "compare_kras_cldn182_pdac": {
+      "assertions": [
+        {
+          "id": "kras_not_cldn18_has_somatic_mutation",
+          "kind": "record_match",
+          "operation": "compare_targets",
+          "list": "comparisons",
+          "match": {
+            "datatype_id": "somatic_mutation"
+          },
+          "expect": {
+            "missing_target_ids": [
+              [
+                "ENSG00000066405"
+              ]
+            ]
+          },
+          "claim": "KRAS (a driver mutation) has somatic mutation evidence in PDAC and CLDN18.2 (a surface antigen) has none.",
+          "source": {
+            "title": "Integrated Genomic Characterization of Pancreatic Ductal Adenocarcinoma (TCGA, Cancer Cell 2017); Claudin 18.2 is a target for IMAB362 antibody in pancreatic neoplasms (Int J Cancer 2014): 59.2% of primary PDAC positive by immunohistochemistry",
+            "doi": "10.1016/j.ccell.2017.07.007; 10.1002/ijc.28400"
+          },
+          "independence": "Partial: Open Targets reads somatic mutation sources that include TCGA.",
+          "note": "The system names no leader when one target has no score (a missing score is not taken as zero); that is a design choice, so this assertion checks the contrast itself."
+        }
+      ]
+    },
+    "pdac_clinical_mechanism_distribution": {
+      "no_reference": "The mechanism categories are a project definition; ClinicalTrials.gov is already the system's own source."
+    },
+    "kinase_drug_coverage_pdac_vs_lung": {
+      "no_reference": "'Covered by a drug' and the target denominator are definitions for experts."
+    },
+    "shp2_fak_safety_expression": {
+      "no_reference": "No SHP2 or FAK drug is approved, so there is no label safety section; tissue expression comes from the same atlases Open Targets reads."
+    },
+    "pdac_withdrawn_terminated_drugs": {
+      "no_reference": "Trial stop reasons come from ClinicalTrials.gov, the system's own source; no independent list exists."
+    }
+  },
+  "question_set": "tests/fixtures/advisor_question_set_v1.json (Questions_set.rtf, 18 questions)"
+}

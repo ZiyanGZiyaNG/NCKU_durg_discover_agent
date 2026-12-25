@@ -2236,6 +2236,105 @@ passing:
   - The pocket-only tractability filter drops KRAS.
   - Chemotherapy combinations are counted drug by drug.
 
+## P2: scientific acceptance (2026-12-17)
+
+P2 in the handoff deck (slide 6) is "科學驗收仍需人工": a correct schema and
+plan do not mean the biomedical interpretation is correct. It is split into
+three layers. Only the second one measures correctness.
+
+1. **Data coverage** (`scientific_check.py`). It flags answers whose data were
+   cut off: an absence claim ("not yet approved") on a cut-off target list
+   fails; a ranking or a set calculation (intersection, coverage rate) on
+   cut-off data gets a warning; a plain list or a "有沒有" question gets a note.
+   In a test, 8 saved plans were run again with the top-N doubled (50 → 100, the
+   API maximum). All 4 flagged answers grew (434 → 993 rows on the phase-2
+   question); 3 of the 4 unflagged answers stayed the same. One answer was
+   missed: `pdac_score_tractability_filter` (101 → 201), where a filter runs on
+   a cut-off top-N pool. This layer checks how much data there is, not whether
+   the interpretation is right.
+2. **Reference answers** (`reference_check.py`,
+   `tests/fixtures/reference_answers_v1.json`). Each assertion is checked
+   against a source the question does not read, and names that source and how
+   independent it is. There are 5 assertions on 3 questions: the PDAC driver
+   genes (TCGA, Cancer Cell 2017), the KRAS G12C drugs and their G12C-only
+   mechanism (FDA labels), and olaparib's PARP targets and gBRCA-only
+   pancreatic approval (FDA label).
+   - Runs of 2026-12-07: two interpretation errors in all 9 runs. Olaparib was
+     reported as approved for pancreatic cancer with no BRCA condition (the
+     question resolved to "pancreatic neoplasm", outside the reviewed label
+     rows). Sotorasib and adagrasib were given the mechanism "GTPase KRas
+     inhibitor" with no G12C (4 of 9 agreed).
+   - Runs of 2026-12-13/15: all 5 assertions agree (40 of 40 checks). One run
+     had no check_indication step, so it could not be checked.
+3. **Definitions for experts.** Where no reference exists (which disease node a
+   question means, what counts as strong evidence, the tractability
+   definition), the item is listed in `docs/DECISIONS_REQUIRED.md` and nothing
+   is decided here.
+
+`scientific_review_sheet.py` writes one readable page per question (choices,
+data used, reported limits) for the expert in layer 3.
+
+### Reference answers for the 18-question set (2026-12-17)
+
+`reference_answers_v1.json` now covers all 18 questions of
+`advisor_question_set_v1.json` (Questions_set.rtf):
+
+- 9 questions have 13 assertions from sources the question does not read:
+  FDA labels via openFDA, TCGA PDAC (10.1016/j.ccell.2017.07.007), TCGA lung
+  adenocarcinoma (10.1038/nature13385) and CLDN18.2 immunohistochemistry in
+  PDAC (10.1002/ijc.28400).
+- 9 questions have no independent answer. Each one gives its reason
+  (`no_reference`), for example that "may be effective" or "first-in-class" is
+  a judgement, or that the only source is the one the system already reads.
+  These wait for expert definitions.
+
+On the newest runs with the lookup (`fullset31_on_advisor_r1..3`, 2026-12-13),
+12 of 13 assertions agree in all 3 runs. One disagrees in all 3:
+
+- `pdac_known_targets` ("目前有哪些已知的治療標的") returns the 10 most associated
+  genes (KRAS, TP53, CDKN2A, POLE, POLD1, TOP1, SMAD4, ...). EGFR and PARP1, the
+  targets of drugs approved for pancreatic cancer (erlotinib, olaparib), are
+  missing. The question asks for therapeutic targets; the plan reads it as
+  associated targets.
+
+Without the lookup (`fullset31_off_advisor_r1..3`), more assertions fail
+(other cancers, shared drivers, KRAS's pancreatic row), mostly where 胰臟癌
+was not resolved.
+
+Two assertions need care when read: the phase-2 check only shows that no
+approved drug was wrongly kept (a drug never fetched also agrees), and the
+KRAS/CLDN18 comparison checks the contrast itself, because the system names no
+leader when one target has no score.
+
+### Therapeutic targets (2026-12-17)
+
+`pdac_known_targets` in the advisor's wording asks for "已知的治療標的". The
+owner chose to list both the targets of drugs for the disease and the most
+associated targets, so key genes with no drug yet (TP53, CDKN2A, SMAD4) stay.
+
+- `slot_planner.question_grounding_problems`: a question that says 治療標的,
+  藥物標的, 治療靶點, 藥物靶點, therapeutic target or drug target needs a path
+  disease -> drug -> target and a path disease -> target. Missing either is
+  sent back to the model. One general rule; it names no question or entity.
+- `retrieve_drug_targets` now takes drugs from any drug list (a disease's
+  drugs, trial interventions), not only named drugs.
+- A sentence in the prompt with the same rule was tried and removed: it led
+  the model to write disease -> drug -> target -> disease on
+  `pdac_drug_repurposing`, which failed in 2 of 3 runs.
+
+Three runs of the 18 questions (`p2tt3_on_advisor_r1..3`): all 18 run in every
+round; `pdac_known_targets` writes both paths on its second attempt; the
+reference check agrees on all 13 assertions in all 3 runs (39 of 39), against
+12 of 13 before. Scored answers stay at 11 per round with 0 silently wrong, the
+same as `fullset31_on_advisor`. The drug path lists the targets of every drug
+recorded for the disease at any stage (about 266 targets), so it is wide.
+
+Open:
+- Fixed 2026-12-17: the coverage check now warns when a filter runs on a cut-off pool, even when the truncated flag is false (`filter_vs_cutoff`); `pdac_score_tractability_filter` now gets a warn. Its answer is still only the top 50 tested.
+- 9 of the 18 questions have no independent reference and need expert
+  definitions.
+- Neither check is part of `run_full_set.py` yet.
+
 ### Names-first on/off: per-question human review (2026-12-25)
 
 The owner reviewed the two 2026-12-12 18-question runs (`fixcheck32_on_r1`,
