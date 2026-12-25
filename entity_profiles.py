@@ -66,8 +66,8 @@ query DiseaseChoice($id: String!) {
     description
     parents { name }
     ancestors
-    associatedTargets(page: {index: 0, size: 5}) { count rows { target { approvedSymbol } score } }
-    direct: associatedTargets(enableIndirect: false, page: {index: 0, size: 1}) { count }
+    associatedTargets(indirectWeight: 1.0, page: {index: 0, size: 5}) { count rows { target { approvedSymbol } score } }
+    direct: associatedTargets(indirectWeight: 0.0, page: {index: 0, size: 1}) { count }
     drugAndClinicalCandidates { count }
   }
 }
@@ -81,10 +81,10 @@ query DiseaseChoiceNamed($id: String!, $targets: [String!]!) {
     description
     parents { name }
     ancestors
-    associatedTargets(page: {index: 0, size: 5}) { count rows { target { approvedSymbol } score } }
-    direct: associatedTargets(enableIndirect: false, page: {index: 0, size: 1}) { count }
+    associatedTargets(indirectWeight: 1.0, page: {index: 0, size: 5}) { count rows { target { approvedSymbol } score } }
+    direct: associatedTargets(indirectWeight: 0.0, page: {index: 0, size: 1}) { count }
     drugAndClinicalCandidates { count }
-    named: associatedTargets(Bs: $targets, page: {index: 0, size: 10}) {
+    named: associatedTargets(Bs: $targets, indirectWeight: 1.0, page: {index: 0, size: 10}) {
       rows { target { id approvedSymbol } score datatypeScores { id score } }
     }
   }
@@ -133,7 +133,8 @@ TYPE_DEPTH = 50
 def _with_type_counts(query: str, types: list[str]) -> str:
     """The query with one ranked target list per evidence type added."""
     fields = "".join(
-        f'    type_{t}: associatedTargets(orderByScore: "{t}", page: {{index: 0, size: {TYPE_DEPTH}}}) '
+        f'    type_{t}: associatedTargets(indirectWeight: 1.0, sort: {{key: "{t}", direction: DESCENDING}}, '
+        f'page: {{index: 0, size: {TYPE_DEPTH}}}) '
         "{ rows { datatypeScores { id score } } }\n"
         for t in types
     )

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 from functools import lru_cache
 from typing import Any
@@ -13,8 +14,30 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 
-ENDPOINT = "https://api.platform.opentargets.org/api/v4/graphql"
+# Open Targets 26.12 replaced the Platform API (Rust/ClickHouse) and moved it
+# off /api/v4/graphql, which keeps serving 26.09 data until 2027-02-01 and is
+# then switched off. Runs pin a release by default so a rerun on another
+# machine reads the same data; OPEN_TARGETS_RELEASE="" follows the rolling
+# endpoint instead, which tracks whatever release is current.
+OPEN_TARGETS_RELEASE = os.environ.get("OPEN_TARGETS_RELEASE", "2612")
+ENDPOINT = (
+    f"https://api.{OPEN_TARGETS_RELEASE}.platform.opentargets.org/graphql"
+    if OPEN_TARGETS_RELEASE
+    else "https://api.platform.opentargets.org/graphql"
+)
 DEFAULT_TIMEOUT_SECONDS = 30
+
+
+def _indirect_weight(indirect: bool) -> float:
+    """The 26.12 weight for a scope the old API took as a boolean.
+
+    `enableIndirect` became `indirectWeight`, a 0-to-1 weight on evidence from
+    descendant diseases, and its default flipped: the boolean defaulted to
+    false (direct only), the weight defaults to 1.0 (indirect included). Every
+    call therefore passes a value rather than relying on the default. Verified
+    against the old API: false and 0.0 agree, true and 1.0 agree.
+    """
+    return 1.0 if indirect else 0.0
 
 SEARCH_QUERY = """
 query Search($queryString: String!, $entityNames: [String!]) {
@@ -38,13 +61,15 @@ query TargetIdentity($ensemblId: String!) {
 
 DISEASE_TARGET_ASSOCIATION_QUERY = """
 query DiseaseAssociatedTargets(
-  $efoId: String!, $pageSize: Int!, $indirect: Boolean, $pageIndex: Int = 0, $orderBy: String = "score"
+  $efoId: String!, $pageSize: Int!, $indirectWeight: Float! = 1.0, $pageIndex: Int = 0, $orderBy: String = "score"
 ) {
   disease(efoId: $efoId) {
     id
     name
     associatedTargets(
-      enableIndirect: $indirect, orderByScore: $orderBy, page: {index: $pageIndex, size: $pageSize}
+      indirectWeight: $indirectWeight,
+      sort: {key: $orderBy, direction: DESCENDING},
+      page: {index: $pageIndex, size: $pageSize}
     ) {
       count
       rows {
@@ -59,11 +84,11 @@ query DiseaseAssociatedTargets(
 """
 
 DISEASE_TARGET_PAIR_QUERY = """
-query DiseaseTargetPair($efoId: String!, $ensemblId: String!) {
+query DiseaseTargetPair($efoId: String!, $ensemblId: String!, $indirectWeight: Float! = 1.0) {
   disease(efoId: $efoId) {
     id
     name
-    associatedTargets(Bs: [$ensemblId], page: {index: 0, size: 1}) {
+    associatedTargets(Bs: [$ensemblId], indirectWeight: $indirectWeight, page: {index: 0, size: 1}) {
       count
       rows {
         target { id approvedSymbol approvedName }
@@ -77,11 +102,11 @@ query DiseaseTargetPair($efoId: String!, $ensemblId: String!) {
 
 
 DISEASE_TARGETS_DATATYPE_QUERY = """
-query DiseaseTargetsDatatype($efoId: String!, $targetIds: [String!]!, $pageSize: Int!) {
+query DiseaseTargetsDatatype($efoId: String!, $targetIds: [String!]!, $pageSize: Int!, $indirectWeight: Float! = 1.0) {
   disease(efoId: $efoId) {
     id
     name
-    associatedTargets(Bs: $targetIds, page: {index: 0, size: $pageSize}) {
+    associatedTargets(Bs: $targetIds, indirectWeight: $indirectWeight, page: {index: 0, size: $pageSize}) {
       count
       rows {
         target { id approvedSymbol approvedName }
@@ -124,12 +149,12 @@ query Tractability($ensemblId: String!) {
 
 
 TARGET_ASSOCIATED_DISEASES_QUERY = """
-query TargetAssociatedDiseases($ensemblId: String!, $pageSize: Int!, $indirect: Boolean) {
+query TargetAssociatedDiseases($ensemblId: String!, $pageSize: Int!, $indirectWeight: Float!) {
     target(ensemblId: $ensemblId) {
         id
         approvedSymbol
         approvedName
-        associatedDiseases(enableIndirect: $indirect, page: {index: 0, size: $pageSize}) {
+        associatedDiseases(indirectWeight: $indirectWeight, page: {index: 0, size: $pageSize}) {
             count
             rows {
                 disease { id name therapeuticAreas { id name } }
@@ -737,7 +762,8 @@ def discover_disease_targets(
     def page(index: int, size: int, order: str) -> tuple[dict[str, Any], dict[str, Any]]:
         data = _graphql(
             DISEASE_TARGET_ASSOCIATION_QUERY,
-            {"efoId": disease_hit["id"], "pageSize": size, "indirect": indirect,
+            {"efoId": disease_hit["id"], "pageSize": size,
+             "indirectWeight": _indirect_weight(indirect),
              "pageIndex": index, "orderBy": order},
         )
         disease = data.get("disease")
@@ -1016,7 +1042,8 @@ def get_target_associated_diseases(
         raise ValueError("top_n must be between 1 and 100")
     data = _graphql(
         TARGET_ASSOCIATED_DISEASES_QUERY,
-        {"ensemblId": ensembl_id, "pageSize": top_n, "indirect": indirect},
+        {"ensemblId": ensembl_id, "pageSize": top_n,
+         "indirectWeight": _indirect_weight(indirect)},
     )
     target = data.get("target")
     if not target:
@@ -1063,14 +1090,14 @@ def get_target_associated_diseases(
 
 
 TARGET_DISEASE_POSITION_QUERY = """
-query TargetDiseasePosition($ensemblId: String!, $efoId: String!, $indirect: Boolean, $index: Int!, $size: Int!) {
+query TargetDiseasePosition($ensemblId: String!, $efoId: String!, $indirectWeight: Float!, $index: Int!, $size: Int!) {
     target(ensemblId: $ensemblId) {
         id
         approvedSymbol
-        named: associatedDiseases(Bs: [$efoId], enableIndirect: $indirect, page: {index: 0, size: 1}) {
+        named: associatedDiseases(Bs: [$efoId], indirectWeight: $indirectWeight, page: {index: 0, size: 1}) {
             rows { disease { id name } score datasourceScores { id score } }
         }
-        associatedDiseases(enableIndirect: $indirect, page: {index: $index, size: $size}) {
+        associatedDiseases(indirectWeight: $indirectWeight, page: {index: $index, size: $size}) {
             count
             rows { disease { id } score }
         }
@@ -1109,7 +1136,8 @@ def get_target_disease_position(
     for index in range(MAX_POSITION_ROWS // POSITION_PAGE_SIZE):
         data = _graphql(
             TARGET_DISEASE_POSITION_QUERY,
-            {"ensemblId": ensembl_id, "efoId": efo_id, "indirect": indirect,
+            {"ensemblId": ensembl_id, "efoId": efo_id,
+             "indirectWeight": _indirect_weight(indirect),
              "index": index, "size": POSITION_PAGE_SIZE},
         )
         target = data.get("target")
@@ -1233,7 +1261,7 @@ EVIDENCE_DIRECTION_QUERY = """
 query EvidenceDirection($efoId: String!, $ensemblIds: [String!]!, $datasourceIds: [String!]) {
   disease(efoId: $efoId) {
     evidences(ensemblIds: $ensemblIds, datasourceIds: $datasourceIds,
-              enableIndirect: true, size: 3000) {
+              page: {index: 0, size: 3000}) {
       count
       rows { target { id } datasourceId directionOnTarget directionOnTrait }
     }
