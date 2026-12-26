@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from datetime import datetime, timezone
 from typing import Any, Literal
 from uuid import UUID, uuid4
@@ -611,3 +613,333 @@ class EvidenceInterpretation(BaseModel):
     research_disclaimer: str = (
         "Research-use output only. This is not a clinical recommendation."
     )
+
+
+# ---------------------------------------------------------------------------
+# Evidence-Gap Report (步驟 1：Dossier schema)
+#
+# 兩個互相垂直的軸，不要混為一談：
+#   維度 DIMENSION — 證據在講哪一件事，共六個，對應四個來源的查詢。
+#   段別 SECTION   — 證據在報告裡放哪一段，共三段（12.25 簡報決定）。
+# 同一筆證據同時有維度與段別。例如一筆「該標的的試驗因安全性終止」屬於
+# 臨床試驗維度，但放在風險證據段。
+#
+# 整份 dossier 不含自由文字的詮釋欄位：事實與詮釋分離，判斷留給讀的人。
+# ---------------------------------------------------------------------------
+
+EvidenceDimension = Literal[
+    "genetic_association",   # 遺傳關聯
+    "tissue_expression",     # 組織表現
+    "druggability",          # 可成藥性
+    "known_drugs",           # 已知藥物
+    "clinical_trials",       # 臨床試驗
+    "literature",            # 文獻
+]
+
+EvidenceSection = Literal["supporting", "risk", "unknown"]
+
+EvidenceSourceName = Literal[
+    "open_targets",
+    "europe_pmc",
+    "clinicaltrials_gov",
+    "chembl",
+    "reactome",
+]
+
+# 一次查詢的結果狀態。這是 NO_EVIDENCE 與 NOT_RETRIEVABLE 的分界：
+# 沒有這個區分，「查了沒有」與「沒查成」會被混成同一件事。
+RetrievalStatus = Literal["ok", "empty", "failed"]
+
+GapClassification = Literal["NO_EVIDENCE", "NOT_RETRIEVABLE", "CONFLICTING"]
+
+# 風險證據的嚴重度，由規則判定，不由模型判定。
+RiskSeverity = Literal["blocker", "major", "minor"]
+
+
+def _require_aware(value: datetime, field_name: str) -> datetime:
+    if value.tzinfo is None or value.tzinfo.utcoffset(value) is None:
+        raise ValueError(f"{field_name} must be timezone-aware")
+    return value
+
+
+class Provenance(BaseModel):
+    """一筆證據的出處。少任何一項，這筆證據就不可追溯，驗證器直接拒絕。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    source: EvidenceSourceName
+    query: str = Field(min_length=1, description="實際送出的查詢，不是查詢的描述")
+    record_id: str = Field(min_length=1, description="該來源自己的記錄識別碼")
+    retrieved_at: datetime
+    source_url: str | None = None
+
+    @model_validator(mode="after")
+    def validate_provenance(self) -> "Provenance":
+        _require_aware(self.retrieved_at, "retrieved_at")
+        for name in ("query", "record_id"):
+            if not str(getattr(self, name)).strip():
+                raise ValueError(f"{name} cannot be blank")
+        return self
+
+
+class EvidenceRecord(BaseModel):
+    """一筆有出處的事實。
+
+    `claim` 只放來源回報的內容，不放推論。`confidence` 不接受模型估計，
+    一定要說明它是來源回報的還是規則推導的。
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    record_id: UUID = Field(default_factory=uuid4)
+    dimension: EvidenceDimension
+    section: EvidenceSection
+    claim: str = Field(min_length=1)
+    provenance: Provenance
+    confidence: float | None = Field(default=None, ge=0, le=1)
+    confidence_basis: Literal["source_reported", "rule_derived"] | None = None
+    severity: RiskSeverity | None = None
+    severity_rule_id: str | None = None
+
+    @model_validator(mode="after")
+    def validate_record(self) -> "EvidenceRecord":
+        if not self.claim.strip():
+            raise ValueError("claim cannot be blank")
+        if self.confidence is not None and self.confidence_basis is None:
+            raise ValueError("confidence requires confidence_basis")
+        if self.confidence is None and self.confidence_basis is not None:
+            raise ValueError("confidence_basis requires confidence")
+        # severity 只用在風險段，且一定要說得出是哪條規則判的。
+        if self.severity is not None:
+            if self.section != "risk":
+                raise ValueError("severity is only valid on risk evidence")
+            if not (self.severity_rule_id or "").strip():
+                raise ValueError("severity requires severity_rule_id")
+        if self.severity is None and self.severity_rule_id is not None:
+            raise ValueError("severity_rule_id requires severity")
+        return self
+
+
+class QueryAttempt(BaseModel):
+    """一次查詢做了什麼、結果如何。缺口規則讀的是這個，不是證據本身。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    operation: str = Field(min_length=1)
+    source: EvidenceSourceName
+    dimension: EvidenceDimension
+    status: RetrievalStatus
+    query: str = Field(min_length=1)
+    attempted_at: datetime
+    returned_count: int = Field(default=0, ge=0)
+    total_count: int | None = Field(default=None, ge=0)
+    truncated: bool = False
+    entity_resolved: bool = True
+    error: str | None = None
+
+    @model_validator(mode="after")
+    def validate_attempt(self) -> "QueryAttempt":
+        _require_aware(self.attempted_at, "attempted_at")
+        if self.status == "failed" and not (self.error or "").strip():
+            raise ValueError("a failed attempt must record its error")
+        if self.status != "failed" and self.error:
+            raise ValueError("error is only valid on a failed attempt")
+        if self.status == "empty" and self.returned_count:
+            raise ValueError("an empty attempt cannot have returned rows")
+        if self.status == "ok" and not self.returned_count:
+            raise ValueError("an ok attempt must have returned at least one row")
+        return self
+
+
+class ConflictPosition(BaseModel):
+    """來源矛盾時的其中一方立場，各自帶自己的出處。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    position: str = Field(min_length=1)
+    records: list[EvidenceRecord] = Field(min_length=1)
+
+
+class ConflictRecord(BaseModel):
+    """兩個以上來源對同一件事給出互斥結果。
+
+    規則只負責偵測，不負責裁決：`resolution` 預設 unresolved，由人工裁決後
+    才會改變。裁決結果留存，重跑時沿用。
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    conflict_id: UUID = Field(default_factory=uuid4)
+    dimension: EvidenceDimension
+    subject: str = Field(min_length=1, description="雙方在爭的是哪一件事")
+    detected_by_rule_id: str = Field(min_length=1)
+    positions: list[ConflictPosition] = Field(min_length=2)
+    resolution: Literal["unresolved", "human_adjudicated"] = "unresolved"
+    adjudicated_position_index: int | None = Field(default=None, ge=0)
+    adjudicated_by: str | None = None
+    adjudicated_at: datetime | None = None
+
+    @model_validator(mode="after")
+    def validate_conflict(self) -> "ConflictRecord":
+        if self.resolution == "unresolved":
+            if any(
+                value is not None
+                for value in (
+                    self.adjudicated_position_index,
+                    self.adjudicated_by,
+                    self.adjudicated_at,
+                )
+            ):
+                raise ValueError("an unresolved conflict cannot carry an adjudication")
+            return self
+        if self.adjudicated_position_index is None:
+            raise ValueError("an adjudicated conflict must name the position chosen")
+        if self.adjudicated_position_index >= len(self.positions):
+            raise ValueError("adjudicated_position_index is out of range")
+        if not (self.adjudicated_by or "").strip():
+            raise ValueError("an adjudicated conflict must record who decided")
+        if self.adjudicated_at is None:
+            raise ValueError("an adjudicated conflict must record when it was decided")
+        _require_aware(self.adjudicated_at, "adjudicated_at")
+        return self
+
+
+class GapRecord(BaseModel):
+    """一個維度上「還不知道什麼」，以及規則為什麼這樣判。
+
+    `rationale` 由規則模板產生，不由模型撰寫，所以一定要附觸發的規則 id。
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    gap_id: UUID = Field(default_factory=uuid4)
+    target: str = Field(min_length=1)
+    indication: str = Field(min_length=1)
+    dimension: EvidenceDimension
+    classification: GapClassification
+    rule_id: str = Field(min_length=1)
+    rationale: str = Field(min_length=1)
+    queries_attempted: list[QueryAttempt] = Field(min_length=1)
+    supporting_record_ids: list[UUID] = Field(default_factory=list)
+    conflict_id: UUID | None = None
+
+    @model_validator(mode="after")
+    def validate_gap(self) -> "GapRecord":
+        statuses = {a.status for a in self.queries_attempted}
+        if self.classification == "NO_EVIDENCE":
+            # 只要有任何一次查詢沒查成，就不能宣稱「沒有證據」。
+            if "failed" in statuses:
+                raise ValueError(
+                    "NO_EVIDENCE cannot be claimed when an attempt failed; "
+                    "NOT_RETRIEVABLE takes precedence"
+                )
+            if any(a.truncated or not a.entity_resolved for a in self.queries_attempted):
+                raise ValueError(
+                    "NO_EVIDENCE cannot be claimed from a truncated or unresolved attempt"
+                )
+            if statuses != {"empty"}:
+                raise ValueError("NO_EVIDENCE requires every attempt to be empty")
+        if self.classification == "NOT_RETRIEVABLE" and not (
+            "failed" in statuses
+            or any(a.truncated or not a.entity_resolved for a in self.queries_attempted)
+        ):
+            raise ValueError(
+                "NOT_RETRIEVABLE requires a failed, truncated or unresolved attempt"
+            )
+        if self.classification == "CONFLICTING" and self.conflict_id is None:
+            raise ValueError("CONFLICTING requires conflict_id")
+        if self.classification != "CONFLICTING" and self.conflict_id is not None:
+            raise ValueError("conflict_id is only valid on CONFLICTING")
+        return self
+
+
+class RunMetadata(BaseModel):
+    """重現這次執行需要知道的一切。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    run_id: UUID = Field(default_factory=uuid4)
+    started_at: datetime
+    completed_at: datetime
+    plan_hash: str = Field(min_length=1)
+    model_provider: str | None = None
+    model_id: str | None = None
+    temperature: float | None = None
+    # 時間截止：只回答在這個日期前已經存在的證據。None 表示不設截止。
+    cutoff_date: datetime | None = None
+
+    @model_validator(mode="after")
+    def validate_run(self) -> "RunMetadata":
+        _require_aware(self.started_at, "started_at")
+        _require_aware(self.completed_at, "completed_at")
+        if self.completed_at < self.started_at:
+            raise ValueError("completed_at cannot precede started_at")
+        if self.cutoff_date is not None:
+            _require_aware(self.cutoff_date, "cutoff_date")
+        return self
+
+
+class TargetAssessmentDossier(BaseModel):
+    """一個 target × indication 的完整證據檔，附缺口報告。
+
+    這份檔案只陳列證據與缺口，不給「值不值得投入」的結論：那是人的判斷。
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: Literal["1.0"] = "1.0"
+    target: str = Field(min_length=1)
+    indication: str = Field(min_length=1)
+    evidence: list[EvidenceRecord] = Field(default_factory=list)
+    gaps: list[GapRecord] = Field(default_factory=list)
+    conflicts: list[ConflictRecord] = Field(default_factory=list)
+    queries_attempted: list[QueryAttempt] = Field(default_factory=list)
+    run_metadata: RunMetadata
+    plan_trace: list[dict[str, Any]] = Field(default_factory=list)
+    research_disclaimer: str = (
+        "Research-use output only. Evidence is presented for a human to judge; "
+        "this is not a recommendation to pursue or drop a target."
+    )
+
+    @model_validator(mode="after")
+    def validate_dossier(self) -> "TargetAssessmentDossier":
+        known_records = {r.record_id for r in self.evidence}
+        for gap in self.gaps:
+            missing = [str(i) for i in gap.supporting_record_ids if i not in known_records]
+            if missing:
+                raise ValueError(
+                    f"gap {gap.gap_id} cites records not in the dossier: {', '.join(missing)}"
+                )
+        known_conflicts = {c.conflict_id for c in self.conflicts}
+        for gap in self.gaps:
+            if gap.conflict_id is not None and gap.conflict_id not in known_conflicts:
+                raise ValueError(f"gap {gap.gap_id} cites an unknown conflict")
+        for gap in self.gaps:
+            if gap.target != self.target or gap.indication != self.indication:
+                raise ValueError("every gap must be about the dossier's target and indication")
+        return self
+
+    def section(self, name: EvidenceSection) -> list[EvidenceRecord]:
+        """報告的一段。風險段依 severity 排序，blocker 置頂。"""
+        rows = [r for r in self.evidence if r.section == name]
+        if name != "risk":
+            return rows
+        order = {"blocker": 0, "major": 1, "minor": 2, None: 3}
+        return sorted(rows, key=lambda r: order[r.severity])
+
+    def unresolved_conflicts(self) -> list[ConflictRecord]:
+        """還沒有人裁決的矛盾。自動化評估必須把這些另外報，不能算進對錯。"""
+        return [c for c in self.conflicts if c.resolution == "unresolved"]
+
+
+def compute_plan_hash(plan: Any) -> str:
+    """同一個計畫永遠算出同一個值，不同計畫算出不同值。
+
+    JSON 以排序過的 key 序列化，所以 dict 的建立順序不影響結果；但 list 的
+    順序會影響，因為步驟的先後本來就是計畫的一部分。重現性驗收靠這個值：
+    兩次執行的 plan_hash 相同，才談得上比較它們的 gap report。
+    """
+    canonical = json.dumps(
+        plan, sort_keys=True, ensure_ascii=False, separators=(",", ":"), default=str
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
