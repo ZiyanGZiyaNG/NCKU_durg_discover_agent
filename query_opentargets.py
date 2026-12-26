@@ -14,11 +14,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 
-# Open Targets 26.12 replaced the Platform API (Rust/ClickHouse) and moved it
-# off /api/v4/graphql, which keeps serving 26.09 data until 2027-02-01 and is
-# then switched off. Runs pin a release by default so a rerun on another
-# machine reads the same data; OPEN_TARGETS_RELEASE="" follows the rolling
-# endpoint instead, which tracks whatever release is current.
+# OpenTargets 26.12
 OPEN_TARGETS_RELEASE = os.environ.get("OPEN_TARGETS_RELEASE", "2612")
 ENDPOINT = (
     f"https://api.{OPEN_TARGETS_RELEASE}.platform.opentargets.org/graphql"
@@ -1690,12 +1686,56 @@ query TargetBaselineExpression($ensemblId: String!, $size: Int!, $index: Int!) {
       count
       rows {
         datasourceId datatypeId unit median min max q1 q3
-        specificity_score distribution_score
+        specificityScore distributionScore
         tissueBiosampleFromSource
         tissueBiosample { biosampleId biosampleName }
         celltypeBiosample { biosampleId biosampleName }
       }
     }
+  }
+}
+"""
+
+
+TARGET_SUBCELLULAR_QUERY = """
+query TargetSubcellularLocations($ensemblId: String!) {
+  target(ensemblId: $ensemblId) {
+    id
+    approvedSymbol
+    subcellularLocations { location source termSL labelSL targetModifier }
+  }
+}
+"""
+
+TARGET_PATHWAYS_QUERY = """
+query TargetPathways($ensemblId: String!) {
+  target(ensemblId: $ensemblId) {
+    id
+    approvedSymbol
+    pathways { pathway pathwayId topLevelTerm }
+  }
+}
+"""
+
+DRUG_ADVERSE_EVENTS_QUERY = """
+query DrugAdverseEvents($chemblId: String!, $index: Int!, $size: Int!) {
+  drug(chemblId: $chemblId) {
+    id
+    name
+    adverseEvents(page: {index: $index, size: $size}) {
+      count
+      stats { criticalValue }
+      rows { name count logLR meddraCode }
+    }
+  }
+}
+"""
+
+MAP_IDS_QUERY = """
+query MapIds($terms: [String!]!, $entityNames: [String!]) {
+  mapIds(queryTerms: $terms, entityNames: $entityNames) {
+    total
+    mappings { term hits { id name entity } }
   }
 }
 """
@@ -1873,8 +1913,8 @@ def get_target_baseline_expression(ensembl_id: str) -> dict[str, Any]:
                 "max": row.get("max"),
                 "q1": row.get("q1"),
                 "q3": row.get("q3"),
-                "specificity_score": row.get("specificity_score"),
-                "distribution_score": row.get("distribution_score"),
+                "specificity_score": row.get("specificityScore"),
+                "distribution_score": row.get("distributionScore"),
             }
         )
     return {
@@ -1883,4 +1923,265 @@ def get_target_baseline_expression(ensembl_id: str) -> dict[str, Any]:
         "total_row_count": int(block.get("count") or len(rows)),
         "fetched_row_count": len(rows),
         "rows": formatted,
+    }
+
+
+# The biosamples Open Targets actually files heart, liver and kidney
+# expression under, read off the live data for ERBB2, APP, KRAS and BRCA1
+# rather than assumed. Matching on the biosample id, not its name: "adrenal
+# gland" contains "renal" and matched a name filter, and a renamed biosample
+# would silently change what a rule sees.
+ORGAN_BIOSAMPLES: dict[str, set[str]] = {
+    "heart": {
+        "UBERON_0000948",  # heart
+        "UBERON_0002078",  # right cardiac atrium
+        "UBERON_0002080",  # heart right ventricle
+        "UBERON_0002081",  # cardiac atrium
+        "UBERON_0002082",  # cardiac ventricle
+        "UBERON_0006566",  # left ventricle myocardium
+        "UBERON_0006631",  # right atrium auricular region
+    },
+    "liver": {
+        "UBERON_0002107",  # liver
+        "UBERON_0001114",  # right lobe of liver
+    },
+    "kidney": {
+        "UBERON_0002113",  # kidney
+        "UBERON_0001225",  # cortex of kidney
+        "UBERON_0001293",  # outer medulla of kidney
+    },
+}
+
+
+def organ_expression(
+    expression: dict[str, Any],
+    organs: list[str] | None = None,
+) -> dict[str, Any]:
+    """A target's heart, liver and kidney expression, grouped so that figures
+    from different datasources are never put side by side.
+
+    Takes the result of get_target_baseline_expression. The four datasources
+    report in units that do not convert into one another (GTEx in TPM,
+    Tabula Sapiens in CPM, PRIDE in PPB), so the rows are grouped by organ and
+    then by datasource, and each group carries its own unit. Nothing here
+    reduces an organ to a single number: picking one datasource to speak for
+    an organ is a judgement, and that belongs to the reader.
+    """
+    wanted = list(organs or ORGAN_BIOSAMPLES)
+    unknown = [organ for organ in wanted if organ not in ORGAN_BIOSAMPLES]
+    if unknown:
+        raise ValueError(f"Unknown organ(s): {', '.join(unknown)}")
+
+    groups: dict[str, dict[str, dict[str, Any]]] = {organ: {} for organ in wanted}
+    for row in expression.get("rows") or []:
+        tissue_id = row.get("tissue_id")
+        if not tissue_id:
+            continue
+        for organ in wanted:
+            if tissue_id not in ORGAN_BIOSAMPLES[organ]:
+                continue
+            datasource = row.get("datasource_id") or ""
+            bucket = groups[organ].setdefault(
+                datasource,
+                {"datasource_id": datasource, "unit": row.get("unit") or "", "measurements": []},
+            )
+            bucket["measurements"].append(
+                {
+                    "tissue_id": tissue_id,
+                    "tissue_name": row.get("tissue_name"),
+                    "celltype_name": row.get("celltype_name"),
+                    "median": row.get("median"),
+                    "min": row.get("min"),
+                    "max": row.get("max"),
+                }
+            )
+
+    organ_rows = {
+        organ: {
+            "organ": organ,
+            "biosample_ids": sorted(ORGAN_BIOSAMPLES[organ]),
+            "measurement_count": sum(len(b["measurements"]) for b in by_source.values()),
+            "by_datasource": sorted(by_source.values(), key=lambda b: b["datasource_id"]),
+        }
+        for organ, by_source in groups.items()
+    }
+    return {
+        "target_id": expression.get("target_id"),
+        "target_symbol": expression.get("target_symbol"),
+        "scanned_row_count": len(expression.get("rows") or []),
+        "organs": [organ_rows[organ] for organ in wanted],
+        "organs_without_data": [
+            organ for organ in wanted if organ_rows[organ]["measurement_count"] == 0
+        ],
+        "limitations": [
+            "Figures from different datasources use different units and are not "
+            "comparable; they are reported per datasource and never merged.",
+            "Baseline expression is measured in healthy tissue and says nothing "
+            "about expression in the diseased state.",
+        ],
+    }
+
+
+def get_target_subcellular_locations(ensembl_id: str) -> dict[str, Any]:
+    """Where in the cell a target sits, as UniProt and HPA report it.
+
+    `location` is free text that differs between sources for the same place,
+    so each entry keeps its UniProt `term_sl` code (SL-xxxx) as well. Rules
+    should key on the code; the text is for the reader.
+    """
+    target = _target_record(
+        _graphql(TARGET_SUBCELLULAR_QUERY, {"ensemblId": ensembl_id}), ensembl_id
+    )
+    locations = [
+        {
+            "location": item.get("location") or "",
+            "source": item.get("source") or "",
+            "term_sl": item.get("termSL"),
+            "label_sl": item.get("labelSL"),
+            "target_modifier": item.get("targetModifier"),
+        }
+        for item in (target.get("subcellularLocations") or [])
+    ]
+    sources: dict[str, int] = {}
+    for item in locations:
+        sources[item["source"]] = sources.get(item["source"], 0) + 1
+    return {
+        "target_id": target["id"],
+        "target_symbol": target.get("approvedSymbol") or "",
+        "location_count": len(locations),
+        "sources": sources,
+        "locations": locations,
+        "limitations": [
+            "A target is often reported in several locations at once; the list "
+            "is not a ranking and no entry is the target's single location.",
+            "Sources disagree on wording and on the locations themselves; "
+            "entries are kept as reported, not reconciled.",
+        ],
+    }
+
+
+def get_target_pathways(ensembl_id: str) -> dict[str, Any]:
+    """The Reactome pathways a target takes part in.
+
+    This is the first hop of the same-pathway evidence chain. The reverse
+    direction, pathway back to its targets, is not in Open Targets and is
+    read from Reactome itself; see query_reactome.
+    """
+    target = _target_record(
+        _graphql(TARGET_PATHWAYS_QUERY, {"ensemblId": ensembl_id}), ensembl_id
+    )
+    pathways = [
+        {
+            "pathway_id": item.get("pathwayId"),
+            "pathway": (item.get("pathway") or "").strip(),
+            "top_level_term": item.get("topLevelTerm"),
+        }
+        for item in (target.get("pathways") or [])
+        if item.get("pathwayId")
+    ]
+    seen: set[str] = set()
+    unique = []
+    for item in pathways:
+        if item["pathway_id"] not in seen:
+            seen.add(item["pathway_id"])
+            unique.append(item)
+    return {
+        "target_id": target["id"],
+        "target_symbol": target.get("approvedSymbol") or "",
+        "pathway_count": len(unique),
+        "pathways": unique,
+    }
+
+
+ADVERSE_EVENT_PAGE_SIZE = 50
+MAX_ADVERSE_EVENT_ROWS = 500
+
+
+def get_drug_adverse_events(chembl_id: str) -> dict[str, Any]:
+    """A drug's FAERS adverse events as Open Targets reports them.
+
+    `log_lr` is the likelihood ratio behind the event being flagged for this
+    drug, and `critical_value` is the threshold the whole set was tested
+    against; an event is reported because it cleared that threshold. Neither
+    is a rate, a risk, or a count of patients harmed.
+    """
+    rows: list[dict] = []
+    total = 0
+    critical_value = None
+    drug: dict[str, Any] = {}
+    while len(rows) < MAX_ADVERSE_EVENT_ROWS:
+        data = _graphql(
+            DRUG_ADVERSE_EVENTS_QUERY,
+            {
+                "chemblId": chembl_id,
+                "index": len(rows) // ADVERSE_EVENT_PAGE_SIZE,
+                "size": ADVERSE_EVENT_PAGE_SIZE,
+            },
+        )
+        drug = data.get("drug") or {}
+        if not drug:
+            raise OpenTargetsError(f"Drug record unavailable: {chembl_id}")
+        block = drug.get("adverseEvents") or {}
+        page = block.get("rows") or []
+        total = int(block.get("count") or 0)
+        critical_value = (block.get("stats") or {}).get("criticalValue")
+        rows.extend(page)
+        if not page or len(rows) >= total:
+            break
+    return {
+        "drug_id": drug.get("id") or chembl_id,
+        "drug_name": drug.get("name") or "",
+        "total_event_count": total,
+        "fetched_event_count": len(rows),
+        "truncated": bool(total and len(rows) < total),
+        "critical_value": critical_value,
+        "events": [
+            {
+                "name": row.get("name") or "",
+                "report_count": row.get("count"),
+                "log_lr": row.get("logLR"),
+                "meddra_code": row.get("meddraCode") or None,
+            }
+            for row in rows
+        ],
+        "limitations": [
+            "FAERS reports are spontaneous and unverified; a report is not a "
+            "finding that the drug caused the event.",
+            "Open Targets does not expose a date on these rows, so a run cannot "
+            "restrict them to evidence available before a cutoff date.",
+        ],
+    }
+
+
+def map_ids_to_targets(terms: list[str]) -> dict[str, Any]:
+    """Resolve identifiers such as UniProt accessions to Open Targets targets.
+
+    Used to bring Reactome's pathway participants, which are UniProt
+    accessions, back onto the Ensembl gene ids the rest of the project uses.
+    A term that resolves to nothing is reported in `unmapped` rather than
+    dropped, so the caller can tell a failed lookup from an empty answer.
+    """
+    wanted = list(dict.fromkeys(t for t in terms if t))
+    if not wanted:
+        return {"requested_count": 0, "mapped": {}, "unmapped": [], "ambiguous": {}}
+    data = _graphql(MAP_IDS_QUERY, {"terms": wanted, "entityNames": ["target"]})
+    mappings = (data.get("mapIds") or {}).get("mappings") or []
+    mapped: dict[str, dict[str, str]] = {}
+    ambiguous: dict[str, list[dict[str, str]]] = {}
+    for item in mappings:
+        term = item.get("term")
+        hits = [h for h in (item.get("hits") or []) if h.get("entity") == "target"]
+        if not term or not hits:
+            continue
+        mapped[term] = {"target_id": hits[0]["id"], "target_symbol": hits[0].get("name") or ""}
+        if len(hits) > 1:
+            ambiguous[term] = [
+                {"target_id": h["id"], "target_symbol": h.get("name") or ""} for h in hits
+            ]
+    return {
+        "requested_count": len(wanted),
+        "mapped_count": len(mapped),
+        "mapped": mapped,
+        "unmapped": [t for t in wanted if t not in mapped],
+        "ambiguous": ambiguous,
     }
